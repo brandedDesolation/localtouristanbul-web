@@ -1770,3 +1770,99 @@ a:hover {
 	letter-spacing: 0;
 	word-break: auto-phrase;
 }
+
+/* ---------- Hero, split variant: text on stone, photo beside it ---------- */
+
+.ltist-hero-split {
+	padding-block: 0 var(--ltist-section-sm);
+}
+
+.ltist-hero-split__grid {
+	display: grid;
+	gap: var(--ltist-space-xl);
+}
+
+.ltist-hero-split__media {
+	margin: 0 calc(var(--ltist-gutter) * -1);
+	order: -1;
+}
+
+.ltist-hero-split__media img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	object-position: 50% 40%;
+}
+
+.ltist-hero-split h1 {
+	font-size: var(--ltist-text-3xl);
+	max-width: 13ch;
+}
+
+.ltist-hero-split__lede {
+	margin-top: var(--ltist-space-md);
+	max-width: 40ch;
+	color: var(--ltist-color-ink-soft);
+	font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+	line-height: 1.55;
+}
+
+.ltist-hero-split .ltist-finder__form {
+	margin-top: var(--ltist-space-xl);
+	max-width: 30rem;
+	grid-template-columns: 1fr;
+	align-items: stretch;
+}
+
+.ltist-hero-split__contact {
+	margin-top: var(--ltist-space-md);
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-sm);
+}
+
+@media (min-width: 64rem) {
+	.ltist-hero-split {
+		padding-block: var(--ltist-space-2xl) var(--ltist-section-md);
+	}
+
+	.ltist-hero-split__grid {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		gap: var(--ltist-space-3xl);
+		align-items: center;
+	}
+
+	.ltist-hero-split__media {
+		order: 0;
+		margin: 0;
+	}
+
+	.ltist-hero-split__media img {
+		aspect-ratio: 5 / 6;
+		max-height: calc(100svh - 9rem);
+		border-radius: var(--ltist-radius-card);
+	}
+
+	.ltist-hero-split .ltist-finder__form {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.ltist-hero-split .ltist-finder__form .ltist-btn {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ltist-hero-split h1,
+	.ltist-hero-split__lede,
+	.ltist-hero-split .ltist-finder__form {
+		animation: ltist-rise 700ms var(--ltist-ease-out) both;
+	}
+
+	.ltist-hero-split__lede {
+		animation-delay: 90ms;
+	}
+
+	.ltist-hero-split .ltist-finder__form {
+		animation-delay: 180ms;
+	}
+}
