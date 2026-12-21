@@ -31,3 +31,15 @@ window.ltistTours = [
 	{ slug: 'incredible-turkiye-in-11-days-east-meets-west-in-style', name: 'Incredible Türkiye in 11 Days: East Meets West in Style', duration: '11 days', hours: 264, price: 2668, priceBasis: null, category: 'Multi-day Türkiye', filters: ['multiday'], tagline: 'Istanbul, Cappadocia, Ephesus and the coast', pickup: null, img: 'turkiye-11-days', alt: 'A collage of Türkiye: balloons over Cappadocia, Pamukkale, Ephesus and Istanbul' },
 	{ slug: 'exploring-turkiye-a-two-week-adventure-of-a-lifetime', name: 'Exploring Türkiye: A Two-Week Adventure of a Lifetime', duration: '15 days', hours: 360, price: 2668, priceBasis: null, category: 'Multi-day Türkiye', filters: ['multiday'], tagline: 'From the Bosphorus to Pamukkale\u2019s terraces', pickup: null, img: 'turkiye-2-weeks', alt: 'The Bosphorus Bridge over blue water with sailing boats' }
 ];
+
+/*
+ * Guides: PLACEHOLDERS until the client sends photos, names and languages.
+ * tours: example assignment only (slugs above); the client confirms who leads what.
+ * In WordPress: a guide post type linked to tours (localtour-core).
+ */
+window.ltistGuides = [
+	{ id: 'guide-1', name: 'Guide 1', languages: [], tours: ['private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees', 'explore-the-heart-of-istanbul-full-day-private-old-city-walking-tour', 'hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets', 'timeless-istanbul-a-full-day-guided-journey-with-private-car'] },
+	{ id: 'guide-2', name: 'Guide 2', languages: [], tours: ['istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests', 'istanbul-private-shore-excursion-city-highlights-by-luxury-van', 'private-layover-tour-from-istanbul-airport'] },
+	{ id: 'guide-3', name: 'Guide 3', languages: [], tours: ['exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort', 'istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar', 'istanbul-after-dark-sights-sounds-flavors', 'private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour'] },
+	{ id: 'guide-4', name: 'Guide 4', languages: [], tours: ['3-day-vip-private-guided-tour-in-istanbul', 'discover-istanbul-in-2-days-culture-cuisine-hidden-gems', 'incredible-turkiye-in-11-days-east-meets-west-in-style', 'exploring-turkiye-a-two-week-adventure-of-a-lifetime'] }
+];

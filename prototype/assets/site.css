@@ -268,6 +268,12 @@ a:hover {
 	z-index: 40;
 	background: var(--ltist-color-stone);
 	border-bottom: 1px solid var(--ltist-color-line);
+	transition: transform 320ms var(--ltist-ease-out);
+}
+
+/* Hidden while scrolling down, back as soon as the visitor scrolls up (main.js). */
+.ltist-header[data-ltist-header-hidden] {
+	transform: translateY(-100%);
 }
 
 .ltist-header__inner {
@@ -309,6 +315,7 @@ a:hover {
 
 .ltist-nav a {
 	position: relative;
+	white-space: nowrap;
 	display: inline-flex;
 	align-items: center;
 	min-height: var(--ltist-tap);
@@ -401,17 +408,23 @@ a:hover {
 	fill: currentColor;
 }
 
+/* Header WhatsApp: a plain icon and label, no outline. */
 .ltist-whatsapp {
-	min-height: 2.5rem;
-	padding-inline: var(--ltist-space-md);
-	border-color: var(--ltist-color-sea);
+	min-height: var(--ltist-tap);
+	padding-inline: var(--ltist-space-xs);
+	border-color: transparent;
 	color: var(--ltist-color-sea);
 }
 
 .ltist-whatsapp:hover {
-	background: var(--ltist-color-sea);
-	border-color: var(--ltist-color-sea);
-	color: var(--ltist-color-paper);
+	background: transparent;
+	border-color: transparent;
+	color: var(--ltist-color-sea-soft);
+}
+
+.ltist-whatsapp .ltist-brand-icon {
+	width: 1.375rem;
+	height: 1.375rem;
 }
 
 .ltist-whatsapp__label {
@@ -436,7 +449,8 @@ a:hover {
 	}
 }
 
-@media (min-width: 64rem) {
+/* Full navigation from 80rem (1280px); below that the menu sheet. Long German/Japanese labels need the room. */
+@media (min-width: 80rem) {
 	.ltist-nav,
 	.ltist-lang {
 		display: flex;
@@ -524,7 +538,7 @@ a:hover {
 
 .ltist-hero-split__grid {
 	display: grid;
-	gap: var(--ltist-space-xl);
+	gap: var(--ltist-space-lg);
 }
 
 .ltist-hero-split__media {
@@ -532,31 +546,61 @@ a:hover {
 	order: -1;
 }
 
+/* Phones: a lower photo strip so the title, finder and "Find tours" fit on the first screen. */
 .ltist-hero-split__media img {
 	width: 100%;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 2 / 1;
+	max-height: 30svh;
 	object-fit: cover;
-	object-position: 50% 40%;
+	object-position: 50% 45%;
 }
 
 .ltist-hero-split h1 {
-	font-size: var(--ltist-text-3xl);
-	max-width: 13ch;
+	font-size: clamp(2rem, 1.35rem + 2.75vw, 4.125rem);
+	max-width: 15ch;
 }
 
 .ltist-hero-split__lede {
-	margin-top: var(--ltist-space-md);
+	margin-top: var(--ltist-space-sm);
 	max-width: 40ch;
 	color: var(--ltist-color-ink-soft);
-	font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-	line-height: 1.55;
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+	line-height: 1.5;
 }
 
 .ltist-hero-split .ltist-finder__form {
-	margin-top: var(--ltist-space-xl);
+	margin-top: var(--ltist-space-lg);
 	max-width: 30rem;
-	grid-template-columns: 1fr;
-	align-items: stretch;
+	grid-template-columns: 1fr 1fr;
+	align-items: end;
+	padding: var(--ltist-space-md);
+}
+
+.ltist-hero-split .ltist-finder__form .ltist-btn {
+	grid-column: 1 / -1;
+}
+
+/* Short phone screens (iPhone SE and similar): smaller photo, no lede, so "Find tours" stays above the fold. */
+@media (max-width: 63.99rem) and (max-height: 640px) {
+	.ltist-hero-split__media img {
+		max-height: 22svh;
+	}
+
+	.ltist-hero-split__lede {
+		display: none;
+	}
+}
+
+.ltist-hero-split .ltist-field select,
+.ltist-hero-split .ltist-field input {
+	min-width: 0;
+	padding-inline: var(--ltist-space-sm);
+	font-size: 1rem; /* 16px stops iOS from zooming into the field */
+}
+
+.ltist-hero-split .ltist-field select {
+	padding-inline-end: 2rem;
+	background-position: right 0.5rem center;
 }
 
 .ltist-hero-split__contact a[href^="tel:"] {
@@ -589,6 +633,15 @@ a:hover {
 		aspect-ratio: 5 / 6;
 		max-height: calc(100svh - 9rem);
 		border-radius: var(--ltist-radius-card);
+	}
+
+	.ltist-hero-split h1 {
+		max-width: 13ch;
+	}
+
+	.ltist-hero-split .ltist-finder__form {
+		margin-top: var(--ltist-space-xl);
+		padding: var(--ltist-space-lg);
 	}
 
 	.ltist-hero-split .ltist-finder__form {
@@ -1125,7 +1178,8 @@ a:hover {
 	padding: var(--ltist-space-md);
 }
 
-.ltist-guide h3 {
+.ltist-guide h3,
+.ltist-guide .ltist-guide__name {
 	margin-top: var(--ltist-space-sm);
 	font-size: var(--ltist-text-lg);
 }
@@ -1133,6 +1187,198 @@ a:hover {
 .ltist-guide p {
 	color: var(--ltist-color-ink-soft);
 	font-size: var(--ltist-text-sm);
+}
+
+.ltist-guide__link {
+	display: block;
+	color: var(--ltist-color-ink);
+	text-decoration: none;
+}
+
+.ltist-guide__link:hover {
+	color: var(--ltist-color-ink);
+}
+
+.ltist-guide__link .ltist-guide__photo {
+	transition: border-color var(--ltist-duration) var(--ltist-ease-out), background-color var(--ltist-duration) var(--ltist-ease-out);
+}
+
+.ltist-guide__link:hover .ltist-guide__photo {
+	border-color: var(--ltist-color-ink);
+	background: var(--ltist-color-paper);
+}
+
+.ltist-guide__link:hover .ltist-guide__name {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.ltist-guide__count {
+	margin-top: var(--ltist-space-2xs);
+	font-size: var(--ltist-text-xs);
+	font-weight: 600;
+	color: var(--ltist-color-ink);
+}
+
+.ltist-guides + p {
+	margin-top: var(--ltist-space-lg);
+}
+
+/* Reserve the row while main.js renders the guides (CLS). */
+.ltist-guides:empty {
+	min-height: 17rem;
+}
+
+.ltist-guides--page:empty {
+	min-height: 32rem;
+}
+
+.ltist-guides--page {
+	padding-bottom: var(--ltist-section-md);
+	grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 40vw), 1fr));
+	gap: var(--ltist-space-xl) var(--ltist-space-lg);
+}
+
+.ltist-guides__note {
+	max-width: var(--ltist-measure);
+	margin-bottom: var(--ltist-space-xl);
+}
+
+/* Guide profile */
+
+.ltist-profile {
+	display: grid;
+	gap: var(--ltist-space-lg);
+	padding-block: var(--ltist-space-md) var(--ltist-space-xl);
+}
+
+.ltist-profile__photo {
+	width: min(14rem, 60vw);
+}
+
+.ltist-profile h1 {
+	font-size: var(--ltist-text-3xl);
+}
+
+.ltist-profile__meta {
+	margin-block: var(--ltist-space-sm) var(--ltist-space-lg);
+	font-size: var(--ltist-text-sm);
+	color: var(--ltist-color-ink);
+}
+
+.ltist-profile__text .ltist-placeholder {
+	max-width: var(--ltist-measure);
+}
+
+.ltist-profile__actions {
+	margin-top: var(--ltist-space-lg);
+}
+
+@media (min-width: 48rem) {
+	.ltist-guides--page {
+		grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+	}
+
+	.ltist-profile {
+		grid-template-columns: auto 1fr;
+		gap: var(--ltist-space-2xl);
+		align-items: center;
+	}
+}
+
+/* ---------- Custom tour request (above the footer on every page) ---------- */
+
+.ltist-custom {
+	padding-block: var(--ltist-section-md);
+	background: var(--ltist-color-stone-deep);
+}
+
+.ltist-custom__grid {
+	display: grid;
+	gap: var(--ltist-space-xl);
+}
+
+.ltist-custom h2 {
+	font-size: var(--ltist-text-2xl);
+}
+
+.ltist-custom__intro p {
+	margin-top: var(--ltist-space-md);
+	max-width: 38ch;
+	color: var(--ltist-color-ink-soft);
+}
+
+.ltist-custom__intro .ltist-custom__note {
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-custom__form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ltist-space-md);
+	padding: var(--ltist-space-lg);
+	background: var(--ltist-color-paper);
+	border-radius: var(--ltist-radius-card);
+}
+
+.ltist-custom__form .ltist-field input,
+.ltist-custom__form .ltist-field select,
+.ltist-custom__form .ltist-field textarea {
+	font-size: 1rem;
+}
+
+.ltist-field textarea {
+	width: 100%;
+	padding: var(--ltist-space-sm) var(--ltist-space-md);
+	border: 1px solid var(--ltist-color-line);
+	border-radius: var(--ltist-radius-input);
+	background: var(--ltist-color-stone);
+	color: var(--ltist-color-ink);
+	font: 500 var(--ltist-text-md) / 1.5 var(--ltist-font-sans);
+	resize: vertical;
+}
+
+.ltist-field textarea:hover {
+	border-color: var(--ltist-color-ink-soft);
+}
+
+.ltist-custom__error {
+	color: var(--ltist-color-brick);
+	font-size: var(--ltist-text-sm);
+	font-weight: 600;
+}
+
+.ltist-custom__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ltist-space-sm);
+}
+
+/* Phones: short fields in pairs, long ones full width. */
+.ltist-field--wide,
+.ltist-custom__error,
+.ltist-custom__actions,
+.ltist-field--full-sm {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+	.ltist-field--full-sm {
+		grid-column: auto;
+	}
+}
+
+@media (min-width: 64rem) {
+	.ltist-custom__grid {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+		gap: var(--ltist-space-3xl);
+		align-items: start;
+	}
+
+	.ltist-custom__form {
+		padding: var(--ltist-space-xl);
+	}
 }
 
 /* ---------- Reviews placeholder ---------- */
@@ -2061,9 +2307,21 @@ a:hover {
 
 /* ---------- Japanese: no synthetic italics on CJK ---------- */
 
-:lang(ja) em,
+:lang(ja) :is(h1, h2, h3, p:not(.ltist-footer__brand)) em,
 :lang(ja) .ltist-card__tagline {
 	font-style: normal;
+}
+
+:lang(ja) .ltist-hero-split h1 {
+	word-break: keep-all; /* break only at the <wbr> phrase marks in the translation */
+	overflow-wrap: anywhere;
+	max-width: 12em;
+	font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem);
+}
+
+:lang(ja) .ltist-why h2,
+:lang(ja) .ltist-section__head h2 {
+	max-width: none;
 }
 
 :lang(ja) :is(h1, h2, h3) {
@@ -2094,6 +2352,7 @@ a:hover {
 	}
 
 	.ltist-print-hide,
+	.ltist-custom,
 	.ltist-header,
 	.ltist-sheet,
 	.ltist-skip-link,

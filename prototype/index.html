@@ -55,18 +55,19 @@
 	<symbol id="flag-br" viewBox="0 0 20 14"><rect width="20" height="14" fill="#009C3B"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7Z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></symbol>
 	<symbol id="flag-jp" viewBox="0 0 20 14"><rect width="20" height="14" fill="#FFF"/><circle cx="10" cy="7" r="4.2" fill="#BC002D"/></symbol>
 </svg>
-<a class="ltist-skip-link" href="#main">Skip to content</a>
+<a class="ltist-skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="ltist-header">
 	<div class="ltist-container ltist-header__inner">
 		<!-- Text wordmark until the client's vector logo arrives. -->
 		<a class="ltist-wordmark" href="index.html" aria-label="localtouristanbul, home">local<em>tour</em>istanbul</a>
 		<nav class="ltist-nav" aria-label="Main">
 			<ul>
-				<li><a href="tours.html">Tours</a></li>
-				<li><a href="tours.html?type=shore">Shore excursions</a></li>
-				<li><a href="tours.html?type=layover">Layover</a></li>
-				<li><a href="index.html#about">About</a></li>
-				<li><a href="#contact">Contact</a></li>
+				<li><a href="tours.html" data-i18n="nav.tours">Tours</a></li>
+				<li><a href="tours.html?type=shore" data-i18n="nav.shore">Shore excursions</a></li>
+				<li><a href="tours.html?type=layover" data-i18n="nav.layover">Layover</a></li>
+				<li><a href="guides.html" data-i18n="nav.guides">Guides</a></li>
+				<li><a href="#custom-tour" data-i18n="nav.custom">Custom tour</a></li>
+				<li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
 			</ul>
 		</nav>
 		<div class="ltist-header__actions">
@@ -78,22 +79,23 @@
 				<li><a href="#" lang="ja" hreflang="ja" title="日本語"><svg class="ltist-flag" aria-hidden="true"><use href="#flag-jp"/></svg><span class="ltist-visually-hidden">日本語</span></a></li>
 			</ul>
 			<a class="ltist-btn ltist-btn--secondary ltist-whatsapp" href="https://wa.me/905364503019"><svg class="ltist-brand-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="ltist-whatsapp__label">WhatsApp</span><span class="ltist-visually-hidden"> us</span></a>
-			<button class="ltist-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ltist-menu" data-ltist-menu-open><svg class="ltist-icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="ltist-visually-hidden">Menu</span></button>
+			<button class="ltist-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ltist-menu" data-ltist-menu-open><svg class="ltist-icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="ltist-visually-hidden" data-i18n="menu.open">Menu</span></button>
 		</div>
 	</div>
 </header>
 <dialog class="ltist-sheet" id="ltist-menu" aria-label="Menu">
 	<div class="ltist-sheet__top">
 		<span class="ltist-wordmark">local<em>tour</em>istanbul</span>
-		<button class="ltist-menu-btn" type="button" data-ltist-menu-close><svg class="ltist-icon" aria-hidden="true"><use href="#i-close"/></svg><span class="ltist-visually-hidden">Close menu</span></button>
+		<button class="ltist-menu-btn" type="button" data-ltist-menu-close><svg class="ltist-icon" aria-hidden="true"><use href="#i-close"/></svg><span class="ltist-visually-hidden" data-i18n="menu.close">Close menu</span></button>
 	</div>
 	<nav aria-label="Main">
 		<ul>
-			<li><a href="tours.html">Tours</a></li>
-			<li><a href="tours.html?type=shore">Shore excursions</a></li>
-			<li><a href="tours.html?type=layover">Layover</a></li>
-			<li><a href="index.html#about">About</a></li>
-			<li><a href="#contact">Contact</a></li>
+			<li><a href="tours.html" data-i18n="nav.tours">Tours</a></li>
+			<li><a href="tours.html?type=shore" data-i18n="nav.shore">Shore excursions</a></li>
+			<li><a href="tours.html?type=layover" data-i18n="nav.layover">Layover</a></li>
+			<li><a href="guides.html" data-i18n="nav.guides">Guides</a></li>
+			<li><a href="#custom-tour" data-i18n="nav.custom">Custom tour</a></li>
+			<li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
 		</ul>
 	</nav>
 	<ul class="ltist-lang" aria-label="Language">
@@ -104,7 +106,7 @@
 		<li><a href="#" lang="ja" hreflang="ja" title="日本語"><svg class="ltist-flag" aria-hidden="true"><use href="#flag-jp"/></svg><span class="ltist-visually-hidden">日本語</span></a></li>
 	</ul>
 	<div class="ltist-sheet__contact">
-		<a class="ltist-btn ltist-btn--primary ltist-btn--lg" href="https://wa.me/905364503019"><svg class="ltist-brand-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Message us on WhatsApp</a>
+		<a class="ltist-btn ltist-btn--primary ltist-btn--lg" href="https://wa.me/905364503019"><svg class="ltist-brand-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="wa.message">Message us on WhatsApp</span></a>
 		<a class="ltist-btn ltist-btn--secondary ltist-btn--lg" href="tel:+905364503019"><svg class="ltist-icon" aria-hidden="true"><use href="#i-phone"/></svg>+90 536 450 30 19</a>
 	</div>
 </dialog>
@@ -112,27 +114,27 @@
 	<section class="ltist-hero-split" aria-labelledby="hero-title">
 		<div class="ltist-container ltist-hero-split__grid">
 			<div>
-				<h1 id="hero-title">Private tours of Istanbul, <em>with our own guides</em></h1>
-				<p class="ltist-hero-split__lede">A guide and a car for your cruise day, your layover or your week in the city. Tell us how much time you have and we plan the rest.</p>
+				<h1 id="hero-title" data-i18n="hero.title" data-i18n-html>Private tours of Istanbul, <em>with our own guides</em></h1>
+				<p class="ltist-hero-split__lede" data-i18n="hero.lede">A guide and a car for your cruise day, your layover or your week in the city. Tell us how much time you have and we plan the rest.</p>
 				<form class="ltist-finder__form" action="tours.html" method="get" aria-label="Find a tour">
 			<div class="ltist-field">
-				<label for="trip-type">Trip type</label>
+				<label for="trip-type" data-i18n="finder.type">Trip type</label>
 				<select id="trip-type" name="type">
-					<option value="oldcity">City tour</option>
-					<option value="shore">Cruise shore excursion</option>
-					<option value="layover">Airport layover</option>
-					<option value="shopping">Shopping</option>
-					<option value="bosphorus">Yacht</option>
-					<option value="multiday">Multi-day</option>
+					<option value="oldcity" data-i18n="opt.city">City tour</option>
+					<option value="shore" data-i18n="opt.shore">Cruise shore excursion</option>
+					<option value="layover" data-i18n="opt.layover">Airport layover</option>
+					<option value="shopping" data-i18n="opt.shopping">Shopping</option>
+					<option value="bosphorus" data-i18n="opt.yacht">Yacht</option>
+					<option value="multiday" data-i18n="opt.multiday">Multi-day</option>
 				</select>
 			</div>
 			<div class="ltist-field">
-				<label for="trip-date">Date</label>
+				<label for="trip-date" data-i18n="finder.date">Date</label>
 				<input id="trip-date" name="date" type="date">
 			</div>
-			<button class="ltist-btn ltist-btn--primary ltist-btn--lg" type="submit">Find tours</button>
+			<button class="ltist-btn ltist-btn--primary ltist-btn--lg" type="submit" data-i18n="finder.submit">Find tours</button>
 		</form>
-				<p class="ltist-hero-split__contact">Prefer to talk first? <a href="https://wa.me/905364503019">Message us on WhatsApp</a> or call <a href="tel:+905364503019">+90 536 450 30 19</a>.</p>
+				<p class="ltist-hero-split__contact" data-i18n="hero.contact" data-i18n-html>Prefer to talk first? <a href="https://wa.me/905364503019">Message us on WhatsApp</a> or call <a href="tel:+905364503019">+90 536 450 30 19</a>.</p>
 			</div>
 			<figure class="ltist-hero-split__media">
 				<picture>
@@ -146,27 +148,27 @@
 	<section class="ltist-section" aria-labelledby="tours-title">
 		<div class="ltist-container">
 			<div class="ltist-section__head">
-				<h2 id="tours-title">Tours</h2>
+				<h2 id="tours-title" data-i18n="nav.tours">Tours</h2>
 				<div class="ltist-carousel__controls" data-ltist-controls="home-tours">
 					<button class="ltist-icon-btn" type="button" data-ltist-prev aria-controls="home-tours"><svg class="ltist-icon" aria-hidden="true"><use href="#i-prev"/></svg><span class="ltist-visually-hidden">Previous tours</span></button>
 					<button class="ltist-icon-btn" type="button" data-ltist-next aria-controls="home-tours"><svg class="ltist-icon" aria-hidden="true"><use href="#i-next"/></svg><span class="ltist-visually-hidden">Next tours</span></button>
 				</div>
 			</div>
 <ul class="ltist-chips" data-ltist-chips="home-tours" aria-label="Filter tours">
-				<li><button class="ltist-chip" type="button" data-filter="all" aria-pressed="true">All tours</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="shore" aria-pressed="false">Shore excursions</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="layover" aria-pressed="false">Layover tours</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="oldcity" aria-pressed="false">Old City</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="shopping" aria-pressed="false">Shopping</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="bosphorus" aria-pressed="false">Bosphorus &amp; yacht</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="evening" aria-pressed="false">Evening</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="multiday" aria-pressed="false">Multi-day Türkiye</button></li>
-				<li><button class="ltist-chip" type="button" data-filter="under150" aria-pressed="false">Under $150</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="all" aria-pressed="true" data-i18n="chip.all">All tours</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="shore" aria-pressed="false" data-i18n="nav.shore">Shore excursions</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="layover" aria-pressed="false" data-i18n="chip.layover">Layover tours</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="oldcity" aria-pressed="false" data-i18n="chip.oldcity">Old City</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="shopping" aria-pressed="false" data-i18n="opt.shopping">Shopping</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="bosphorus" aria-pressed="false" data-i18n="chip.bosphorus" data-i18n-html>Bosphorus &amp; yacht</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="evening" aria-pressed="false" data-i18n="chip.evening">Evening</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="multiday" aria-pressed="false" data-i18n="chip.multiday">Multi-day Türkiye</button></li>
+				<li><button class="ltist-chip" type="button" data-filter="under150" aria-pressed="false" data-i18n="chip.under150">Under $150</button></li>
 			</ul>
 			<div class="ltist-carousel">
 				<ul class="ltist-carousel__track" id="home-tours" data-ltist-tours data-limit="10" aria-label="Tours" tabindex="0"></ul>
 			</div>
-			<p><a class="ltist-link-arrow" href="tours.html">See all 20 tours<svg class="ltist-icon" aria-hidden="true"><use href="#i-next"/></svg></a></p>
+			<p><a class="ltist-link-arrow" href="tours.html"><span data-i18n="tours.all">See all 20 tours</span><svg class="ltist-icon" aria-hidden="true"><use href="#i-next"/></svg></a></p>
 		</div>
 	</section>
 
@@ -176,20 +178,20 @@
 				<img src="assets/img/why-tea-800.webp" srcset="assets/img/why-tea-560.webp 560w, assets/img/why-tea-800.webp 800w, assets/img/why-tea-1120.webp 1120w" sizes="(min-width: 64rem) 50vw, 100vw" width="800" height="1000" alt="A glass of Turkish tea on the waterfront at dusk, with the Maiden's Tower behind" loading="lazy" decoding="async">
 			</figure>
 			<div>
-				<h2 id="why-title">Why book with us</h2>
-				<p class="ltist-why__lede">We are a small Istanbul agency. The guides, the vans and the people answering your messages are ours.</p>
+				<h2 id="why-title" data-i18n="why.title">Why book with us</h2>
+				<p class="ltist-why__lede" data-i18n="why.lede">We are a small Istanbul agency. The guides, the vans and the people answering your messages are ours.</p>
 				<ul class="ltist-why__list">
 					<li>
-						<h3>Our own local guides</h3>
-						<p>Guides who live in Istanbul and work with us directly, not through a marketplace. The day follows your pace and your questions.</p>
+						<h3 data-i18n="why.1.t">Our own local guides</h3>
+						<p data-i18n="why.1.p">Guides who live in Istanbul and work with us directly, not through a marketplace. The day follows your pace and your questions.</p>
 					</li>
 					<li>
-						<h3>A private vehicle and driver</h3>
-						<p>A van with a dedicated driver waits between stops. Pickup from your hotel, ship or the airport on most tours.</p>
+						<h3 data-i18n="why.2.t">A private vehicle and driver</h3>
+						<p data-i18n="why.2.p">A van with a dedicated driver waits between stops. Pickup from your hotel, ship or the airport on most tours.</p>
 					</li>
 					<li>
-						<h3>No hidden fees</h3>
-						<p>The price covers your guide, vehicle, fuel and parking. Entrance tickets are listed on each tour, so you know before you book.</p>
+						<h3 data-i18n="why.3.t">No hidden fees</h3>
+						<p data-i18n="why.3.p">The price covers your guide, vehicle, fuel and parking. Entrance tickets are listed on each tour, so you know before you book.</p>
 					</li>
 				</ul>
 			</div>
@@ -198,47 +200,43 @@
 
 	<section class="ltist-band ltist-on-dark ltist-section" aria-labelledby="band-title">
 		<div class="ltist-container">
-			<h2 id="band-title">Cruise and layover tours</h2>
-			<p class="ltist-band__lede">Most of our guests have a fixed window. We plan around the ship's all-aboard time or your connecting flight.</p>
+			<h2 id="band-title" data-i18n="band.title">Cruise and layover tours</h2>
+			<p class="ltist-band__lede" data-i18n="band.lede">Most of our guests have a fixed window. We plan around the ship's all-aboard time or your connecting flight.</p>
 			<div class="ltist-band__grid">
 				<a class="ltist-feature" href="tours.html?type=shore">
 					<span class="ltist-feature__media"><img src="assets/img/band-cruise-1200.webp" srcset="assets/img/band-cruise-640.webp 640w, assets/img/band-cruise-1200.webp 1200w" sizes="(min-width: 48rem) 50vw, 100vw" width="1200" height="800" alt="A cruise ship arriving in Istanbul, seen from the quay" loading="lazy" decoding="async"></span>
 					<div class="ltist-feature__text">
-						<h3>Cruise shore excursions</h3>
-						<p>Your guide meets you at Galataport and has you back on board in time.</p>
-						<span class="ltist-feature__cta">See shore excursions</span>
+						<h3 data-i18n="band.cruise.t">Cruise shore excursions</h3>
+						<p data-i18n="band.cruise.p">Your guide meets you at Galataport and has you back on board in time.</p>
+						<span class="ltist-feature__cta" data-i18n="band.cruise.cta">See shore excursions</span>
 					</div>
 				</a>
 				<a class="ltist-feature" href="tours.html?type=layover">
 					<span class="ltist-feature__media"><img src="assets/img/band-layover-1200.webp" srcset="assets/img/band-layover-640.webp 640w, assets/img/band-layover-1200.webp 1200w" sizes="(min-width: 48rem) 45vw, 100vw" width="1200" height="800" alt="A plane flying over Galata Tower and the Golden Horn" loading="lazy" decoding="async"></span>
 					<div class="ltist-feature__text">
-						<h3>Layover tours</h3>
-						<p>Pickup at Istanbul Airport, the old city by car and on foot, and back for your connection.</p>
-						<span class="ltist-feature__cta">See layover tours</span>
+						<h3 data-i18n="chip.layover">Layover tours</h3>
+						<p data-i18n="band.layover.p">Pickup at Istanbul Airport, the old city by car and on foot, and back for your connection.</p>
+						<span class="ltist-feature__cta" data-i18n="band.layover.cta">See layover tours</span>
 					</div>
 				</a>
 			</div>
 		</div>
 	</section>
 
-	<section class="ltist-section" id="about" aria-labelledby="guides-title">
+	<section class="ltist-section" id="guides" aria-labelledby="guides-title">
 		<div class="ltist-container">
 			<div class="ltist-section__head">
-				<h2 id="guides-title">Our guides</h2>
-				<p>Guide photos, names and languages will come from the client. Nothing here is real yet.</p>
+				<h2 id="guides-title" data-i18n="guides.title">Our guides</h2>
+				<p>Photos, names and languages will come from the client. The guides below are placeholders.</p>
 			</div>
-			<ul class="ltist-guides">
-				<li class="ltist-guide"><div class="ltist-guide__photo">Guide photo<br>(client to send)</div><h3>Guide name</h3><p>Languages: to confirm</p></li>
-				<li class="ltist-guide"><div class="ltist-guide__photo">Guide photo<br>(client to send)</div><h3>Guide name</h3><p>Languages: to confirm</p></li>
-				<li class="ltist-guide"><div class="ltist-guide__photo">Guide photo<br>(client to send)</div><h3>Guide name</h3><p>Languages: to confirm</p></li>
-				<li class="ltist-guide"><div class="ltist-guide__photo">Guide photo<br>(client to send)</div><h3>Guide name</h3><p>Languages: to confirm</p></li>
-			</ul>
+			<ul class="ltist-guides" data-ltist-guides></ul>
+			<p><a class="ltist-link-arrow" href="guides.html"><span data-i18n="guides.all">All guides</span><svg class="ltist-icon" aria-hidden="true"><use href="#i-next"/></svg></a></p>
 		</div>
 	</section>
 
 	<section class="ltist-section--tight" aria-labelledby="reviews-title">
 		<div class="ltist-container ltist-reviews">
-			<h2 id="reviews-title">Reviews</h2>
+			<h2 id="reviews-title" data-i18n="reviews.title">Reviews</h2>
 			<div class="ltist-placeholder">
 				<p><strong>Placeholder.</strong> Real reviews from TripAdvisor and Viator go here, through their official widgets or an import with a link to each source. No reviews are written for the site.</p>
 			</div>
@@ -247,42 +245,117 @@
 
 	<section class="ltist-section" aria-labelledby="faq-title">
 		<div class="ltist-container ltist-faq">
-			<h2 id="faq-title">FAQ</h2>
+			<h2 id="faq-title" data-i18n="faq.title">FAQ</h2>
 			<div class="ltist-faq__list">
 				<details>
-					<summary>Where do you pick us up?</summary>
-					<div><p>Most tours include pickup from central Istanbul hotels, Galataport for cruise guests, or Istanbul Airport for layovers. Each tour page lists its pickup. <span class="ltist-draft-tag">Draft</span></p></div>
+					<summary data-i18n="faq.q1">Where do you pick us up?</summary>
+					<div><p><span data-i18n="faq.a1">Most tours include pickup from central Istanbul hotels, Galataport for cruise guests, or Istanbul Airport for layovers. Each tour page lists its pickup.</span> <span class="ltist-draft-tag">Draft</span></p></div>
 				</details>
 				<details>
-					<summary>How do we pay?</summary>
-					<div><p>Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars. <span class="ltist-draft-tag">Current terms; may change with the new booking system</span></p></div>
+					<summary data-i18n="faq.q2">How do we pay?</summary>
+					<div><p><span data-i18n="faq.a2">Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars.</span> <span class="ltist-draft-tag">Current terms; may change with the new booking system</span></p></div>
 				</details>
 				<details>
-					<summary>Can we cancel?</summary>
-					<div><p>Full refund if you cancel 7 days or more before the tour, 50% refund at 3 to 6 days, no refund within 72 hours. You can change your booking up to 72 hours before the tour. <a href="terms.html#cancellations">Full terms</a></p></div>
+					<summary data-i18n="faq.q3">Can we cancel?</summary>
+					<div><p data-i18n="faq.a3" data-i18n-html>Full refund if you cancel 7 days or more before the tour, 50% refund at 3 to 6 days, no refund within 72 hours. You can change your booking up to 72 hours before the tour. <a href="terms.html#cancellations">Full terms</a></p></div>
 				</details>
 				<details>
-					<summary>How many people can join?</summary>
-					<div><p>Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle. <span class="ltist-draft-tag">Draft</span></p></div>
+					<summary data-i18n="faq.q4">How many people can join?</summary>
+					<div><p><span data-i18n="faq.a4">Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.</span> <span class="ltist-draft-tag">Draft</span></p></div>
 				</details>
 				<details>
-					<summary>Which languages do your guides speak?</summary>
-					<div><p>English on every tour. Other languages on request. <span class="ltist-draft-tag">Draft: client to list languages</span></p></div>
+					<summary data-i18n="faq.q5">Which languages do your guides speak?</summary>
+					<div><p><span data-i18n="faq.a5">English on every tour. Other languages on request.</span> <span class="ltist-draft-tag">Draft: client to list languages</span></p></div>
 				</details>
 			</div>
 		</div>
 	</section>
 </main>
+<section class="ltist-custom" id="custom-tour" aria-labelledby="custom-title">
+	<div class="ltist-container ltist-custom__grid">
+		<div class="ltist-custom__intro">
+			<h2 id="custom-title" data-i18n="nav.custom">Custom tour</h2>
+			<p data-i18n="custom.intro">Tell us your dates, your group and what you would like to see. We plan a private tour around it, and you can ask for a specific guide.</p>
+			<p class="ltist-muted ltist-custom__note" data-i18n="custom.note">Your request opens in WhatsApp or your email app, ready to send.</p>
+		</div>
+		<!-- Prototype: no server. In WordPress this form is handled by localtour-core (stored request + email to info@). -->
+		<form class="ltist-custom__form" data-ltist-custom-form novalidate>
+			<div class="ltist-field ltist-field--full-sm">
+				<label for="ct-name" data-i18n="f.name">Name</label>
+				<input id="ct-name" name="name" type="text" autocomplete="name" required>
+			</div>
+			<div class="ltist-field ltist-field--full-sm">
+				<label for="ct-email" data-i18n="f.email">Email</label>
+				<input id="ct-email" name="email" type="email" autocomplete="email">
+			</div>
+			<div class="ltist-field ltist-field--full-sm">
+				<label for="ct-phone" data-i18n="f.phone">WhatsApp or phone</label>
+				<input id="ct-phone" name="phone" type="tel" autocomplete="tel">
+			</div>
+			<div class="ltist-field ltist-field--full-sm">
+				<label for="ct-guide" data-i18n="f.guide">Guide</label>
+				<select id="ct-guide" name="guide" data-ltist-guide-select>
+					<option value="" data-i18n="f.nopref">No preference</option>
+				</select>
+			</div>
+			<div class="ltist-field">
+				<label for="ct-date" data-i18n="finder.date">Date</label>
+				<input id="ct-date" name="date" type="date">
+			</div>
+			<div class="ltist-field">
+				<label for="ct-guests" data-i18n="f.guests">Guests</label>
+				<select id="ct-guests" name="guests">
+					<option>1–2</option>
+					<option>3–4</option>
+					<option>5–8</option>
+					<option data-i18n="f.g9">9 or more</option>
+				</select>
+			</div>
+			<div class="ltist-field">
+				<label for="ct-type" data-i18n="finder.type">Trip type</label>
+				<select id="ct-type" name="type">
+					<option data-i18n="opt.notsure">Not sure yet</option>
+					<option data-i18n="opt.city">City tour</option>
+					<option data-i18n="opt.shore">Cruise shore excursion</option>
+					<option data-i18n="opt.layover">Airport layover</option>
+					<option data-i18n="opt.shopping">Shopping</option>
+					<option data-i18n="opt.yacht">Yacht</option>
+					<option data-i18n="opt.multiday">Multi-day</option>
+				</select>
+			</div>
+			<div class="ltist-field">
+				<label for="ct-lang" data-i18n="f.lang">Tour language</label>
+				<select id="ct-lang" name="language">
+					<option>English</option>
+					<option>Español</option>
+					<option>Deutsch</option>
+					<option>Português</option>
+					<option>日本語</option>
+					<option data-i18n="f.other">Other</option>
+				</select>
+			</div>
+			<div class="ltist-field ltist-field--wide">
+				<label for="ct-message" data-i18n="f.message">What would you like to see?</label>
+				<textarea id="ct-message" name="message" rows="4"></textarea>
+			</div>
+			<p class="ltist-custom__error" data-ltist-custom-error hidden data-i18n="f.error">Please add your name and an email or phone number.</p>
+			<div class="ltist-custom__actions">
+				<button class="ltist-btn ltist-btn--primary ltist-btn--lg" type="submit" value="whatsapp"><svg class="ltist-brand-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="f.sendwa">Send on WhatsApp</span></button>
+				<button class="ltist-btn ltist-btn--secondary ltist-btn--lg" type="submit" value="email" data-i18n="f.sendmail">Send by email</button>
+			</div>
+		</form>
+	</div>
+</section>
 <footer class="ltist-footer" id="contact">
 	<div class="ltist-container">
 		<div class="ltist-footer__grid">
 			<div class="ltist-footer__company">
 				<p class="ltist-footer__brand">local<em>tour</em>istanbul</p>
 				<p>B.A.L Tourism, operating as Local Tour Istanbul<br>Göztepe Mah. Karanfil Sok. 38/B, Bağcılar, Istanbul</p>
-				<p>TÜRSAB licence no. 1384</p>
+				<p data-i18n="foot.tursab">TÜRSAB licence no. 1384</p>
 			</div>
 			<div>
-				<h2>Contact</h2>
+				<h2 data-i18n="nav.contact">Contact</h2>
 				<ul>
 					<li><a href="https://wa.me/905364503019">WhatsApp</a></li>
 					<li><a href="tel:+905364503019">+90 536 450 30 19</a></li>
@@ -290,17 +363,17 @@
 				</ul>
 			</div>
 			<div>
-				<h2>Policies</h2>
+				<h2 data-i18n="foot.policies">Policies</h2>
 				<ul>
-					<li><a href="terms.html">Terms and conditions</a></li>
-					<li><a href="terms.html#privacy">Privacy</a></li>
-					<li><a href="terms.html#cancellations">Cancellation policy</a></li>
+					<li><a href="terms.html" data-i18n="foot.terms">Terms and conditions</a></li>
+					<li><a href="terms.html#privacy" data-i18n="foot.privacy">Privacy</a></li>
+					<li><a href="terms.html#cancellations" data-i18n="foot.cancel">Cancellation policy</a></li>
 					<!-- KVKK notice: client to provide the text. -->
 					<li><a href="#">KVKK</a></li>
 				</ul>
 			</div>
 			<div>
-				<h2>Follow us</h2>
+				<h2 data-i18n="foot.follow">Follow us</h2>
 				<ul class="ltist-social">
 					<li><a href="https://instagram.com/ramsesezar/" rel="me noopener" target="_blank"><svg class="ltist-social__logo" aria-hidden="true"><use href="#logo-instagram"/></svg><span class="ltist-visually-hidden">Instagram</span></a></li>
 					<li><a href="https://facebook.com/profile.php?id=61577687071787" rel="me noopener" target="_blank"><svg class="ltist-social__logo" aria-hidden="true"><use href="#logo-facebook"/></svg><span class="ltist-visually-hidden">Facebook</span></a></li>
@@ -322,6 +395,7 @@
 </footer>
 <a class="ltist-fab" href="https://wa.me/905364503019"><svg class="ltist-brand-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
 <script src="assets/tours-data.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

@@ -9,6 +9,87 @@
 	'use strict';
 
 	var tours = window.ltistTours || [];
+	var guides = window.ltistGuides || [];
+
+	/* ---------- Language (prototype): ?lang=xx, remembered in localStorage ----------
+	 * In WordPress each language has its own URL (/es/, /de/, /pt/, /ja/) through WPML. */
+
+	var I18N = window.ltistI18n || { s: {}, card: {}, tours: {} };
+	var LANGS = ['en', 'es', 'de', 'pt', 'ja'];
+	var lang = (function () {
+		var q = new URLSearchParams(window.location.search).get('lang');
+		var stored = null;
+		try { stored = window.localStorage.getItem('ltist-lang'); } catch (err) { /* file:// or private mode */ }
+		var l = LANGS.indexOf(q) !== -1 ? q : (LANGS.indexOf(stored) !== -1 ? stored : 'en');
+		try { window.localStorage.setItem('ltist-lang', l); } catch (err) { /* ignore */ }
+		return l;
+	}());
+
+	function word(key, n) {
+		var entry = I18N.card[key];
+		var text = entry ? (entry[lang] !== undefined ? entry[lang] : entry.en) : key;
+		if (n !== undefined) {
+			var num = (lang === 'en' || lang === 'ja') ? String(n) : String(n).replace('.', ',');
+			text = text.replace('{n}', num);
+		}
+		return text;
+	}
+
+	function tourText(t) {
+		if (lang === 'en') {
+			return { name: t.name, tagline: t.tagline };
+		}
+		for (var prefix in I18N.tours) {
+			if (t.slug.indexOf(prefix) === 0 && I18N.tours[prefix][lang]) {
+				return { name: I18N.tours[prefix][lang][0], tagline: I18N.tours[prefix][lang][1] };
+			}
+		}
+		return { name: t.name, tagline: t.tagline };
+	}
+
+	function duration(t) {
+		var m = /^([\d.]+)\s+(hours?|days?)$/.exec(t.duration);
+		return m ? word(m[2].charAt(0) === 'h' ? 'hours' : 'days', m[1]) : t.duration;
+	}
+
+	document.documentElement.lang = lang;
+	if (lang !== 'en') {
+		document.querySelectorAll('[data-i18n]').forEach(function (el) {
+			var key = el.getAttribute('data-i18n');
+			var entry = I18N.s[key];
+			if (!entry || !entry[lang]) {
+				return;
+			}
+			if (el.hasAttribute('data-i18n-html')) {
+				el.innerHTML = entry[lang];
+			} else {
+				el.textContent = entry[lang];
+			}
+		});
+		document.querySelectorAll('[data-ltist-en-only]').forEach(function (el) {
+			el.hidden = false;
+		});
+		if (lang === 'ja' && !document.querySelector('link[data-ltist-jp-fonts]')) {
+			var jf = document.createElement('link');
+			jf.rel = 'stylesheet';
+			jf.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@300;400&display=swap';
+			jf.setAttribute('data-ltist-jp-fonts', '');
+			document.head.appendChild(jf);
+		}
+	}
+
+	// Flags: switch language and keep the rest of the URL.
+	document.querySelectorAll('.ltist-lang a[hreflang]').forEach(function (a) {
+		var code = a.getAttribute('hreflang');
+		var params = new URLSearchParams(window.location.search);
+		params.set('lang', code);
+		a.href = window.location.pathname.split('/').pop() + '?' + params.toString() + window.location.hash;
+		if (code === lang) {
+			a.setAttribute('aria-current', 'true');
+		} else {
+			a.removeAttribute('aria-current');
+		}
+	});
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	/* ---------- Menu sheet ---------- */
@@ -35,6 +116,35 @@
 		});
 	}
 
+	/* ---------- Header: hide on scroll down, show on scroll up ---------- */
+
+	var header = document.querySelector('.ltist-header');
+	if (header) {
+		var lastY = window.scrollY;
+		var headerTicking = false;
+		var updateHeader = function () {
+			var y = window.scrollY;
+			var menuOpen = sheet && sheet.open;
+			var focusInside = header.contains(document.activeElement) && document.activeElement !== document.body;
+			if (y < 80 || menuOpen || focusInside || y < lastY - 4) {
+				header.removeAttribute('data-ltist-header-hidden');
+			} else if (y > lastY + 4) {
+				header.setAttribute('data-ltist-header-hidden', '');
+			}
+			lastY = y;
+			headerTicking = false;
+		};
+		window.addEventListener('scroll', function () {
+			if (!headerTicking) {
+				headerTicking = true;
+				window.requestAnimationFrame(updateHeader);
+			}
+		}, { passive: true });
+		header.addEventListener('focusin', function () {
+			header.removeAttribute('data-ltist-header-hidden');
+		});
+	}
+
 	/* ---------- Cards ---------- */
 
 	function esc(s) {
@@ -44,8 +154,12 @@
 	}
 
 	function priceHtml(t) {
-		var basis = t.priceBasis ? ' <span>' + esc(t.priceBasis) + '</span>' : '';
-		return '<p class="ltist-price">from <strong>US$' + t.price.toLocaleString('en-US') + '</strong>' + basis + '</p>';
+		var basis = t.priceBasis ? ' <span>' + esc(word(t.priceBasis)) + '</span>' : '';
+		var amount = '<strong>US$' + t.price.toLocaleString('en-US') + '</strong>';
+		if (lang === 'ja') {
+			return '<p class="ltist-price">' + amount + '〜' + basis + '</p>';
+		}
+		return '<p class="ltist-price">' + esc(word('from')) + ' ' + amount + basis + '</p>';
 	}
 
 	function matches(t, filter) {
@@ -59,18 +173,19 @@
 	}
 
 	function cardHtml(t, eager, level) {
-		var pickup = t.pickup ? '<span>' + esc(t.pickup) + '</span>' : '';
+		var pickup = t.pickup ? '<span>' + esc(word(t.pickup)) + '</span>' : '';
+		var text = tourText(t);
 		return '<li><article class="ltist-card">' +
 			// Prototype link. In WordPress this is the tour permalink, keeping the old slug: /tour/<slug>.
 			'<a class="ltist-card__link" href="tour.html?slug=' + esc(t.slug) + '" data-production-href="/tour/' + esc(t.slug) + '">' +
 			'<div class="ltist-card__media">' +
 			'<img src="assets/img/card-' + esc(t.img) + '-640.webp" srcset="assets/img/card-' + esc(t.img) + '-480.webp 480w, assets/img/card-' + esc(t.img) + '-640.webp 640w" sizes="(min-width: 72rem) 22rem, (min-width: 48rem) 40vw, 82vw" width="640" height="480" alt="' + esc(t.alt) + '"' + (eager ? (eager === 'first' ? ' fetchpriority="high"' : '') : ' loading="lazy"') + ' decoding="async">' +
-			'<span class="ltist-pill">' + esc(t.category) + '</span>' +
+			'<span class="ltist-pill">' + esc(word(t.category)) + '</span>' +
 			'</div>' +
 			'<div class="ltist-card__body">' +
-			'<p class="ltist-meta"><span><svg class="ltist-icon" aria-hidden="true"><use href="#i-clock"/></svg>' + esc(t.duration) + '</span><span>Private</span>' + pickup + '</p>' +
-			'<' + level + ' class="ltist-card__title">' + esc(t.name) + '</' + level + '>' +
-			'<p class="ltist-card__tagline">' + esc(t.tagline) + '</p>' +
+			'<p class="ltist-meta"><span><svg class="ltist-icon" aria-hidden="true"><use href="#i-clock"/></svg>' + esc(duration(t)) + '</span><span>' + esc(word('private')) + '</span>' + pickup + '</p>' +
+			'<' + level + ' class="ltist-card__title">' + esc(text.name) + '</' + level + '>' +
+			'<p class="ltist-card__tagline">' + esc(text.tagline) + '</p>' +
 			priceHtml(t) +
 			'</div></a></article></li>';
 	}
@@ -88,7 +203,12 @@
 		var sort = list.getAttribute('data-sort') || 'featured';
 		var limit = parseInt(list.getAttribute('data-limit') || '0', 10);
 		var exclude = list.getAttribute('data-exclude');
+		var guideId = list.getAttribute('data-guide');
+		var guide = guideId ? guides.filter(function (g) { return g.id === guideId; })[0] : null;
 		var items = tours.filter(function (t) {
+			if (guide && guide.tours.indexOf(t.slug) === -1) {
+				return false;
+			}
 			if (exclude && t.slug === exclude) {
 				return false;
 			}
@@ -104,11 +224,11 @@
 		var level = list.getAttribute('data-heading') === 'h2' ? 'h2' : 'h3';
 		list.innerHTML = items.length
 			? items.map(function (t, i) { return cardHtml(t, i === 0 && eagerCount ? 'first' : i < eagerCount, level); }).join('')
-			: '<li class="ltist-empty">No tours match this filter yet. Message us and we will plan one with you.</li>';
+			: '<li class="ltist-empty">' + esc(word('empty')) + '</li>';
 
 		var count = document.querySelector('[data-ltist-count="' + list.id + '"]');
 		if (count) {
-			count.textContent = items.length + (items.length === 1 ? ' tour' : ' tours');
+			count.textContent = word(items.length === 1 ? 'tour' : 'tours', items.length);
 		}
 		list.scrollLeft = 0;
 		updateCarousel(list);
@@ -148,6 +268,99 @@
 			}
 		}, { passive: true });
 		window.addEventListener('resize', function () { updateCarousel(track); });
+	});
+
+	/* ---------- Guides: lists, profile page, guide select in the custom tour form ---------- */
+
+	function guideLangs(g) {
+		return g.languages.length ? g.languages.join(', ') : word('langs.tbc');
+	}
+
+	document.querySelectorAll('[data-ltist-guides]').forEach(function (list) {
+		var hl = list.getAttribute('data-heading') === 'h2' ? 'h2' : 'h3';
+		list.innerHTML = guides.map(function (g) {
+			return '<li class="ltist-guide"><a class="ltist-guide__link" href="guide.html?g=' + esc(g.id) + '">' +
+				'<div class="ltist-guide__photo">Guide photo<br>(client to send)</div>' +
+				'<' + hl + ' class="ltist-guide__name">' + esc(g.name) + '</' + hl + '>' +
+				'<p>' + esc(guideLangs(g)) + '</p>' +
+				'<p class="ltist-guide__count">' + esc(word('tours', g.tours.length)) + '</p>' +
+				'</a></li>';
+		}).join('');
+	});
+
+	var profile = document.querySelector('[data-ltist-profile]');
+	var currentGuide = null;
+	if (profile) {
+		var gid = new URLSearchParams(window.location.search).get('g') || (guides[0] && guides[0].id);
+		currentGuide = guides.filter(function (g) { return g.id === gid; })[0] || guides[0];
+		if (currentGuide) {
+			profile.querySelector('[data-ltist-profile-name]').textContent = currentGuide.name;
+			profile.querySelector('[data-ltist-profile-langs]').textContent = guideLangs(currentGuide);
+			document.title = currentGuide.name + ' | Local Tour Istanbul';
+			var guideTours = document.getElementById('guide-tours');
+			if (guideTours) {
+				guideTours.setAttribute('data-guide', currentGuide.id);
+			}
+		}
+	}
+
+	var guideSelect = document.querySelector('[data-ltist-guide-select]');
+	if (guideSelect) {
+		guides.forEach(function (g) {
+			var o = document.createElement('option');
+			o.value = g.id;
+			o.textContent = g.name;
+			guideSelect.appendChild(o);
+		});
+		var wanted = new URLSearchParams(window.location.search).get('guide') || (currentGuide && currentGuide.id);
+		if (wanted) {
+			guideSelect.value = wanted;
+		}
+	}
+
+	/* ---------- Custom tour request: no server in the prototype, so it opens WhatsApp or email ---------- */
+
+	var customForm = document.querySelector('[data-ltist-custom-form]');
+	if (customForm) {
+		customForm.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var f = customForm.elements;
+			var error = customForm.querySelector('[data-ltist-custom-error]');
+			var ok = f.name.value.trim() && (f.email.value.trim() || f.phone.value.trim());
+			error.hidden = !!ok;
+			if (!ok) {
+				(f.name.value.trim() ? f.email : f.name).focus();
+				return;
+			}
+			var guideText = f.guide.value ? f.guide.options[f.guide.selectedIndex].text : 'No preference';
+			var lines = [
+				'Custom tour request',
+				'Name: ' + f.name.value.trim(),
+				f.email.value.trim() ? 'Email: ' + f.email.value.trim() : '',
+				f.phone.value.trim() ? 'Phone: ' + f.phone.value.trim() : '',
+				'Date: ' + (f.date.value || 'flexible'),
+				'Guests: ' + f.guests.value,
+				'Trip type: ' + f.type.value,
+				'Guide: ' + guideText,
+				'Language: ' + f.language.value,
+				f.message.value.trim() ? 'Notes: ' + f.message.value.trim() : ''
+			].filter(Boolean).join('\n');
+			var via = e.submitter ? e.submitter.value : 'whatsapp';
+			if (via === 'email') {
+				window.location.href = 'mailto:info@localtouristanbul.com?subject=' + encodeURIComponent('Custom tour request') + '&body=' + encodeURIComponent(lines);
+			} else {
+				window.open('https://wa.me/905364503019?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+			}
+		});
+	}
+
+	// "Request this guide" on a guide page: preselect and jump to the form.
+	document.querySelectorAll('[data-ltist-request-guide]').forEach(function (a) {
+		a.addEventListener('click', function () {
+			if (guideSelect && currentGuide) {
+				guideSelect.value = currentGuide.id;
+			}
+		});
 	});
 
 	/* ---------- Chips and sort ---------- */
