@@ -333,24 +333,49 @@ a:hover {
 .ltist-lang {
 	display: none;
 	gap: 2px;
-	font-size: var(--ltist-text-xs);
-	font-weight: 600;
-	letter-spacing: 0.04em;
 }
 
 .ltist-lang a {
+	position: relative;
 	display: inline-grid;
 	place-items: center;
 	min-width: 2.25rem;
 	min-height: var(--ltist-tap);
-	color: var(--ltist-color-ink-soft);
-	text-decoration: none;
 }
 
-.ltist-lang a[aria-current="true"] {
-	color: var(--ltist-color-ink);
-	text-decoration: underline;
-	text-underline-offset: 0.35em;
+.ltist-flag {
+	width: 1.375rem;
+	height: 0.9625rem;
+	border-radius: 2px;
+	box-shadow: 0 0 0 1px var(--ltist-color-line);
+	opacity: 0.72;
+	transition: opacity var(--ltist-duration) var(--ltist-ease-out);
+}
+
+.ltist-lang a:hover .ltist-flag,
+.ltist-lang a[aria-current="true"] .ltist-flag {
+	opacity: 1;
+}
+
+/* Current language: a short ink bar under the flag. */
+.ltist-lang a[aria-current="true"]::after {
+	content: "";
+	position: absolute;
+	bottom: 0.45rem;
+	left: 50%;
+	width: 1.375rem;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--ltist-color-ink);
+	transform: translateX(-50%);
+}
+
+/* Filled brand marks (WhatsApp, Instagram, Facebook, YouTube). */
+.ltist-brand-icon {
+	width: 1.25em;
+	height: 1.25em;
+	flex: none;
+	fill: currentColor;
 }
 
 .ltist-whatsapp {
@@ -909,7 +934,6 @@ a:hover {
 
 .ltist-why h2 {
 	font-size: var(--ltist-text-2xl);
-	max-width: 14ch;
 }
 
 .ltist-why__lede {
@@ -969,7 +993,6 @@ a:hover {
 
 .ltist-band h2 {
 	font-size: var(--ltist-text-2xl);
-	max-width: 18ch;
 }
 
 .ltist-band__lede {
@@ -1196,12 +1219,22 @@ a:hover {
 	gap: var(--ltist-space-xl);
 }
 
-.ltist-footer__lead {
+.ltist-footer__company {
+	display: grid;
+	gap: var(--ltist-space-sm);
+	align-content: start;
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-footer__brand {
 	font-family: var(--ltist-font-serif);
-	font-size: var(--ltist-text-2xl);
+	font-size: var(--ltist-text-xl);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.ltist-footer__brand em {
 	font-weight: 300;
-	line-height: var(--ltist-leading-tight);
-	max-width: 16ch;
 }
 
 .ltist-footer h2 {
@@ -1237,12 +1270,6 @@ a:hover {
 	font-size: var(--ltist-text-sm);
 }
 
-.ltist-footer__todo {
-	padding: 0 var(--ltist-space-xs);
-	border: 1px dashed currentColor;
-	border-radius: 6px;
-}
-
 .ltist-payments {
 	min-height: 2.5rem;
 	min-width: 12rem;
@@ -1254,10 +1281,76 @@ a:hover {
 	font-size: var(--ltist-text-xs);
 }
 
+.ltist-footer .ltist-social {
+	display: flex;
+	gap: var(--ltist-space-xs);
+}
+
+.ltist-social a {
+	display: inline-grid;
+	place-items: center;
+	width: var(--ltist-tap);
+	height: var(--ltist-tap);
+	border: 1px solid rgb(251 248 243 / 0.45);
+	border-radius: var(--ltist-radius-pill);
+	transition: background-color var(--ltist-duration) var(--ltist-ease-out), color var(--ltist-duration) var(--ltist-ease-out);
+}
+
+.ltist-footer .ltist-social a:hover {
+	background: var(--ltist-color-paper);
+	color: var(--ltist-color-brick);
+}
+
 @media (min-width: 48rem) {
 	.ltist-footer__grid {
 		grid-template-columns: 1.6fr repeat(3, 1fr);
 	}
+}
+
+/* ---------- Terms page ---------- */
+
+.ltist-terms__note {
+	max-width: var(--ltist-measure);
+	margin-bottom: var(--ltist-space-xl);
+}
+
+.ltist-terms {
+	padding-bottom: var(--ltist-section-md);
+}
+
+.ltist-terms section {
+	padding-top: var(--ltist-space-lg);
+}
+
+.ltist-terms section + section {
+	margin-top: var(--ltist-space-lg);
+	border-top: 1px solid var(--ltist-color-line);
+}
+
+.ltist-terms h2 {
+	font-size: var(--ltist-text-xl);
+	margin-bottom: var(--ltist-space-sm);
+}
+
+.ltist-terms h3 {
+	margin-top: var(--ltist-space-md);
+	font-family: var(--ltist-font-sans);
+	font-size: var(--ltist-text-md);
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.ltist-terms p,
+.ltist-terms ul {
+	margin-top: var(--ltist-space-sm);
+}
+
+.ltist-terms ul {
+	padding-inline-start: 1.25rem;
+}
+
+.ltist-terms li + li {
+	margin-top: var(--ltist-space-2xs);
 }
 
 /* ---------- Floating WhatsApp (mobile) ---------- */
