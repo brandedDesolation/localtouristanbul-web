@@ -85,20 +85,12 @@
 	</div>
 </dialog>
 <main id="main">
-	<section class="ltist-hero" aria-labelledby="hero-title">
-		<div class="ltist-hero__media">
-			<img src="assets/img/hero-bosphorus-1600.webp" srcset="assets/img/hero-bosphorus-800.webp 800w, assets/img/hero-bosphorus-1600.webp 1592w" sizes="100vw" width="1592" height="896" alt="The Bosphorus Bridge and Ortaköy shore with sailing boats on bright blue water" fetchpriority="high">
-		</div>
-		<div class="ltist-hero__content">
-			<div class="ltist-container">
+	<section class="ltist-hero-split" aria-labelledby="hero-title">
+		<div class="ltist-container ltist-hero-split__grid">
+			<div>
 				<h1 id="hero-title">Private tours of Istanbul, <em>with our own guides</em></h1>
-				<p class="ltist-hero__lede">A guide and a car for your cruise day, your layover or your week in the city. Tell us how much time you have and we plan the rest.</p>
-			</div>
-		</div>
-	</section>
-
-	<div class="ltist-container ltist-finder">
-		<form class="ltist-finder__form" action="tours.html" method="get" aria-label="Find a tour">
+				<p class="ltist-hero-split__lede">A guide and a car for your cruise day, your layover or your week in the city. Tell us how much time you have and we plan the rest.</p>
+				<form class="ltist-finder__form" action="tours.html" method="get" aria-label="Find a tour">
 			<div class="ltist-field">
 				<label for="trip-type">Trip type</label>
 				<select id="trip-type" name="type">
@@ -116,7 +108,16 @@
 			</div>
 			<button class="ltist-btn ltist-btn--primary ltist-btn--lg" type="submit">Find tours</button>
 		</form>
-	</div>
+				<p class="ltist-hero-split__contact">Prefer to talk first? <a href="https://wa.me/905364503019">Message us on WhatsApp</a> or call <a href="tel:+905364503019">+90 536 450 30 19</a>.</p>
+			</div>
+			<figure class="ltist-hero-split__media">
+				<picture>
+					<source media="(min-width: 64rem)" srcset="assets/img/hero-sultanahmet-tall-640.webp 640w, assets/img/hero-sultanahmet-tall-1000.webp 1000w" sizes="46vw" width="1000" height="1200">
+					<img src="assets/img/hero-sultanahmet-wide-960.webp" srcset="assets/img/hero-sultanahmet-wide-640.webp 640w, assets/img/hero-sultanahmet-wide-960.webp 960w" sizes="100vw" width="960" height="720" alt="Hagia Sophia and Sultanahmet Park from above, with the Bosphorus and the Asian shore behind" fetchpriority="high">
+				</picture>
+			</figure>
+		</div>
+	</section>
 
 	<section class="ltist-section" aria-labelledby="tours-title">
 		<div class="ltist-container">
@@ -147,33 +148,27 @@
 
 	<section class="ltist-section" aria-labelledby="why-title">
 		<div class="ltist-container ltist-why">
-			<div class="ltist-why__intro">
+			<figure class="ltist-why__media">
+				<img src="assets/img/why-tea-800.webp" srcset="assets/img/why-tea-560.webp 560w, assets/img/why-tea-800.webp 800w, assets/img/why-tea-1120.webp 1120w" sizes="(min-width: 64rem) 50vw, 100vw" width="800" height="1000" alt="A glass of Turkish tea on the waterfront at dusk, with the Maiden's Tower behind" loading="lazy" decoding="async">
+			</figure>
+			<div>
 				<h2 id="why-title">Why travel <em>privately</em> with us</h2>
-				<p>We are a small Istanbul agency. The guides, the vans and the people answering your messages are ours.</p>
-			</div>
-			<ul class="ltist-why__list">
-				<li class="ltist-why__item">
-					<img src="assets/img/why-guides-480.webp" width="384" height="480" alt="A small group of guests in headscarves smiling together inside the Blue Mosque" loading="lazy" decoding="async">
-					<div>
+				<p class="ltist-why__lede">We are a small Istanbul agency. The guides, the vans and the people answering your messages are ours.</p>
+				<ul class="ltist-why__list">
+					<li>
 						<h3>Our own local guides</h3>
 						<p>Guides who live in Istanbul and work with us directly, not through a marketplace. The day follows your pace and your questions.</p>
-					</div>
-				</li>
-				<li class="ltist-why__item">
-					<img src="assets/img/why-vehicle-480.webp" width="384" height="480" alt="A black private van parked in front of Hagia Sophia" loading="lazy" decoding="async">
-					<div>
+					</li>
+					<li>
 						<h3>A private vehicle and driver</h3>
 						<p>A van with a dedicated driver waits between stops. Pickup from your hotel, ship or the airport on most tours.</p>
-					</div>
-				</li>
-				<li class="ltist-why__item">
-					<img src="assets/img/why-fees-480.webp" srcset="assets/img/why-fees-480.webp 480w, assets/img/why-fees-720.webp 720w" sizes="(min-width: 64rem) 16rem, 7.5rem" width="480" height="600" alt="A glass of Turkish tea on the waterfront with the Maiden's Tower behind" loading="lazy" decoding="async">
-					<div>
+					</li>
+					<li>
 						<h3>No hidden fees</h3>
 						<p>The price covers your guide, vehicle, fuel and parking. Entrance tickets are listed on each tour, so you know before you book.</p>
-					</div>
-				</li>
-			</ul>
+					</li>
+				</ul>
+			</div>
 		</div>
 	</section>
 

@@ -198,7 +198,7 @@
 	/* ---------- Floating WhatsApp: hidden while the hero finder is on screen ---------- */
 
 	var fab = document.querySelector('.ltist-fab');
-	var finder = document.querySelector('.ltist-finder, .ltist-hero-split');
+	var finder = document.querySelector('.ltist-hero-split');
 	if (fab && finder && 'IntersectionObserver' in window) {
 		new IntersectionObserver(function (entries) {
 			var e = entries[0];
