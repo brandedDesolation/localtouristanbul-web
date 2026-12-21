@@ -8,6 +8,7 @@
 - 2026-12-21 Domain: localtouristanbul.com. Old localtouristanbul1.com tour URLs get 301 redirects.
 - 2026-12-21 Hosting: client's existing hosting.
 - 2026-12-21 Logo: client's own logo; vector cleanup if needed.
+- 2026-12-21 Visual direction: warm stone + ink + brick, Spectral + Hanken Grotesk, inspired by contexttravel.com (pending client approval)
 
 ## Open
 
