@@ -308,6 +308,7 @@ a:hover {
 }
 
 .ltist-nav a {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	min-height: var(--ltist-tap);
@@ -316,11 +317,33 @@ a:hover {
 	text-decoration: none;
 }
 
-.ltist-nav a[aria-current="page"] {
-	text-decoration: underline;
-	text-decoration-color: var(--ltist-color-brick);
-	text-decoration-thickness: 2px;
-	text-underline-offset: 0.45em;
+/* Hover: a thin line draws in from the left and leaves to the right. Text colour stays. */
+.ltist-nav a::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0.55rem;
+	left: 0;
+	height: 1.5px;
+	background: var(--ltist-color-ink);
+	transform: scaleX(0);
+	transform-origin: right center;
+	transition: transform 360ms var(--ltist-ease-out);
+}
+
+.ltist-nav a:hover {
+	color: var(--ltist-color-ink);
+}
+
+.ltist-nav a:hover::after {
+	transform: scaleX(1);
+	transform-origin: left center;
+}
+
+.ltist-nav a[aria-current="page"]::after {
+	height: 2px;
+	background: var(--ltist-color-brick);
+	transform: scaleX(1);
 }
 
 .ltist-header__actions {
@@ -1270,6 +1293,54 @@ a:hover {
 	font-size: var(--ltist-text-sm);
 }
 
+/* Footer stage: the wordmark rises from behind the Istanbul skyline as the page ends.
+   --ltist-rise goes 0 -> 1 from main.js; without JS or with reduced motion it stays 1. */
+.ltist-footer {
+	overflow: hidden;
+}
+
+.ltist-footer__stage {
+	--ltist-rise: 1;
+	position: relative;
+	height: clamp(9rem, 22vw, 20rem);
+	margin: var(--ltist-space-2xl) 0 calc(var(--ltist-space-xl) * -1);
+	pointer-events: none;
+	user-select: none;
+}
+
+.ltist-footer__wordmark {
+	position: absolute;
+	right: 0;
+	bottom: 20%;
+	left: 0;
+	margin: 0;
+	font-family: var(--ltist-font-serif);
+	font-size: min(12.6vw, 11.5rem);
+	font-weight: 400;
+	line-height: 0.8;
+	letter-spacing: -0.035em;
+	text-align: center;
+	white-space: nowrap;
+	color: var(--ltist-color-stone);
+	opacity: calc(0.25 + var(--ltist-rise) * 0.75);
+	transform: translateY(calc((1 - var(--ltist-rise)) * 75%));
+	will-change: transform;
+}
+
+.ltist-footer__wordmark em {
+	font-weight: 300;
+}
+
+.ltist-skyline {
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 100vw;
+	height: 50%;
+	transform: translateX(-50%);
+	fill: #7A361E; /* brick, darker: reads as the city in front of the wordmark */
+}
+
 .ltist-payments {
 	min-height: 2.5rem;
 	min-width: 12rem;
@@ -1380,7 +1451,8 @@ a:hover {
 }
 
 /* On the home page the button appears once the trip finder has scrolled away. */
-.ltist-fab[data-ltist-fab-hidden] {
+.ltist-fab[data-ltist-fab-hidden],
+.ltist-fab[data-ltist-fab-end] {
 	opacity: 0;
 	transform: translateY(1rem);
 	pointer-events: none;
@@ -1545,6 +1617,7 @@ a:hover {
 
 .ltist-tour {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--ltist-space-xl);
 	padding-block: var(--ltist-space-xl) var(--ltist-section-md);
 }
@@ -1635,7 +1708,8 @@ a:hover {
 .ltist-timeline li {
 	position: relative;
 	display: grid;
-	grid-template-columns: 1.5rem 1fr;
+	grid-template-columns: 1.5rem 1fr auto;
+	align-items: start;
 	gap: var(--ltist-space-sm);
 	padding-bottom: var(--ltist-space-lg);
 }
@@ -1665,6 +1739,19 @@ a:hover {
 
 .ltist-timeline li:last-child::after {
 	display: none;
+}
+
+.ltist-timeline__thumb {
+	width: 5.5rem;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--ltist-radius-input);
+}
+
+@media (min-width: 40rem) {
+	.ltist-timeline__thumb {
+		width: 7rem;
+	}
 }
 
 .ltist-timeline h3 {
@@ -1699,6 +1786,53 @@ a:hover {
 	color: var(--ltist-color-ink-soft);
 }
 
+.ltist-vehicle {
+	display: grid;
+	grid-template-columns: 7rem 1fr;
+	gap: var(--ltist-space-md);
+	align-items: center;
+	margin: var(--ltist-space-md) 0 0;
+	padding: var(--ltist-space-sm);
+	background: var(--ltist-color-paper);
+	border-radius: var(--ltist-radius-card);
+	font-size: var(--ltist-text-sm);
+	color: var(--ltist-color-ink-soft);
+}
+
+.ltist-vehicle img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--ltist-radius-input);
+}
+
+.ltist-vehicle .ltist-draft-tag {
+	white-space: normal;
+	margin-inline-start: 0;
+	margin-top: var(--ltist-space-2xs);
+}
+
+.ltist-vehicle strong {
+	display: block;
+	color: var(--ltist-color-ink);
+	font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+	.ltist-vehicle {
+		grid-template-columns: 9rem 1fr;
+	}
+}
+
+.ltist-tour__pdf {
+	margin-top: var(--ltist-space-xs);
+}
+
+.ltist-booking__pdf {
+	font-size: var(--ltist-text-sm);
+	min-height: 2.5rem;
+}
+
 .ltist-includes {
 	display: grid;
 	gap: var(--ltist-space-xl);
@@ -1713,7 +1847,54 @@ a:hover {
 }
 
 @media (min-width: 40rem) {
-	.ltist-includes {
+	.ltist-vehicle {
+	display: grid;
+	grid-template-columns: 7rem 1fr;
+	gap: var(--ltist-space-md);
+	align-items: center;
+	margin: var(--ltist-space-md) 0 0;
+	padding: var(--ltist-space-sm);
+	background: var(--ltist-color-paper);
+	border-radius: var(--ltist-radius-card);
+	font-size: var(--ltist-text-sm);
+	color: var(--ltist-color-ink-soft);
+}
+
+.ltist-vehicle img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--ltist-radius-input);
+}
+
+.ltist-vehicle .ltist-draft-tag {
+	white-space: normal;
+	margin-inline-start: 0;
+	margin-top: var(--ltist-space-2xs);
+}
+
+.ltist-vehicle strong {
+	display: block;
+	color: var(--ltist-color-ink);
+	font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+	.ltist-vehicle {
+		grid-template-columns: 9rem 1fr;
+	}
+}
+
+.ltist-tour__pdf {
+	margin-top: var(--ltist-space-xs);
+}
+
+.ltist-booking__pdf {
+	font-size: var(--ltist-text-sm);
+	min-height: 2.5rem;
+}
+
+.ltist-includes {
 		grid-template-columns: 1fr 1fr;
 	}
 }
@@ -1880,4 +2061,160 @@ a:hover {
 :lang(ja) :is(h1, h2, h3) {
 	letter-spacing: 0;
 	word-break: auto-phrase;
+}
+
+/* ---------- Print / PDF (tour page) ---------- */
+
+.ltist-print-only {
+	display: none;
+}
+
+@media print {
+	@page {
+		size: A4;
+		margin: 14mm 14mm 16mm;
+	}
+
+	body {
+		background: #FFF;
+		font-size: 10.5pt;
+		line-height: 1.5;
+	}
+
+	.ltist-print-only {
+		display: block;
+	}
+
+	.ltist-print-hide,
+	.ltist-header,
+	.ltist-sheet,
+	.ltist-skip-link,
+	.ltist-crumbs,
+	.ltist-proto-note,
+	.ltist-gallery li:nth-child(n + 4),
+	.ltist-gallery__count,
+	.ltist-tour__nav,
+	.ltist-tour__pdf,
+	.ltist-booking__aside,
+	#availability,
+	#tour-faq,
+	.ltist-section--related,
+	.ltist-bookbar,
+	.ltist-fab,
+	.ltist-footer {
+		display: none !important;
+	}
+
+	.ltist-has-bookbar {
+		padding-bottom: 0;
+	}
+
+	.ltist-print-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		padding-bottom: 4mm;
+		margin-bottom: 5mm;
+		border-bottom: 1px solid var(--ltist-color-line);
+		font-size: 9pt;
+		color: var(--ltist-color-ink-soft);
+	}
+
+	.ltist-print-foot {
+		margin-top: 8mm;
+		padding-top: 4mm;
+		border-top: 1px solid var(--ltist-color-line);
+		font-size: 9pt;
+		color: var(--ltist-color-ink-soft);
+		overflow-wrap: anywhere;
+	}
+
+	.ltist-container {
+		max-width: none;
+		padding-inline: 0;
+	}
+
+	.ltist-gallery {
+		grid-template-columns: 2fr 1fr;
+		grid-template-rows: repeat(2, 1fr);
+		grid-auto-flow: row;
+		grid-auto-columns: auto;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+		aspect-ratio: 2.6;
+	}
+
+	.ltist-gallery li:first-child {
+		grid-row: 1 / 3;
+	}
+
+	.ltist-gallery img {
+		aspect-ratio: auto;
+	}
+
+	.ltist-tour {
+		display: block;
+		padding-block: 6mm 0;
+	}
+
+	.ltist-tour__head h1 {
+		font-size: 24pt;
+		max-width: none;
+	}
+
+	.ltist-tour__price-inline {
+		display: block;
+	}
+
+	.ltist-tour__body {
+		gap: 5mm;
+		margin-top: 5mm;
+	}
+
+	.ltist-tour__body section {
+		padding-top: 4mm;
+		break-inside: avoid;
+	}
+
+	.ltist-tour__body h2 {
+		font-size: 14pt;
+	}
+
+	.ltist-timeline li {
+		padding-bottom: 3mm;
+		break-inside: avoid;
+	}
+
+	.ltist-tour__body #itinerary {
+		break-inside: auto;
+	}
+
+	.ltist-timeline__thumb {
+		width: 26mm;
+	}
+
+	.ltist-placeholder,
+	.ltist-draft-tag {
+		display: none;
+	}
+
+	.ltist-vehicle {
+		background: none;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		box-shadow: none !important;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
 }

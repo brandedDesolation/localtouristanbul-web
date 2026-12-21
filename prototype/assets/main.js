@@ -210,6 +210,42 @@
 		}).observe(finder);
 	}
 
+	/* ---------- Footer stage: wordmark rises from behind the skyline ---------- */
+
+	var stage = document.querySelector('[data-ltist-stage]');
+	if (stage && !reduceMotion) {
+		var stageTicking = false;
+		var setRise = function () {
+			var rect = stage.getBoundingClientRect();
+			var vh = window.innerHeight;
+			// 0 when the stage top reaches the bottom of the viewport, 1 when the stage is fully in view.
+			var p = (vh - rect.top) / rect.height;
+			p = Math.min(1, Math.max(0, p));
+			stage.style.setProperty('--ltist-rise', p.toFixed(3));
+			stageTicking = false;
+		};
+		window.addEventListener('scroll', function () {
+			if (!stageTicking) {
+				stageTicking = true;
+				window.requestAnimationFrame(setRise);
+			}
+		}, { passive: true });
+		window.addEventListener('resize', setRise);
+		setRise();
+	}
+
+	// Also step aside at the end of the page, so the button does not cover the footer wordmark.
+	var stageEl = document.querySelector('[data-ltist-stage]');
+	if (fab && stageEl && 'IntersectionObserver' in window) {
+		new IntersectionObserver(function (entries) {
+			if (entries[0].isIntersecting) {
+				fab.setAttribute('data-ltist-fab-end', '');
+			} else {
+				fab.removeAttribute('data-ltist-fab-end');
+			}
+		}, { threshold: 0.3 }).observe(stageEl);
+	}
+
 	/* ---------- Tour page: prototype notice for other slugs ---------- */
 
 	var notice = document.querySelector('[data-ltist-proto-note]');
