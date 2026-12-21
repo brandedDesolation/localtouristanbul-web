@@ -1228,13 +1228,16 @@ a:hover {
 	padding-block: var(--ltist-section-sm) var(--ltist-space-xl);
 }
 
+/* Footer links: no underline; hover dims the text slightly. */
 .ltist-footer a {
 	color: var(--ltist-color-paper);
+	text-decoration: none;
+	transition: opacity var(--ltist-duration) var(--ltist-ease-out);
 }
 
 .ltist-footer a:hover {
-	color: var(--ltist-color-stone);
-	text-decoration-thickness: 2px;
+	color: var(--ltist-color-paper);
+	opacity: 0.72;
 }
 
 .ltist-footer__grid {
@@ -1354,7 +1357,8 @@ a:hover {
 
 .ltist-footer .ltist-social {
 	display: flex;
-	gap: var(--ltist-space-xs);
+	gap: var(--ltist-space-sm);
+	margin-inline-start: -0.5rem; /* line the first logo up with the column, not its tap area */
 }
 
 .ltist-social a {
@@ -1362,14 +1366,18 @@ a:hover {
 	place-items: center;
 	width: var(--ltist-tap);
 	height: var(--ltist-tap);
-	border: 1px solid rgb(251 248 243 / 0.45);
-	border-radius: var(--ltist-radius-pill);
-	transition: background-color var(--ltist-duration) var(--ltist-ease-out), color var(--ltist-duration) var(--ltist-ease-out);
+	transition: transform var(--ltist-duration) var(--ltist-ease-out);
 }
 
-.ltist-footer .ltist-social a:hover {
-	background: var(--ltist-color-paper);
-	color: var(--ltist-color-brick);
+.ltist-social__logo {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ltist-footer .ltist-social a:hover {
+		transform: translateY(-2px);
+	}
 }
 
 @media (min-width: 48rem) {
