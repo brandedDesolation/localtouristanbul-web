@@ -1,0 +1,26 @@
+<?php
+/**
+ * Main plugin class. Modules (tours, redirects, schema, booking) are registered here.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+final class LTIST_Plugin {
+
+	private static ?LTIST_Plugin $instance = null;
+
+	public static function instance(): LTIST_Plugin {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	private function __construct() {
+		add_action( 'init', array( $this, 'load_textdomain' ) );
+	}
+
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'localtour', false, dirname( plugin_basename( LTIST_PATH . 'localtour-core.php' ) ) . '/languages' );
+	}
+}

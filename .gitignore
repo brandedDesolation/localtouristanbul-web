@@ -1,0 +1,28 @@
+# Secrets
+.env
+*.sql
+*.sql.gz
+
+# WordPress core and everything not ours
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+/wp-config.php
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/localtour-child/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/localtour-core/
+!/wp-content/mu-plugins/
+
+# Tooling
+node_modules/
+vendor/
+.DS_Store
+*.log

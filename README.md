@@ -1,0 +1,15 @@
+# localtouristanbul-web
+
+Code for the new Local Tour Istanbul website (localtouristanbul.com).
+
+Only custom code lives here: the `localtour-child` theme, the `localtour-core` plugin and must-use helpers. WordPress core, third-party plugins, uploads and secrets are not committed.
+
+## Local setup
+
+1. Create an empty WordPress site in LocalWP (PHP 8.2+).
+2. Clone this repo and link or copy `wp-content/themes/localtour-child` and `wp-content/plugins/localtour-core` into the site's `wp-content`.
+3. Install the plugins listed in `plugins.txt`.
+4. Copy `.env.example` to `.env` and fill in local values.
+5. Activate the child theme and `localtour-core`.
+
+See `CLAUDE.md` for conventions and `docs/decisions.md` for decisions.
