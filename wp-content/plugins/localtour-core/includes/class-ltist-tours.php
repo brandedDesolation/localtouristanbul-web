@@ -16,8 +16,6 @@ final class LTIST_Tours {
 		add_action( 'woocommerce_admin_process_product_object', array( __CLASS__, 'save' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_script' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'redirect_shop' ) );
-		// No sales until tours can be booked for a date (docs/decisions.md). Remove with the booking step.
-		add_filter( 'woocommerce_is_purchasable', '__return_false' );
 	}
 
 	/** Extra product fields as meta key => array( label, options or input type ). */
@@ -60,12 +58,13 @@ final class LTIST_Tours {
 			'_ltist_price_basis'   => array(
 				__( 'Price is', 'localtour' ),
 				array(
-					''       => __( 'Not confirmed (shows only "from")', 'localtour' ),
+					''       => __( 'Not confirmed (cannot be booked online)', 'localtour' ),
 					'person' => __( 'Per person', 'localtour' ),
 					'group'  => __( 'Per group', 'localtour' ),
 				),
 			),
 			'_ltist_group_max'     => array( __( 'Group price covers up to (guests)', 'localtour' ), 'number' ),
+			'_ltist_extra'         => array( __( 'Each guest above that, paid during the tour (US$). Empty = no more guests', 'localtour' ), 'number' ),
 		);
 	}
 

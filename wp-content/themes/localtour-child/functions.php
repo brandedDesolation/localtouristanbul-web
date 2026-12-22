@@ -63,6 +63,18 @@ function ltist_child_enqueue_styles() {
 			wp_dequeue_script( $script );
 		}
 	}
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		wp_enqueue_script(
+			'ltist-booking',
+			get_stylesheet_directory_uri() . '/assets/js/booking.js',
+			array(),
+			filemtime( get_stylesheet_directory() . '/assets/js/booking.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
 	wp_enqueue_script(
 		'ltist-site',
 		get_stylesheet_directory_uri() . '/assets/js/site.js',

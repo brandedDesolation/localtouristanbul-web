@@ -25,6 +25,8 @@ require_once LTIST_PATH . 'includes/class-ltist-images.php';
 require_once LTIST_PATH . 'includes/class-ltist-tours.php';
 require_once LTIST_PATH . 'includes/class-ltist-guides.php';
 require_once LTIST_PATH . 'includes/class-ltist-requests.php';
+require_once LTIST_PATH . 'includes/class-ltist-iyzico.php';
+require_once LTIST_PATH . 'includes/class-ltist-booking.php';
 require_once LTIST_PATH . 'includes/class-ltist-elementor.php';
 require_once LTIST_PATH . 'includes/class-ltist-plugin.php';
 

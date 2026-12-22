@@ -42,6 +42,7 @@ final class LTIST_Company {
 			'tax_no'      => array( __( 'Tax no.', 'localtour' ), 'text', '1270039521' ),
 			'mersis'      => array( __( 'MERSİS no.', 'localtour' ), 'text', '0127003952100011' ),
 			'custom'      => array( __( 'Custom tour form: text beside the form', 'localtour' ), 'textarea', 'Tell us your dates, your group and what you would like to see. We plan a private tour around it, and you can ask for a specific guide.' ),
+			'lead'        => array( __( 'Online booking: earliest day, counted from today (1 = tomorrow)', 'localtour' ), 'text', '1' ),
 			'cancel'      => array( __( 'Tour pages: cancellation, one rule per line', 'localtour' ), 'textarea', "7 days or more before the tour: full refund\n3 to 6 days before: 50% refund\nLess than 72 hours before: no refund" ),
 			'cancel_note' => array( __( 'Tour pages: text under the cancellation rules', 'localtour' ), 'textarea', 'Changes to your booking are possible up to 72 hours before the tour, subject to availability. If we have to cancel for weather or safety, you choose a full refund or another date.' ),
 			'vehicle'     => array( __( 'Tour pages: text about our van', 'localtour' ), 'textarea', 'A Mercedes van with leather seats and a dedicated driver, for your group only.' ),

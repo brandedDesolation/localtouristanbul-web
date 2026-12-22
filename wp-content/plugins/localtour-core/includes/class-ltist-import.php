@@ -33,6 +33,7 @@ final class LTIST_Import {
 		foreach ( $data['guides'] as $i => $guide ) {
 			self::guide( $guide, $i + 1 );
 		}
+		self::prices( $data['tours'] );
 		self::vehicle( $data['tour_photos']['vehicle'] );
 		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
 		foreach ( array(
@@ -50,19 +51,40 @@ final class LTIST_Import {
 		self::fix_home_faq();
 	}
 
-	/** Two tours are small-group tours, so an answer in the first version of the home page was wrong. */
+	/** Per person or per group, set once on tours that do not have it yet. */
+	private static function prices( array $tours ): void {
+		if ( get_option( 'ltist_prices_set' ) ) {
+			return;
+		}
+		foreach ( $tours as $row ) {
+			$post = get_page_by_path( $row['slug'], OBJECT, 'product' );
+			$tour = $post ? wc_get_product( $post->ID ) : null;
+			if ( $tour && in_array( $tour->get_meta( '_ltist_price_basis' ), array( '', $row['basis'] ), true ) ) {
+				$tour->update_meta_data( '_ltist_price_basis', $row['basis'] );
+				$tour->update_meta_data( '_ltist_group_max', $row['group_max'] ? $row['group_max'] : '' );
+				$tour->update_meta_data( '_ltist_extra', $row['extra'] ? $row['extra'] : '' );
+				$tour->save();
+			}
+		}
+		update_option( 'ltist_prices_set', 1, false );
+		WP_CLI::log( 'Tours: price per person or per group set.' );
+	}
+
+	/** Answers in the first version of the home page that no longer hold: group size, and deposits. */
 	private static function fix_home_faq(): void {
 		$page = (int) get_option( 'page_on_front' );
 		$json = (string) get_post_meta( $page, '_elementor_data', true );
-		$new  = str_replace(
-			'Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.',
-			'Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so.',
-			$json
+		$new  = strtr(
+			$json,
+			array(
+				'Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.' => 'Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so.',
+				trim( wp_json_encode( 'Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars.' ), '"' ) => 'You pay the full price online when you book. Prices are in US dollars.',
+			)
 		);
 		if ( $new !== $json ) {
 			update_post_meta( $page, '_elementor_data', wp_slash( $new ) );
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
-			WP_CLI::log( 'Home page: answer about group size corrected.' );
+			WP_CLI::log( 'Home page: answers about group size and payment corrected.' );
 		}
 	}
 

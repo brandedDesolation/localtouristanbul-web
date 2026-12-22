@@ -2367,13 +2367,278 @@ a:hover {
 	}
 }
 
+/* Booking form with calendar */
+
+.ltist-book {
+	display: grid;
+	gap: var(--ltist-space-lg);
+}
+
+.ltist-book__side {
+	display: grid;
+	gap: var(--ltist-space-md);
+	align-content: start;
+}
+
+.ltist-book__total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.ltist-book__total strong {
+	font-size: var(--ltist-text-xl);
+}
+
+.ltist-book__chosen:empty,
+.ltist-book__missing:empty {
+	display: none;
+}
+
+.ltist-book__chosen {
+	font-weight: 600;
+}
+
+.ltist-book__note {
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-book__missing {
+	color: var(--ltist-color-brick);
+	font-size: var(--ltist-text-sm);
+	font-weight: 600;
+}
+
+.ltist-cal__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.ltist-cal__head p {
+	font-weight: 600;
+}
+
+.ltist-cal table {
+	width: 100%;
+	margin-top: var(--ltist-space-xs);
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.ltist-cal th {
+	padding-block: var(--ltist-space-xs);
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-xs);
+	font-weight: 600;
+	text-align: center;
+}
+
+.ltist-cal td {
+	padding: 1px;
+}
+
+.ltist-cal td button {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--ltist-radius-input);
+	background: var(--ltist-color-stone);
+	color: var(--ltist-color-ink);
+	font: 500 var(--ltist-text-md) / 1 var(--ltist-font-sans);
+	cursor: pointer;
+}
+
+.ltist-cal td button:hover {
+	border-color: var(--ltist-color-ink);
+}
+
+.ltist-cal td button:disabled {
+	border-color: transparent;
+	background: none;
+	color: var(--ltist-color-ink-soft);
+	opacity: 0.55;
+	cursor: default;
+}
+
+.ltist-cal td button[aria-pressed="true"] {
+	background: var(--ltist-color-ink);
+	color: var(--ltist-color-paper);
+}
+
+@media (min-width: 48rem) {
+	.ltist-book {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		gap: var(--ltist-space-xl);
+	}
+}
+
+/* Checkout and account: WooCommerce's own markup in our colours */
+
+.ltist-page {
+	padding-bottom: var(--ltist-section-md);
+}
+
+.ltist-page .woocommerce :is(input.input-text, textarea, select, .select2-selection--single) {
+	width: 100%;
+	height: auto;
+	min-height: 3rem;
+	padding: var(--ltist-space-sm) var(--ltist-space-md);
+	border: 1px solid var(--ltist-color-line);
+	border-radius: var(--ltist-radius-input);
+	background: var(--ltist-color-paper);
+	color: var(--ltist-color-ink);
+	font: 500 1rem / 1.4 var(--ltist-font-sans);
+}
+
+.ltist-page .woocommerce .select2-selection__rendered {
+	padding: 0;
+	line-height: 1.4;
+}
+
+.ltist-page .woocommerce .select2-selection__arrow {
+	height: 100%;
+}
+
+.ltist-page .woocommerce form .form-row label {
+	font-size: var(--ltist-text-sm);
+	font-weight: 600;
+}
+
+.ltist-page .woocommerce :is(h2, h3) {
+	font-size: var(--ltist-text-xl);
+	margin-bottom: var(--ltist-space-md);
+}
+
+.ltist-page .woocommerce table.shop_table {
+	border-color: var(--ltist-color-line);
+	border-radius: var(--ltist-radius-card);
+	background: var(--ltist-color-paper);
+}
+
+.ltist-page .woocommerce dl.variation,
+.ltist-page .woocommerce .wc-item-meta {
+	margin: var(--ltist-space-xs) 0 0;
+	padding: 0;
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-sm);
+	list-style: none;
+}
+
+.ltist-page .woocommerce dl.variation :is(dt, dd, p) {
+	float: none;
+	display: inline;
+	margin: 0;
+	padding: 0;
+	font-weight: 400;
+}
+
+.ltist-page .woocommerce dl.variation dd::after {
+	content: "";
+	display: block;
+}
+
+.ltist-page .woocommerce strong.product-quantity {
+	display: none;
+}
+
+.ltist-page .woocommerce ul.order_details {
+	margin: var(--ltist-space-lg) 0 var(--ltist-space-xl);
+	padding: 0;
+}
+
+.ltist-page .woocommerce-additional-fields {
+	margin-top: var(--ltist-space-xl);
+}
+
+.ltist-page .woocommerce #order_review_heading {
+	margin-top: 0;
+}
+
+/* The header has a WhatsApp button; nothing should cover the payment form. */
+.woocommerce-checkout .ltist-fab {
+	display: none;
+}
+
+@media (max-width: 63.99rem) {
+	.ltist-page .woocommerce #order_review_heading {
+		margin-top: var(--ltist-space-xl);
+	}
+}
+
+.ltist-order__remove {
+	font-size: var(--ltist-text-sm);
+	margin-inline-start: var(--ltist-space-xs);
+}
+
+.ltist-page .woocommerce #payment {
+	border-radius: var(--ltist-radius-card);
+	background: var(--ltist-color-paper);
+}
+
+.ltist-page .woocommerce #payment div.payment_box {
+	background: var(--ltist-color-stone);
+	color: var(--ltist-color-ink);
+}
+
+.ltist-page .woocommerce #payment div.payment_box::before {
+	border-bottom-color: var(--ltist-color-stone);
+}
+
+.ltist-page .woocommerce :is(button.button, a.button, #place_order) {
+	min-height: 3rem;
+	padding: var(--ltist-space-sm) var(--ltist-space-lg);
+	border-radius: var(--ltist-radius-pill);
+	background: var(--ltist-color-ink);
+	color: var(--ltist-color-paper);
+	font: 600 1rem / 1.4 var(--ltist-font-sans);
+}
+
+.ltist-page .woocommerce #place_order {
+	float: none;
+	width: 100%;
+}
+
+@media (min-width: 64rem) {
+	.ltist-page form.woocommerce-checkout {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: 0 var(--ltist-space-3xl);
+		align-items: start;
+	}
+
+	.ltist-page form.woocommerce-checkout #customer_details {
+		grid-row: 1 / span 3;
+	}
+
+	.ltist-page form.woocommerce-checkout #customer_details :is(.col-1, .col-2) {
+		float: none;
+		width: 100%;
+	}
+
+	.ltist-page form.woocommerce-checkout > :not(#customer_details) {
+		grid-column: 2;
+	}
+
+	.ltist-page form.woocommerce-checkout > .woocommerce-NoticeGroup {
+		grid-column: 1 / -1;
+		grid-row: 1;
+	}
+
+	.ltist-page form.woocommerce-checkout:has(> .woocommerce-NoticeGroup) #customer_details {
+		grid-row: 2 / span 3;
+	}
+}
+
 /* Availability placeholder */
 
 .ltist-availability {
 	display: grid;
 	gap: var(--ltist-space-md);
 	padding: var(--ltist-space-lg);
-	border: 1px dashed var(--ltist-color-ink-soft);
+	border: 1px solid var(--ltist-color-line);
 	border-radius: var(--ltist-radius-card);
 	background: var(--ltist-color-paper);
 }

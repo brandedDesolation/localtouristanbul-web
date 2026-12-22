@@ -42,6 +42,7 @@ $ltist_related  = LTIST_Tours::related( $ltist_tour );
 $ltist_policy   = get_page_by_path( 'terms' );
 /* translators: %s: tour name. */
 $ltist_message = sprintf( __( '%s: date and group size', 'localtour' ), $ltist_name );
+$ltist_open    = LTIST_Booking::open( $ltist_tour );
 $ltist_ask     = add_query_arg( 'text', rawurlencode( $ltist_message ), ltist_whatsapp_url( $ltist_phone ) );
 
 $ltist_crumbs = array(
@@ -147,13 +148,21 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 
 				<section id="availability" aria-labelledby="availability-title">
 					<div class="ltist-availability">
-						<h2 id="availability-title"><?php esc_html_e( 'Check availability', 'localtour' ); ?></h2>
-						<p><?php esc_html_e( 'Send us your date and group size and we check availability for you.', 'localtour' ); ?></p>
-						<div class="ltist-availability__actions">
-							<a class="ltist-btn ltist-btn--primary" data-ltist-ask href="<?php echo esc_url( $ltist_ask ); ?>"><?php ltist_icon( 'i-whatsapp', 'ltist-brand-icon' ); ?><?php esc_html_e( 'Ask on WhatsApp', 'localtour' ); ?></a>
-							<a class="ltist-btn ltist-btn--secondary" data-ltist-ask href="<?php echo esc_url( 'mailto:' . $ltist_email . '?subject=' . rawurlencode( $ltist_message ) ); ?>"><?php esc_html_e( 'Email us', 'localtour' ); ?></a>
-						</div>
-						<?php ltist_backup_number(); ?>
+						<?php if ( $ltist_open ) : ?>
+							<h2 id="availability-title"><?php esc_html_e( 'Book this tour', 'localtour' ); ?></h2>
+							<?php
+							wc_print_notices();
+							LTIST_Booking::form( $ltist_tour );
+							?>
+						<?php else : ?>
+							<h2 id="availability-title"><?php esc_html_e( 'Check availability', 'localtour' ); ?></h2>
+							<p><?php esc_html_e( 'Send us your date and group size and we check availability for you.', 'localtour' ); ?></p>
+							<div class="ltist-availability__actions">
+								<a class="ltist-btn ltist-btn--primary" data-ltist-ask href="<?php echo esc_url( $ltist_ask ); ?>"><?php ltist_icon( 'i-whatsapp', 'ltist-brand-icon' ); ?><?php esc_html_e( 'Ask on WhatsApp', 'localtour' ); ?></a>
+								<a class="ltist-btn ltist-btn--secondary" data-ltist-ask href="<?php echo esc_url( 'mailto:' . $ltist_email . '?subject=' . rawurlencode( $ltist_message ) ); ?>"><?php esc_html_e( 'Email us', 'localtour' ); ?></a>
+							</div>
+							<?php ltist_backup_number(); ?>
+						<?php endif; ?>
 					</div>
 				</section>
 
@@ -273,7 +282,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 			<aside class="ltist-booking__aside" aria-label="<?php esc_attr_e( 'Price and booking', 'localtour' ); ?>">
 				<div class="ltist-booking">
 					<?php LTIST_Tours::price_line( $ltist_tour ); ?>
-					<a class="ltist-btn ltist-btn--primary ltist-btn--lg ltist-btn--block" href="#availability"><?php esc_html_e( 'Check availability', 'localtour' ); ?></a>
+					<a class="ltist-btn ltist-btn--primary ltist-btn--lg ltist-btn--block" href="#availability"><?php $ltist_open ? esc_html_e( 'Choose a date', 'localtour' ) : esc_html_e( 'Check availability', 'localtour' ); ?></a>
 					<ul class="ltist-booking__facts">
 						<?php if ( $ltist_duration ) : ?>
 							<li><?php ltist_icon( 'i-clock' ); ?><?php echo esc_html( $ltist_duration ); ?></li>
@@ -329,7 +338,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 
 	<div class="ltist-bookbar">
 		<?php LTIST_Tours::price_line( $ltist_tour ); ?>
-		<a class="ltist-btn ltist-btn--primary" href="#availability"><?php esc_html_e( 'Check availability', 'localtour' ); ?></a>
+		<a class="ltist-btn ltist-btn--primary" href="#availability"><?php $ltist_open ? esc_html_e( 'Choose a date', 'localtour' ) : esc_html_e( 'Check availability', 'localtour' ); ?></a>
 	</div>
 </main>
 <?php

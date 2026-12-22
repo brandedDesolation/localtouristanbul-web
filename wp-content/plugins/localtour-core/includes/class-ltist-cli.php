@@ -153,12 +153,36 @@ final class LTIST_CLI {
 			update_option( 'woocommerce_coming_soon', 'no' );
 			WP_CLI::log( 'WooCommerce "coming soon" page switched off.' );
 		}
+		// Bookings are for days in Istanbul, and the shop is in Türkiye.
+		if ( ! get_option( 'timezone_string' ) && ! (float) get_option( 'gmt_offset' ) ) {
+			update_option( 'timezone_string', 'Europe/Istanbul' );
+		}
+		if ( 'US:CA' === get_option( 'woocommerce_default_country' ) ) {
+			update_option( 'woocommerce_default_country', 'TR' );
+			update_option( 'woocommerce_default_customer_address', '' );
+		}
+		$terms = get_page_by_path( 'terms' );
+		if ( $terms && ! get_option( 'woocommerce_terms_page_id' ) ) {
+			update_option( 'woocommerce_terms_page_id', $terms->ID );
+		}
+		// The classic checkout works with our payment method and needs far less script than the block.
+		$checkout = get_post( (int) get_option( 'woocommerce_checkout_page_id' ) );
+		if ( $checkout && has_block( 'woocommerce/checkout', $checkout ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $checkout->ID,
+					'post_content' => '<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->',
+				)
+			);
+			WP_CLI::log( 'Checkout page set.' );
+		}
 		$links = (array) get_option( 'woocommerce_permalinks', array() );
 		if ( '/tour' !== ( $links['product_base'] ?? '' ) ) {
 			$links['product_base'] = '/tour';
 			update_option( 'woocommerce_permalinks', $links );
 			update_option( 'woocommerce_currency', 'USD' );
 			update_option( 'woocommerce_price_num_decimals', '0' );
+			update_option( 'woocommerce_enable_coupons', 'no' );
 			delete_option( 'rewrite_rules' );
 			WP_CLI::log( 'Shop currency and tour addresses set.' );
 		}

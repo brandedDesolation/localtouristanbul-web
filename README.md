@@ -18,6 +18,27 @@ Tour pages are edited on the product screen: overview = product description, pho
 
 Contact and company details are edited in the admin under Settings > Local Tour.
 
+## Booking and payment
+
+Guests choose a date and the number of guests on the tour page and pay the full price at checkout. Price basis (per person or per group), group size and the price of extra guests are set on the product screen; a tour whose basis is "Not confirmed" cannot be booked. The earliest day is in Settings > Local Tour. There is no limit on tours per day.
+
+Payments go through iyzico's own payment page. Put these in `wp-config.php`, never in the repository:
+
+```php
+define( 'WP_ENVIRONMENT_TYPE', 'staging' ); // "production" only on the live site
+define( 'IYZICO_API_KEY', '...' );
+define( 'IYZICO_SECRET_KEY', '...' );
+define( 'IYZICO_BASE_URL', 'https://api.iyzipay.com' ); // live site only
+```
+
+- Every site that is not production uses the iyzico sandbox, whatever the address says.
+- The live site takes no payments until the live address is set.
+- Without keys the tour page asks for a message instead. A local site then offers a "Test payment" that takes no money.
+- Orders marked "On hold" need a look in the iyzico panel before the tour is confirmed. Refunds can be made from the order screen.
+- The host needs a working cron, which finds payments of guests who closed the page after paying.
+
+## Custom tour form
+
 The custom tour form is above the footer on every page. Each request is stored under "Tour requests" in the admin (editors and administrators only) and emailed to the address in Settings > Local Tour. A request whose email failed is marked in the list. The host needs working outgoing mail (SMTP); test it on staging.
 
 See `CLAUDE.md` for conventions and `docs/decisions.md` for decisions.
