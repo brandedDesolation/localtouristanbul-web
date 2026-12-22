@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI: wp ltist setup, wp ltist import, wp ltist languages
+ * WP-CLI: wp ltist setup, wp ltist import, wp ltist languages, wp ltist seo
  *
  * @package LocalTourCore
  */
@@ -152,6 +152,18 @@ final class LTIST_CLI {
 	public function languages(): void {
 		LTIST_Import_Languages::run();
 		WP_CLI::success( 'Languages ready.' );
+	}
+
+	/**
+	 * First Yoast SEO settings, titles and descriptions. Run after "wp ltist languages".
+	 *
+	 * Safe to run again: titles and descriptions that exist are left as they are.
+	 *
+	 * @when after_wp_load
+	 */
+	public function seo(): void {
+		LTIST_SEO::setup();
+		WP_CLI::success( 'SEO settings ready.' );
 	}
 
 	/** Prices in whole US dollars, and tour pages at /tour/<slug> like on the old site. */

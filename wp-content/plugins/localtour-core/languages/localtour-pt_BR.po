@@ -418,6 +418,12 @@ msgstr "Dúvidas? Escreva para %1$s ou fale conosco pelo WhatsApp: %2$s."
 msgid "F j, Y"
 msgstr "j \\d\\e F \\d\\e Y"
 
+msgid "Book online"
+msgstr "Reserve on-line"
+
+msgid ". "
+msgstr ". "
+
 msgid ", "
 msgstr ", "
 

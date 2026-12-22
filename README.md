@@ -37,6 +37,18 @@ wp ltist languages
 - Buttons, labels and photo descriptions are in `languages/localtour-*.po`.
 - Guests get emails in the language they booked in; the agency gets them in English.
 
+## SEO
+
+```bash
+wp plugin install wordpress-seo --activate
+wp ltist seo
+```
+
+- Yoast SEO handles titles, the sitemap (`/sitemap_index.xml`) and the descriptions of the home, tours, guides and terms pages. The first texts come from `data/seo.json`; edit them in the Yoast box.
+- Tours and guides get their description from their own details, so the price in it is always the current one. A text in the Yoast box replaces it.
+- Every site that is not `production` is closed to search engines, whatever Settings > Reading says.
+- Old addresses (`/tour/...`, `/es/...`, `/de/...`, `/pt-br/...`) redirect to the new pages. This starts working for localtouristanbul1.com once that domain points to this host. The map is `data/redirects.json`.
+
 ## Booking and payment
 
 Guests choose a date and the number of guests on the tour page and pay the full price at checkout. Price basis (per person or per group), group size and the price of extra guests are set on the product screen; a tour whose basis is "Not confirmed" cannot be booked. The earliest day is in Settings > Local Tour. There is no limit on tours per day.
