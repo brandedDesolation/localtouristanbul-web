@@ -1381,6 +1381,15 @@ a:hover {
 	font-size: var(--ltist-text-sm);
 }
 
+.ltist-backup {
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-backup a {
+	white-space: nowrap;
+}
+
 .ltist-custom__form {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -83,6 +83,9 @@ window.ltistCompany = {
 	mersis: '0127003952100011',
 	phone: '+90 536 450 30 19',
 	whatsapp: '905364503019',
+	// Backup for when the first phone is off (client, 2026-12-22): WhatsApp and calls.
+	phone2: '+90 532 325 15 57',
+	whatsapp2: '905323251557',
 	email: 'info@localtouristanbul.com',
 	url: 'https://localtouristanbul.com',
 	social: ['https://instagram.com/ramsesezar/', 'https://facebook.com/profile.php?id=61577687071787', 'https://youtube.com/@localtouristanbul']

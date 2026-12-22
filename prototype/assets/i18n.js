@@ -455,6 +455,12 @@ window.ltistI18n = {
 			"pt": "Enviar por e-mail",
 			"ja": "メールで送信"
 		},
+		"wa.second": {
+			"es": "WhatsApp (segundo número)",
+			"de": "WhatsApp (zweite Nummer)",
+			"pt": "WhatsApp (segundo número)",
+			"ja": "WhatsApp（第2連絡先）"
+		},
 		"foot.policies": {
 			"es": "Políticas",
 			"de": "Richtlinien",
@@ -595,6 +601,13 @@ window.ltistI18n = {
 			"de": "Für diesen Filter gibt es noch keine Touren. Schreiben Sie uns, wir planen eine mit Ihnen.",
 			"pt": "Ainda não há passeios com este filtro. Fale conosco e planejamos um com você.",
 			"ja": "この条件に合うツアーはまだありません。ご連絡いただければ一緒にプランを作ります。"
+		},
+		"backup": {
+			"en": "Second number if we do not answer: {tel} ({wa})",
+			"es": "Segundo número si no respondemos: {tel} ({wa})",
+			"de": "Zweite Nummer, falls wir nicht antworten: {tel} ({wa})",
+			"pt": "Segundo número, se não respondermos: {tel} ({wa})",
+			"ja": "つながらない場合の第2連絡先：{tel}（{wa}）"
 		},
 		"licence.short": {
 			"en": "TÜRSAB A Group licence {id}",

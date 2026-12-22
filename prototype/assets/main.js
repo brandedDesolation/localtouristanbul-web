@@ -281,14 +281,21 @@
 	document.querySelectorAll('[data-ltist-company]').forEach(function (el) {
 		var key = el.getAttribute('data-ltist-company');
 		var text = companyText[key] || company[key] || '';
-		if (key === 'phone' || key === 'email') {
+		if (key === 'phone' || key === 'phone2' || key === 'email') {
 			var link = document.createElement('a');
-			link.href = key === 'phone' ? 'tel:' + text.replace(/\s/g, '') : 'mailto:' + text;
+			link.href = key === 'email' ? 'mailto:' + text : 'tel:' + text.replace(/\s/g, '');
 			link.textContent = text;
 			el.appendChild(link);
 		} else {
 			el.textContent = text;
 		}
+	});
+
+	// Backup number line: call or WhatsApp when the first phone does not answer.
+	document.querySelectorAll('[data-ltist-backup]').forEach(function (el) {
+		el.innerHTML = esc(word('backup'))
+			.replace('{tel}', '<a href="tel:' + esc(company.phone2.replace(/\s/g, '')) + '">' + esc(company.phone2) + '</a>')
+			.replace('{wa}', '<a href="https://wa.me/' + esc(company.whatsapp2) + '">WhatsApp</a>');
 	});
 
 	// TravelAgency schema on the home page. No ratings: there is no review data.
@@ -303,6 +310,9 @@
 			url: company.url,
 			telephone: company.phone.replace(/\s/g, ''),
 			email: company.email,
+			contactPoint: [company.phone, company.phone2].map(function (n) {
+				return { '@type': 'ContactPoint', contactType: 'customer service', telephone: n.replace(/\s/g, '') };
+			}),
 			address: {
 				'@type': 'PostalAddress',
 				streetAddress: company.street,
