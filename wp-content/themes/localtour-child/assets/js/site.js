@@ -242,8 +242,9 @@
 			var lines = [document.getElementById('custom-title').textContent];
 			form.querySelectorAll('.ltist-field').forEach(function (field) {
 				var control = field.querySelector('input, select, textarea');
-				if (control.value.trim()) {
-					lines.push(field.querySelector('label').textContent + ': ' + control.value.trim());
+				var text = control.tagName === 'SELECT' ? control.selectedOptions[0].text : control.value.trim();
+				if (text) {
+					lines.push(field.querySelector('label').textContent + ': ' + text);
 				}
 			});
 			window.open(form.getAttribute('data-whatsapp') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');

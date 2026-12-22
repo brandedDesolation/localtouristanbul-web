@@ -18,6 +18,25 @@ Tour pages are edited on the product screen: overview = product description, pho
 
 Contact and company details are edited in the admin under Settings > Local Tour.
 
+## Languages
+
+English is the source; Spanish, German, Portuguese (Brazil) and Japanese live under `/es/`, `/de/`, `/pt/` and `/ja/`. After `wp ltist import`:
+
+```bash
+wp language core install es_ES de_DE_formal pt_BR ja
+wp language plugin install woocommerce es_ES de_DE_formal pt_BR ja
+wp plugin install polylang --activate
+wp ltist languages
+```
+
+`wp ltist languages` adds the languages and the first translations from `data/i18n/`. It can run again and leaves existing translations alone.
+
+- Tours: change price, duration, guests, photos, categories and status on the English tour; the translations follow when it is saved. Texts are edited on each translation.
+- A new tour appears in another language once its translation is added (the "+" in the product list).
+- Texts from Settings > Local Tour are translated under Languages > Translations. If the English text changes, its translation has to be entered again.
+- Buttons, labels and photo descriptions are in `languages/localtour-*.po`.
+- Guests get emails in the language they booked in; the agency gets them in English.
+
 ## Booking and payment
 
 Guests choose a date and the number of guests on the tour page and pay the full price at checkout. Price basis (per person or per group), group size and the price of extra guests are set on the product screen; a tour whose basis is "Not confirmed" cannot be booked. The earliest day is in Settings > Local Tour. There is no limit on tours per day.

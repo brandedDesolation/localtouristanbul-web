@@ -16,6 +16,9 @@
 - 2026-12-22 No limit on tours per day. The agency arranges guides and vehicles itself, so the site does not check capacity.
 - 2026-12-22 Prices are per person, except the seven tours where the old site states one group price: Highlights, Golden Evenings, Layover, Discover Istanbul in 2 Days (up to 8, extra guests US$50), Old City Walking (up to 8), Istanbul After Dark (up to 4, extra guests US$25), full-day yacht (up to 10). Extra guests pay during the tour, as the tour pages say.
 - 2026-12-22 iyzico is connected by our own small payment method in `localtour-core` (guests pay on iyzico's page), so no third-party payment plugin is needed.
+- 2026-12-22 Languages run on Polylang (free) instead of WPML. Tours are WooCommerce products, which the free version does not cover, so `localtour-core` does that part: price, duration, photos and status are copied from the English tour to its translations.
+- 2026-12-22 SEO plugin: Yoast SEO (free) instead of Rank Math. Redirects from the old site are done in our own code.
+- 2026-12-22 iyzico test keys and the application come later.
 
 ## Open
 

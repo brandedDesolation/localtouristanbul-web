@@ -12,7 +12,7 @@ the_post();
 
 $ltist_name      = get_the_title();
 $ltist_languages = (string) get_post_meta( get_the_ID(), '_ltist_languages', true );
-$ltist_page      = get_page_by_path( 'guides' );
+$ltist_page      = LTIST_Languages::page( 'guides' );
 $ltist_tours     = array();
 if ( class_exists( 'LTIST_Tours' ) && class_exists( 'WooCommerce' ) ) {
 	$ltist_tours = array_values( array_filter( LTIST_Tours::all(), static fn( WC_Product $tour ): bool => 'no' !== $tour->get_meta( '_ltist_guide' ) ) );
@@ -22,7 +22,7 @@ if ( class_exists( 'LTIST_Tours' ) && class_exists( 'WooCommerce' ) ) {
 	<div class="ltist-container">
 		<nav class="ltist-crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'localtour' ); ?>">
 			<ol>
-				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'localtour' ); ?></a></li>
+				<li><a href="<?php echo esc_url( LTIST_Languages::home() ); ?>"><?php esc_html_e( 'Home', 'localtour' ); ?></a></li>
 				<?php if ( $ltist_page ) : ?>
 					<li><a href="<?php echo esc_url( get_permalink( $ltist_page ) ); ?>"><?php esc_html_e( 'Guides', 'localtour' ); ?></a></li>
 				<?php endif; ?>

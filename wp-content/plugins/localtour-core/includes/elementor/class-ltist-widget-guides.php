@@ -30,7 +30,7 @@ final class LTIST_Widget_Guides extends LTIST_Widget {
 		}
 		$s     = $this->get_settings_for_display();
 		$title = $this->dom_id( 'title' );
-		$page  = get_page_by_path( 'guides' );
+		$page  = LTIST_Languages::page( 'guides' );
 		?>
 		<section class="ltist-section" aria-labelledby="<?php echo esc_attr( $title ); ?>">
 			<div class="ltist-container">

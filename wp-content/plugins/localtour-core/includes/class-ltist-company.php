@@ -57,7 +57,8 @@ final class LTIST_Company {
 			return '';
 		}
 		$saved = get_option( self::OPTION, array() );
-		return is_array( $saved ) && isset( $saved[ $key ] ) ? (string) $saved[ $key ] : $fields[ $key ][2];
+		$value = is_array( $saved ) && isset( $saved[ $key ] ) ? (string) $saved[ $key ] : $fields[ $key ][2];
+		return LTIST_Languages::setting( $key, $value );
 	}
 
 	/**

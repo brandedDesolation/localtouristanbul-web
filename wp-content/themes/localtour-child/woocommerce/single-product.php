@@ -39,14 +39,14 @@ $ltist_cancel   = LTIST_Tours::split( ltist_company( 'cancel' ) );
 $ltist_photos   = array_values( array_filter( array_merge( array( $ltist_tour->get_image_id() ), $ltist_tour->get_gallery_image_ids() ) ) );
 $ltist_terms    = wc_get_product_terms( $ltist_tour->get_id(), 'product_cat', array( 'orderby' => 'menu_order' ) );
 $ltist_related  = LTIST_Tours::related( $ltist_tour );
-$ltist_policy   = get_page_by_path( 'terms' );
+$ltist_policy   = LTIST_Languages::page( 'terms' );
 /* translators: %s: tour name. */
 $ltist_message = sprintf( __( '%s: date and group size', 'localtour' ), $ltist_name );
 $ltist_open    = LTIST_Booking::open( $ltist_tour );
 $ltist_ask     = add_query_arg( 'text', rawurlencode( $ltist_message ), ltist_whatsapp_url( $ltist_phone ) );
 
 $ltist_crumbs = array(
-	array( __( 'Home', 'localtour' ), home_url( '/' ) ),
+	array( __( 'Home', 'localtour' ), LTIST_Languages::home() ),
 	array( __( 'Tours', 'localtour' ), LTIST_Tours::list_url() ),
 );
 if ( $ltist_terms ) {

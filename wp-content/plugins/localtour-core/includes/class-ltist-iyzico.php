@@ -175,6 +175,7 @@ final class LTIST_Iyzico {
 			wp_safe_redirect( home_url( '/' ) );
 			exit;
 		}
+		LTIST_Languages::use_order_language( $order );
 		$done = self::settle( $order, $token );
 		wp_safe_redirect( $done ? $order->get_checkout_order_received_url() : add_query_arg( 'ltist_payment', 'failed', $order->get_checkout_payment_url() ) );
 		exit;

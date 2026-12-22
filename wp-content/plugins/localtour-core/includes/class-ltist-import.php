@@ -271,8 +271,15 @@ final class LTIST_Import {
 		return $id;
 	}
 
+	/** Home page of another language, with the photos of the English one. */
+	public static function home( int $page, string $label, array $sections ): void {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$data = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true );
+		self::page( $page, $label, $sections, $data['photos'] );
+	}
+
 	/** Build a page in Elementor, unless someone has already worked on it. */
-	private static function page( int $page, string $label, array $sections, array $photos ): void {
+	public static function page( int $page, string $label, array $sections, array $photos ): void {
 		if ( ! $page || ! class_exists( '\Elementor\Plugin' ) || get_post_meta( $page, '_elementor_data', true ) ) {
 			WP_CLI::log( "$label left as it is." );
 			return;

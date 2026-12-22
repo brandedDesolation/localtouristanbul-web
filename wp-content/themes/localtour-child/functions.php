@@ -152,8 +152,10 @@ function ltist_child_body_class( $classes ) {
  * @param string $name Tour name.
  */
 function ltist_tour_title( $name ) {
-	$parts = explode( ': ', $name, 2 );
-	return esc_html( $parts[0] ) . ( isset( $parts[1] ) ? ': <em>' . esc_html( $parts[1] ) . '</em>' : '' );
+	if ( ! preg_match( '/^(.+?)(: |：)(.+)$/u', $name, $m ) ) {
+		return esc_html( $name );
+	}
+	return esc_html( $m[1] . $m[2] ) . '<em>' . esc_html( $m[3] ) . '</em>';
 }
 
 /**

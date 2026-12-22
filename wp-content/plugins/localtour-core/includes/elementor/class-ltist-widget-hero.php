@@ -29,7 +29,7 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 		$s     = $this->get_settings_for_display();
 		$title = $this->dom_id( 'title' );
 		$phone = ltist_company( 'phone' );
-		$tours = get_page_by_path( 'tours' );
+		$tours = LTIST_Languages::page( 'tours' );
 		$media = (int) ( $s['image']['id'] ?? 0 );
 		?>
 		<section class="ltist-hero-split" aria-labelledby="<?php echo esc_attr( $title ); ?>">
@@ -37,13 +37,13 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 				<div>
 					<h1 id="<?php echo esc_attr( $title ); ?>"><?php echo self::rich( $s['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
 					<p class="ltist-hero-split__lede"><?php echo self::rich( $s['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
-					<form class="ltist-finder__form" action="<?php echo esc_url( $tours ? get_permalink( $tours ) : home_url( '/' ) ); ?>" method="get" aria-label="<?php esc_attr_e( 'Find a tour', 'localtour' ); ?>">
+					<form class="ltist-finder__form" action="<?php echo esc_url( $tours ? get_permalink( $tours ) : LTIST_Languages::home() ); ?>" method="get" aria-label="<?php esc_attr_e( 'Find a tour', 'localtour' ); ?>">
 						<div class="ltist-field">
 							<label for="<?php echo esc_attr( $this->dom_id( 'type' ) ); ?>"><?php esc_html_e( 'Trip type', 'localtour' ); ?></label>
 							<select id="<?php echo esc_attr( $this->dom_id( 'type' ) ); ?>" name="type">
 								<option value=""><?php esc_html_e( 'All tours', 'localtour' ); ?></option>
 								<?php foreach ( LTIST_Tours::categories() as $term ) : ?>
-									<option value="<?php echo esc_attr( $term->slug ); ?>"><?php echo esc_html( $term->name ); ?></option>
+									<option value="<?php echo esc_attr( LTIST_Languages::term_key( $term ) ); ?>"><?php echo esc_html( $term->name ); ?></option>
 								<?php endforeach; ?>
 							</select>
 						</div>

@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI: wp ltist setup, wp ltist import
+ * WP-CLI: wp ltist setup, wp ltist import, wp ltist languages
  *
  * @package LocalTourCore
  */
@@ -140,6 +140,18 @@ final class LTIST_CLI {
 		}
 		LTIST_Import::run();
 		WP_CLI::success( 'Import finished.' );
+	}
+
+	/**
+	 * Add Spanish, German, Portuguese and Japanese with their first translations. Needs Polylang.
+	 *
+	 * Safe to run again: translations that exist are left as they are.
+	 *
+	 * @when after_wp_load
+	 */
+	public function languages(): void {
+		LTIST_Import_Languages::run();
+		WP_CLI::success( 'Languages ready.' );
 	}
 
 	/** Prices in whole US dollars, and tour pages at /tour/<slug> like on the old site. */

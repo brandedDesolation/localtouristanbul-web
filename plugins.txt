@@ -2,7 +2,6 @@
 # name | purpose | status
 hello-elementor (theme) | parent theme | 3.5.2 (local)
 elementor | page builder for client edits | 4.4.4 (local)
-sitepress-multilingual-cms (WPML) | multilingual | planned
-seo-by-rank-math | SEO | planned
+polylang | languages, one address per language | 3.9.3 (free)
+wordpress-seo (Yoast) | SEO | planned
 woocommerce | orders, checkout and customer e-mails for our booking system | 11.4.1 (local)
-iyzico-woocommerce | card payments through iyzico | planned, check its wordpress.org status first

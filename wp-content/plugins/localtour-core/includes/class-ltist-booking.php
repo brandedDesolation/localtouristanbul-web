@@ -35,12 +35,19 @@ final class LTIST_Booking {
 		add_action( 'template_redirect', array( __CLASS__, 'skip_cart' ), 5 );
 
 		add_filter( 'woocommerce_checkout_fields', array( __CLASS__, 'checkout_fields' ) );
+		// Our labels and required fields stay as they are when a country is chosen.
+		add_filter( 'woocommerce_country_locale_field_selectors', '__return_empty_array' );
+		add_filter( 'woocommerce_order_get_payment_method_title', array( __CLASS__, 'payment_title' ), 10, 2 );
+		foreach ( array( 'processing', 'on_hold', 'completed', 'cancelled', 'failed', 'refunded' ) as $email ) {
+			add_filter( "woocommerce_email_additional_content_customer_{$email}_order", array( __CLASS__, 'email_closing' ) );
+		}
 		add_filter( 'woocommerce_order_button_text', array( __CLASS__, 'pay_button' ) );
 		add_filter( 'woocommerce_get_privacy_policy_text', array( __CLASS__, 'privacy' ) );
 		add_filter( 'woocommerce_currency_symbol', array( __CLASS__, 'symbol' ), 10, 2 );
 		add_filter( 'woocommerce_email_recipient_new_order', array( __CLASS__, 'recipient' ) );
 
-		add_filter( 'woocommerce_hidden_order_itemmeta', array( __CLASS__, 'hidden_meta' ) );
+		add_filter( 'woocommerce_order_item_display_meta_key', array( __CLASS__, 'meta_label' ), 10, 2 );
+		add_filter( 'woocommerce_order_item_display_meta_value', array( __CLASS__, 'meta_value' ), 10, 2 );
 		add_filter( 'manage_woocommerce_page_wc-orders_columns', array( __CLASS__, 'columns' ) );
 		add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( __CLASS__, 'column' ), 10, 2 );
 	}
@@ -101,13 +108,12 @@ final class LTIST_Booking {
 	}
 
 	/** "2 extra guests, US$50 each, paid during the tour". */
-	private static function extra_text( WC_Product $tour, int $guests ): string {
-		$extra = self::extra_guests( $tour, $guests );
+	private static function extra_text( int $extra, float $price ): string {
 		return $extra ? sprintf(
 			/* translators: 1: number of guests, 2: price per guest. */
 			_n( '%1$d extra guest, %2$s, paid during the tour', '%1$d extra guests, %2$s each, paid during the tour', $extra, 'localtour' ),
 			$extra,
-			self::money( (float) $tour->get_meta( '_ltist_extra' ) )
+			self::money( $price )
 		) : '';
 	}
 
@@ -130,7 +136,7 @@ final class LTIST_Booking {
 
 	/** Date in the site's format. */
 	private static function day( string $day ): string {
-		return (string) wp_date( get_option( 'date_format' ), strtotime( $day . ' 12:00 UTC' ), new DateTimeZone( 'UTC' ) );
+		return (string) wp_date( LTIST_Languages::date_format( get_option( 'date_format' ) ), strtotime( $day . ' 12:00 UTC' ), new DateTimeZone( 'UTC' ) );
 	}
 
 	/* ---------- Tour page ---------- */
@@ -149,6 +155,8 @@ final class LTIST_Booking {
 			data-group="<?php echo esc_attr( $group ? max( 1, (int) $tour->get_meta( '_ltist_group_max' ) ) : 0 ); ?>"
 			data-extra="<?php echo esc_attr( (float) $tour->get_meta( '_ltist_extra' ) ); ?>"
 			data-symbol="<?php echo esc_attr( html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) ); ?>"
+			data-thousands="<?php echo esc_attr( wc_get_price_thousand_separator() ); ?>"
+			data-decimal="<?php echo esc_attr( wc_get_price_decimal_separator() ); ?>"
 			data-week="<?php echo esc_attr( get_option( 'start_of_week' ) ); ?>"
 			data-missing="<?php esc_attr_e( 'Please choose a date for your tour.', 'localtour' ); ?>"
 			data-previous="<?php esc_attr_e( 'Previous month', 'localtour' ); ?>"
@@ -260,7 +268,7 @@ final class LTIST_Booking {
 			array(
 				__( 'Tour date', 'localtour' )    => self::day( $day ),
 				__( 'Guests', 'localtour' )       => (string) $guests,
-				__( 'Extra guests', 'localtour' ) => self::extra_text( $tour, $guests ),
+				__( 'Extra guests', 'localtour' ) => self::extra_text( self::extra_guests( $tour, $guests ), (float) $tour->get_meta( '_ltist_extra' ) ),
 			)
 		);
 	}
@@ -301,7 +309,7 @@ final class LTIST_Booking {
 	public static function skip_cart(): void {
 		if ( is_cart() ) {
 			$tours = LTIST_Tours::list_url();
-			wp_safe_redirect( WC()->cart->is_empty() ? ( $tours ? $tours : home_url( '/' ) ) : wc_get_checkout_url() );
+			wp_safe_redirect( WC()->cart->is_empty() ? ( $tours ? $tours : LTIST_Languages::home() ) : wc_get_checkout_url() );
 			exit;
 		}
 	}
@@ -322,9 +330,32 @@ final class LTIST_Booking {
 		return $fields;
 	}
 
+	/**
+	 * The order keeps the title in the guest's language; show it in the language of the page or email.
+	 *
+	 * @param string   $title Stored title.
+	 * @param WC_Order $order Order.
+	 */
+	public static function payment_title( $title, $order ): string {
+		return 'ltist_iyzico' === $order->get_payment_method( 'edit' ) ? __( 'Credit or debit card', 'localtour' ) : (string) $title;
+	}
+
+	/**
+	 * Last line of the emails to guests, unless another text is set in WooCommerce.
+	 *
+	 * @param string $text Text set in WooCommerce, or its default.
+	 */
+	public static function email_closing( $text ): string {
+		if ( $text && ! str_starts_with( $text, 'Thanks' ) && ! str_starts_with( $text, 'We hope' ) ) {
+			return (string) $text;
+		}
+		/* translators: 1: email address, 2: phone number. */
+		return sprintf( __( 'Questions? Write to %1$s or message us on WhatsApp: %2$s.', 'localtour' ), LTIST_Company::get( 'email' ), LTIST_Company::get( 'phone' ) );
+	}
+
 	/** Same promise as under the custom tour form, linked to our own privacy section. */
 	public static function privacy(): string {
-		$terms = get_page_by_path( 'terms' );
+		$terms = LTIST_Languages::page( 'terms' );
 		return esc_html__( 'We use your details only for your booking.', 'localtour' )
 			. ( $terms ? ' <a href="' . esc_url( get_permalink( $terms ) . '#privacy' ) . '" target="_blank">' . esc_html__( 'Privacy policy', 'localtour' ) . '</a>' : '' );
 	}
@@ -359,15 +390,43 @@ final class LTIST_Booking {
 		if ( ! $tour || empty( $item['ltist_date'] ) ) {
 			return;
 		}
-		$line->add_meta_data( '_ltist_date', $item['ltist_date'] );
-		foreach ( self::details( $tour, $item['ltist_date'], (int) $item['ltist_guests'] ) as $label => $value ) {
-			$line->add_meta_data( $label, $value );
+		$extra = self::extra_guests( $tour, (int) $item['ltist_guests'] );
+		$line->add_meta_data( 'ltist_date', $item['ltist_date'] );
+		$line->add_meta_data( 'ltist_guests', (int) $item['ltist_guests'] );
+		if ( $extra ) {
+			$line->add_meta_data( 'ltist_extra', $extra . ' x ' . (float) $tour->get_meta( '_ltist_extra' ) );
 		}
 	}
 
-	public static function hidden_meta( array $keys ): array {
-		$keys[] = '_ltist_date';
-		return $keys;
+	/**
+	 * Labels of the booking data on orders and in emails.
+	 *
+	 * @param string       $label Label.
+	 * @param WC_Meta_Data $meta  Order line data.
+	 */
+	public static function meta_label( $label, $meta ): string {
+		$labels = array(
+			'ltist_date'   => __( 'Tour date', 'localtour' ),
+			'ltist_guests' => __( 'Guests', 'localtour' ),
+			'ltist_extra'  => __( 'Extra guests', 'localtour' ),
+		);
+		return $labels[ $meta->key ] ?? (string) $label;
+	}
+
+	/**
+	 * Booking data as text in the language of the page or email.
+	 *
+	 * @param string       $value Value.
+	 * @param WC_Meta_Data $meta  Order line data.
+	 */
+	public static function meta_value( $value, $meta ): string {
+		if ( 'ltist_date' === $meta->key && DateTime::createFromFormat( '!Y-m-d', $meta->value ) ) {
+			return esc_html( self::day( $meta->value ) );
+		}
+		if ( 'ltist_extra' === $meta->key && preg_match( '/^(\d+) x ([\d.]+)$/', $meta->value, $m ) ) {
+			return esc_html( self::extra_text( (int) $m[1], (float) $m[2] ) );
+		}
+		return (string) $value;
 	}
 
 	public static function columns( array $columns ): array {
@@ -392,7 +451,7 @@ final class LTIST_Booking {
 			return;
 		}
 		foreach ( $order->get_items() as $item ) {
-			echo '<strong>' . esc_html( (string) $item->get_meta( '_ltist_date' ) ) . '</strong> ' . esc_html( $item->get_name() ) . '<br>';
+			echo '<strong>' . esc_html( (string) $item->get_meta( 'ltist_date' ) ) . '</strong> ' . esc_html( LTIST_Languages::agency_name( $item ) ) . '<br>';
 		}
 	}
 }

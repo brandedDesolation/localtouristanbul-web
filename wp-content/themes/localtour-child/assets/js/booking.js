@@ -28,7 +28,9 @@
 	/* ---------- Total ---------- */
 
 	var money = function (n) {
-		return form.dataset.symbol + n.toLocaleString(lang, { maximumFractionDigits: 2 });
+		var parts = (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))).split('.');
+		parts[0] = parts[0].replace(/\B(?=(\d{3})+$)/g, form.dataset.thousands);
+		return form.dataset.symbol + parts.join(form.dataset.decimal);
 	};
 	var total = function () {
 		var n = parseInt(guests.value, 10);

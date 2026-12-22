@@ -32,7 +32,7 @@ get_template_part( 'template-parts/icons' );
 <a class="ltist-skip-link" href="#content"><?php esc_html_e( 'Skip to content', 'localtour' ); ?></a>
 <header class="ltist-header">
 	<div class="ltist-container ltist-header__inner">
-		<a class="ltist-wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'localtouristanbul, home', 'localtour' ); ?>"><?php ltist_wordmark(); ?></a>
+		<a class="ltist-wordmark" href="<?php echo esc_url( class_exists( 'LTIST_Languages' ) ? LTIST_Languages::home() : home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'localtouristanbul, home', 'localtour' ); ?>"><?php ltist_wordmark(); ?></a>
 		<nav class="ltist-nav" aria-label="<?php esc_attr_e( 'Main', 'localtour' ); ?>">
 			<?php wp_nav_menu( $ltist_menu ); ?>
 		</nav>

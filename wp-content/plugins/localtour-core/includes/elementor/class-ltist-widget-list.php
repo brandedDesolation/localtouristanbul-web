@@ -38,12 +38,16 @@ final class LTIST_Widget_List extends LTIST_Widget {
 		$type = isset( $_GET['type'] ) ? sanitize_title( wp_unslash( $_GET['type'] ) ) : '';
 		$max  = isset( $_GET['max'] ) ? absint( $_GET['max'] ) : 0;
 		// phpcs:enable
-		if ( ! in_array( $type, wp_list_pluck( $terms, 'slug' ), true ) ) {
-			$type = '';
+		$chosen = 0;
+		foreach ( $terms as $term ) {
+			if ( LTIST_Languages::term_key( $term ) === $type ) {
+				$chosen = $term->term_id;
+			}
 		}
+		$type  = $chosen ? $type : '';
 		$shown = array();
 		foreach ( $tours as $tour ) {
-			$in_type = ! $type || has_term( $type, 'product_cat', $tour->get_id() );
+			$in_type = ! $type || in_array( $chosen, $tour->get_category_ids(), true );
 			if ( $in_type && ( ! $max || (float) $tour->get_price() < $max ) ) {
 				$shown[] = $tour->get_id();
 			}
@@ -67,7 +71,7 @@ final class LTIST_Widget_List extends LTIST_Widget {
 			<ul class="ltist-chips" data-ltist-chips="<?php echo esc_attr( $list ); ?>" data-ltist-url aria-label="<?php esc_attr_e( 'Filter tours', 'localtour' ); ?>">
 				<li><button class="ltist-chip" type="button" data-filter="" aria-pressed="<?php echo $type || $max ? 'false' : 'true'; ?>"><?php esc_html_e( 'All tours', 'localtour' ); ?></button></li>
 				<?php foreach ( $terms as $term ) : ?>
-					<li><button class="ltist-chip" type="button" data-filter="<?php echo esc_attr( $term->slug ); ?>" aria-pressed="<?php echo $type === $term->slug ? 'true' : 'false'; ?>"><?php echo esc_html( $term->name ); ?></button></li>
+					<li><button class="ltist-chip" type="button" data-filter="<?php echo esc_attr( LTIST_Languages::term_key( $term ) ); ?>" aria-pressed="<?php echo $chosen === $term->term_id ? 'true' : 'false'; ?>"><?php echo esc_html( $term->name ); ?></button></li>
 				<?php endforeach; ?>
 				<li><button class="ltist-chip" type="button" data-max-price="150" aria-pressed="<?php echo ! $type && 150 === $max ? 'true' : 'false'; ?>"><?php esc_html_e( 'Under $150', 'localtour' ); ?></button></li>
 			</ul>

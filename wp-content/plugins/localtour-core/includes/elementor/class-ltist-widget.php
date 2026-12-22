@@ -71,9 +71,10 @@ abstract class LTIST_Widget extends \Elementor\Widget_Base {
 		return wp_kses(
 			(string) $text,
 			array(
-				'em' => array(),
-				'a'  => array( 'href' => array() ),
-				'br' => array(),
+				'em'  => array(),
+				'a'   => array( 'href' => array() ),
+				'br'  => array(),
+				'wbr' => array(),
 			)
 		);
 	}

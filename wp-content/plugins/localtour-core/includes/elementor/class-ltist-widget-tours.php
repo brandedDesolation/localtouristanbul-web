@@ -30,7 +30,7 @@ final class LTIST_Widget_Tours extends LTIST_Widget {
 		$track = $this->dom_id( 'track' );
 		$tours = LTIST_Tours::all();
 		$limit = max( 1, (int) $s['limit'] );
-		$page  = get_page_by_path( 'tours' );
+		$page  = LTIST_Languages::page( 'tours' );
 		?>
 		<section class="ltist-section" aria-labelledby="<?php echo esc_attr( $title ); ?>">
 			<div class="ltist-container">
@@ -44,7 +44,7 @@ final class LTIST_Widget_Tours extends LTIST_Widget {
 				<ul class="ltist-chips" data-ltist-chips="<?php echo esc_attr( $track ); ?>" aria-label="<?php esc_attr_e( 'Filter tours', 'localtour' ); ?>">
 					<li><button class="ltist-chip" type="button" data-filter="" aria-pressed="true"><?php esc_html_e( 'All tours', 'localtour' ); ?></button></li>
 					<?php foreach ( LTIST_Tours::categories() as $term ) : ?>
-						<li><button class="ltist-chip" type="button" data-filter="<?php echo esc_attr( $term->slug ); ?>" aria-pressed="false"><?php echo esc_html( $term->name ); ?></button></li>
+						<li><button class="ltist-chip" type="button" data-filter="<?php echo esc_attr( LTIST_Languages::term_key( $term ) ); ?>" aria-pressed="false"><?php echo esc_html( $term->name ); ?></button></li>
 					<?php endforeach; ?>
 					<li><button class="ltist-chip" type="button" data-max-price="150" aria-pressed="false"><?php esc_html_e( 'Under $150', 'localtour' ); ?></button></li>
 				</ul>

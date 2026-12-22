@@ -165,7 +165,7 @@ final class LTIST_Tours {
 		if ( ! is_shop() && ! is_product_taxonomy() ) {
 			return;
 		}
-		$url = self::list_url( is_product_category() ? get_queried_object()->slug : '' );
+		$url = self::list_url( is_product_category() ? LTIST_Languages::term_key( get_queried_object() ) : '' );
 		if ( $url ) {
 			wp_safe_redirect( $url, 301 );
 			exit;
@@ -174,11 +174,11 @@ final class LTIST_Tours {
 
 	/** Address of the Tours page, optionally with a filter chosen. */
 	public static function list_url( string $type = '' ): string {
-		$page = get_page_by_path( 'tours' );
+		$page = LTIST_Languages::page( 'tours' );
 		if ( ! $page ) {
 			return '';
 		}
-		$url = get_permalink( (int) apply_filters( 'wpml_object_id', $page->ID, 'page', true ) );
+		$url = get_permalink( $page );
 		return $type ? add_query_arg( 'type', $type, $url ) : $url;
 	}
 
@@ -283,7 +283,8 @@ final class LTIST_Tours {
 		}
 		/* translators: %d: number of guests. */
 		$text = sprintf( _n( 'up to %d guest', 'up to %d guests', $guests, 'localtour' ), $guests );
-		return $type ? "$type, $text" : ucfirst( $text );
+		/* translators: between two facts, e.g. "Private, up to 8 guests". */
+		return $type ? $type . __( ', ', 'localtour' ) . $text : ucfirst( $text );
 	}
 
 	public static function type( WC_Product $tour ): string {
@@ -368,7 +369,7 @@ final class LTIST_Tours {
 	public static function price( WC_Product $tour ): string {
 		$currency = get_woocommerce_currency();
 		$symbol   = 'USD' === $currency ? 'US$' : html_entity_decode( get_woocommerce_currency_symbol( $currency ) );
-		return $symbol . number_format_i18n( (float) $tour->get_price() );
+		return $symbol . number_format( (float) $tour->get_price(), 0, wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
 	}
 
 	/** Print "from US$540 per group". Nothing without a price. */
@@ -401,7 +402,7 @@ final class LTIST_Tours {
 		$type     = self::type( $tour );
 		$sizes    = $args['sizes'] ?? '(min-width: 72rem) 22rem, (min-width: 48rem) 40vw, 82vw';
 		$hours    = (float) $tour->get_meta( '_ltist_duration' ) * ( 'days' === $tour->get_meta( '_ltist_duration_unit' ) ? 24 : 1 );
-		$slugs    = wp_list_pluck( wc_get_product_terms( $tour->get_id(), 'product_cat' ), 'slug' );
+		$slugs    = array_map( array( 'LTIST_Languages', 'term_key' ), wc_get_product_terms( $tour->get_id(), 'product_cat' ) );
 		?>
 		<li data-filters="<?php echo esc_attr( implode( ' ', $slugs ) ); ?>" data-price="<?php echo esc_attr( $tour->get_price() ); ?>" data-hours="<?php echo esc_attr( $hours ); ?>"<?php echo empty( $args['hidden'] ) ? '' : ' hidden'; ?>>
 			<article class="ltist-card">

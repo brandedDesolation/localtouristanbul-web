@@ -82,21 +82,34 @@ final class LTIST_Requests {
 		);
 	}
 
-	/** Choices of the selects. */
+	/** Choices of the selects as English value => label. The agency reads the values, the guest the labels. */
 	private static function options(): array {
+		$guides = array_unique( array_map( 'get_the_title', LTIST_Guides::all() ) );
 		return array(
-			'guests'   => array( '1–2', '3–4', '5–8', __( '9 or more', 'localtour' ) ),
-			'type'     => array(
-				__( 'Not sure yet', 'localtour' ),
-				__( 'City tour', 'localtour' ),
-				__( 'Cruise shore excursion', 'localtour' ),
-				__( 'Airport layover', 'localtour' ),
-				__( 'Shopping', 'localtour' ),
-				__( 'Yacht', 'localtour' ),
-				__( 'Multi-day', 'localtour' ),
+			'guests'   => array(
+				'1–2'       => '1–2',
+				'3–4'       => '3–4',
+				'5–8'       => '5–8',
+				'9 or more' => __( '9 or more', 'localtour' ),
 			),
-			'guide'    => array_merge( array( __( 'No preference', 'localtour' ) ), array_map( 'get_the_title', LTIST_Guides::all() ) ),
-			'language' => array( 'English', 'Español', 'Deutsch', 'Português', '日本語', __( 'Other', 'localtour' ) ),
+			'type'     => array(
+				'Not sure yet'           => __( 'Not sure yet', 'localtour' ),
+				'City tour'              => __( 'City tour', 'localtour' ),
+				'Cruise shore excursion' => __( 'Cruise shore excursion', 'localtour' ),
+				'Airport layover'        => __( 'Airport layover', 'localtour' ),
+				'Shopping'               => __( 'Shopping', 'localtour' ),
+				'Yacht'                  => __( 'Yacht', 'localtour' ),
+				'Multi-day'              => __( 'Multi-day', 'localtour' ),
+			),
+			'guide'    => array( 'No preference' => __( 'No preference', 'localtour' ) ) + array_combine( $guides, $guides ),
+			'language' => array(
+				'English'    => 'English',
+				'Spanish'    => 'Español',
+				'German'     => 'Deutsch',
+				'Portuguese' => 'Português',
+				'Japanese'   => '日本語',
+				'Other'      => __( 'Other', 'localtour' ),
+			),
 		);
 	}
 
@@ -108,7 +121,7 @@ final class LTIST_Requests {
 		$errors = self::errors();
 		$guide  = is_singular( LTIST_Guides::TYPE ) ? get_the_title( get_queried_object_id() ) : '';
 		$labels = self::labels();
-		$terms  = get_page_by_path( 'terms' );
+		$terms  = LTIST_Languages::page( 'terms' );
 		?>
 		<section class="ltist-custom" id="custom-tour" aria-labelledby="custom-title">
 			<div class="ltist-container ltist-custom__grid">
@@ -136,7 +149,7 @@ final class LTIST_Requests {
 						self::input( 'date', $labels['date'], 'date', 'off', 'ltist-field--full-sm', 'min="' . esc_attr( wp_date( 'Y-m-d' ) ) . '"' );
 						self::select( 'type', $labels['type'], '', 'ltist-field--full-sm' );
 						self::select( 'guests', $labels['guests'] );
-						self::select( 'language', $labels['language'] );
+						self::select( 'language', $labels['language'], self::language() );
 						?>
 						<div class="ltist-field ltist-field--wide">
 							<label for="ct-message"><?php echo esc_html( $labels['message'] ); ?></label>
@@ -174,10 +187,21 @@ final class LTIST_Requests {
 
 	private static function select( string $name, string $label, string $selected = '', string $css = '' ): void {
 		printf( '<div class="ltist-field %1$s"><label for="ct-%2$s">%3$s</label><select id="ct-%2$s" name="%2$s">', esc_attr( $css ), esc_attr( $name ), esc_html( $label ) );
-		foreach ( self::options()[ $name ] as $option ) {
-			printf( '<option%s>%s</option>', selected( $option, $selected, false ), esc_html( $option ) );
+		foreach ( self::options()[ $name ] as $value => $text ) {
+			printf( '<option value="%s"%s>%s</option>', esc_attr( $value ), selected( $value, $selected, false ), esc_html( $text ) );
 		}
 		echo '</select></div>';
+	}
+
+	/** Language of the page, as a value of the language select. */
+	private static function language(): string {
+		$names = array(
+			'es' => 'Spanish',
+			'de' => 'German',
+			'pt' => 'Portuguese',
+			'ja' => 'Japanese',
+		);
+		return $names[ substr( determine_locale(), 0, 2 ) ] ?? 'English';
 	}
 
 	private static function errors(): array {
@@ -222,7 +246,7 @@ final class LTIST_Requests {
 		);
 		foreach ( self::options() as $key => $options ) {
 			$value        = sanitize_text_field( $raw( $key ) );
-			$data[ $key ] = in_array( $value, $options, true ) ? $value : '';
+			$data[ $key ] = isset( $options[ $value ] ) ? $value : '';
 		}
 		if ( '' !== $email && ! is_email( $email ) ) {
 			self::answer( 'email' );
@@ -258,13 +282,16 @@ final class LTIST_Requests {
 
 	/** Email to the agency; "reply" writes to the guest. */
 	private static function mail( array $data ): bool {
-		$lines = array();
+		$switched = LTIST_Languages::speak_english();
+		$lines    = array();
 		foreach ( self::readable( $data ) as $label => $value ) {
 			$lines[] = "$label: $value";
 		}
 		$headers = $data['email'] ? array( 'Reply-To: ' . $data['email'] ) : array();
 		/* translators: %s: name of the guest. */
-		return wp_mail( LTIST_Company::get( 'email' ), sprintf( __( 'Custom tour request: %s', 'localtour' ), $data['name'] ), implode( "\n", $lines ), $headers );
+		$sent = wp_mail( LTIST_Company::get( 'email' ), sprintf( __( 'Custom tour request: %s', 'localtour' ), $data['name'] ), implode( "\n", $lines ), $headers );
+		LTIST_Languages::restore( $switched );
+		return $sent;
 	}
 
 	/** Filled values as label => text. */

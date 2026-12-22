@@ -19,8 +19,10 @@ final class LTIST_Plugin {
 	}
 
 	private function __construct() {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
+		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
+		add_action( 'change_locale', array( $this, 'load_textdomain' ) );
 		LTIST_Company::init();
+		LTIST_Languages::init();
 		LTIST_Images::init();
 		LTIST_Guides::init();
 		LTIST_Requests::init();
@@ -31,7 +33,11 @@ final class LTIST_Plugin {
 		}
 	}
 
+	/** The theme shares this text domain, and WordPress would look for the files there, so they are loaded by path. */
 	public function load_textdomain(): void {
-		load_plugin_textdomain( 'localtour', false, dirname( plugin_basename( LTIST_PATH . 'localtour-core.php' ) ) . '/languages' );
+		$file = LTIST_PATH . 'languages/localtour-' . determine_locale() . '.mo';
+		if ( is_readable( $file ) ) {
+			load_textdomain( 'localtour', $file, determine_locale() );
+		}
 	}
 }
