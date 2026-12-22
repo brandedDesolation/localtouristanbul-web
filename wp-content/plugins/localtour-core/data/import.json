@@ -1949,5 +1949,66 @@
 	"tours_page": {
 		"title": "All tours",
 		"text": "Most tours are private: only your group, with your own guide. Small-group tours say so on the card."
+	},
+	"terms_page": {
+		"title": "Terms and conditions",
+		"text": "Effective date: 1 June 2025.",
+		"sections": [
+			{
+				"title": "1. Company information",
+				"text": "[ltist_company]\n<p>[ltist_company field=\"legal_name\"] (“the company”, “we”) operates under the brand name Local Tour Istanbul, offering guided tours, cultural experiences and travel services in Istanbul and throughout Türkiye.</p>",
+				"anchor": "company"
+			},
+			{
+				"title": "2. Booking and payment",
+				"text": "<p>Bookings can be made online through www.localtouristanbul.com or through our official partners. We offer two payment options:</p>\n<ul>\n<li>Full payment at the time of booking.</li>\n<li>Deposit payment: a percentage of the total amount (between 25% and 50%) to secure your booking. The remaining balance must be paid at least 24 hours before the tour start time, unless otherwise agreed.</li>\n</ul>\n<p>Payments can be made using secure online payment systems (credit or debit cards, bank transfers, or other methods provided at checkout).</p>",
+				"anchor": "booking"
+			},
+			{
+				"title": "3. Cancellations and refunds",
+				"text": "<h3>By the customer</h3>\n<ul>\n<li>7 days or more before the tour date: full refund of any amount paid.</li>\n<li>3 to 6 days before the tour date: 50% refund.</li>\n<li>Less than 72 hours before the tour: no refund.</li>\n</ul>\n<h3>By the company</h3>\n<p>We may cancel or reschedule tours due to operational or safety concerns, including weather or force majeure. In such cases, you will be offered a full refund, or an alternative date or service of equal value.</p>",
+				"anchor": "cancellations"
+			},
+			{
+				"title": "4. Amendments",
+				"text": "<p>You may request changes to your booking up to 72 hours before the tour. Changes are subject to availability and may result in a price adjustment.</p>",
+				"anchor": "amendments"
+			},
+			{
+				"title": "5. Travel insurance",
+				"text": "<p>We recommend all participants purchase comprehensive travel insurance, covering trip cancellations, health emergencies, theft, or loss of personal belongings. The company is not liable for such incidents.</p>",
+				"anchor": "insurance"
+			},
+			{
+				"title": "6. Liability and responsibility",
+				"text": "<p>The company acts as an intermediary for third-party services such as guides, transport and accommodation. We are not responsible for delays, injuries, accidents or losses caused by third parties or unforeseen events. All guests are responsible for ensuring their personal safety and complying with local laws and customs.</p>",
+				"anchor": "liability"
+			},
+			{
+				"title": "7. Tour descriptions and inclusions",
+				"text": "<p>All services, itineraries and inclusions are described on our website. We reserve the right to make changes to itineraries when necessary for safety, logistics or service quality.</p>",
+				"anchor": "inclusions"
+			},
+			{
+				"title": "8. Customer behaviour",
+				"text": "<p>We expect all guests to behave respectfully during the tours. We reserve the right to remove participants from tours without a refund in cases of disruptive, offensive or unsafe behaviour.</p>",
+				"anchor": "behaviour"
+			},
+			{
+				"title": "9. Privacy policy",
+				"text": "<p>Your personal data is handled securely and used only for booking and communication purposes. We do not sell or share your information with third parties except when necessary for service fulfilment.</p>",
+				"anchor": "privacy"
+			},
+			{
+				"title": "10. Governing law",
+				"text": "<p>These terms are governed by the laws of the Republic of Türkiye. Any disputes shall be resolved under the jurisdiction of the Istanbul courts.</p>",
+				"anchor": "law"
+			},
+			{
+				"title": "11. Contact information",
+				"text": "<p>[ltist_company field=\"legal_name\"]<br>\nEmail: [ltist_company field=\"email\"]<br>\nPhone and WhatsApp: [ltist_company field=\"phone\"], [ltist_company field=\"phone2\"]<br>\nWebsite: www.localtouristanbul.com<br>\nOffice: [ltist_company field=\"address\"]</p>",
+				"anchor": "contact-details"
+			}
+		]
 	}
 }

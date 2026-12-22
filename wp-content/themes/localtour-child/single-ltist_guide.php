@@ -17,8 +17,6 @@ $ltist_tours     = array();
 if ( class_exists( 'LTIST_Tours' ) && class_exists( 'WooCommerce' ) ) {
 	$ltist_tours = array_values( array_filter( LTIST_Tours::all(), static fn( WC_Product $tour ): bool => 'no' !== $tour->get_meta( '_ltist_guide' ) ) );
 }
-/* translators: %s: guide name. */
-$ltist_ask = add_query_arg( 'text', rawurlencode( sprintf( __( 'I would like a tour with %s. Date and group size:', 'localtour' ), $ltist_name ) ), ltist_whatsapp_url( ltist_company( 'phone' ) ) );
 ?>
 <main id="content">
 	<div class="ltist-container">
@@ -54,7 +52,7 @@ $ltist_ask = add_query_arg( 'text', rawurlencode( sprintf( __( 'I would like a t
 				<?php endif; ?>
 				<div class="ltist-profile__bio ltist-prose"><?php the_content(); ?></div>
 				<div class="ltist-profile__actions">
-					<a class="ltist-btn ltist-btn--primary" href="<?php echo esc_url( $ltist_ask ); ?>"><?php ltist_icon( 'i-whatsapp', 'ltist-brand-icon' ); ?><?php esc_html_e( 'Request this guide', 'localtour' ); ?></a>
+					<a class="ltist-btn ltist-btn--primary" href="#custom-tour"><?php esc_html_e( 'Request this guide', 'localtour' ); ?></a>
 				</div>
 			</div>
 		</article>

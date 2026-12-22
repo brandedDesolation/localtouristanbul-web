@@ -33,7 +33,7 @@ abstract class LTIST_Widget extends \Elementor\Widget_Base {
 	 *
 	 * @param string $id       Control id.
 	 * @param string $label    Label.
-	 * @param string $kind     text, textarea, media, url or number.
+	 * @param string $kind     text, textarea, wysiwyg, media, url or number.
 	 * @param mixed  $fallback Default value.
 	 */
 	protected function control( string $id, string $label, string $kind = 'text', $fallback = '' ): void {
@@ -45,6 +45,7 @@ abstract class LTIST_Widget extends \Elementor\Widget_Base {
 		$types = array(
 			'text'     => Controls_Manager::TEXT,
 			'textarea' => Controls_Manager::TEXTAREA,
+			'wysiwyg'  => Controls_Manager::WYSIWYG,
 			'media'    => Controls_Manager::MEDIA,
 			'url'      => Controls_Manager::URL,
 			'number'   => Controls_Manager::NUMBER,

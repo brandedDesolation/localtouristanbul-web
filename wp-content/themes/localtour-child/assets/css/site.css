@@ -1425,6 +1425,25 @@ a:hover {
 	font-weight: 600;
 }
 
+.ltist-custom__done {
+	padding: var(--ltist-space-lg);
+	border-radius: var(--ltist-radius-card);
+	background: var(--ltist-color-paper);
+	font-size: var(--ltist-text-lg);
+}
+
+.ltist-custom__privacy {
+	grid-column: 1 / -1;
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-custom__form[hidden],
+.ltist-custom__actions [hidden],
+.ltist-custom__error[hidden] {
+	display: none;
+}
+
 .ltist-custom__actions {
 	display: flex;
 	flex-wrap: wrap;

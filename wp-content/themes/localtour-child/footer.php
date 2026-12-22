@@ -17,6 +17,9 @@ $ltist_social = array_filter(
 		'YouTube'   => ltist_company( 'youtube' ),
 	)
 );
+if ( class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) && ( is_cart() || is_checkout() || is_account_page() ) ) ) {
+	LTIST_Requests::form();
+}
 ?>
 <footer class="ltist-footer" id="contact">
 	<div class="ltist-container">

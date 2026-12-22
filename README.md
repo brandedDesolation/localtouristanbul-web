@@ -12,10 +12,12 @@ Only custom code lives here: the `localtour-child` theme, the `localtour-core` p
 4. Copy `.env.example` to `.env` and fill in local values.
 5. Activate the child theme and `localtour-core`.
 6. Run `wp ltist setup` once. It creates the pages and menus the theme expects and sets the Elementor colours; running it again changes nothing that exists.
-7. Run `wp ltist import` once for the first content: 20 tours (as WooCommerce products), two guides, their photos and the home page. It needs internet access for the photos, takes a few minutes, and skips anything that already exists.
+7. Run `wp ltist import` once for the first content: 20 tours (as WooCommerce products), two guides, their photos and the home, tours, guides and terms pages. It needs internet access for the photos, takes a few minutes, and skips anything that already exists.
 
 Tour pages are edited on the product screen: overview = product description, photos = product image and gallery, everything else in the "Tour page" tab. Cancellation rules and the van are the same on every tour and live in Settings > Local Tour. The WooCommerce shop and category pages redirect to `/tours/`.
 
 Contact and company details are edited in the admin under Settings > Local Tour.
+
+The custom tour form is above the footer on every page. Each request is stored under "Tour requests" in the admin (editors and administrators only) and emailed to the address in Settings > Local Tour. A request whose email failed is marked in the list. The host needs working outgoing mail (SMTP); test it on staging.
 
 See `CLAUDE.md` for conventions and `docs/decisions.md` for decisions.

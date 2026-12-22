@@ -35,30 +35,18 @@ final class LTIST_Import {
 		}
 		self::vehicle( $data['tour_photos']['vehicle'] );
 		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
-		$list = get_page_by_path( 'tours' );
-		self::page(
-			$list ? $list->ID : 0,
-			'Tours page',
-			array(
-				array(
-					'widget'   => 'ltist-list',
-					'settings' => $data['tours_page'],
-				),
-			),
-			array()
-		);
-		$guides = get_page_by_path( 'guides' );
-		self::page(
-			$guides ? $guides->ID : 0,
-			'Guides page',
-			array(
-				array(
-					'widget'   => 'ltist-guidelist',
-					'settings' => $data['guides_page'],
-				),
-			),
-			array()
-		);
+		foreach ( array(
+			'tours'  => 'ltist-list',
+			'guides' => 'ltist-guidelist',
+			'terms'  => 'ltist-terms',
+		) as $slug => $widget ) {
+			$page    = get_page_by_path( $slug );
+			$section = array(
+				'widget'   => $widget,
+				'settings' => $data[ $slug . '_page' ],
+			);
+			self::page( $page ? $page->ID : 0, ucfirst( $slug ) . ' page', array( $section ), array() );
+		}
 		self::fix_home_faq();
 	}
 

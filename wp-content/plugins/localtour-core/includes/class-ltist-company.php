@@ -15,6 +15,7 @@ final class LTIST_Company {
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'wp_head', array( __CLASS__, 'schema' ) );
+		add_shortcode( 'ltist_company', array( __CLASS__, 'shortcode' ) );
 	}
 
 	/**
@@ -40,6 +41,7 @@ final class LTIST_Company {
 			'tax_office'  => array( __( 'Tax office', 'localtour' ), 'text', 'Güneşli V.D.' ),
 			'tax_no'      => array( __( 'Tax no.', 'localtour' ), 'text', '1270039521' ),
 			'mersis'      => array( __( 'MERSİS no.', 'localtour' ), 'text', '0127003952100011' ),
+			'custom'      => array( __( 'Custom tour form: text beside the form', 'localtour' ), 'textarea', 'Tell us your dates, your group and what you would like to see. We plan a private tour around it, and you can ask for a specific guide.' ),
 			'cancel'      => array( __( 'Tour pages: cancellation, one rule per line', 'localtour' ), 'textarea', "7 days or more before the tour: full refund\n3 to 6 days before: 50% refund\nLess than 72 hours before: no refund" ),
 			'cancel_note' => array( __( 'Tour pages: text under the cancellation rules', 'localtour' ), 'textarea', 'Changes to your booking are possible up to 72 hours before the tour, subject to availability. If we have to cancel for weather or safety, you choose a full refund or another date.' ),
 			'vehicle'     => array( __( 'Tour pages: text about our van', 'localtour' ), 'textarea', 'A Mercedes van with leather seats and a dedicated driver, for your group only.' ),
@@ -55,6 +57,35 @@ final class LTIST_Company {
 		}
 		$saved = get_option( self::OPTION, array() );
 		return is_array( $saved ) && isset( $saved[ $key ] ) ? (string) $saved[ $key ] : $fields[ $key ][2];
+	}
+
+	/**
+	 * [ltist_company] prints the company table, [ltist_company field="email"] one value.
+	 *
+	 * @param mixed $atts Shortcode attributes.
+	 */
+	public static function shortcode( $atts ): string {
+		$field = shortcode_atts( array( 'field' => '' ), $atts )['field'];
+		if ( $field ) {
+			return esc_html( 'address' === $field ? self::address() : self::get( $field ) );
+		}
+		$join = static fn( string $between, string ...$keys ): string => implode( $between, array_filter( array_map( array( __CLASS__, 'get' ), $keys ) ) );
+		$rows = array(
+			__( 'Company', 'localtour' )            => self::get( 'legal_name' ),
+			__( 'Licensed agency', 'localtour' )    => self::get( 'agency_name' ),
+			/* translators: %s: licence number. */
+			__( 'Licence', 'localtour' )            => sprintf( __( 'TÜRSAB A Group licence %s', 'localtour' ), self::get( 'licence_no' ) ),
+			__( 'Address', 'localtour' )            => self::address(),
+			__( 'Tax office and no.', 'localtour' ) => $join( ', ', 'tax_office', 'tax_no' ),
+			__( 'MERSİS no.', 'localtour' )         => self::get( 'mersis' ),
+			__( 'Phone and WhatsApp', 'localtour' ) => $join( ', ', 'phone', 'phone2' ),
+			__( 'Email', 'localtour' )              => self::get( 'email' ),
+		);
+		$html = '<dl class="ltist-company">';
+		foreach ( array_filter( $rows ) as $label => $value ) {
+			$html .= '<div><dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $value ) . '</dd></div>';
+		}
+		return $html . '</dl>';
 	}
 
 	/** Full address on one line. */

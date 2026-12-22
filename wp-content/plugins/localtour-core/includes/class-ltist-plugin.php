@@ -23,6 +23,7 @@ final class LTIST_Plugin {
 		LTIST_Company::init();
 		LTIST_Images::init();
 		LTIST_Guides::init();
+		LTIST_Requests::init();
 		if ( class_exists( 'WooCommerce' ) ) {
 			LTIST_Tours::init();
 			LTIST_Elementor::init();

@@ -172,6 +172,84 @@
 		});
 	}
 
+	/* ---------- Custom tour request: sent without leaving the page; WhatsApp gets the same text ---------- */
+
+	var form = document.querySelector('[data-ltist-custom-form]');
+	if (form) {
+		var error = form.querySelector('[data-ltist-custom-error]');
+		var messages = JSON.parse(error.getAttribute('data-messages'));
+		var submitBtn = form.querySelector('[type="submit"]');
+		var whatsappBtn = form.querySelector('[data-ltist-send-whatsapp]');
+		var f = form.elements;
+
+		if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+			f.date.value = date;
+		}
+		form.noValidate = true;
+		whatsappBtn.hidden = false;
+
+		var showError = function (state) {
+			error.textContent = messages[state] || messages.failed;
+			error.hidden = false;
+		};
+		var valid = function () {
+			error.hidden = true;
+			if (!f.name.value.trim() || !(f.email.value.trim() || f.phone.value.trim())) {
+				showError('contact');
+				(f.name.value.trim() ? f.email : f.name).focus();
+				return false;
+			}
+			if (!f.email.checkValidity()) {
+				showError('email');
+				f.email.focus();
+				return false;
+			}
+			return true;
+		};
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (submitBtn.disabled || !valid()) {
+				return;
+			}
+			submitBtn.disabled = true;
+			var ajax = form.getAttribute('data-ajax');
+			fetch(ajax + '?action=ltist_nonce', { cache: 'no-store', credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (nonce) {
+					f.ltist_nonce.value = nonce.data;
+					return fetch(ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' });
+				})
+				.then(function (r) { return r.json(); })
+				.then(function (answer) {
+					if (answer.state !== 'sent') {
+						showError(answer.state);
+						return;
+					}
+					var done = document.querySelector('[data-ltist-done]');
+					form.hidden = true;
+					done.hidden = false;
+					done.focus();
+				})
+				.catch(function () { showError('failed'); })
+				.then(function () { submitBtn.disabled = false; });
+		});
+
+		whatsappBtn.addEventListener('click', function () {
+			if (!valid()) {
+				return;
+			}
+			var lines = [document.getElementById('custom-title').textContent];
+			form.querySelectorAll('.ltist-field').forEach(function (field) {
+				var control = field.querySelector('input, select, textarea');
+				if (control.value.trim()) {
+					lines.push(field.querySelector('label').textContent + ': ' + control.value.trim());
+				}
+			});
+			window.open(form.getAttribute('data-whatsapp') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+		});
+	}
+
 	/* ---------- Tour details as PDF: the browser's print window, with every photo loaded first ---------- */
 
 	document.querySelectorAll('[data-ltist-print]').forEach(function (btn) {
@@ -225,15 +303,26 @@
 		setRise();
 	}
 
-	// Also step aside at the end of the page, so the button does not cover the footer wordmark.
+	// Also step aside at the form and at the end of the page, so the button does not cover them.
 	var stageEl = document.querySelector('[data-ltist-stage]');
 	if (fab && stageEl && 'IntersectionObserver' in window) {
-		new IntersectionObserver(function (entries) {
-			if (entries[0].isIntersecting) {
+		var covered = [];
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				covered = covered.filter(function (el) { return el !== entry.target; });
+				if (entry.isIntersecting) {
+					covered.push(entry.target);
+				}
+			});
+			if (covered.length) {
 				fab.setAttribute('data-ltist-fab-end', '');
 			} else {
 				fab.removeAttribute('data-ltist-fab-end');
 			}
-		}, { threshold: 0.3 }).observe(stageEl);
+		}, { threshold: 0.15 });
+		observer.observe(stageEl);
+		if (form) {
+			observer.observe(form);
+		}
 	}
 }());
