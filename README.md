@@ -11,5 +11,8 @@ Only custom code lives here: the `localtour-child` theme, the `localtour-core` p
 3. Install the plugins listed in `plugins.txt`.
 4. Copy `.env.example` to `.env` and fill in local values.
 5. Activate the child theme and `localtour-core`.
+6. Run `wp ltist setup` once. It creates the pages and menus the theme expects and sets the Elementor colours; running it again changes nothing that exists.
+
+Contact and company details are edited in the admin under Settings > Local Tour.
 
 See `CLAUDE.md` for conventions and `docs/decisions.md` for decisions.

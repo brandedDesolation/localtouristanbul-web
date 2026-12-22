@@ -1,6 +1,8 @@
 <?php
 /**
  * Main plugin class. Modules (tours, redirects, schema, booking) are registered here.
+ *
+ * @package LocalTourCore
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,6 +20,7 @@ final class LTIST_Plugin {
 
 	private function __construct() {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+		LTIST_Company::init();
 	}
 
 	public function load_textdomain(): void {

@@ -1,0 +1,167 @@
+<?php
+/**
+ * WP-CLI: wp ltist setup
+ *
+ * @package LocalTourCore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+final class LTIST_CLI {
+
+	/**
+	 * Create the pages and menus the theme expects and set the Elementor colours.
+	 *
+	 * Safe to run again: existing pages and menus are left as they are.
+	 *
+	 * @when after_wp_load
+	 */
+	public function setup(): void {
+		$pages = array();
+		foreach ( array(
+			'home'   => 'Home',
+			'tours'  => 'Tours',
+			'guides' => 'Guides',
+			'terms'  => 'Terms and conditions',
+		) as $slug => $title ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				$id = wp_insert_post(
+					array(
+						'post_type'   => 'page',
+						'post_status' => 'publish',
+						'post_name'   => $slug,
+						'post_title'  => $title,
+					),
+					true
+				);
+				if ( is_wp_error( $id ) ) {
+					WP_CLI::error( $id );
+				}
+				WP_CLI::log( "Page created: $slug" );
+				$page = get_post( $id );
+			}
+			$pages[ $slug ] = $page->ID;
+		}
+
+		if ( 'page' !== get_option( 'show_on_front' ) ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $pages['home'] );
+			WP_CLI::log( 'Front page set.' );
+		}
+		if ( ! get_option( 'permalink_structure' ) ) {
+			$GLOBALS['wp_rewrite']->set_permalink_structure( '/%postname%/' );
+			flush_rewrite_rules();
+		}
+
+		// Without the domain, so the links survive a move from local to staging to live.
+		$tours = wp_make_link_relative( get_permalink( $pages['tours'] ) );
+		$terms = wp_make_link_relative( get_permalink( $pages['terms'] ) );
+		$this->menu(
+			'Main menu',
+			'ltist_main',
+			array(
+				array( 'Tours', $pages['tours'] ),
+				array( 'Shore excursions', add_query_arg( 'type', 'shore', $tours ) ),
+				array( 'Layover', add_query_arg( 'type', 'layover', $tours ) ),
+				array( 'Guides', $pages['guides'] ),
+				array( 'Custom tour', '#custom-tour' ),
+				array( 'Contact', '#contact' ),
+			)
+		);
+		$this->menu(
+			'Policies',
+			'ltist_policies',
+			array(
+				array( 'Terms and conditions', $pages['terms'] ),
+				array( 'Privacy', $terms . '#privacy' ),
+				array( 'Cancellation policy', $terms . '#cancellations' ),
+			)
+		);
+		$this->elementor();
+		WP_CLI::success( 'Site set up.' );
+	}
+
+	/**
+	 * Create a menu and assign it, unless the location already has one.
+	 *
+	 * @param string $name     Menu name.
+	 * @param string $location Theme location.
+	 * @param array  $items    Items as array( title, page ID or URL ).
+	 */
+	private function menu( string $name, string $location, array $items ): void {
+		$locations = get_theme_mod( 'nav_menu_locations', array() );
+		if ( ! empty( $locations[ $location ] ) && wp_get_nav_menu_object( $locations[ $location ] ) ) {
+			return;
+		}
+		$menu = wp_get_nav_menu_object( $name );
+		$id   = $menu ? $menu->term_id : wp_create_nav_menu( $name );
+		if ( is_wp_error( $id ) ) {
+			WP_CLI::error( $id );
+		}
+		if ( ! $menu ) {
+			foreach ( $items as $item ) {
+				$args = is_int( $item[1] )
+					? array(
+						'menu-item-type'      => 'post_type',
+						'menu-item-object'    => 'page',
+						'menu-item-object-id' => $item[1],
+					)
+					: array(
+						'menu-item-type' => 'custom',
+						'menu-item-url'  => $item[1],
+					);
+				wp_update_nav_menu_item(
+					$id,
+					0,
+					$args + array(
+						'menu-item-title'  => $item[0],
+						'menu-item-status' => 'publish',
+					)
+				);
+			}
+		}
+		$locations[ $location ] = $id;
+		set_theme_mod( 'nav_menu_locations', $locations );
+		WP_CLI::log( "Menu ready: $name" );
+	}
+
+	/** Brand colours as Elementor globals; the theme, not Elementor, sets the default fonts and colours. */
+	private function elementor(): void {
+		if ( ! class_exists( '\Elementor\Plugin' ) ) {
+			WP_CLI::log( 'Elementor is not active, colours skipped.' );
+			return;
+		}
+		update_option( 'elementor_disable_color_schemes', 'yes' );
+		update_option( 'elementor_disable_typography_schemes', 'yes' );
+
+		$kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
+		if ( ! $kit || ! $kit->get_id() ) {
+			WP_CLI::warning( 'No Elementor kit found, colours skipped.' );
+			return;
+		}
+		$color = static fn( string $id, string $title, string $hex ): array => array(
+			'_id'   => $id,
+			'title' => $title,
+			'color' => $hex,
+		);
+		$kit->update_settings(
+			array(
+				'system_colors' => array(
+					$color( 'primary', 'Ink', '#1F1D1A' ),
+					$color( 'secondary', 'Sea', '#1F4E4F' ),
+					$color( 'text', 'Ink soft', '#5E5A54' ),
+					$color( 'accent', 'Brick', '#A94D2B' ),
+				),
+				'custom_colors' => array(
+					$color( 'ltstone', 'Stone', '#F3ECE1' ),
+					$color( 'ltpaper', 'Paper', '#FBF8F3' ),
+					$color( 'ltline', 'Line', '#E2D9CB' ),
+					$color( 'ltsaffr', 'Saffron', '#D9B45A' ),
+				),
+			)
+		);
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+		WP_CLI::log( 'Elementor colours set.' );
+	}
+}
