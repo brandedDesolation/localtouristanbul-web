@@ -2590,6 +2590,22 @@ a:hover {
 	white-space: nowrap;
 }
 
+/* Without a width, Elementor's flex column gives our sections the wrong height on phones. */
+[class*="elementor-widget-ltist-"] {
+	width: 100%;
+}
+
+/* Elementor resets links and figures inside its pages; put ours back. */
+.elementor [class^="ltist-"] a:not([class]) {
+	text-decoration: underline;
+}
+
+@media (max-width: 63.99rem) {
+	.elementor .ltist-hero-split__media {
+		margin-inline: calc(var(--ltist-gutter) * -1) !important;
+	}
+}
+
 /* Pages without an Elementor layout. */
 body:not([class*="elementor-page"]) .site-main {
 	width: 100%;

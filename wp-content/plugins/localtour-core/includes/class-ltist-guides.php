@@ -1,0 +1,76 @@
+<?php
+/**
+ * Guides: name (title), bio (content), photo (featured image) and languages.
+ *
+ * @package LocalTourCore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+final class LTIST_Guides {
+
+	const TYPE = 'ltist_guide';
+
+	public static function init(): void {
+		add_action( 'init', array( __CLASS__, 'register' ) );
+		add_action( 'add_meta_boxes_' . self::TYPE, array( __CLASS__, 'meta_box' ) );
+		add_action( 'save_post_' . self::TYPE, array( __CLASS__, 'save' ) );
+	}
+
+	public static function register(): void {
+		register_post_type(
+			self::TYPE,
+			array(
+				'labels'       => array(
+					'name'          => __( 'Guides', 'localtour' ),
+					'singular_name' => __( 'Guide', 'localtour' ),
+					'add_new_item'  => __( 'Add guide', 'localtour' ),
+					'edit_item'     => __( 'Edit guide', 'localtour' ),
+				),
+				'public'       => true,
+				'show_in_rest' => true,
+				'menu_icon'    => 'dashicons-id-alt',
+				'supports'     => array( 'title', 'editor', 'thumbnail', 'page-attributes' ),
+				'rewrite'      => array(
+					'slug'       => 'guides',
+					'with_front' => false,
+				),
+			)
+		);
+	}
+
+	public static function meta_box(): void {
+		add_meta_box( 'ltist-guide', __( 'Languages', 'localtour' ), array( __CLASS__, 'field' ), self::TYPE, 'side' );
+	}
+
+	public static function field( WP_Post $post ): void {
+		wp_nonce_field( 'ltist_guide', 'ltist_guide_nonce' );
+		printf(
+			'<label class="screen-reader-text" for="ltist-languages">%1$s</label><input class="widefat" id="ltist-languages" name="ltist_languages" value="%2$s"><p>%3$s</p>',
+			esc_html__( 'Languages', 'localtour' ),
+			esc_attr( get_post_meta( $post->ID, '_ltist_languages', true ) ),
+			esc_html__( 'Separate with commas, e.g. English, Spanish', 'localtour' )
+		);
+	}
+
+	public static function save( int $post_id ): void {
+		$nonce = isset( $_POST['ltist_guide_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ltist_guide_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'ltist_guide' ) || ! current_user_can( 'edit_post', $post_id ) || ! isset( $_POST['ltist_languages'] ) ) {
+			return;
+		}
+		update_post_meta( $post_id, '_ltist_languages', sanitize_text_field( wp_unslash( $_POST['ltist_languages'] ) ) );
+	}
+
+	/** Published guides in admin order. */
+	public static function all(): array {
+		return get_posts(
+			array(
+				'post_type'        => self::TYPE,
+				'numberposts'      => -1,
+				'orderby'          => 'menu_order title',
+				'order'            => 'ASC',
+				'suppress_filters' => false,
+			)
+		);
+	}
+}

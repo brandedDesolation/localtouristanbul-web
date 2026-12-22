@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI: wp ltist setup
+ * WP-CLI: wp ltist setup, wp ltist import
  *
  * @package LocalTourCore
  */
@@ -78,6 +78,7 @@ final class LTIST_CLI {
 				array( 'Cancellation policy', $terms . '#cancellations' ),
 			)
 		);
+		$this->woocommerce();
 		$this->elementor();
 		WP_CLI::success( 'Site set up.' );
 	}
@@ -126,7 +127,39 @@ final class LTIST_CLI {
 		WP_CLI::log( "Menu ready: $name" );
 	}
 
-	/** Brand colours as Elementor globals; the theme, not Elementor, sets the default fonts and colours. */
+	/**
+	 * Import the tours, guides and home page. Run "wp ltist setup" first.
+	 *
+	 * Safe to run again: tours, guides and pages that exist are left as they are.
+	 *
+	 * @when after_wp_load
+	 */
+	public function import(): void {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			WP_CLI::error( 'WooCommerce is not active.' );
+		}
+		LTIST_Import::run();
+		WP_CLI::success( 'Import finished.' );
+	}
+
+	/** Prices in whole US dollars, and tour pages at /tour/<slug> like on the old site. */
+	private function woocommerce(): void {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			WP_CLI::log( 'WooCommerce is not active, shop settings skipped.' );
+			return;
+		}
+		$links = (array) get_option( 'woocommerce_permalinks', array() );
+		if ( '/tour' !== ( $links['product_base'] ?? '' ) ) {
+			$links['product_base'] = '/tour';
+			update_option( 'woocommerce_permalinks', $links );
+			update_option( 'woocommerce_currency', 'USD' );
+			update_option( 'woocommerce_price_num_decimals', '0' );
+			delete_option( 'rewrite_rules' );
+			WP_CLI::log( 'Shop currency and tour addresses set.' );
+		}
+	}
+
+	/** Brand colours and fonts as Elementor globals; the theme, not Elementor, sets the default fonts and colours. */
 	private function elementor(): void {
 		if ( ! class_exists( '\Elementor\Plugin' ) ) {
 			WP_CLI::log( 'Elementor is not active, colours skipped.' );
@@ -145,15 +178,28 @@ final class LTIST_CLI {
 			'title' => $title,
 			'color' => $hex,
 		);
+		$font = static fn( string $id, string $title, string $family, string $weight ): array => array(
+			'_id'                    => $id,
+			'title'                  => $title,
+			'typography_typography'  => 'custom',
+			'typography_font_family' => $family,
+			'typography_font_weight' => $weight,
+		);
 		$kit->update_settings(
 			array(
-				'system_colors' => array(
+				'system_typography' => array(
+					$font( 'primary', 'Headings', 'Spectral', '300' ),
+					$font( 'secondary', 'Small headings', 'Spectral', '400' ),
+					$font( 'text', 'Text', 'Hanken Grotesk', '400' ),
+					$font( 'accent', 'Buttons', 'Hanken Grotesk', '600' ),
+				),
+				'system_colors'     => array(
 					$color( 'primary', 'Ink', '#1F1D1A' ),
 					$color( 'secondary', 'Sea', '#1F4E4F' ),
 					$color( 'text', 'Ink soft', '#5E5A54' ),
 					$color( 'accent', 'Brick', '#A94D2B' ),
 				),
-				'custom_colors' => array(
+				'custom_colors'     => array(
 					$color( 'ltstone', 'Stone', '#F3ECE1' ),
 					$color( 'ltpaper', 'Paper', '#FBF8F3' ),
 					$color( 'ltline', 'Line', '#E2D9CB' ),
@@ -162,6 +208,6 @@ final class LTIST_CLI {
 			)
 		);
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
-		WP_CLI::log( 'Elementor colours set.' );
+		WP_CLI::log( 'Elementor colours and fonts set.' );
 	}
 }

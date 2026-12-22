@@ -25,7 +25,8 @@ add_filter( 'hello_elementor_header_footer', '__return_false' );
 add_filter( 'hello_elementor_register_menus', '__return_false' );
 
 add_action( 'after_setup_theme', 'ltist_child_setup' );
-add_action( 'wp_enqueue_scripts', 'ltist_child_enqueue_styles' );
+add_action( 'wp_enqueue_scripts', 'ltist_child_enqueue_styles', 100 ); // After Elementor, so our link and image styles win.
+add_filter( 'woocommerce_enqueue_styles', 'ltist_child_shop_styles' );
 add_filter( 'wp_preload_resources', 'ltist_child_preload_fonts' );
 add_filter( 'elementor/fonts/groups', 'ltist_child_font_group' );
 add_filter( 'elementor/fonts/additional_fonts', 'ltist_child_fonts' );
@@ -65,12 +66,21 @@ function ltist_child_enqueue_styles() {
 }
 
 /**
- * Preload the two fonts every page shows first.
+ * Load the shop styles only on shop pages.
+ *
+ * @param array $styles WooCommerce styles.
+ */
+function ltist_child_shop_styles( $styles ) {
+	return is_woocommerce() || is_cart() || is_checkout() || is_account_page() ? $styles : array();
+}
+
+/**
+ * Preload the fonts the first screen shows.
  *
  * @param array $resources Resources to preload.
  */
 function ltist_child_preload_fonts( $resources ) {
-	foreach ( array( 'spectral-latin-300-normal', 'hanken-grotesk-latin-wght-normal' ) as $font ) {
+	foreach ( array( 'spectral-latin-300-normal', 'spectral-latin-300-italic', 'hanken-grotesk-latin-wght-normal' ) as $font ) {
 		$resources[] = array(
 			'href'        => get_stylesheet_directory_uri() . "/assets/fonts/$font.woff2",
 			'as'          => 'font',

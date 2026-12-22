@@ -21,6 +21,12 @@ final class LTIST_Plugin {
 	private function __construct() {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		LTIST_Company::init();
+		LTIST_Images::init();
+		LTIST_Guides::init();
+		if ( class_exists( 'WooCommerce' ) ) {
+			LTIST_Tours::init();
+			LTIST_Elementor::init();
+		}
 	}
 
 	public function load_textdomain(): void {

@@ -4,6 +4,7 @@
  * Description: Custom functionality for localtouristanbul.com (tours, redirects, schema).
  * Version:     0.1.0
  * Requires PHP: 8.2
+ * Requires Plugins: woocommerce, elementor
  * Text Domain: localtour
  *
  * @package LocalTourCore
@@ -20,9 +21,14 @@ if ( ! function_exists( 'ltist_company' ) ) {
 	require_once LTIST_PATH . 'includes/functions.php';
 }
 require_once LTIST_PATH . 'includes/class-ltist-company.php';
+require_once LTIST_PATH . 'includes/class-ltist-images.php';
+require_once LTIST_PATH . 'includes/class-ltist-tours.php';
+require_once LTIST_PATH . 'includes/class-ltist-guides.php';
+require_once LTIST_PATH . 'includes/class-ltist-elementor.php';
 require_once LTIST_PATH . 'includes/class-ltist-plugin.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once LTIST_PATH . 'includes/class-ltist-import.php';
 	require_once LTIST_PATH . 'includes/class-ltist-cli.php';
 	WP_CLI::add_command( 'ltist', 'LTIST_CLI' );
 }

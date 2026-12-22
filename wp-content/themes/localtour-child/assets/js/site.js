@@ -59,6 +59,73 @@
 		});
 	}
 
+	/* ---------- Carousel buttons ---------- */
+	/* Prev/next buttons sit in the section head: <div data-ltist-controls="<track id>">. */
+
+	function updateCarousel(track) {
+		var holder = document.querySelector('[data-ltist-controls="' + track.id + '"]');
+		if (!holder) {
+			return;
+		}
+		var max = track.scrollWidth - track.clientWidth - 2;
+		holder.querySelector('[data-ltist-prev]').disabled = track.scrollLeft <= 2;
+		holder.querySelector('[data-ltist-next]').disabled = track.scrollLeft >= max;
+	}
+
+	document.querySelectorAll('[data-ltist-controls]').forEach(function (holder) {
+		var track = document.getElementById(holder.getAttribute('data-ltist-controls'));
+		holder.addEventListener('click', function (e) {
+			var btn = e.target.closest('button');
+			if (!btn) {
+				return;
+			}
+			var dir = btn.hasAttribute('data-ltist-prev') ? -1 : 1;
+			track.scrollBy({ left: dir * track.clientWidth * 0.85, behavior: reduceMotion ? 'auto' : 'smooth' });
+		});
+		var ticking = false;
+		track.addEventListener('scroll', function () {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(function () {
+					updateCarousel(track);
+					ticking = false;
+				});
+			}
+		}, { passive: true });
+		window.addEventListener('resize', function () { updateCarousel(track); });
+		updateCarousel(track);
+	});
+
+	/* ---------- Filter chips: show matching cards; without a filter only the first data-limit ---------- */
+
+	document.querySelectorAll('[data-ltist-chips]').forEach(function (group) {
+		var track = document.getElementById(group.getAttribute('data-ltist-chips'));
+		var cards = Array.prototype.slice.call(track.children);
+		var limit = parseInt(track.getAttribute('data-limit'), 10) || cards.length;
+		group.addEventListener('click', function (e) {
+			var chip = e.target.closest('.ltist-chip');
+			if (!chip) {
+				return;
+			}
+			group.querySelectorAll('.ltist-chip').forEach(function (c) {
+				c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+			});
+			var filter = chip.getAttribute('data-filter');
+			var maxPrice = parseFloat(chip.getAttribute('data-max-price'));
+			cards.forEach(function (card, i) {
+				if (maxPrice) {
+					card.hidden = !(parseFloat(card.getAttribute('data-price')) < maxPrice);
+				} else if (filter) {
+					card.hidden = card.getAttribute('data-filters').split(' ').indexOf(filter) === -1;
+				} else {
+					card.hidden = i >= limit;
+				}
+			});
+			track.scrollLeft = 0;
+			updateCarousel(track);
+		});
+	});
+
 	/* ---------- Floating WhatsApp: hidden while the hero finder is on screen ---------- */
 
 	var fab = document.querySelector('.ltist-fab');

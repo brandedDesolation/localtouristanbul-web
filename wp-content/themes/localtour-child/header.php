@@ -38,7 +38,7 @@ get_template_part( 'template-parts/icons' );
 		</nav>
 		<div class="ltist-header__actions">
 			<?php ltist_language_switcher(); ?>
-			<a class="ltist-btn ltist-btn--secondary ltist-whatsapp" href="<?php echo esc_url( ltist_whatsapp_url( $ltist_phone ) ); ?>"><?php ltist_icon( 'i-whatsapp', 'ltist-brand-icon' ); ?><span class="ltist-whatsapp__label">WhatsApp</span></a>
+			<a class="ltist-btn ltist-btn--secondary ltist-whatsapp" aria-label="WhatsApp" href="<?php echo esc_url( ltist_whatsapp_url( $ltist_phone ) ); ?>"><?php ltist_icon( 'i-whatsapp', 'ltist-brand-icon' ); ?><span class="ltist-whatsapp__label">WhatsApp</span></a>
 			<button class="ltist-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ltist-menu" data-ltist-menu-open><?php ltist_icon( 'i-menu' ); ?><span class="ltist-visually-hidden"><?php esc_html_e( 'Menu', 'localtour' ); ?></span></button>
 		</div>
 	</div>

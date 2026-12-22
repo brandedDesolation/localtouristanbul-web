@@ -12,6 +12,7 @@ Only custom code lives here: the `localtour-child` theme, the `localtour-core` p
 4. Copy `.env.example` to `.env` and fill in local values.
 5. Activate the child theme and `localtour-core`.
 6. Run `wp ltist setup` once. It creates the pages and menus the theme expects and sets the Elementor colours; running it again changes nothing that exists.
+7. Run `wp ltist import` once for the first content: 20 tours (as WooCommerce products), two guides, their photos and the home page. It needs internet access for the photos, takes a few minutes, and skips anything that already exists.
 
 Contact and company details are edited in the admin under Settings > Local Tour.
 
