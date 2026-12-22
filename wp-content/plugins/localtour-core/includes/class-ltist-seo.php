@@ -21,8 +21,37 @@ final class LTIST_SEO {
 		foreach ( array( 'wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description' ) as $filter ) {
 			add_filter( $filter, array( __CLASS__, 'description' ) );
 		}
+		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title' ) as $filter ) {
+			add_filter( $filter, array( __CLASS__, 'title' ) );
+		}
+		// The shop page only redirects to the tour list.
+		add_filter( 'wpseo_sitemap_post_type_first_links', static fn( $links, $type ) => 'product' === $type ? array() : $links, 10, 2 );
 		// The tour and guide pages print their own breadcrumbs.
 		add_filter( 'wpseo_schema_needs_breadcrumb', '__return_false' );
+	}
+
+	/**
+	 * "Celal Akgül, Istanbul tour guide" on guide pages, unless a title is written in the Yoast box.
+	 *
+	 * @param mixed $title Title from Yoast.
+	 */
+	public static function title( $title ): string {
+		$name = is_singular( LTIST_Guides::TYPE ) ? get_the_title( get_queried_object_id() ) : '';
+		if ( ! $name || get_post_meta( get_queried_object_id(), '_yoast_wpseo_title', true ) ) {
+			return (string) $title;
+		}
+		/* translators: %s: name of the guide. */
+		return sprintf( __( '%s, Istanbul tour guide', 'localtour' ), $name ) . ' | ' . get_bloginfo( 'name' );
+	}
+
+	/** Text cut after a whole word to the length search results show. */
+	private static function cut( string $text, int $length = 155 ): string {
+		if ( mb_strlen( $text ) <= $length + 5 ) {
+			return $text;
+		}
+		$short = mb_substr( $text, 0, $length );
+		$space = mb_strrpos( $short, ' ' );
+		return rtrim( $space ? mb_substr( $short, 0, $space ) : $short, ' ,.;' ) . '…';
 	}
 
 	/**
@@ -35,28 +64,27 @@ final class LTIST_SEO {
 			return (string) $text;
 		}
 		if ( is_singular( LTIST_Guides::TYPE ) ) {
-			return wp_strip_all_tags( do_blocks( get_queried_object()->post_content ), true );
+			return self::cut( wp_strip_all_tags( do_blocks( get_queried_object()->post_content ), true ) );
 		}
 		$tour = is_singular( 'product' ) && function_exists( 'wc_get_product' ) ? wc_get_product( get_queried_object_id() ) : null;
 		return $tour ? self::tour( $tour ) : '';
 	}
 
-	/** "Out of the terminal and into the old city. 6 hours, private, up to 8 guests. From US$540 per group (up to 8). Book online." */
+	/** "Out of the terminal and into the old city. 6 hours · Private · Airport pickup. From US$540 per group (up to 8). Book online." */
 	private static function tour( WC_Product $tour ): string {
-		$comma = __( ', ', 'localtour' );
 		/* translators: %s: price. */
 		$price = '' === $tour->get_price() ? '' : ucfirst( sprintf( __( 'from %s', 'localtour' ), LTIST_Tours::price( $tour ) ) ) . ' ' . LTIST_Tours::basis( $tour );
 		$parts = array_filter(
 			array(
 				$tour->get_meta( '_ltist_tagline' ),
-				implode( $comma, array_filter( array( LTIST_Tours::duration( $tour ), LTIST_Tours::type( $tour ), $tour->get_meta( '_ltist_pickup' ) ) ) ),
+				implode( ' · ', array_filter( array( LTIST_Tours::duration( $tour ), LTIST_Tours::type( $tour ), $tour->get_meta( '_ltist_pickup' ) ) ) ),
 				trim( $price ),
 				LTIST_Booking::open( $tour ) ? __( 'Book online', 'localtour' ) : '',
 			)
 		);
 		/* translators: full stop between two sentences, with a space after it where the language uses one. */
 		$stop = __( '. ', 'localtour' );
-		return trim( implode( $stop, $parts ) . $stop );
+		return str_replace( ' （', '（', trim( implode( $stop, $parts ) . $stop ) );
 	}
 
 	/** Send visitors of old addresses to the same page here. */

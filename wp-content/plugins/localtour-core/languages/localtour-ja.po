@@ -418,6 +418,9 @@ msgstr "ご質問は%1$s、またはWhatsApp（%2$s）までご連絡くださ�
 msgid "F j, Y"
 msgstr "Y年n月j日"
 
+msgid "%s, Istanbul tour guide"
+msgstr "%s、イスタンブールの観光ガイド"
+
 msgid "Book online"
 msgstr "オンライン予約"
 

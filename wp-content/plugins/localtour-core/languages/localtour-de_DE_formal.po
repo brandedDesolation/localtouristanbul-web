@@ -418,6 +418,9 @@ msgstr "Fragen? Schreiben Sie an %1$s oder per WhatsApp: %2$s."
 msgid "F j, Y"
 msgstr "j. F Y"
 
+msgid "%s, Istanbul tour guide"
+msgstr "%s, Reiseleitung in Istanbul"
+
 msgid "Book online"
 msgstr "Online buchen"
 

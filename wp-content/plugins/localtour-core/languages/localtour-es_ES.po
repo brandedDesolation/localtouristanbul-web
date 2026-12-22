@@ -418,6 +418,9 @@ msgstr "¿Tienes preguntas? Escribe a %1$s o envíanos un WhatsApp: %2$s."
 msgid "F j, Y"
 msgstr "j \\d\\e F \\d\\e Y"
 
+msgid "%s, Istanbul tour guide"
+msgstr "%s, guía de turismo en Estambul"
+
 msgid "Book online"
 msgstr "Reserva en línea"
 
@@ -746,8 +749,8 @@ msgid "A plane flying over Galata Tower and the Golden Horn"
 msgstr "Un avión volando sobre la Torre de Gálata y el Cuerno de Oro"
 
 msgid "Davut İshaki, Istanbul tour guide"
-msgstr "Davut İshaki, guía turístico en Estambul"
+msgstr "Davut İshaki, guía de turismo en Estambul"
 
 msgid "Celal Akgül, Istanbul tour guide"
-msgstr "Celal Akgül, guía turístico en Estambul"
+msgstr "Celal Akgül, guía de turismo en Estambul"
 
