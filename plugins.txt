@@ -1,7 +1,8 @@
 # Third-party plugins (installed on each environment, not committed)
 # name | purpose | status
-hello-elementor (theme) | parent theme | planned
-elementor | page builder for client edits | planned
+hello-elementor (theme) | parent theme | 3.5.2 (local)
+elementor | page builder for client edits | 4.4.4 (local)
 sitepress-multilingual-cms (WPML) | multilingual | planned
 seo-by-rank-math | SEO | planned
-# Booking/payment plugins: pending decision (docs/decisions.md)
+woocommerce | orders, checkout and customer e-mails for our booking system | 11.4.1 (local)
+iyzico-woocommerce | card payments through iyzico | planned, check its wordpress.org status first
