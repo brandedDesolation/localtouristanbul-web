@@ -391,7 +391,7 @@ final class LTIST_Tours {
 	 * Print one tour card as a list item.
 	 *
 	 * @param WC_Product $tour Tour.
-	 * @param array      $args heading: h2 or h3; hidden: start hidden; sizes: image sizes attribute.
+	 * @param array      $args heading: h2 or h3; hidden: start hidden; sizes: image sizes attribute; first: photo is on the first screen.
 	 */
 	public static function card( WC_Product $tour, array $args = array() ): void {
 		$tag      = 'h2' === ( $args['heading'] ?? 'h3' ) ? 'h2' : 'h3';
@@ -402,13 +402,18 @@ final class LTIST_Tours {
 		$type     = self::type( $tour );
 		$sizes    = $args['sizes'] ?? '(min-width: 72rem) 22rem, (min-width: 48rem) 40vw, 82vw';
 		$hours    = (float) $tour->get_meta( '_ltist_duration' ) * ( 'days' === $tour->get_meta( '_ltist_duration_unit' ) ? 24 : 1 );
-		$slugs    = array_map( array( 'LTIST_Languages', 'term_key' ), wc_get_product_terms( $tour->get_id(), 'product_cat' ) );
+		// Said for every photo, because WordPress would load the first ones at once wherever they are.
+		$loading = empty( $args['first'] ) ? array( 'loading' => 'lazy' ) : array(
+			'loading'       => 'eager',
+			'fetchpriority' => 'high',
+		);
+		$slugs   = array_map( array( 'LTIST_Languages', 'term_key' ), wc_get_product_terms( $tour->get_id(), 'product_cat' ) );
 		?>
 		<li data-filters="<?php echo esc_attr( implode( ' ', $slugs ) ); ?>" data-price="<?php echo esc_attr( $tour->get_price() ); ?>" data-hours="<?php echo esc_attr( $hours ); ?>"<?php echo empty( $args['hidden'] ) ? '' : ' hidden'; ?>>
 			<article class="ltist-card">
 				<a class="ltist-card__link" href="<?php echo esc_url( $tour->get_permalink() ); ?>">
 					<div class="ltist-card__media">
-						<?php echo wp_get_attachment_image( (int) $tour->get_image_id(), 'ltist-card', false, array( 'sizes' => $sizes ) ); ?>
+						<?php echo wp_get_attachment_image( (int) $tour->get_image_id(), 'ltist-card', false, array( 'sizes' => $sizes ) + $loading ); ?>
 						<?php if ( $label ) : ?>
 							<span class="ltist-pill"><?php echo esc_html( $label ); ?></span>
 						<?php endif; ?>

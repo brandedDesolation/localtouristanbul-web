@@ -234,7 +234,7 @@ final class LTIST_Import {
 		if ( ! $found ) {
 			return 0;
 		}
-		if ( ! image_get_intermediate_size( $found[0], 'ltist-thumb' ) ) {
+		if ( ! image_get_intermediate_size( $found[0], 'ltist-wide-sm' ) ) {
 			wp_update_image_subsizes( $found[0] );
 		}
 		return $found[0];

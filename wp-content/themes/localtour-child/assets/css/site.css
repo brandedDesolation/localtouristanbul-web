@@ -542,7 +542,6 @@ a:hover {
 
 .ltist-hero-split__media {
 	margin: 0 calc(var(--ltist-gutter) * -1);
-	order: -1;
 }
 
 /* Phones: a lower photo strip so the title, finder and "Find tours" fit on the first screen. */
@@ -624,8 +623,12 @@ a:hover {
 	}
 
 	.ltist-hero-split__media {
-		order: 0;
+		grid-area: 1 / 2;
 		margin: 0;
+	}
+
+	.ltist-hero-split__media + div {
+		grid-area: 1 / 1;
 	}
 
 	.ltist-hero-split__media img {

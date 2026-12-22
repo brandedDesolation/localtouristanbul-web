@@ -82,6 +82,6 @@ abstract class LTIST_Widget extends \Elementor\Widget_Base {
 	/** Image chosen in a media control. */
 	protected static function image( $media, string $size, array $attr = array() ): string {
 		$id = is_array( $media ) ? (int) ( $media['id'] ?? 0 ) : 0;
-		return $id ? wp_get_attachment_image( $id, $size, false, $attr ) : '';
+		return $id ? wp_get_attachment_image( $id, $size, false, $attr + array( 'loading' => 'lazy' ) ) : '';
 	}
 }

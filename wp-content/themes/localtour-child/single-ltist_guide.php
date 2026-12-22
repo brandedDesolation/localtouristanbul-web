@@ -71,7 +71,7 @@ if ( class_exists( 'LTIST_Tours' ) && class_exists( 'WooCommerce' ) ) {
 				<ul class="ltist-grid">
 					<?php
 					foreach ( array_slice( $ltist_tours, 0, 6 ) as $ltist_tour ) {
-						LTIST_Tours::card( $ltist_tour, array( 'sizes' => '(min-width: 72rem) 24rem, (min-width: 48rem) 45vw, 92vw' ) );
+						LTIST_Tours::card( $ltist_tour, array( 'sizes' => '(min-width: 72rem) 24rem, (min-width: 48rem) 45vw, 88vw' ) );
 					}
 					?>
 				</ul>

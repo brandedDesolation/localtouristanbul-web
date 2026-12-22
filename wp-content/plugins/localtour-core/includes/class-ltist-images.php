@@ -20,6 +20,8 @@ final class LTIST_Images {
 		add_image_size( 'ltist-thumb', 240, 180, true );
 		add_image_size( 'ltist-card', 640, 480, true );
 		add_image_size( 'ltist-card-lg', 960, 720, true );
+		add_image_size( 'ltist-wide', 1200, 600, true );
+		add_image_size( 'ltist-wide-sm', 800, 400, true );
 		add_image_size( 'ltist-tall', 1000, 1200, true );
 		add_image_size( 'ltist-tall-sm', 760, 912, true );
 		add_image_size( 'ltist-feature', 1200, 800, true );

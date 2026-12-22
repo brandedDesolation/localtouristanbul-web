@@ -29,6 +29,7 @@ require_once LTIST_PATH . 'includes/class-ltist-requests.php';
 require_once LTIST_PATH . 'includes/class-ltist-iyzico.php';
 require_once LTIST_PATH . 'includes/class-ltist-booking.php';
 require_once LTIST_PATH . 'includes/class-ltist-seo.php';
+require_once LTIST_PATH . 'includes/class-ltist-speed.php';
 require_once LTIST_PATH . 'includes/class-ltist-elementor.php';
 require_once LTIST_PATH . 'includes/class-ltist-plugin.php';
 

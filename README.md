@@ -49,6 +49,13 @@ wp ltist seo
 - Every site that is not `production` is closed to search engines, whatever Settings > Reading says.
 - Old addresses (`/tour/...`, `/es/...`, `/de/...`, `/pt-br/...`) redirect to the new pages. This starts working for localtouristanbul1.com once that domain points to this host. The map is `data/redirects.json`.
 
+## Speed
+
+- The theme styles are printed inside the page, and pages built only from the Local Tour widgets load nothing from Elementor. Adding another widget, a background or an animation to a page brings Elementor's files back for that page.
+- After an image size is added in `class-ltist-images.php`, run `wp media regenerate --only-missing --yes`.
+- WooCommerce's order attribution is off, because it sets tracking cookies on every visitor.
+- The live site needs the host's page cache. Cart, checkout and `wp-admin` must stay out of it.
+
 ## Booking and payment
 
 Guests choose a date and the number of guests on the tour page and pay the full price at checkout. Price basis (per person or per group), group size and the price of extra guests are set on the product screen; a tour whose basis is "Not confirmed" cannot be booked. The earliest day is in Settings > Local Tour. There is no limit on tours per day.

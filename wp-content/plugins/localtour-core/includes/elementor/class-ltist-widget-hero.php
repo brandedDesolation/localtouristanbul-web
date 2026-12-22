@@ -34,6 +34,25 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 		?>
 		<section class="ltist-hero-split" aria-labelledby="<?php echo esc_attr( $title ); ?>">
 			<div class="ltist-container ltist-hero-split__grid">
+				<?php // Photo first, as on phones, so the text does not jump down when the photo arrives. ?>
+				<?php if ( $media ) : ?>
+					<figure class="ltist-hero-split__media">
+						<picture>
+							<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'ltist-tall' ) ); ?>" sizes="46vw" width="1000" height="1200">
+							<?php
+							echo self::image( // phpcs:ignore WordPress.Security.EscapeOutput
+								$s['image'],
+								'ltist-wide',
+								array(
+									'sizes'         => '100vw',
+									'loading'       => false,
+									'fetchpriority' => 'high',
+								)
+							);
+							?>
+						</picture>
+					</figure>
+				<?php endif; ?>
 				<div>
 					<h1 id="<?php echo esc_attr( $title ); ?>"><?php echo self::rich( $s['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
 					<p class="ltist-hero-split__lede"><?php echo self::rich( $s['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
@@ -67,24 +86,6 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 						</p>
 					<?php endif; ?>
 				</div>
-				<?php if ( $media ) : ?>
-					<figure class="ltist-hero-split__media">
-						<picture>
-							<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'ltist-tall' ) ); ?>" sizes="46vw" width="1000" height="1200">
-							<?php
-							echo self::image( // phpcs:ignore WordPress.Security.EscapeOutput
-								$s['image'],
-								'ltist-card-lg',
-								array(
-									'sizes'         => '100vw',
-									'loading'       => false,
-									'fetchpriority' => 'high',
-								)
-							);
-							?>
-						</picture>
-					</figure>
-				<?php endif; ?>
 			</div>
 		</section>
 		<?php

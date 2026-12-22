@@ -26,6 +26,7 @@ add_filter( 'hello_elementor_register_menus', '__return_false' );
 
 add_action( 'after_setup_theme', 'ltist_child_setup', 20 ); // After the parent theme.
 add_action( 'wp_enqueue_scripts', 'ltist_child_enqueue_styles', 100 ); // After Elementor, so our link and image styles win.
+add_filter( 'styles_inline_size_limit', static fn(): int => 80000 );
 add_filter( 'woocommerce_enqueue_styles', 'ltist_child_shop_styles' );
 add_filter( 'body_class', 'ltist_child_body_class' );
 add_filter( 'wp_preload_resources', 'ltist_child_preload_fonts' );
@@ -56,6 +57,8 @@ function ltist_child_enqueue_styles() {
 	foreach ( array( 'fonts', 'tokens', 'site' ) as $name ) {
 		$file = "/assets/css/$name.css";
 		wp_enqueue_style( "ltist-$name", get_stylesheet_directory_uri() . $file, $deps, filemtime( get_stylesheet_directory() . $file ) );
+		// With a path WordPress puts the styles into the page, which saves phones a round trip before the first paint.
+		wp_style_add_data( "ltist-$name", 'path', get_stylesheet_directory() . $file );
 		$deps = array( "ltist-$name" );
 	}
 	if ( class_exists( 'WooCommerce' ) && ! is_cart() && ! is_checkout() && ! is_account_page() ) {

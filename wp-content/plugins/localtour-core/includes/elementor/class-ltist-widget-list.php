@@ -94,7 +94,8 @@ final class LTIST_Widget_List extends LTIST_Widget {
 						array(
 							'heading' => 'h2',
 							'hidden'  => ! in_array( $tour->get_id(), $shown, true ),
-							'sizes'   => '(min-width: 72rem) 24rem, (min-width: 48rem) 45vw, 92vw',
+							'first'   => ( $shown[0] ?? 0 ) === $tour->get_id(),
+							'sizes'   => '(min-width: 72rem) 24rem, (min-width: 48rem) 45vw, 88vw',
 						)
 					);
 				}

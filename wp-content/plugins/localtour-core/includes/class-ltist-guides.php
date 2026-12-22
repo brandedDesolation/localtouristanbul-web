@@ -68,11 +68,15 @@ final class LTIST_Guides {
 	 * @param bool    $full  With the bio and an h2, for the guides page.
 	 */
 	public static function item( WP_Post $guide, bool $full = false ): void {
-		$tag = $full ? 'h2' : 'h3';
+		$tag   = $full ? 'h2' : 'h3';
+		$photo = array(
+			'sizes'   => '11rem',
+			'loading' => $full ? 'eager' : 'lazy',
+		);
 		?>
 		<li class="ltist-guide">
 			<a class="ltist-guide__link" href="<?php echo esc_url( get_permalink( $guide ) ); ?>">
-				<div class="ltist-guide__photo ltist-guide__photo--img"><?php echo get_the_post_thumbnail( $guide, 'ltist-square', array( 'sizes' => '11rem' ) ); ?></div>
+				<div class="ltist-guide__photo ltist-guide__photo--img"><?php echo get_the_post_thumbnail( $guide, 'ltist-square', $photo ); ?></div>
 				<div class="ltist-guide__text">
 					<<?php echo esc_html( $tag ); ?> class="ltist-guide__name"><?php echo esc_html( get_the_title( $guide ) ); ?></<?php echo esc_html( $tag ); ?>>
 					<p><?php echo esc_html( get_post_meta( $guide->ID, '_ltist_languages', true ) ); ?></p>
