@@ -123,6 +123,66 @@
 			});
 			track.scrollLeft = 0;
 			updateCarousel(track);
+			var count = document.querySelector('[data-ltist-count="' + track.id + '"]');
+			if (count) {
+				var n = cards.filter(function (card) { return !card.hidden; }).length;
+				count.textContent = n === 1 ? count.getAttribute('data-one') : count.getAttribute('data-many').replace('%d', n);
+			}
+			if (group.hasAttribute('data-ltist-url')) {
+				var url = new URL(window.location.href);
+				url.searchParams.delete('type');
+				url.searchParams.delete('max');
+				if (maxPrice) {
+					url.searchParams.set('max', maxPrice);
+				} else if (filter) {
+					url.searchParams.set('type', filter);
+				}
+				window.history.replaceState(null, '', url);
+			}
+		});
+	});
+
+	/* ---------- Sorting on the tour list ---------- */
+
+	document.querySelectorAll('[data-ltist-sort]').forEach(function (select) {
+		var list = document.getElementById(select.getAttribute('data-ltist-sort'));
+		var featured = Array.prototype.slice.call(list.children);
+		select.addEventListener('change', function () {
+			var parts = select.value.split('-');
+			var attr = parts[0] === 'price' ? 'data-price' : 'data-hours';
+			var sign = parts[1] === 'desc' ? -1 : 1;
+			var sorted = parts[0] === 'featured' ? featured : featured.slice().sort(function (a, b) {
+				return sign * (parseFloat(a.getAttribute(attr)) - parseFloat(b.getAttribute(attr)));
+			});
+			sorted.forEach(function (card) { list.appendChild(card); });
+		});
+	});
+
+	/* ---------- The date chosen on the home page follows to the tour and into the message ---------- */
+
+	var date = new URLSearchParams(window.location.search).get('date');
+	if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+		document.querySelectorAll('.ltist-card__link').forEach(function (link) {
+			var url = new URL(link.href);
+			url.searchParams.set('date', date);
+			link.href = url;
+		});
+		document.querySelectorAll('[data-ltist-ask]').forEach(function (link) {
+			link.href += encodeURIComponent(' (' + date + ')');
+		});
+	}
+
+	/* ---------- Tour details as PDF: the browser's print window, with every photo loaded first ---------- */
+
+	document.querySelectorAll('[data-ltist-print]').forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var photos = Array.prototype.slice.call(document.querySelectorAll('.ltist-gallery img, .ltist-tour img'));
+			var ready = photos.map(function (img) {
+				img.loading = 'eager';
+				return img.decode().catch(function () {});
+			});
+			var timeout = new Promise(function (resolve) { window.setTimeout(resolve, 4000); });
+			Promise.race([Promise.all(ready), timeout]).then(function () { window.print(); });
 		});
 	});
 

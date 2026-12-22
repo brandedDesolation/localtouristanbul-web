@@ -61,6 +61,15 @@ final class LTIST_Guides {
 		update_post_meta( $post_id, '_ltist_languages', sanitize_text_field( wp_unslash( $_POST['ltist_languages'] ) ) );
 	}
 
+	/** Every language our guides speak, in guide order: "English, Spanish, Portuguese". */
+	public static function languages(): string {
+		$all = array();
+		foreach ( self::all() as $guide ) {
+			$all = array_merge( $all, array_map( 'trim', explode( ',', (string) get_post_meta( $guide->ID, '_ltist_languages', true ) ) ) );
+		}
+		return implode( ', ', array_unique( array_filter( $all ) ) );
+	}
+
 	/** Published guides in admin order. */
 	public static function all(): array {
 		return get_posts(

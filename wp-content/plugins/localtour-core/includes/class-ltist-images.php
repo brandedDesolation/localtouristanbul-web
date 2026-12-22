@@ -17,6 +17,7 @@ final class LTIST_Images {
 
 	/** Pairs share a shape, so WordPress puts both in srcset. */
 	public static function sizes(): void {
+		add_image_size( 'ltist-thumb', 240, 180, true );
 		add_image_size( 'ltist-card', 640, 480, true );
 		add_image_size( 'ltist-card-lg', 960, 720, true );
 		add_image_size( 'ltist-tall', 1000, 1200, true );

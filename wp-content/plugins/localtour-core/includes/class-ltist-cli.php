@@ -148,6 +148,11 @@ final class LTIST_CLI {
 			WP_CLI::log( 'WooCommerce is not active, shop settings skipped.' );
 			return;
 		}
+		// WooCommerce hides products behind a "coming soon" page on new sites; staging has its own password.
+		if ( 'no' !== get_option( 'woocommerce_coming_soon' ) ) {
+			update_option( 'woocommerce_coming_soon', 'no' );
+			WP_CLI::log( 'WooCommerce "coming soon" page switched off.' );
+		}
 		$links = (array) get_option( 'woocommerce_permalinks', array() );
 		if ( '/tour' !== ( $links['product_base'] ?? '' ) ) {
 			$links['product_base'] = '/tour';
@@ -178,7 +183,7 @@ final class LTIST_CLI {
 			'title' => $title,
 			'color' => $hex,
 		);
-		$font = static fn( string $id, string $title, string $family, string $weight ): array => array(
+		$font  = static fn( string $id, string $title, string $family, string $weight ): array => array(
 			'_id'                    => $id,
 			'title'                  => $title,
 			'typography_typography'  => 'custom',

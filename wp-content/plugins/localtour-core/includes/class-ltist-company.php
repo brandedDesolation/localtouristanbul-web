@@ -40,6 +40,10 @@ final class LTIST_Company {
 			'tax_office'  => array( __( 'Tax office', 'localtour' ), 'text', 'Güneşli V.D.' ),
 			'tax_no'      => array( __( 'Tax no.', 'localtour' ), 'text', '1270039521' ),
 			'mersis'      => array( __( 'MERSİS no.', 'localtour' ), 'text', '0127003952100011' ),
+			'cancel'      => array( __( 'Tour pages: cancellation, one rule per line', 'localtour' ), 'textarea', "7 days or more before the tour: full refund\n3 to 6 days before: 50% refund\nLess than 72 hours before: no refund" ),
+			'cancel_note' => array( __( 'Tour pages: text under the cancellation rules', 'localtour' ), 'textarea', 'Changes to your booking are possible up to 72 hours before the tour, subject to availability. If we have to cancel for weather or safety, you choose a full refund or another date.' ),
+			'vehicle'     => array( __( 'Tour pages: text about our van', 'localtour' ), 'textarea', 'A Mercedes van with leather seats and a dedicated driver, for your group only.' ),
+			'vehicle_img' => array( __( 'Tour pages: photo of our van', 'localtour' ), 'image', '' ),
 		);
 	}
 
@@ -108,6 +112,12 @@ final class LTIST_Company {
 				case 'url':
 					$clean[ $key ] = esc_url_raw( $input[ $key ] );
 					break;
+				case 'textarea':
+					$clean[ $key ] = sanitize_textarea_field( $input[ $key ] );
+					break;
+				case 'image':
+					$clean[ $key ] = (string) absint( $input[ $key ] );
+					break;
 				default:
 					$clean[ $key ] = sanitize_text_field( $input[ $key ] );
 			}
@@ -121,12 +131,29 @@ final class LTIST_Company {
 	 * @param array $args Key, type and label_for from add_settings_field().
 	 */
 	public static function field( array $args ): void {
+		$name  = self::OPTION . '[' . $args['key'] . ']';
+		$value = self::get( $args['key'] );
+		if ( 'textarea' === $args['type'] ) {
+			printf( '<textarea class="large-text" rows="4" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $args['label_for'] ), esc_attr( $name ), esc_textarea( $value ) );
+			return;
+		}
+		if ( 'image' === $args['type'] ) {
+			printf(
+				'<div data-ltist-row><input type="hidden" name="%1$s" value="%2$s" data-ltist-photo><span data-ltist-preview>%3$s</span> <button type="button" class="button" id="%4$s" data-ltist-pick>%5$s</button></div>',
+				esc_attr( $name ),
+				esc_attr( $value ),
+				wp_get_attachment_image( (int) $value, 'ltist-thumb' ),
+				esc_attr( $args['label_for'] ),
+				esc_html__( 'Choose photo', 'localtour' )
+			);
+			return;
+		}
 		printf(
 			'<input class="regular-text" type="%1$s" id="%2$s" name="%3$s" value="%4$s">',
 			esc_attr( $args['type'] ),
 			esc_attr( $args['label_for'] ),
-			esc_attr( self::OPTION . '[' . $args['key'] . ']' ),
-			esc_attr( self::get( $args['key'] ) )
+			esc_attr( $name ),
+			esc_attr( $value )
 		);
 	}
 
@@ -141,7 +168,7 @@ final class LTIST_Company {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Company details', 'localtour' ); ?></h1>
-			<p><?php esc_html_e( 'Shown in the menu, the footer and the contact links. WhatsApp buttons open the first number.', 'localtour' ); ?></p>
+			<p><?php esc_html_e( 'Shown in the menu, the footer, the contact links and the tour pages. WhatsApp buttons open the first number.', 'localtour' ); ?></p>
 			<form method="post" action="options.php">
 				<?php
 				settings_fields( 'ltist_company' );

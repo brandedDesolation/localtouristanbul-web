@@ -11,6 +11,9 @@ final class LTIST_Import {
 
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
+	/** Photos of the tour pages as name => photo and alt text. */
+	private static array $photos = array();
+
 	/** Import data/import.json. Anything that already exists is left alone. */
 	public static function run(): void {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -22,14 +25,68 @@ final class LTIST_Import {
 		if ( ! is_array( $data ) ) {
 			WP_CLI::error( 'data/import.json cannot be read.' );
 		}
-		$terms = self::categories( $data['categories'] );
+		$terms        = self::categories( $data['categories'] );
+		self::$photos = $data['tour_photos'];
 		foreach ( $data['tours'] as $i => $tour ) {
 			self::tour( $tour, $i + 1, $terms );
 		}
 		foreach ( $data['guides'] as $i => $guide ) {
 			self::guide( $guide, $i + 1 );
 		}
-		self::home( $data['home'], $data['photos'] );
+		self::vehicle( $data['tour_photos']['vehicle'] );
+		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
+		$list = get_page_by_path( 'tours' );
+		self::page(
+			$list ? $list->ID : 0,
+			'Tours page',
+			array(
+				array(
+					'widget'   => 'ltist-list',
+					'settings' => $data['tours_page'],
+				),
+			),
+			array()
+		);
+		self::fix_home_faq();
+	}
+
+	/** Two tours are small-group tours, so an answer in the first version of the home page was wrong. */
+	private static function fix_home_faq(): void {
+		$page = (int) get_option( 'page_on_front' );
+		$json = (string) get_post_meta( $page, '_elementor_data', true );
+		$new  = str_replace(
+			'Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.',
+			'Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so.',
+			$json
+		);
+		if ( $new !== $json ) {
+			update_post_meta( $page, '_elementor_data', wp_slash( $new ) );
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+			WP_CLI::log( 'Home page: answer about group size corrected.' );
+		}
+	}
+
+	private static function vehicle( array $photo ): void {
+		$saved = (array) get_option( LTIST_Company::OPTION, array() );
+		if ( ! isset( $saved['vehicle_img'] ) ) {
+			$saved['vehicle_img'] = (string) self::named_photo( 'vehicle', $photo );
+			update_option( LTIST_Company::OPTION, $saved );
+		}
+	}
+
+	/** Photo from data/photos/ or from Bókun. */
+	private static function named_photo( string $name, array $photo ): int {
+		if ( empty( $photo['file'] ) ) {
+			return self::photo( $photo['photo'], $photo['alt'], 'istanbul-' . $name );
+		}
+		$source = 'photos/' . $photo['file'];
+		$found  = self::found( $source );
+		if ( $found ) {
+			return $found;
+		}
+		$file = wp_tempnam( $photo['file'] );
+		copy( LTIST_PATH . 'data/' . $source, $file );
+		return self::sideload( $file, 'istanbul-' . $photo['file'], $photo['alt'], $source );
 	}
 
 	private static function categories( array $categories ): array {
@@ -50,7 +107,9 @@ final class LTIST_Import {
 	}
 
 	private static function tour( array $tour, int $order, array $terms ): void {
-		if ( get_page_by_path( $tour['slug'], OBJECT, 'product' ) ) {
+		$existing = get_page_by_path( $tour['slug'], OBJECT, 'product' );
+		if ( $existing ) {
+			self::details( wc_get_product( $existing ), $tour['details'] );
 			return;
 		}
 		$product = new WC_Product_Simple();
@@ -75,6 +134,39 @@ final class LTIST_Import {
 		}
 		$product->save();
 		WP_CLI::log( 'Tour: ' . $tour['name'] );
+		self::details( $product, $tour['details'] );
+	}
+
+	/** Fill the tour page once. Afterwards the client edits it. */
+	private static function details( WC_Product $product, array $details ): void {
+		if ( $product->meta_exists( '_ltist_included' ) ) {
+			return;
+		}
+		if ( '' === $product->get_description() ) {
+			$product->set_description( '<p>' . implode( "</p>\n<p>", array_map( 'esc_html', $details['text'] ) ) . '</p>' );
+		}
+		if ( ! $product->get_gallery_image_ids() ) {
+			$product->set_gallery_image_ids( array_filter( array_map( array( __CLASS__, 'tour_photo' ), $details['gallery'] ) ) );
+		}
+		foreach ( array( 'type', 'guide', 'vehicle' ) as $key ) {
+			$product->update_meta_data( '_ltist_' . $key, $details[ $key ] );
+		}
+		$product->update_meta_data( '_ltist_guests', $details['guests'] ? $details['guests'] : '' );
+		foreach ( array( 'stops', 'faq' ) as $key ) {
+			foreach ( $details[ $key ] as $i => $row ) {
+				$details[ $key ][ $i ]['photo'] = empty( $row['photo'] ) ? 0 : self::tour_photo( $row['photo'] );
+			}
+			$product->update_meta_data( '_ltist_' . $key, LTIST_Tours::clean_rows( $details[ $key ] ) );
+		}
+		foreach ( array( 'excluded', 'meeting', 'bring', 'know', 'included' ) as $key ) {
+			$product->update_meta_data( '_ltist_' . $key, implode( "\n", $details[ $key ] ) );
+		}
+		$product->save();
+		WP_CLI::log( 'Tour page filled: ' . $product->get_name() );
+	}
+
+	private static function tour_photo( string $name ): int {
+		return self::named_photo( $name, self::$photos[ $name ] );
 	}
 
 	private static function guide( array $guide, int $order ): void {
@@ -105,8 +197,8 @@ final class LTIST_Import {
 		WP_CLI::log( 'Guide: ' . $guide['name'] );
 	}
 
-	/** Photo from Bókun, downloaded once and reused. */
-	private static function photo( string $source, string $alt, string $name ): int {
+	/** A photo imported before, or 0. Adds image sizes that did not exist then. */
+	private static function found( string $source ): int {
 		$found = get_posts(
 			array(
 				'post_type'   => 'attachment',
@@ -117,8 +209,20 @@ final class LTIST_Import {
 				'meta_value'  => $source, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			)
 		);
+		if ( ! $found ) {
+			return 0;
+		}
+		if ( ! image_get_intermediate_size( $found[0], 'ltist-thumb' ) ) {
+			wp_update_image_subsizes( $found[0] );
+		}
+		return $found[0];
+	}
+
+	/** Photo from Bókun, downloaded once and reused. */
+	private static function photo( string $source, string $alt, string $name ): int {
+		$found = self::found( $source );
 		if ( $found ) {
-			return $found[0];
+			return $found;
 		}
 		$file = download_url( sprintf( self::PHOTO_URL, $source ), 60 );
 		if ( is_wp_error( $file ) ) {
@@ -145,16 +249,15 @@ final class LTIST_Import {
 		return $id;
 	}
 
-	/** Build the home page in Elementor, unless someone has already worked on it. */
-	private static function home( array $sections, array $photos ): void {
-		$page = (int) get_option( 'page_on_front' );
+	/** Build a page in Elementor, unless someone has already worked on it. */
+	private static function page( int $page, string $label, array $sections, array $photos ): void {
 		if ( ! $page || ! class_exists( '\Elementor\Plugin' ) || get_post_meta( $page, '_elementor_data', true ) ) {
-			WP_CLI::log( 'Home page left as it is.' );
+			WP_CLI::log( "$label left as it is." );
 			return;
 		}
 		$media = array();
 		foreach ( $photos as $name => $photo ) {
-			$id = self::photo( $photo['photo'], $photo['alt'], 'home-' . $name );
+			$id                   = self::photo( $photo['photo'], $photo['alt'], 'home-' . $name );
 			$media[ '@' . $name ] = array(
 				'id'  => $id,
 				'url' => (string) wp_get_attachment_url( $id ),
@@ -170,7 +273,7 @@ final class LTIST_Import {
 				'elements'   => array(),
 			);
 		}
-		$zero = array(
+		$zero     = array(
 			'unit'     => 'px',
 			'top'      => '0',
 			'right'    => '0',
@@ -178,7 +281,7 @@ final class LTIST_Import {
 			'left'     => '0',
 			'isLinked' => true,
 		);
-		$main = array(
+		$main     = array(
 			'id'       => self::id(),
 			'elType'   => 'container',
 			'settings' => array(
@@ -202,7 +305,7 @@ final class LTIST_Import {
 		update_post_meta( $page, '_elementor_version', ELEMENTOR_VERSION );
 		update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( array( $main ) ) ) );
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
-		WP_CLI::log( 'Home page built.' );
+		WP_CLI::log( "$label built." );
 	}
 
 	/** Replace "@name" with the photo, and give repeater rows the id Elementor needs. */

@@ -2606,6 +2606,64 @@ a:hover {
 	}
 }
 
+/* Tour page */
+.ltist-tour section {
+	scroll-margin-top: 6rem;
+}
+
+.ltist-availability {
+	border-style: solid;
+	border-color: var(--ltist-color-line);
+}
+
+button.ltist-link-arrow {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ltist-vehicle:not(:has(img)) {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 64rem) {
+	.ltist-tour__nav {
+		column-gap: var(--ltist-space-md);
+	}
+}
+
+.ltist-plain-list {
+	display: grid;
+	gap: var(--ltist-space-xs);
+	margin: 0;
+	padding-inline-start: 1.25rem;
+}
+
+.ltist-prose > p + p {
+	margin-top: var(--ltist-space-md);
+}
+
+/* Fewer than five photos: no empty cells in the grid. */
+@media (min-width: 48rem) {
+	.ltist-gallery[data-count="4"] li:last-child {
+		grid-column: 2 / 4;
+	}
+
+	.ltist-gallery[data-count="3"] li:not(:first-child) {
+		grid-column: 2 / 4;
+	}
+
+	.ltist-gallery[data-count="2"],
+	.ltist-gallery[data-count="1"] {
+		grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+		grid-template-rows: minmax(0, 1fr);
+	}
+}
+
 /* Pages without an Elementor layout. */
 body:not([class*="elementor-page"]) .site-main {
 	width: 100%;

@@ -24,17 +24,22 @@ add_filter( 'hello_elementor_enqueue_theme_style', '__return_false' );
 add_filter( 'hello_elementor_header_footer', '__return_false' );
 add_filter( 'hello_elementor_register_menus', '__return_false' );
 
-add_action( 'after_setup_theme', 'ltist_child_setup' );
+add_action( 'after_setup_theme', 'ltist_child_setup', 20 ); // After the parent theme.
 add_action( 'wp_enqueue_scripts', 'ltist_child_enqueue_styles', 100 ); // After Elementor, so our link and image styles win.
 add_filter( 'woocommerce_enqueue_styles', 'ltist_child_shop_styles' );
+add_filter( 'body_class', 'ltist_child_body_class' );
 add_filter( 'wp_preload_resources', 'ltist_child_preload_fonts' );
 add_filter( 'elementor/fonts/groups', 'ltist_child_font_group' );
 add_filter( 'elementor/fonts/additional_fonts', 'ltist_child_fonts' );
 
 /**
- * Menu locations.
+ * Menu locations and WooCommerce features.
  */
 function ltist_child_setup() {
+	// Our tour page has its own photo grid.
+	remove_theme_support( 'wc-product-gallery-zoom' );
+	remove_theme_support( 'wc-product-gallery-lightbox' );
+	remove_theme_support( 'wc-product-gallery-slider' );
 	register_nav_menus(
 		array(
 			'ltist_main'     => __( 'Main menu', 'localtour' ),
@@ -53,6 +58,11 @@ function ltist_child_enqueue_styles() {
 		wp_enqueue_style( "ltist-$name", get_stylesheet_directory_uri() . $file, $deps, filemtime( get_stylesheet_directory() . $file ) );
 		$deps = array( "ltist-$name" );
 	}
+	if ( class_exists( 'WooCommerce' ) && ! is_cart() && ! is_checkout() && ! is_account_page() ) {
+		foreach ( array( 'wc-add-to-cart', 'wc-single-product', 'woocommerce', 'wc-cart-fragments' ) as $script ) {
+			wp_dequeue_script( $script );
+		}
+	}
 	wp_enqueue_script(
 		'ltist-site',
 		get_stylesheet_directory_uri() . '/assets/js/site.js',
@@ -66,12 +76,12 @@ function ltist_child_enqueue_styles() {
 }
 
 /**
- * Load the shop styles only on shop pages.
+ * Load the shop styles only where WooCommerce prints its own templates.
  *
  * @param array $styles WooCommerce styles.
  */
 function ltist_child_shop_styles( $styles ) {
-	return is_woocommerce() || is_cart() || is_checkout() || is_account_page() ? $styles : array();
+	return is_cart() || is_checkout() || is_account_page() ? $styles : array();
 }
 
 /**
@@ -110,6 +120,44 @@ function ltist_child_fonts( $fonts ) {
 		'Spectral'       => 'ltist',
 		'Hanken Grotesk' => 'ltist',
 	) + $fonts;
+}
+
+/**
+ * Room for the booking bar at the bottom of tour pages on phones.
+ *
+ * @param array $classes Body classes.
+ */
+function ltist_child_body_class( $classes ) {
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$classes[] = 'ltist-has-bookbar';
+	}
+	return $classes;
+}
+
+/**
+ * Tour name with the part after the first colon in italics.
+ *
+ * @param string $name Tour name.
+ */
+function ltist_tour_title( $name ) {
+	$parts = explode( ': ', $name, 2 );
+	return esc_html( $parts[0] ) . ( isset( $parts[1] ) ? ': <em>' . esc_html( $parts[1] ) . '</em>' : '' );
+}
+
+/**
+ * List with an icon before each item.
+ *
+ * @param array  $items Items.
+ * @param string $icon  i-check or i-minus.
+ */
+function ltist_checklist( $items, $icon = 'i-check' ) {
+	echo '<ul class="ltist-checklist' . ( 'i-minus' === $icon ? ' ltist-checklist--no' : '' ) . '">';
+	foreach ( $items as $item ) {
+		echo '<li>';
+		ltist_icon( $icon );
+		echo '<span>' . esc_html( $item ) . '</span></li>';
+	}
+	echo '</ul>';
 }
 
 /**

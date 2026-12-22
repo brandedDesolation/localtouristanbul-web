@@ -11,7 +11,11 @@ final class LTIST_Tours {
 
 	public static function init(): void {
 		add_action( 'woocommerce_product_options_general_product_data', array( __CLASS__, 'fields' ) );
+		add_filter( 'woocommerce_product_data_tabs', array( __CLASS__, 'tab' ) );
+		add_action( 'woocommerce_product_data_panels', array( __CLASS__, 'panel' ) );
 		add_action( 'woocommerce_admin_process_product_object', array( __CLASS__, 'save' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_script' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'redirect_shop' ) );
 		// No sales until tours can be booked for a date (docs/decisions.md). Remove with the booking step.
 		add_filter( 'woocommerce_is_purchasable', '__return_false' );
 	}
@@ -20,6 +24,15 @@ final class LTIST_Tours {
 	private static function meta_fields(): array {
 		return array(
 			'_ltist_label'         => array( __( 'Label on the photo', 'localtour' ), 'text' ),
+			'_ltist_type'          => array(
+				__( 'Tour type', 'localtour' ),
+				array(
+					''        => __( 'Not stated', 'localtour' ),
+					'private' => __( 'Private', 'localtour' ),
+					'group'   => __( 'Small group', 'localtour' ),
+				),
+			),
+			'_ltist_guests'        => array( __( 'Guests, up to', 'localtour' ), 'number' ),
 			'_ltist_tagline'       => array( __( 'Tagline', 'localtour' ), 'text' ),
 			'_ltist_duration'      => array( __( 'Duration', 'localtour' ), 'number' ),
 			'_ltist_duration_unit' => array(
@@ -30,6 +43,20 @@ final class LTIST_Tours {
 				),
 			),
 			'_ltist_pickup'        => array( __( 'Pickup', 'localtour' ), 'text' ),
+			'_ltist_guide'         => array(
+				__( 'With a guide', 'localtour' ),
+				array(
+					'yes' => __( 'Yes', 'localtour' ),
+					'no'  => __( 'No', 'localtour' ),
+				),
+			),
+			'_ltist_vehicle'       => array(
+				__( 'Show our van', 'localtour' ),
+				array(
+					''    => __( 'No', 'localtour' ),
+					'yes' => __( 'Yes', 'localtour' ),
+				),
+			),
 			'_ltist_price_basis'   => array(
 				__( 'Price is', 'localtour' ),
 				array(
@@ -40,6 +67,120 @@ final class LTIST_Tours {
 			),
 			'_ltist_group_max'     => array( __( 'Group price covers up to (guests)', 'localtour' ), 'number' ),
 		);
+	}
+
+	/** Lists on the tour page, one item per line. An empty list hides its section. */
+	private static function list_fields(): array {
+		return array(
+			'_ltist_included' => __( 'Included', 'localtour' ),
+			'_ltist_excluded' => __( 'Not included', 'localtour' ),
+			'_ltist_meeting'  => __( 'Meeting and pickup', 'localtour' ),
+			'_ltist_bring'    => __( 'What to bring', 'localtour' ),
+			'_ltist_know'     => __( 'Good to know', 'localtour' ),
+		);
+	}
+
+	/** Lists with a title and a text per row, as meta key => array( label, title label, text label, with photo ). */
+	private static function row_fields(): array {
+		return array(
+			'_ltist_stops' => array( __( 'Itinerary', 'localtour' ), __( 'Stop', 'localtour' ), __( 'Text', 'localtour' ), true ),
+			'_ltist_faq'   => array( __( 'FAQ', 'localtour' ), __( 'Question', 'localtour' ), __( 'Answer', 'localtour' ), false ),
+		);
+	}
+
+	public static function tab( array $tabs ): array {
+		$tabs['ltist'] = array(
+			'label'    => __( 'Tour page', 'localtour' ),
+			'target'   => 'ltist_tour_page',
+			'class'    => array(),
+			'priority' => 15,
+		);
+		return $tabs;
+	}
+
+	public static function panel(): void {
+		$tour = wc_get_product( get_the_ID() );
+		echo '<div id="ltist_tour_page" class="panel woocommerce_options_panel"><div class="options_group">';
+		echo '<p>' . esc_html__( 'The overview is the product description, and the photos are the product image and gallery. Write one item per line. Sections left empty are not shown.', 'localtour' ) . '</p>';
+		foreach ( self::list_fields() as $key => $label ) {
+			woocommerce_wp_textarea_input(
+				array(
+					'id'    => $key,
+					'label' => $label,
+					'rows'  => 4,
+					'style' => 'height:auto',
+				)
+			);
+		}
+		echo '</div>';
+		foreach ( self::row_fields() as $key => $field ) {
+			$rows = $tour ? self::rows( $tour, $key ) : array();
+			printf( '<div class="options_group" data-ltist-rows><p><strong>%s</strong></p><input type="hidden" name="%s" value="1"><div data-ltist-list>', esc_html( $field[0] ), esc_attr( $key . '_sent' ) );
+			foreach ( $rows as $i => $row ) {
+				self::row( $key, $field, (string) $i, $row );
+			}
+			echo '</div><template>';
+			self::row( $key, $field, '__i__', array() );
+			printf( '</template><p><button type="button" class="button" data-ltist-add>%s</button></p></div>', esc_html__( 'Add', 'localtour' ) );
+		}
+		echo '</div>';
+	}
+
+	/** One editable row with title, text and an optional photo. */
+	private static function row( string $key, array $field, string $i, array $row ): void {
+		$name  = $key . '[' . $i . ']';
+		$photo = (int) ( $row['photo'] ?? 0 );
+		?>
+		<div class="ltist-row" data-ltist-row style="display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:10px 12px;border-top:1px solid #eee">
+			<div>
+				<?php if ( $field[3] ) : ?>
+					<input type="hidden" name="<?php echo esc_attr( $name ); ?>[photo]" value="<?php echo esc_attr( $photo ? $photo : '' ); ?>" data-ltist-photo>
+					<span data-ltist-preview><?php echo wp_get_attachment_image( $photo, 'ltist-thumb', false, array( 'style' => 'width:90px;height:auto' ) ); ?></span>
+					<button type="button" class="button-link" data-ltist-pick><?php esc_html_e( 'Choose photo', 'localtour' ); ?></button>
+				<?php endif; ?>
+			</div>
+			<div>
+				<input type="text" style="width:100%;float:none" name="<?php echo esc_attr( $name ); ?>[title]" value="<?php echo esc_attr( $row['title'] ?? '' ); ?>" placeholder="<?php echo esc_attr( $field[1] ); ?>" aria-label="<?php echo esc_attr( $field[1] ); ?>">
+				<textarea style="width:100%;float:none;height:auto;margin-top:6px" rows="2" name="<?php echo esc_attr( $name ); ?>[text]" placeholder="<?php echo esc_attr( $field[2] ); ?>" aria-label="<?php echo esc_attr( $field[2] ); ?>"><?php echo esc_textarea( $row['text'] ?? '' ); ?></textarea>
+			</div>
+			<div>
+				<button type="button" class="button" data-ltist-up aria-label="<?php esc_attr_e( 'Move up', 'localtour' ); ?>">↑</button>
+				<button type="button" class="button" data-ltist-down aria-label="<?php esc_attr_e( 'Move down', 'localtour' ); ?>">↓</button>
+				<button type="button" class="button" data-ltist-remove aria-label="<?php esc_attr_e( 'Remove', 'localtour' ); ?>">×</button>
+			</div>
+		</div>
+		<?php
+	}
+
+	/** Script for the rows on the product screen and the photo on the settings page. */
+	public static function admin_script( string $hook ): void {
+		if ( 'product' !== get_current_screen()->post_type && 'settings_page_ltist-company' !== $hook ) {
+			return;
+		}
+		wp_enqueue_media();
+		wp_enqueue_script( 'ltist-admin', plugins_url( 'assets/admin.js', LTIST_PATH . 'localtour-core.php' ), array(), (string) filemtime( LTIST_PATH . 'assets/admin.js' ), true );
+	}
+
+	/** The Tours page replaces the WooCommerce shop and category pages. */
+	public static function redirect_shop(): void {
+		if ( ! is_shop() && ! is_product_taxonomy() ) {
+			return;
+		}
+		$url = self::list_url( is_product_category() ? get_queried_object()->slug : '' );
+		if ( $url ) {
+			wp_safe_redirect( $url, 301 );
+			exit;
+		}
+	}
+
+	/** Address of the Tours page, optionally with a filter chosen. */
+	public static function list_url( string $type = '' ): string {
+		$page = get_page_by_path( 'tours' );
+		if ( ! $page ) {
+			return '';
+		}
+		$url = get_permalink( (int) apply_filters( 'wpml_object_id', $page->ID, 'page', true ) );
+		return $type ? add_query_arg( 'type', $type, $url ) : $url;
 	}
 
 	public static function fields(): void {
@@ -84,6 +225,91 @@ final class LTIST_Tours {
 			}
 			$product->update_meta_data( $key, $value );
 		}
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		foreach ( array_keys( self::list_fields() ) as $key ) {
+			if ( isset( $_POST[ $key ] ) ) {
+				$product->update_meta_data( $key, sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) );
+			}
+		}
+		foreach ( array_keys( self::row_fields() ) as $key ) {
+			if ( isset( $_POST[ $key . '_sent' ] ) ) {
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean_rows() does it.
+				$product->update_meta_data( $key, self::clean_rows( wp_unslash( $_POST[ $key ] ?? array() ) ) );
+			}
+		}
+		// phpcs:enable
+	}
+
+	/**
+	 * Keep only complete, clean rows.
+	 *
+	 * @param mixed $rows Submitted rows.
+	 */
+	public static function clean_rows( $rows ): array {
+		$clean = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$title = sanitize_text_field( $row['title'] ?? '' );
+			if ( '' !== $title ) {
+				$clean[] = array(
+					'title' => $title,
+					'text'  => sanitize_textarea_field( $row['text'] ?? '' ),
+					'photo' => absint( $row['photo'] ?? 0 ),
+				);
+			}
+		}
+		return $clean;
+	}
+
+	/** Rows of an itinerary or FAQ field. */
+	public static function rows( WC_Product $tour, string $key ): array {
+		$rows = $tour->get_meta( $key );
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/** Items of a one-per-line field. */
+	public static function lines( WC_Product $tour, string $key ): array {
+		return self::split( (string) $tour->get_meta( $key ) );
+	}
+
+	public static function split( string $text ): array {
+		return array_values( array_filter( array_map( 'trim', explode( "\n", $text ) ) ) );
+	}
+
+	/** "Private, up to 8 guests", "Small group, up to 12 guests", or what is known of it. */
+	public static function group( WC_Product $tour ): string {
+		$type   = self::type( $tour );
+		$guests = (int) $tour->get_meta( '_ltist_guests' );
+		if ( ! $guests ) {
+			return $type;
+		}
+		/* translators: %d: number of guests. */
+		$text = sprintf( _n( 'up to %d guest', 'up to %d guests', $guests, 'localtour' ), $guests );
+		return $type ? "$type, $text" : ucfirst( $text );
+	}
+
+	public static function type( WC_Product $tour ): string {
+		$types = array(
+			'private' => __( 'Private', 'localtour' ),
+			'group'   => __( 'Small group', 'localtour' ),
+		);
+		return $types[ $tour->get_meta( '_ltist_type' ) ] ?? '';
+	}
+
+	/** Tours that share a category, then others, without the tour itself. */
+	public static function related( WC_Product $tour, int $limit = 6 ): array {
+		$near = array();
+		$far  = array();
+		foreach ( self::all() as $other ) {
+			if ( $other->get_id() === $tour->get_id() ) {
+				continue;
+			}
+			if ( array_intersect( $other->get_category_ids(), $tour->get_category_ids() ) ) {
+				$near[] = $other;
+			} else {
+				$far[] = $other;
+			}
+		}
+		return array_slice( count( $near ) < 3 ? array_merge( $near, $far ) : $near, 0, $limit );
 	}
 
 	/** Tour categories in the order set in the admin, without empty ones and "Uncategorized". */
@@ -146,11 +372,26 @@ final class LTIST_Tours {
 		return $symbol . number_format_i18n( (float) $tour->get_price() );
 	}
 
+	/** Print "from US$540 per group". Nothing without a price. */
+	public static function price_line( WC_Product $tour ): void {
+		if ( '' === $tour->get_price() ) {
+			return;
+		}
+		$basis = self::basis( $tour );
+		/* translators: %s: price. */
+		$price = sprintf( __( 'from %s', 'localtour' ), '<strong>' . esc_html( self::price( $tour ) ) . '</strong>' );
+		echo '<p class="ltist-price"><span>' . wp_kses( $price, array( 'strong' => array() ) ) . '</span>';
+		if ( $basis ) {
+			echo ' <span>' . esc_html( $basis ) . '</span>';
+		}
+		echo '</p>';
+	}
+
 	/**
 	 * Print one tour card as a list item.
 	 *
 	 * @param WC_Product $tour Tour.
-	 * @param array      $args heading: h2 or h3; hidden: start hidden.
+	 * @param array      $args heading: h2 or h3; hidden: start hidden; sizes: image sizes attribute.
 	 */
 	public static function card( WC_Product $tour, array $args = array() ): void {
 		$tag      = 'h2' === ( $args['heading'] ?? 'h3' ) ? 'h2' : 'h3';
@@ -158,14 +399,16 @@ final class LTIST_Tours {
 		$tagline  = $tour->get_meta( '_ltist_tagline' );
 		$pickup   = $tour->get_meta( '_ltist_pickup' );
 		$duration = self::duration( $tour );
-		$basis    = self::basis( $tour );
+		$type     = self::type( $tour );
+		$sizes    = $args['sizes'] ?? '(min-width: 72rem) 22rem, (min-width: 48rem) 40vw, 82vw';
+		$hours    = (float) $tour->get_meta( '_ltist_duration' ) * ( 'days' === $tour->get_meta( '_ltist_duration_unit' ) ? 24 : 1 );
 		$slugs    = wp_list_pluck( wc_get_product_terms( $tour->get_id(), 'product_cat' ), 'slug' );
 		?>
-		<li data-filters="<?php echo esc_attr( implode( ' ', $slugs ) ); ?>" data-price="<?php echo esc_attr( $tour->get_price() ); ?>"<?php echo empty( $args['hidden'] ) ? '' : ' hidden'; ?>>
+		<li data-filters="<?php echo esc_attr( implode( ' ', $slugs ) ); ?>" data-price="<?php echo esc_attr( $tour->get_price() ); ?>" data-hours="<?php echo esc_attr( $hours ); ?>"<?php echo empty( $args['hidden'] ) ? '' : ' hidden'; ?>>
 			<article class="ltist-card">
 				<a class="ltist-card__link" href="<?php echo esc_url( $tour->get_permalink() ); ?>">
 					<div class="ltist-card__media">
-						<?php echo wp_get_attachment_image( (int) $tour->get_image_id(), 'ltist-card', false, array( 'sizes' => '(min-width: 72rem) 22rem, (min-width: 48rem) 40vw, 82vw' ) ); ?>
+						<?php echo wp_get_attachment_image( (int) $tour->get_image_id(), 'ltist-card', false, array( 'sizes' => $sizes ) ); ?>
 						<?php if ( $label ) : ?>
 							<span class="ltist-pill"><?php echo esc_html( $label ); ?></span>
 						<?php endif; ?>
@@ -175,7 +418,9 @@ final class LTIST_Tours {
 							<?php if ( $duration ) : ?>
 								<span><svg class="ltist-icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><?php echo esc_html( $duration ); ?></span>
 							<?php endif; ?>
-							<span><?php esc_html_e( 'Private', 'localtour' ); ?></span>
+							<?php if ( $type ) : ?>
+								<span><?php echo esc_html( $type ); ?></span>
+							<?php endif; ?>
 							<?php if ( $pickup ) : ?>
 								<span><?php echo esc_html( $pickup ); ?></span>
 							<?php endif; ?>
@@ -184,17 +429,7 @@ final class LTIST_Tours {
 						<?php if ( $tagline ) : ?>
 							<p class="ltist-card__tagline"><?php echo esc_html( $tagline ); ?></p>
 						<?php endif; ?>
-						<?php if ( '' !== $tour->get_price() ) : ?>
-							<p class="ltist-price">
-								<?php
-								/* translators: %s: price. */
-								echo wp_kses( sprintf( __( 'from %s', 'localtour' ), '<strong>' . esc_html( self::price( $tour ) ) . '</strong>' ), array( 'strong' => array() ) );
-								if ( $basis ) {
-									echo ' <span>' . esc_html( $basis ) . '</span>';
-								}
-								?>
-							</p>
-						<?php endif; ?>
+						<?php self::price_line( $tour ); ?>
 					</div>
 				</a>
 			</article>
