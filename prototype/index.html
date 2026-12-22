@@ -110,7 +110,7 @@
 		<a class="ltist-btn ltist-btn--secondary ltist-btn--lg" href="tel:+905364503019"><svg class="ltist-icon" aria-hidden="true"><use href="#i-phone"/></svg>+90 536 450 30 19</a>
 	</div>
 </dialog>
-<main id="main">
+<main id="main" data-ltist-home>
 	<section class="ltist-hero-split" aria-labelledby="hero-title">
 		<div class="ltist-container ltist-hero-split__grid">
 			<div>
@@ -227,7 +227,6 @@
 		<div class="ltist-container">
 			<div class="ltist-section__head">
 				<h2 id="guides-title" data-i18n="guides.title">Our guides</h2>
-				<p>Photos, names and languages will come from the client. The guides below are placeholders.</p>
 			</div>
 			<ul class="ltist-guides" data-ltist-guides></ul>
 			<p><a class="ltist-link-arrow" href="guides.html"><span data-i18n="guides.all">All guides</span><svg class="ltist-icon" aria-hidden="true"><use href="#i-next"/></svg></a></p>
@@ -265,7 +264,7 @@
 				</details>
 				<details>
 					<summary data-i18n="faq.q5">Which languages do your guides speak?</summary>
-					<div><p><span data-i18n="faq.a5">English on every tour. Other languages on request.</span> <span class="ltist-draft-tag">Draft: client to list languages</span></p></div>
+					<div><p><span data-i18n="faq.a5">Our guides speak {langs}.</span></p></div>
 				</details>
 			</div>
 		</div>
@@ -325,12 +324,7 @@
 			</div>
 			<div class="ltist-field">
 				<label for="ct-lang" data-i18n="f.lang">Tour language</label>
-				<select id="ct-lang" name="language">
-					<option>English</option>
-					<option>Español</option>
-					<option>Deutsch</option>
-					<option>Português</option>
-					<option>日本語</option>
+				<select id="ct-lang" name="language" data-ltist-lang-select>
 					<option data-i18n="f.other">Other</option>
 				</select>
 			</div>
@@ -351,8 +345,9 @@
 		<div class="ltist-footer__grid">
 			<div class="ltist-footer__company">
 				<p class="ltist-footer__brand">local<em>tour</em>istanbul</p>
-				<p>B.A.L Tourism, operating as Local Tour Istanbul<br>Göztepe Mah. Karanfil Sok. 38/B, Bağcılar, Istanbul</p>
-				<p data-i18n="foot.tursab">TÜRSAB licence no. 1384</p>
+				<!-- Filled from window.ltistCompany (tours-data.js). -->
+				<p data-ltist-company="address"></p>
+				<p data-ltist-company="footerLine"></p>
 			</div>
 			<div>
 				<h2 data-i18n="nav.contact">Contact</h2>

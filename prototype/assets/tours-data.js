@@ -33,13 +33,56 @@ window.ltistTours = [
 ];
 
 /*
- * Guides: PLACEHOLDERS until the client sends photos, names and languages.
- * tours: example assignment only (slugs above); the client confirms who leads what.
+ * Guides, supplied by the client (2026-12-22).
+ * languages: codes; the names shown come from ltistI18n.languages (i18n.js), the same list the language switcher uses.
+ * photo:     true once assets/img/guides/<id>-320|480|640.webp exist; false shows a neutral placeholder.
+ * bio:       English; translations are in ltistI18n.guides.
+ * tours:     slugs from ltistTours. While empty, the profile shows an "ask us" line instead of a list.
  * In WordPress: a guide post type linked to tours (localtour-core).
  */
 window.ltistGuides = [
-	{ id: 'guide-1', name: 'Guide 1', languages: [], tours: ['private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees', 'explore-the-heart-of-istanbul-full-day-private-old-city-walking-tour', 'hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets', 'timeless-istanbul-a-full-day-guided-journey-with-private-car'] },
-	{ id: 'guide-2', name: 'Guide 2', languages: [], tours: ['istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests', 'istanbul-private-shore-excursion-city-highlights-by-luxury-van', 'private-layover-tour-from-istanbul-airport'] },
-	{ id: 'guide-3', name: 'Guide 3', languages: [], tours: ['exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort', 'istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar', 'istanbul-after-dark-sights-sounds-flavors', 'private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour'] },
-	{ id: 'guide-4', name: 'Guide 4', languages: [], tours: ['3-day-vip-private-guided-tour-in-istanbul', 'discover-istanbul-in-2-days-culture-cuisine-hidden-gems', 'incredible-turkiye-in-11-days-east-meets-west-in-style', 'exploring-turkiye-a-two-week-adventure-of-a-lifetime'] }
+	{
+		id: 'davut-ishaki',
+		name: 'Davut İshaki',
+		firstName: 'Davut',
+		languages: ['en', 'es', 'pt'],
+		photo: false, // TODO: process the client photo
+		bio: 'Davut was born and raised in Istanbul and studied tourist guiding at Cappadocia University. Davut guides in English, Spanish and Portuguese.',
+		tours: [] // TODO: client to confirm
+	},
+	{
+		id: 'celal-akgul',
+		name: 'Celal Akgül',
+		firstName: 'Celal',
+		languages: ['en'],
+		photo: false, // TODO: process the client photo
+		bio: 'Celal works as a professional tourist guide in Istanbul, with a history degree from Marmara University (2002) and a tourist guiding degree from Cappadocia University (2023). Celal guides in English.',
+		tours: [] // TODO: client to confirm
+	}
 ];
+
+/*
+ * Company details, from the operating licence and tax certificate. Single source for the footer,
+ * the terms page, the tour PDF and the TravelAgency schema (rendered by main.js).
+ * In WordPress: a settings page in localtour-core. No postcode on the documents, so none here.
+ */
+window.ltistCompany = {
+	brand: 'Local Tour Istanbul',
+	legalName: 'Enes Tur Turizm ve Seyahat Acentası Ltd. Şti.',
+	agencyName: 'B.A.L. TUR Turizm Seyahat Acentası',
+	licence: 'A Group travel agency, TÜRSAB licence no. 1384',
+	licenceNo: '1384',
+	street: 'Göztepe Mah. Karanfil Cad. No: 51-53/A',
+	district: 'Bağcılar',
+	city: 'İstanbul',
+	country: 'Türkiye',
+	countryCode: 'TR',
+	taxOffice: 'Güneşli V.D.',
+	taxNo: '1270039521',
+	mersis: '0127003952100011',
+	phone: '+90 536 450 30 19',
+	whatsapp: '905364503019',
+	email: 'info@localtouristanbul.com',
+	url: 'https://localtouristanbul.com',
+	social: ['https://instagram.com/ramsesezar/', 'https://facebook.com/profile.php?id=61577687071787', 'https://youtube.com/@localtouristanbul']
+};

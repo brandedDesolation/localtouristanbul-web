@@ -360,10 +360,10 @@ window.ltistI18n = {
 			"ja": "ガイドは何語を話しますか？"
 		},
 		"faq.a5": {
-			"es": "Inglés en todos los tours. Otros idiomas bajo petición.",
-			"de": "Englisch bei jeder Tour. Andere Sprachen auf Anfrage.",
-			"pt": "Inglês em todos os passeios. Outros idiomas sob consulta.",
-			"ja": "全ツアー英語対応です。その他の言語はご相談ください。"
+			"es": "Nuestros guías hablan {langs}.",
+			"de": "Unsere Reiseleiter sprechen {langs}.",
+			"pt": "Nossos guias falam {langs}.",
+			"ja": "当社のガイドの対応言語：{langs}。"
 		},
 		"custom.intro": {
 			"es": "Cuéntanos tus fechas, tu grupo y lo que te gustaría ver. Planificamos un tour privado a tu medida y puedes pedir un guía concreto.",
@@ -455,12 +455,6 @@ window.ltistI18n = {
 			"pt": "Enviar por e-mail",
 			"ja": "メールで送信"
 		},
-		"foot.tursab": {
-			"es": "Licencia TÜRSAB n.º 1384",
-			"de": "TÜRSAB-Lizenz Nr. 1384",
-			"pt": "Licença TÜRSAB nº 1384",
-			"ja": "TÜRSAB登録番号 1384"
-		},
 		"foot.policies": {
 			"es": "Políticas",
 			"de": "Richtlinien",
@@ -534,10 +528,10 @@ window.ltistI18n = {
 			"ja": "所要時間の長い順"
 		},
 		"guides.intro": {
-			"es": "Cada tour lo dirige uno de nuestros propios guías. Elige un guía para ver sus idiomas y los tours que dirige, o pídelo en un tour a medida.",
-			"de": "Jede Tour wird von einer unserer eigenen Reiseleitungen geführt. Wählen Sie eine Reiseleitung, um ihre Sprachen und Touren zu sehen, oder wünschen Sie sie für eine individuelle Tour.",
-			"pt": "Cada passeio é conduzido por um dos nossos guias. Escolha um guia para ver seus idiomas e os passeios que conduz, ou peça por ele em um passeio sob medida.",
-			"ja": "すべてのツアーは自社ガイドがご案内します。ガイドを選ぶと、話せる言語と担当ツアーが表示されます。オーダーメイドツアーでご指名もできます。"
+			"es": "Cada tour lo dirige uno de nuestros propios guías. Conócelos aquí o pide un guía concreto en un tour a medida.",
+			"de": "Jede Tour wird von einer unserer eigenen Reiseleitungen geführt. Lernen Sie sie hier kennen oder wünschen Sie sich eine für eine individuelle Tour.",
+			"pt": "Cada passeio é conduzido por um dos nossos próprios guias. Conheça-os aqui ou peça um guia específico em um passeio sob medida.",
+			"ja": "すべてのツアーは自社ガイドがご案内します。こちらでガイドをご紹介しています。オーダーメイドツアーではご指名もできます。"
 		},
 		"guide.request": {
 			"es": "Solicitar este guía",
@@ -601,6 +595,27 @@ window.ltistI18n = {
 			"de": "Für diesen Filter gibt es noch keine Touren. Schreiben Sie uns, wir planen eine mit Ihnen.",
 			"pt": "Ainda não há passeios com este filtro. Fale conosco e planejamos um com você.",
 			"ja": "この条件に合うツアーはまだありません。ご連絡いただければ一緒にプランを作ります。"
+		},
+		"licence.short": {
+			"en": "TÜRSAB A Group licence {id}",
+			"es": "Licencia TÜRSAB grupo A n.º {id}",
+			"de": "TÜRSAB-Lizenz Gruppe A Nr. {id}",
+			"pt": "Licença TÜRSAB grupo A nº {id}",
+			"ja": "TÜRSAB Aグループ免許 {id}"
+		},
+		"guide.ask": {
+			"en": "Ask us which tours {name} leads",
+			"es": "Pregúntanos qué tours guía {name}",
+			"de": "Fragen Sie uns, welche Touren {name} leitet",
+			"pt": "Pergunte quais passeios {name} conduz",
+			"ja": "{name}の担当ツアーはお問い合わせください"
+		},
+		"guide.alt": {
+			"en": "{name}, Istanbul tour guide",
+			"es": "{name}, guía turístico en Estambul",
+			"de": "{name}, Reiseleitung in Istanbul",
+			"pt": "{name}, guia de turismo em Istambul",
+			"ja": "{name}、イスタンブールの観光ガイド"
 		},
 		"langs.tbc": {
 			"en": "Languages: to confirm",
@@ -1082,6 +1097,62 @@ window.ltistI18n = {
 				"トルコ探訪：2週間の旅",
 				"ボスポラス海峡からパムッカレの石灰棚まで"
 			]
+		}
+	},
+	"languages": {
+		"en": {
+			"native": "English",
+			"en": "English",
+			"es": "Inglés",
+			"de": "Englisch",
+			"pt": "Inglês",
+			"ja": "英語"
+		},
+		"es": {
+			"native": "Español",
+			"en": "Spanish",
+			"es": "Español",
+			"de": "Spanisch",
+			"pt": "Espanhol",
+			"ja": "スペイン語"
+		},
+		"de": {
+			"native": "Deutsch",
+			"en": "German",
+			"es": "Alemán",
+			"de": "Deutsch",
+			"pt": "Alemão",
+			"ja": "ドイツ語"
+		},
+		"pt": {
+			"native": "Português",
+			"en": "Portuguese",
+			"es": "Portugués",
+			"de": "Portugiesisch",
+			"pt": "Português",
+			"ja": "ポルトガル語"
+		},
+		"ja": {
+			"native": "日本語",
+			"en": "Japanese",
+			"es": "Japonés",
+			"de": "Japanisch",
+			"pt": "Japonês",
+			"ja": "日本語"
+		}
+	},
+	"guides": {
+		"davut-ishaki": {
+			"es": "Davut nació y creció en Estambul y estudió guía de turismo en la Universidad de Capadocia. Davut guía en inglés, español y portugués.",
+			"de": "Davut ist in Istanbul geboren und aufgewachsen und hat an der Universität Kappadokien Reiseleitung studiert. Davut führt auf Englisch, Spanisch und Portugiesisch.",
+			"pt": "Davut nasceu e cresceu em Istambul e estudou guia de turismo na Universidade da Capadócia. Davut guia em inglês, espanhol e português.",
+			"ja": "イスタンブール生まれ、イスタンブール育ち。カッパドキア大学で観光ガイドを学びました。英語、スペイン語、ポルトガル語でご案内します。"
+		},
+		"celal-akgul": {
+			"es": "Celal trabaja como guía turístico profesional en Estambul. Tiene un título en Historia por la Universidad de Mármara (2002) y otro en guía de turismo por la Universidad de Capadocia (2023). Celal guía en inglés.",
+			"de": "Celal führt beruflich Gäste durch Istanbul, mit einem Abschluss in Geschichte an der Marmara-Universität (2002) und einem in Reiseleitung an der Universität Kappadokien (2023). Celal führt auf Englisch.",
+			"pt": "Celal trabalha como guia de turismo profissional em Istambul, com formação em História pela Universidade de Mármara (2002) e em guia de turismo pela Universidade da Capadócia (2023). Celal guia em inglês.",
+			"ja": "イスタンブールで活動するプロの観光ガイド。マルマラ大学で歴史学（2002年）、カッパドキア大学で観光ガイド（2023年）の学位を取得しました。英語でご案内します。"
 		}
 	}
 };

@@ -232,12 +232,7 @@
 			</div>
 			<div class="ltist-field">
 				<label for="ct-lang" data-i18n="f.lang">Tour language</label>
-				<select id="ct-lang" name="language">
-					<option>English</option>
-					<option>Español</option>
-					<option>Deutsch</option>
-					<option>Português</option>
-					<option>日本語</option>
+				<select id="ct-lang" name="language" data-ltist-lang-select>
 					<option data-i18n="f.other">Other</option>
 				</select>
 			</div>
@@ -258,8 +253,9 @@
 		<div class="ltist-footer__grid">
 			<div class="ltist-footer__company">
 				<p class="ltist-footer__brand">local<em>tour</em>istanbul</p>
-				<p>B.A.L Tourism, operating as Local Tour Istanbul<br>Göztepe Mah. Karanfil Sok. 38/B, Bağcılar, Istanbul</p>
-				<p data-i18n="foot.tursab">TÜRSAB licence no. 1384</p>
+				<!-- Filled from window.ltistCompany (tours-data.js). -->
+				<p data-ltist-company="address"></p>
+				<p data-ltist-company="footerLine"></p>
 			</div>
 			<div>
 				<h2 data-i18n="nav.contact">Contact</h2>

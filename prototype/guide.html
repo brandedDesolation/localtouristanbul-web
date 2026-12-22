@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide | Local Tour Istanbul</title>
-<meta name="description" content="Guide profile: languages and tours.">
+<meta name="description" content="Guide profile and languages.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F3ECE1">
 <link rel="icon" href="data:,">
@@ -119,27 +119,26 @@
 			</ol>
 		</nav>
 		<article class="ltist-profile" data-ltist-profile>
-			<div class="ltist-profile__photo ltist-guide__photo">Guide photo<br>(client to send)</div>
+			<div class="ltist-profile__photo" data-ltist-profile-photo></div>
 			<div class="ltist-profile__text">
-				<h1 data-ltist-profile-name>Guide name</h1>
+				<h1 data-ltist-profile-name data-i18n="f.guide">Guide</h1>
 				<p class="ltist-meta ltist-profile__meta">
-					<span><svg class="ltist-icon" aria-hidden="true"><use href="#i-lang"/></svg><span data-ltist-profile-langs>Languages: to confirm</span></span>
+					<span><svg class="ltist-icon" aria-hidden="true"><use href="#i-lang"/></svg><span data-ltist-profile-langs></span></span>
 				</p>
-				<div class="ltist-placeholder">
-					<p><strong>Client to provide:</strong> a short introduction (where the guide is from, what they like to show, years of guiding, licence).</p>
-				</div>
+				<p class="ltist-profile__bio" data-ltist-profile-bio></p>
 				<div class="ltist-profile__actions">
 					<a class="ltist-btn ltist-btn--primary" href="#custom-tour" data-ltist-request-guide data-i18n="guide.request">Request this guide</a>
 				</div>
+				<!-- Shown while the guide has no tours assigned (tours-data.js). -->
+				<p class="ltist-profile__ask" data-ltist-guide-ask hidden></p>
 			</div>
 		</article>
 	</div>
 
-	<section class="ltist-section" aria-labelledby="guide-tours-title">
+	<section class="ltist-section" aria-labelledby="guide-tours-title" data-ltist-guide-tours hidden>
 		<div class="ltist-container">
 			<div class="ltist-section__head">
 				<h2 id="guide-tours-title" data-i18n="nav.tours">Tours</h2>
-				<p class="ltist-muted">Example list. The client will confirm which tours each guide leads.</p>
 			</div>
 			<ul class="ltist-grid" id="guide-tours" data-ltist-tours data-guide="" data-heading="h3" aria-label="Tours with this guide"></ul>
 		</div>
@@ -199,12 +198,7 @@
 			</div>
 			<div class="ltist-field">
 				<label for="ct-lang" data-i18n="f.lang">Tour language</label>
-				<select id="ct-lang" name="language">
-					<option>English</option>
-					<option>Español</option>
-					<option>Deutsch</option>
-					<option>Português</option>
-					<option>日本語</option>
+				<select id="ct-lang" name="language" data-ltist-lang-select>
 					<option data-i18n="f.other">Other</option>
 				</select>
 			</div>
@@ -225,8 +219,9 @@
 		<div class="ltist-footer__grid">
 			<div class="ltist-footer__company">
 				<p class="ltist-footer__brand">local<em>tour</em>istanbul</p>
-				<p>B.A.L Tourism, operating as Local Tour Istanbul<br>Göztepe Mah. Karanfil Sok. 38/B, Bağcılar, Istanbul</p>
-				<p data-i18n="foot.tursab">TÜRSAB licence no. 1384</p>
+				<!-- Filled from window.ltistCompany (tours-data.js). -->
+				<p data-ltist-company="address"></p>
+				<p data-ltist-company="footerLine"></p>
 			</div>
 			<div>
 				<h2 data-i18n="nav.contact">Contact</h2>

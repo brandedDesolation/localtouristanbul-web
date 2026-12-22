@@ -1178,6 +1178,18 @@ a:hover {
 	padding: var(--ltist-space-md);
 }
 
+.ltist-guide__photo--img {
+	overflow: hidden;
+	padding: 0;
+	border: 0;
+}
+
+.ltist-guide__photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
 .ltist-guide h3,
 .ltist-guide .ltist-guide__name {
 	margin-top: var(--ltist-space-sm);
@@ -1236,13 +1248,34 @@ a:hover {
 
 .ltist-guides--page {
 	padding-bottom: var(--ltist-section-md);
-	grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 40vw), 1fr));
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--ltist-space-xl) var(--ltist-space-lg);
 }
 
-.ltist-guides__note {
-	max-width: var(--ltist-measure);
-	margin-bottom: var(--ltist-space-xl);
+/* Guides page: photo beside name, languages and bio. */
+.ltist-guides--page .ltist-guide__link {
+	display: grid;
+	grid-template-columns: 6.5rem minmax(0, 1fr);
+	gap: var(--ltist-space-md);
+	align-items: start;
+}
+
+@media (min-width: 48rem) {
+	.ltist-guides--page .ltist-guide__link {
+		grid-template-columns: 11rem minmax(0, 1fr);
+		gap: var(--ltist-space-lg);
+		align-items: center;
+	}
+}
+
+.ltist-guides--page .ltist-guide__name {
+	margin-top: 0;
+	font-size: var(--ltist-text-xl);
+}
+
+.ltist-guide .ltist-guide__bio {
+	margin-top: var(--ltist-space-sm);
+	color: var(--ltist-color-ink);
 }
 
 /* Guide profile */
@@ -1267,8 +1300,41 @@ a:hover {
 	color: var(--ltist-color-ink);
 }
 
-.ltist-profile__text .ltist-placeholder {
-	max-width: var(--ltist-measure);
+.ltist-profile__bio {
+	max-width: 52ch;
+}
+
+.ltist-profile__ask {
+	margin-top: var(--ltist-space-md);
+	color: var(--ltist-color-ink-soft);
+}
+
+/* Company details on the terms page */
+
+.ltist-company {
+	margin: var(--ltist-space-sm) 0 0;
+}
+
+.ltist-company > div {
+	display: grid;
+	gap: 0 var(--ltist-space-md);
+	padding-block: var(--ltist-space-xs);
+	border-bottom: 1px solid var(--ltist-color-line);
+}
+
+.ltist-company dt {
+	color: var(--ltist-color-ink-soft);
+}
+
+.ltist-company dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 40rem) {
+	.ltist-company > div {
+		grid-template-columns: 11rem 1fr;
+	}
 }
 
 .ltist-profile__actions {
@@ -1277,7 +1343,8 @@ a:hover {
 
 @media (min-width: 48rem) {
 	.ltist-guides--page {
-		grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--ltist-space-2xl);
 	}
 
 	.ltist-profile {
@@ -1586,6 +1653,7 @@ a:hover {
 	left: 50%;
 	width: 100vw;
 	height: 50%;
+	overflow: visible; /* tower and minaret tops reach above the box on wide screens */
 	transform: translateX(-50%);
 	fill: #7A361E; /* brick, darker: reads as the city in front of the wordmark */
 }

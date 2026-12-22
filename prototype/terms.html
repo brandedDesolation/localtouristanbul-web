@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms and conditions | Local Tour Istanbul</title>
-<meta name="description" content="Booking, payment, cancellation and refund terms of B.A.L Tourism, operating as Local Tour Istanbul. TÜRSAB licence no. 1384.">
+<meta name="description" content="Booking, payment, cancellation and refund terms of Local Tour Istanbul.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F3ECE1">
 <link rel="icon" href="data:,">
@@ -115,13 +115,24 @@
 		<p class="ltist-placeholder ltist-enonly" data-i18n="enonly" data-ltist-en-only hidden></p>
 		<header class="ltist-page-head">
 			<h1 data-i18n="foot.terms">Terms and conditions</h1>
-			<p>Effective date: 1 June 2025. B.A.L Tourism, operating as Local Tour Istanbul. TÜRSAB licence no. 1384.</p>
+			<p>Effective date: 1 June 2025.</p>
 		</header>
 		<p class="ltist-placeholder ltist-terms__note"><strong>Copied from the old site.</strong> Website addresses are updated to localtouristanbul.com. The client should review the text, add a KVKK notice and a full privacy policy, and confirm the payment terms once the booking system is chosen.</p>
 		<div class="ltist-terms ltist-prose">
 			<section id="company">
 				<h2>1. Company information</h2>
-				<p>B.A.L Tourism is a licensed travel agency based in Istanbul, Türkiye, operating under licence number 1384 with the Association of Turkish Travel Agencies (TÜRSAB). We operate under the brand name Local Tour Istanbul, offering guided tours, cultural experiences and travel services in Istanbul and throughout Türkiye.</p>
+				<!-- Rows filled from window.ltistCompany (tours-data.js). -->
+				<dl class="ltist-company">
+					<div><dt>Company</dt><dd data-ltist-company="legalName"></dd></div>
+					<div><dt>Licensed agency</dt><dd data-ltist-company="agencyName"></dd></div>
+					<div><dt>Licence</dt><dd data-ltist-company="licence"></dd></div>
+					<div><dt>Address</dt><dd data-ltist-company="address"></dd></div>
+					<div><dt>Tax office and no.</dt><dd data-ltist-company="tax"></dd></div>
+					<div><dt>MERSİS no.</dt><dd data-ltist-company="mersis"></dd></div>
+					<div><dt>Phone</dt><dd data-ltist-company="phone"></dd></div>
+					<div><dt>Email</dt><dd data-ltist-company="email"></dd></div>
+				</dl>
+				<p>We operate under the brand name Local Tour Istanbul, offering guided tours, cultural experiences and travel services in Istanbul and throughout Türkiye.</p>
 			</section>
 			<section id="booking">
 				<h2>2. Booking and payment</h2>
@@ -173,12 +184,11 @@
 			</section>
 			<section id="contact-details">
 				<h2>11. Contact information</h2>
-				<p>B.A.L Tourism, operating as Local Tour Istanbul<br>
-				Email: <a href="mailto:info@localtouristanbul.com">info@localtouristanbul.com</a><br>
-				Phone: <a href="tel:+905364503019">+90 536 450 30 19</a><br>
+				<p><span data-ltist-company="legalName"></span><br>
+				Email: <span data-ltist-company="email"></span><br>
+				Phone: <span data-ltist-company="phone"></span><br>
 				Website: www.localtouristanbul.com<br>
-				Office: Göztepe Mah. Karanfil Sok. 38/B, Bağcılar, Istanbul<br>
-				TÜRSAB licence no. 1384</p>
+				Office: <span data-ltist-company="address"></span></p>
 			</section>
 		</div>
 	</div>
@@ -237,12 +247,7 @@
 			</div>
 			<div class="ltist-field">
 				<label for="ct-lang" data-i18n="f.lang">Tour language</label>
-				<select id="ct-lang" name="language">
-					<option>English</option>
-					<option>Español</option>
-					<option>Deutsch</option>
-					<option>Português</option>
-					<option>日本語</option>
+				<select id="ct-lang" name="language" data-ltist-lang-select>
 					<option data-i18n="f.other">Other</option>
 				</select>
 			</div>
@@ -263,8 +268,9 @@
 		<div class="ltist-footer__grid">
 			<div class="ltist-footer__company">
 				<p class="ltist-footer__brand">local<em>tour</em>istanbul</p>
-				<p>B.A.L Tourism, operating as Local Tour Istanbul<br>Göztepe Mah. Karanfil Sok. 38/B, Bağcılar, Istanbul</p>
-				<p data-i18n="foot.tursab">TÜRSAB licence no. 1384</p>
+				<!-- Filled from window.ltistCompany (tours-data.js). -->
+				<p data-ltist-company="address"></p>
+				<p data-ltist-company="footerLine"></p>
 			</div>
 			<div>
 				<h2 data-i18n="nav.contact">Contact</h2>

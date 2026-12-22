@@ -10,6 +10,7 @@
 
 	var tours = window.ltistTours || [];
 	var guides = window.ltistGuides || [];
+	var company = window.ltistCompany || {};
 
 	/* ---------- Language (prototype): ?lang=xx, remembered in localStorage ----------
 	 * In WordPress each language has its own URL (/es/, /de/, /pt/, /ja/) through WPML. */
@@ -81,6 +82,11 @@
 	// Flags: switch language and keep the rest of the URL.
 	document.querySelectorAll('.ltist-lang a[hreflang]').forEach(function (a) {
 		var code = a.getAttribute('hreflang');
+		var native = ((I18N.languages || {})[code] || {}).native;
+		if (native) {
+			a.title = native;
+			a.querySelector('.ltist-visually-hidden').textContent = native;
+		}
 		var params = new URLSearchParams(window.location.search);
 		params.set('lang', code);
 		a.href = window.location.pathname.split('/').pop() + '?' + params.toString() + window.location.hash;
@@ -270,36 +276,138 @@
 		window.addEventListener('resize', function () { updateCarousel(track); });
 	});
 
-	/* ---------- Guides: lists, profile page, guide select in the custom tour form ---------- */
+	/* ---------- Company details: footer, terms, PDF footer and schema, all from ltistCompany ---------- */
 
-	function guideLangs(g) {
-		return g.languages.length ? g.languages.join(', ') : word('langs.tbc');
+	var companyText = {
+		address: [company.street, company.district, company.city, company.country].join(', '),
+		footerLine: company.legalName + ' · ' + word('licence.short').replace('{id}', company.licenceNo),
+		tax: company.taxOffice + ' ' + company.taxNo
+	};
+	document.querySelectorAll('[data-ltist-company]').forEach(function (el) {
+		var key = el.getAttribute('data-ltist-company');
+		var text = companyText[key] || company[key] || '';
+		if (key === 'phone' || key === 'email') {
+			var link = document.createElement('a');
+			link.href = key === 'phone' ? 'tel:' + text.replace(/\s/g, '') : 'mailto:' + text;
+			link.textContent = text;
+			el.appendChild(link);
+		} else {
+			el.textContent = text;
+		}
+	});
+
+	// TravelAgency schema on the home page. No ratings: there is no review data.
+	if (document.querySelector('[data-ltist-home]')) {
+		var schema = document.createElement('script');
+		schema.type = 'application/ld+json';
+		schema.textContent = JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'TravelAgency',
+			name: company.brand,
+			legalName: company.legalName,
+			url: company.url,
+			telephone: company.phone.replace(/\s/g, ''),
+			email: company.email,
+			address: {
+				'@type': 'PostalAddress',
+				streetAddress: company.street,
+				addressLocality: company.district,
+				addressRegion: company.city,
+				addressCountry: company.countryCode
+			},
+			sameAs: company.social
+		});
+		document.head.appendChild(schema);
 	}
 
+	/* ---------- Guides: lists, profile page, guide select in the custom tour form ---------- */
+
+	function langName(code, form) {
+		var entry = (I18N.languages || {})[code];
+		return entry ? entry[form || lang] : code;
+	}
+
+	function guideLangs(g) {
+		return g.languages.length ? g.languages.map(function (c) { return langName(c); }).join(', ') : word('langs.tbc');
+	}
+
+	function guideBio(g) {
+		var entry = (I18N.guides || {})[g.id];
+		return entry && entry[lang] ? entry[lang] : g.bio;
+	}
+
+	function guidePhoto(g, sizes) {
+		if (!g.photo) {
+			return '<div class="ltist-guide__photo">Photo to be added</div>';
+		}
+		var base = 'assets/img/guides/' + esc(g.id);
+		return '<div class="ltist-guide__photo ltist-guide__photo--img"><img src="' + base + '-480.webp" srcset="' + base + '-320.webp 320w, ' + base + '-480.webp 480w, ' + base + '-640.webp 640w" sizes="' + sizes + '" width="480" height="480" alt="' + esc(word('guide.alt').replace('{name}', g.name)) + '" loading="lazy" decoding="async"></div>';
+	}
+
+	// data-ltist-guides="full" (guides page) also shows the bio.
 	document.querySelectorAll('[data-ltist-guides]').forEach(function (list) {
 		var hl = list.getAttribute('data-heading') === 'h2' ? 'h2' : 'h3';
+		var full = list.getAttribute('data-ltist-guides') === 'full';
 		list.innerHTML = guides.map(function (g) {
 			return '<li class="ltist-guide"><a class="ltist-guide__link" href="guide.html?g=' + esc(g.id) + '">' +
-				'<div class="ltist-guide__photo">Guide photo<br>(client to send)</div>' +
+				guidePhoto(g, '11rem') +
+				'<div class="ltist-guide__text">' +
 				'<' + hl + ' class="ltist-guide__name">' + esc(g.name) + '</' + hl + '>' +
 				'<p>' + esc(guideLangs(g)) + '</p>' +
-				'<p class="ltist-guide__count">' + esc(word('tours', g.tours.length)) + '</p>' +
-				'</a></li>';
+				(full ? '<p class="ltist-guide__bio">' + esc(guideBio(g)) + '</p>' : '') +
+				(g.tours.length ? '<p class="ltist-guide__count">' + esc(word(g.tours.length === 1 ? 'tour' : 'tours', g.tours.length)) + '</p>' : '') +
+				'</div></a></li>';
 		}).join('');
 	});
+
+	// Languages spoken by the guides, each once: used in the FAQ and the custom tour form.
+	var spoken = [];
+	guides.forEach(function (g) {
+		g.languages.forEach(function (c) {
+			if (spoken.indexOf(c) === -1) {
+				spoken.push(c);
+			}
+		});
+	});
+	document.querySelectorAll('[data-i18n="faq.a5"]').forEach(function (el) {
+		var names = spoken.map(function (c) {
+			// Spanish and Portuguese write language names in lower case inside a sentence.
+			return lang === 'es' || lang === 'pt' ? langName(c).toLowerCase() : langName(c);
+		});
+		var joined = window.Intl && Intl.ListFormat ? new Intl.ListFormat(lang, { type: 'conjunction' }).format(names) : names.join(', ');
+		el.textContent = el.textContent.replace('{langs}', joined);
+	});
+	var langSelect = document.querySelector('[data-ltist-lang-select]');
+	if (langSelect) {
+		spoken.slice().reverse().forEach(function (c) {
+			var o = document.createElement('option');
+			o.textContent = langName(c, 'native');
+			langSelect.insertBefore(o, langSelect.firstChild);
+		});
+		langSelect.selectedIndex = 0;
+	}
 
 	var profile = document.querySelector('[data-ltist-profile]');
 	var currentGuide = null;
 	if (profile) {
-		var gid = new URLSearchParams(window.location.search).get('g') || (guides[0] && guides[0].id);
+		var gid = new URLSearchParams(window.location.search).get('g');
 		currentGuide = guides.filter(function (g) { return g.id === gid; })[0] || guides[0];
 		if (currentGuide) {
 			profile.querySelector('[data-ltist-profile-name]').textContent = currentGuide.name;
 			profile.querySelector('[data-ltist-profile-langs]').textContent = guideLangs(currentGuide);
+			profile.querySelector('[data-ltist-profile-bio]').textContent = guideBio(currentGuide);
+			profile.querySelector('[data-ltist-profile-photo]').innerHTML = guidePhoto(currentGuide, '14rem');
 			document.title = currentGuide.name + ' | Local Tour Istanbul';
-			var guideTours = document.getElementById('guide-tours');
-			if (guideTours) {
-				guideTours.setAttribute('data-guide', currentGuide.id);
+			if (currentGuide.tours.length) {
+				document.getElementById('guide-tours').setAttribute('data-guide', currentGuide.id);
+				document.querySelector('[data-ltist-guide-tours]').hidden = false;
+			} else {
+				var ask = profile.querySelector('[data-ltist-guide-ask]');
+				var askLink = document.createElement('a');
+				askLink.href = 'https://wa.me/' + company.whatsapp + '?text=' + encodeURIComponent('Which tours does ' + currentGuide.name + ' lead?');
+				askLink.textContent = word('guide.ask').replace('{name}', currentGuide.firstName);
+				ask.appendChild(askLink);
+				ask.hidden = false;
 			}
 		}
 	}
@@ -347,9 +455,9 @@
 			].filter(Boolean).join('\n');
 			var via = e.submitter ? e.submitter.value : 'whatsapp';
 			if (via === 'email') {
-				window.location.href = 'mailto:info@localtouristanbul.com?subject=' + encodeURIComponent('Custom tour request') + '&body=' + encodeURIComponent(lines);
+				window.location.href = 'mailto:' + company.email + '?subject=' + encodeURIComponent('Custom tour request') + '&body=' + encodeURIComponent(lines);
 			} else {
-				window.open('https://wa.me/905364503019?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+				window.open('https://wa.me/' + company.whatsapp + '?text=' + encodeURIComponent(lines), '_blank', 'noopener');
 			}
 		});
 	}

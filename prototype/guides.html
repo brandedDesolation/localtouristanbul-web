@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guides | Local Tour Istanbul</title>
-<meta name="description" content="Our private tour guides in Istanbul, the languages they speak and the tours they lead.">
+<meta name="description" content="Our private tour guides in Istanbul, and the languages they speak.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F3ECE1">
 <link rel="icon" href="data:,">
@@ -114,10 +114,9 @@
 	<div class="ltist-container">
 		<header class="ltist-page-head">
 			<h1 data-i18n="nav.guides">Guides</h1>
-			<p data-i18n="guides.intro">Every tour is led by one of our own guides. Choose a guide to see their languages and the tours they lead, or ask for them in a custom tour.</p>
+			<p data-i18n="guides.intro">Every tour is led by one of our own guides. Read about them here, or ask for a guide in a custom tour.</p>
 		</header>
-		<p class="ltist-placeholder ltist-guides__note"><strong>Placeholders.</strong> Photos, names, languages and tour lists will come from the client.</p>
-		<ul class="ltist-guides ltist-guides--page" data-ltist-guides data-heading="h2"></ul>
+		<ul class="ltist-guides ltist-guides--page" data-ltist-guides="full" data-heading="h2"></ul>
 	</div>
 </main>
 <section class="ltist-custom" id="custom-tour" aria-labelledby="custom-title">
@@ -174,12 +173,7 @@
 			</div>
 			<div class="ltist-field">
 				<label for="ct-lang" data-i18n="f.lang">Tour language</label>
-				<select id="ct-lang" name="language">
-					<option>English</option>
-					<option>Español</option>
-					<option>Deutsch</option>
-					<option>Português</option>
-					<option>日本語</option>
+				<select id="ct-lang" name="language" data-ltist-lang-select>
 					<option data-i18n="f.other">Other</option>
 				</select>
 			</div>
@@ -200,8 +194,9 @@
 		<div class="ltist-footer__grid">
 			<div class="ltist-footer__company">
 				<p class="ltist-footer__brand">local<em>tour</em>istanbul</p>
-				<p>B.A.L Tourism, operating as Local Tour Istanbul<br>Göztepe Mah. Karanfil Sok. 38/B, Bağcılar, Istanbul</p>
-				<p data-i18n="foot.tursab">TÜRSAB licence no. 1384</p>
+				<!-- Filled from window.ltistCompany (tours-data.js). -->
+				<p data-ltist-company="address"></p>
+				<p data-ltist-company="footerLine"></p>
 			</div>
 			<div>
 				<h2 data-i18n="nav.contact">Contact</h2>
