@@ -1942,6 +1942,10 @@
 			"alt": "Black Mercedes van in front of Hagia Sophia"
 		}
 	},
+	"guides_page": {
+		"title": "Guides",
+		"text": "Our guides lead every tour. If you need another language, we arrange a guide who speaks it."
+	},
 	"tours_page": {
 		"title": "All tours",
 		"text": "Most tours are private: only your group, with your own guide. Small-group tours say so on the card."

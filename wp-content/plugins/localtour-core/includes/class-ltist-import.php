@@ -47,6 +47,18 @@ final class LTIST_Import {
 			),
 			array()
 		);
+		$guides = get_page_by_path( 'guides' );
+		self::page(
+			$guides ? $guides->ID : 0,
+			'Guides page',
+			array(
+				array(
+					'widget'   => 'ltist-guidelist',
+					'settings' => $data['guides_page'],
+				),
+			),
+			array()
+		);
 		self::fix_home_faq();
 	}
 

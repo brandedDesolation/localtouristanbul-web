@@ -39,15 +39,7 @@ final class LTIST_Widget_Guides extends LTIST_Widget {
 				</div>
 				<ul class="ltist-guides">
 					<?php foreach ( $guides as $guide ) : ?>
-						<li class="ltist-guide">
-							<a class="ltist-guide__link" href="<?php echo esc_url( get_permalink( $guide ) ); ?>">
-								<div class="ltist-guide__photo ltist-guide__photo--img"><?php echo get_the_post_thumbnail( $guide, 'ltist-square', array( 'sizes' => '11rem' ) ); ?></div>
-								<div class="ltist-guide__text">
-									<h3 class="ltist-guide__name"><?php echo esc_html( get_the_title( $guide ) ); ?></h3>
-									<p><?php echo esc_html( get_post_meta( $guide->ID, '_ltist_languages', true ) ); ?></p>
-								</div>
-							</a>
-						</li>
+						<?php LTIST_Guides::item( $guide ); ?>
 					<?php endforeach; ?>
 				</ul>
 				<?php if ( $page ) : ?>

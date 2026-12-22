@@ -2632,7 +2632,8 @@ button.ltist-link-arrow {
 
 @media (min-width: 64rem) {
 	.ltist-tour__nav {
-		column-gap: var(--ltist-space-md);
+		flex-wrap: wrap;
+		gap: 0 var(--ltist-space-md);
 	}
 }
 
