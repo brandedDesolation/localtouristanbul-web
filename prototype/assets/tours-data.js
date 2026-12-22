@@ -37,8 +37,9 @@ window.ltistTours = [
  * languages: codes; the names shown come from ltistI18n.languages (i18n.js), the same list the language switcher uses.
  * photo:     true once assets/img/guides/<id>-320|480|640.webp exist; false shows a neutral placeholder.
  * bio:       English; translations are in ltistI18n.guides.
- * tours:     slugs from ltistTours. While empty, the profile shows an "ask us" line instead of a list.
- * In WordPress: a guide post type linked to tours (localtour-core).
+ * Every guide leads every tour, in their own languages (client, 2026-12-22), so there is no tour list here.
+ * Tours in other languages are possible too: the agency brings in a guide who speaks the language.
+ * In WordPress: a guide post type (localtour-core).
  */
 window.ltistGuides = [
 	{
@@ -46,25 +47,24 @@ window.ltistGuides = [
 		name: 'Davut İshaki',
 		firstName: 'Davut',
 		languages: ['en', 'es', 'pt'],
-		photo: false, // TODO: process the client photo
-		bio: 'Davut was born and raised in Istanbul and studied tourist guiding at Cappadocia University. Davut guides in English, Spanish and Portuguese.',
-		tours: [] // TODO: client to confirm
+		photo: true,
+		bio: 'Davut was born and raised in Istanbul and studied tourist guiding at Cappadocia University. Davut guides in English, Spanish and Portuguese.'
 	},
 	{
 		id: 'celal-akgul',
 		name: 'Celal Akgül',
 		firstName: 'Celal',
 		languages: ['en'],
-		photo: false, // TODO: process the client photo
-		bio: 'Celal works as a professional tourist guide in Istanbul, with a history degree from Marmara University (2002) and a tourist guiding degree from Cappadocia University (2023). Celal guides in English.',
-		tours: [] // TODO: client to confirm
+		photo: true,
+		bio: 'Celal works as a professional tourist guide in Istanbul, with a history degree from Marmara University (2002) and a tourist guiding degree from Cappadocia University (2023). Celal guides in English.'
 	}
 ];
 
 /*
  * Company details, from the operating licence and tax certificate. Single source for the footer,
  * the terms page, the tour PDF and the TravelAgency schema (rendered by main.js).
- * In WordPress: a settings page in localtour-core. No postcode on the documents, so none here.
+ * The postcode is not on the documents: 34218 is the public postcode of Göztepe Mah., Bağcılar.
+ * In WordPress: a settings page in localtour-core.
  */
 window.ltistCompany = {
 	brand: 'Local Tour Istanbul',
@@ -73,6 +73,7 @@ window.ltistCompany = {
 	licence: 'A Group travel agency, TÜRSAB licence no. 1384',
 	licenceNo: '1384',
 	street: 'Göztepe Mah. Karanfil Cad. No: 51-53/A',
+	postcode: '34218',
 	district: 'Bağcılar',
 	city: 'İstanbul',
 	country: 'Türkiye',

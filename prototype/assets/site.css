@@ -1226,13 +1226,6 @@ a:hover {
 	text-underline-offset: 0.2em;
 }
 
-.ltist-guide__count {
-	margin-top: var(--ltist-space-2xs);
-	font-size: var(--ltist-text-xs);
-	font-weight: 600;
-	color: var(--ltist-color-ink);
-}
-
 .ltist-guides + p {
 	margin-top: var(--ltist-space-lg);
 }
@@ -1304,9 +1297,17 @@ a:hover {
 	max-width: 52ch;
 }
 
-.ltist-profile__ask {
-	margin-top: var(--ltist-space-md);
-	color: var(--ltist-color-ink-soft);
+/* Reserve room while main.js fills the profile (CLS). */
+.ltist-profile__photo:empty {
+	aspect-ratio: 1;
+}
+
+.ltist-profile__bio:empty {
+	min-height: 8.5em;
+}
+
+.ltist-profile__meta {
+	min-height: 1.5em;
 }
 
 /* Company details on the terms page */

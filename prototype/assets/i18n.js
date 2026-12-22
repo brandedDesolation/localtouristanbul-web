@@ -360,10 +360,10 @@ window.ltistI18n = {
 			"ja": "ガイドは何語を話しますか？"
 		},
 		"faq.a5": {
-			"es": "Nuestros guías hablan {langs}.",
-			"de": "Unsere Reiseleiter sprechen {langs}.",
-			"pt": "Nossos guias falam {langs}.",
-			"ja": "当社のガイドの対応言語：{langs}。"
+			"es": "Nuestros guías hablan {langs}. Para otros idiomas organizamos un guía que hable el tuyo.",
+			"de": "Unsere Reiseleiter sprechen {langs}. Für andere Sprachen organisieren wir eine passende Reiseleitung.",
+			"pt": "Nossos guias falam {langs}. Para outros idiomas, providenciamos um guia que fale o seu.",
+			"ja": "当社のガイドの対応言語は{langs}です。その他の言語も、対応できるガイドを手配します。"
 		},
 		"custom.intro": {
 			"es": "Cuéntanos tus fechas, tu grupo y lo que te gustaría ver. Planificamos un tour privado a tu medida y puedes pedir un guía concreto.",
@@ -528,10 +528,10 @@ window.ltistI18n = {
 			"ja": "所要時間の長い順"
 		},
 		"guides.intro": {
-			"es": "Cada tour lo dirige uno de nuestros propios guías. Conócelos aquí o pide un guía concreto en un tour a medida.",
-			"de": "Jede Tour wird von einer unserer eigenen Reiseleitungen geführt. Lernen Sie sie hier kennen oder wünschen Sie sich eine für eine individuelle Tour.",
-			"pt": "Cada passeio é conduzido por um dos nossos próprios guias. Conheça-os aqui ou peça um guia específico em um passeio sob medida.",
-			"ja": "すべてのツアーは自社ガイドがご案内します。こちらでガイドをご紹介しています。オーダーメイドツアーではご指名もできます。"
+			"es": "Nuestros guías dirigen todos los tours. Si necesitas otro idioma, organizamos un guía que lo hable.",
+			"de": "Unsere Reiseleiter führen jede Tour. Wenn Sie eine andere Sprache brauchen, organisieren wir eine passende Reiseleitung.",
+			"pt": "Nossos guias conduzem todos os passeios. Se precisar de outro idioma, providenciamos um guia que o fale.",
+			"ja": "当社のガイドがすべてのツアーをご案内します。その他の言語をご希望の場合は、対応できるガイドを手配します。"
 		},
 		"guide.request": {
 			"es": "Solicitar este guía",
@@ -603,12 +603,12 @@ window.ltistI18n = {
 			"pt": "Licença TÜRSAB grupo A nº {id}",
 			"ja": "TÜRSAB Aグループ免許 {id}"
 		},
-		"guide.ask": {
-			"en": "Ask us which tours {name} leads",
-			"es": "Pregúntanos qué tours guía {name}",
-			"de": "Fragen Sie uns, welche Touren {name} leitet",
-			"pt": "Pergunte quais passeios {name} conduz",
-			"ja": "{name}の担当ツアーはお問い合わせください"
+		"guide.tours": {
+			"en": "{name} leads every tour in {langs}.",
+			"es": "{name} guía todos los tours en {langs}.",
+			"de": "{name} leitet jede Tour auf {langs}.",
+			"pt": "{name} conduz todos os passeios em {langs}.",
+			"ja": "{name}がすべてのツアーを{langs}でご案内します。"
 		},
 		"guide.alt": {
 			"en": "{name}, Istanbul tour guide",

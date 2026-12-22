@@ -209,12 +209,7 @@
 		var sort = list.getAttribute('data-sort') || 'featured';
 		var limit = parseInt(list.getAttribute('data-limit') || '0', 10);
 		var exclude = list.getAttribute('data-exclude');
-		var guideId = list.getAttribute('data-guide');
-		var guide = guideId ? guides.filter(function (g) { return g.id === guideId; })[0] : null;
 		var items = tours.filter(function (t) {
-			if (guide && guide.tours.indexOf(t.slug) === -1) {
-				return false;
-			}
 			if (exclude && t.slug === exclude) {
 				return false;
 			}
@@ -279,7 +274,7 @@
 	/* ---------- Company details: footer, terms, PDF footer and schema, all from ltistCompany ---------- */
 
 	var companyText = {
-		address: [company.street, company.district, company.city, company.country].join(', '),
+		address: [company.street, company.postcode + ' ' + company.district, company.city, company.country].join(', '),
 		footerLine: company.legalName + ' · ' + word('licence.short').replace('{id}', company.licenceNo),
 		tax: company.taxOffice + ' ' + company.taxNo
 	};
@@ -311,6 +306,7 @@
 			address: {
 				'@type': 'PostalAddress',
 				streetAddress: company.street,
+				postalCode: company.postcode,
 				addressLocality: company.district,
 				addressRegion: company.city,
 				addressCountry: company.countryCode
@@ -355,12 +351,20 @@
 				'<' + hl + ' class="ltist-guide__name">' + esc(g.name) + '</' + hl + '>' +
 				'<p>' + esc(guideLangs(g)) + '</p>' +
 				(full ? '<p class="ltist-guide__bio">' + esc(guideBio(g)) + '</p>' : '') +
-				(g.tours.length ? '<p class="ltist-guide__count">' + esc(word(g.tours.length === 1 ? 'tour' : 'tours', g.tours.length)) + '</p>' : '') +
 				'</div></a></li>';
 		}).join('');
 	});
 
-	// Languages spoken by the guides, each once: used in the FAQ and the custom tour form.
+	// "English, Spanish and Portuguese" in the site language, for use inside a sentence.
+	function langSentence(codes) {
+		var names = codes.map(function (c) {
+			// Spanish and Portuguese write language names in lower case.
+			return lang === 'es' || lang === 'pt' ? langName(c).toLowerCase() : langName(c);
+		});
+		return window.Intl && Intl.ListFormat ? new Intl.ListFormat(lang === 'en' ? 'en-GB' : lang, { type: 'conjunction' }).format(names) : names.join(', ');
+	}
+
+	// Languages our own guides speak, each once.
 	var spoken = [];
 	guides.forEach(function (g) {
 		g.languages.forEach(function (c) {
@@ -370,21 +374,21 @@
 		});
 	});
 	document.querySelectorAll('[data-i18n="faq.a5"]').forEach(function (el) {
-		var names = spoken.map(function (c) {
-			// Spanish and Portuguese write language names in lower case inside a sentence.
-			return lang === 'es' || lang === 'pt' ? langName(c).toLowerCase() : langName(c);
-		});
-		var joined = window.Intl && Intl.ListFormat ? new Intl.ListFormat(lang, { type: 'conjunction' }).format(names) : names.join(', ');
-		el.textContent = el.textContent.replace('{langs}', joined);
+		el.textContent = el.textContent.replace('{langs}', langSentence(spoken));
 	});
+	document.querySelectorAll('[data-ltist-spoken]').forEach(function (el) {
+		el.textContent = spoken.map(function (c) { return langName(c, 'en'); }).join(', ');
+	});
+
+	// Tour language in the form: every site language, since other guides can be arranged.
 	var langSelect = document.querySelector('[data-ltist-lang-select]');
 	if (langSelect) {
-		spoken.slice().reverse().forEach(function (c) {
+		LANGS.slice().reverse().forEach(function (c) {
 			var o = document.createElement('option');
 			o.textContent = langName(c, 'native');
 			langSelect.insertBefore(o, langSelect.firstChild);
 		});
-		langSelect.selectedIndex = 0;
+		langSelect.selectedIndex = LANGS.indexOf(lang);
 	}
 
 	var profile = document.querySelector('[data-ltist-profile]');
@@ -396,19 +400,10 @@
 			profile.querySelector('[data-ltist-profile-name]').textContent = currentGuide.name;
 			profile.querySelector('[data-ltist-profile-langs]').textContent = guideLangs(currentGuide);
 			profile.querySelector('[data-ltist-profile-bio]').textContent = guideBio(currentGuide);
-			profile.querySelector('[data-ltist-profile-photo]').innerHTML = guidePhoto(currentGuide, '14rem');
+			profile.querySelector('[data-ltist-profile-photo]').innerHTML = guidePhoto(currentGuide, '14rem').replace(' loading="lazy"', ''); // first screen, so not lazy
 			document.title = currentGuide.name + ' | Local Tour Istanbul';
-			if (currentGuide.tours.length) {
-				document.getElementById('guide-tours').setAttribute('data-guide', currentGuide.id);
-				document.querySelector('[data-ltist-guide-tours]').hidden = false;
-			} else {
-				var ask = profile.querySelector('[data-ltist-guide-ask]');
-				var askLink = document.createElement('a');
-				askLink.href = 'https://wa.me/' + company.whatsapp + '?text=' + encodeURIComponent('Which tours does ' + currentGuide.name + ' lead?');
-				askLink.textContent = word('guide.ask').replace('{name}', currentGuide.firstName);
-				ask.appendChild(askLink);
-				ask.hidden = false;
-			}
+			document.querySelector('[data-ltist-guide-tours-note]').textContent = word('guide.tours')
+				.replace('{name}', currentGuide.firstName).replace('{langs}', langSentence(currentGuide.languages));
 		}
 	}
 

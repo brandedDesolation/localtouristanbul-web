@@ -129,18 +129,18 @@
 				<div class="ltist-profile__actions">
 					<a class="ltist-btn ltist-btn--primary" href="#custom-tour" data-ltist-request-guide data-i18n="guide.request">Request this guide</a>
 				</div>
-				<!-- Shown while the guide has no tours assigned (tours-data.js). -->
-				<p class="ltist-profile__ask" data-ltist-guide-ask hidden></p>
 			</div>
 		</article>
 	</div>
 
-	<section class="ltist-section" aria-labelledby="guide-tours-title" data-ltist-guide-tours hidden>
+	<section class="ltist-section" aria-labelledby="guide-tours-title">
 		<div class="ltist-container">
 			<div class="ltist-section__head">
 				<h2 id="guide-tours-title" data-i18n="nav.tours">Tours</h2>
+				<p data-ltist-guide-tours-note></p>
 			</div>
-			<ul class="ltist-grid" id="guide-tours" data-ltist-tours data-guide="" data-heading="h3" aria-label="Tours with this guide"></ul>
+			<ul class="ltist-grid" id="guide-tours" data-ltist-tours data-limit="6" data-heading="h3" aria-label="Tours with this guide"></ul>
+			<p><a class="ltist-link-arrow" href="tours.html"><span data-i18n="tours.all">See all 20 tours</span><svg class="ltist-icon" aria-hidden="true"><use href="#i-next"/></svg></a></p>
 		</div>
 	</section>
 </main>
