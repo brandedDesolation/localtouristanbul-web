@@ -13,6 +13,12 @@ final class LTIST_Staging {
 
 	const COOKIE = 'ltist_test_site';
 
+	/**
+	 * GoDaddy's cache ignores our headers and would show a page opened with the password to everybody.
+	 * It leaves visitors with this cookie alone, so nobody gets in without it.
+	 */
+	const NO_CACHE = 'wordpress_no_cache';
+
 	public static function on(): bool {
 		return 'staging' === wp_get_environment_type();
 	}
@@ -50,24 +56,22 @@ final class LTIST_Staging {
 		$password = LTIST_Company::get( 'test_password' );
 		$ticket   = $password ? wp_hash( 'ltist-test-site|' . $password ) : '';
 		$cookie   = isset( $_COOKIE[ self::COOKIE ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ self::COOKIE ] ) ) : '';
-		if ( $ticket && hash_equals( $ticket, $cookie ) ) {
+		if ( $ticket && hash_equals( $ticket, $cookie ) && ! empty( $_COOKIE[ self::NO_CACHE ] ) ) {
 			return;
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput -- a password, compared and never printed.
 		$given = isset( $_POST['ltist_test_password'] ) && is_string( $_POST['ltist_test_password'] ) ? wp_unslash( $_POST['ltist_test_password'] ) : null;
 		if ( null !== $given ) {
 			if ( $password && hash_equals( $password, trim( $given ) ) ) {
-				setcookie(
-					self::COOKIE,
-					$ticket,
-					array(
-						'expires'  => time() + MONTH_IN_SECONDS,
-						'path'     => '/',
-						'secure'   => is_ssl(),
-						'httponly' => true,
-						'samesite' => 'Lax',
-					)
+				$options = array(
+					'expires'  => time() + MONTH_IN_SECONDS,
+					'path'     => '/',
+					'secure'   => is_ssl(),
+					'httponly' => true,
+					'samesite' => 'Lax',
 				);
+				setcookie( self::NO_CACHE, '1', $options );
+				setcookie( self::COOKIE, $ticket, $options );
 				nocache_headers();
 				wp_safe_redirect( home_url( $path ? $path : '/' ) );
 				exit;
