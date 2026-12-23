@@ -18,6 +18,17 @@ Tour pages are edited on the product screen: overview = product description, pho
 
 Contact and company details are edited in the admin under Settings > Local Tour.
 
+## Test site
+
+The test site runs on the host with `define( 'WP_ENVIRONMENT_TYPE', 'staging' );` in `wp-config.php`. Visitors need the password set under Settings > Local Tour; pages are never cached and search engines are kept out. Emails from it are real.
+
+Deploy our code from a clean checkout:
+
+```bash
+rsync -rlptz --delete wp-content/themes/localtour-child/ USER@HOST:/html/wp-content/themes/localtour-child/
+rsync -rlptz --delete wp-content/plugins/localtour-core/ USER@HOST:/html/wp-content/plugins/localtour-core/
+```
+
 ## Languages
 
 English is the source; Spanish, German, Portuguese (Brazil) and Japanese live under `/es/`, `/de/`, `/pt/` and `/ja/`. After `wp ltist import`:
@@ -71,7 +82,7 @@ define( 'IYZICO_BASE_URL', 'https://api.iyzipay.com' ); // live site only
 
 - Every site that is not production uses the iyzico sandbox, whatever the address says.
 - The live site takes no payments until the live address is set.
-- Without keys the tour page asks for a message instead. A local site then offers a "Test payment" that takes no money.
+- Without keys the tour page asks for a message instead. Local and test sites then offer a "Test payment" that takes no money.
 - Orders marked "On hold" need a look in the iyzico panel before the tour is confirmed. Refunds can be made from the order screen.
 - The host needs a working cron, which finds payments of guests who closed the page after paying.
 

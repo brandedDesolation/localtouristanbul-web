@@ -21,6 +21,7 @@
 - 2026-12-22 Languages run on Polylang (free) instead of WPML. Tours are WooCommerce products, which the free version does not cover, so `localtour-core` does that part: price, duration, photos and status are copied from the English tour to its translations.
 - 2026-12-22 SEO plugin: Yoast SEO (free) instead of Rank Math. Redirects from the old site are done in our own code.
 - 2026-12-22 iyzico test keys and the application come later.
+- 2026-12-23 Hosting: GoDaddy Managed WordPress Ultimate, data centre Europe, PHP 8.3 (replaces the Hostinger recommendation). The new site is built on the host's temporary address as a password-protected test site; the domain is connected last.
 
 ## Open
 

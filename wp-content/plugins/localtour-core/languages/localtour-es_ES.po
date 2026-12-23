@@ -112,8 +112,8 @@ msgstr "Turquía"
 msgid "Test payment"
 msgstr "Pago de prueba"
 
-msgid "Only on this computer: the order is marked as paid and no money is taken."
-msgstr "Solo en este ordenador: el pedido se marca como pagado y no se cobra nada."
+msgid "Only on the test site: the order is marked as paid and no money is taken."
+msgstr "Solo en el sitio de prueba: el pedido se marca como pagado y no se cobra nada."
 
 msgid "Credit or debit card"
 msgstr "Tarjeta de crédito o débito"

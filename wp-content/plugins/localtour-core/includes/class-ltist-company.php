@@ -23,7 +23,8 @@ final class LTIST_Company {
 	 * Defaults come from the operating licence and tax certificate; 34218 is the public postcode of Göztepe Mah.
 	 */
 	public static function fields(): array {
-		return array(
+		$test = LTIST_Staging::on() ? array( 'test_password' => array( __( 'Password for visitors of this test site', 'localtour' ), 'text', '' ) ) : array();
+		return $test + array(
 			'brand'       => array( __( 'Brand name', 'localtour' ), 'text', 'Local Tour Istanbul' ),
 			'phone'       => array( __( 'Phone and WhatsApp', 'localtour' ), 'text', '+90 536 450 30 19' ),
 			'phone2'      => array( __( 'Second phone and WhatsApp', 'localtour' ), 'text', '+90 532 325 15 57' ),

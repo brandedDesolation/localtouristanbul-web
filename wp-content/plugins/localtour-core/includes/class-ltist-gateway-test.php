@@ -1,6 +1,6 @@
 <?php
 /**
- * Test payment without money. LTIST_Booking adds it only on a local site without iyzico keys.
+ * Test payment without money. LTIST_Booking adds it only on local and test sites without iyzico keys.
  *
  * @package LocalTourCore
  */
@@ -13,7 +13,7 @@ final class LTIST_Gateway_Test extends WC_Payment_Gateway {
 		$this->id           = 'ltist_test';
 		$this->method_title = __( 'Test payment', 'localtour' );
 		$this->title        = __( 'Test payment', 'localtour' );
-		$this->description  = __( 'Only on this computer: the order is marked as paid and no money is taken.', 'localtour' );
+		$this->description  = __( 'Only on the test site: the order is marked as paid and no money is taken.', 'localtour' );
 		$this->enabled      = 'yes';
 	}
 

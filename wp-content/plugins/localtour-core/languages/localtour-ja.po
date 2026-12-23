@@ -112,8 +112,8 @@ msgstr "トルコ"
 msgid "Test payment"
 msgstr "テスト決済"
 
-msgid "Only on this computer: the order is marked as paid and no money is taken."
-msgstr "このパソコンでのみ：注文は支払い済みになり、実際の請求はありません。"
+msgid "Only on the test site: the order is marked as paid and no money is taken."
+msgstr "テストサイトでのみ：注文は支払い済みになり、実際の請求はありません。"
 
 msgid "Credit or debit card"
 msgstr "クレジットカード・デビットカード"

@@ -52,7 +52,7 @@ final class LTIST_Booking {
 		add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( __CLASS__, 'column' ), 10, 2 );
 	}
 
-	/** Payment methods. The test payment exists only on a local site without iyzico keys. */
+	/** Payment methods. The test payment exists only on local and test sites without iyzico keys. */
 	public static function gateways( array $gateways ): array {
 		require_once LTIST_PATH . 'includes/class-ltist-gateway.php';
 		$gateways[] = 'LTIST_Gateway';
@@ -64,7 +64,7 @@ final class LTIST_Booking {
 	}
 
 	public static function test_payment(): bool {
-		return 'local' === wp_get_environment_type() && ! LTIST_Iyzico::ready();
+		return in_array( wp_get_environment_type(), array( 'local', 'staging' ), true ) && ! LTIST_Iyzico::ready();
 	}
 
 	/* ---------- What can be booked, and for how much ---------- */
