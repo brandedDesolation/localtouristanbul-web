@@ -22,6 +22,8 @@ final class LTIST_Staging {
 			return;
 		}
 		add_action( 'init', array( __CLASS__, 'gate' ), 1 );
+		// Our password page takes the place of GoDaddy's "coming soon" page, which guests with the password would see too.
+		add_filter( 'gdl_site_published_state', static fn( $published ) => $published ? $published : time(), 20 );
 		// Neither the host nor a browser may keep pages: they would be shown without the password.
 		add_filter( 'wp_headers', array( __CLASS__, 'headers' ), 1000 );
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
