@@ -1,0 +1,641 @@
+{
+	"locale": "de_DE_formal",
+	"name": "Deutsch",
+	"flag": "de",
+	"categories": {
+		"shore": "Landausflüge",
+		"layover": "Zwischenstopp-Touren",
+		"oldcity": "Altstadt",
+		"shopping": "Shopping",
+		"bosphorus": "Bosporus & Yacht",
+		"evening": "Abends",
+		"multiday": "Mehrtägig Türkei"
+	},
+	"tours": {
+		"private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees": {
+			"slug": "private-istanbul-highlights-tour-ein-tag-zwei-kontinente",
+			"name": "Private Istanbul-Highlights-Tour: ein Tag, zwei Kontinente",
+			"tagline": "Vormittags Altstadt, nachmittags Çamlıca-Hügel"
+		},
+		"istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests": {
+			"slug": "istanbul-an-einem-tag-exklusiver-privater-landausflug-fuer",
+			"name": "Istanbul an einem Tag: exklusiver privater Landausflug für Kreuzfahrtgäste",
+			"tagline": "Abholung am Schiff, zurück vor dem Ablegen"
+		},
+		"private-layover-tour-from-istanbul-airport": {
+			"slug": "private-zwischenstopp-tour-ab-flughafen-istanbul",
+			"name": "Private Zwischenstopp-Tour ab Flughafen Istanbul",
+			"tagline": "Raus aus dem Terminal, rein in die Altstadt"
+		},
+		"explore-the-heart-of-istanbul-full-day-private-old-city-walking-tour": {
+			"slug": "das-herz-istanbuls-ganztaegiger-privater-altstadtrundgang",
+			"name": "Das Herz Istanbuls: ganztägiger privater Altstadtrundgang",
+			"tagline": "Von der Hagia Sophia zum Großen Basar, zu Fuß"
+		},
+		"scenic-2-hour-private-yacht-tour-on-the-bosphorus": {
+			"slug": "2-stuendige-private-yachttour-auf-dem-bosporus",
+			"name": "2-stündige private Yachttour auf dem Bosporus",
+			"tagline": "Champagner an Deck unter den Brücken"
+		},
+		"istanbul-after-dark-sights-sounds-flavors": {
+			"slug": "istanbul-bei-nacht-sehenswertes-klaenge-und-aromen",
+			"name": "Istanbul bei Nacht: Sehenswertes, Klänge und Aromen",
+			"tagline": "Die Stadt bei Nacht, ganz nach Ihrem Geschmack"
+		},
+		"exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort": {
+			"slug": "exklusive-shopping-tour-in-istanbul-privatfahrzeug-und-komfort",
+			"name": "Exklusive Shopping-Tour in Istanbul – Privatfahrzeug und Komfort",
+			"tagline": "Boutiquen, Kunsthandwerk und Basar im privaten Van"
+		},
+		"timeless-istanbul-a-full-day-guided-journey-with-private-car": {
+			"slug": "zeitloses-istanbul-ganztaegige-gefuehrte-tour-mit-privatwagen",
+			"name": "Zeitloses Istanbul: ganztägige geführte Tour mit Privatwagen",
+			"tagline": "Europa und Asien an einem Tag, mit eigenem Fahrer"
+		},
+		"private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour": {
+			"slug": "goldene-abende-in-istanbul-private-kultur-abendtour-im-sommer",
+			"name": "Goldene Abende in Istanbul: private Kultur-Abendtour im Sommer",
+			"tagline": "Moscheen von innen im letzten Sommerlicht"
+		},
+		"full-day-private-yacht-experience-swim-explore-princes-islands": {
+			"slug": "ganztaegiges-privates-yachterlebnis-baden-und-prinzeninseln-entdecken",
+			"name": "Ganztägiges privates Yachterlebnis – Baden und Prinzeninseln entdecken",
+			"tagline": "Ein Tag auf See mit Badestopps vor den Inseln"
+		},
+		"hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets": {
+			"slug": "hagia-sophia-und-blaue-moschee-mit-skip-the-line-tickets",
+			"name": "Hagia Sophia und Blaue Moschee mit Skip-the-Line-Tickets",
+			"tagline": "Zwei Monumente, ohne Warteschlange"
+		},
+		"cultural-highlights-of-istanbul": {
+			"slug": "kulturelle-hoehepunkte-istanbuls",
+			"name": "Kulturelle Höhepunkte Istanbuls",
+			"tagline": "Die Monumente von Sultanahmet an einem Tag"
+		},
+		"complete-istanbul-experience-all-inclusive-no-hidden-fees": {
+			"slug": "istanbul-komplett-alles-inklusive-keine-versteckten-kosten",
+			"name": "Istanbul komplett: alles inklusive, keine versteckten Kosten",
+			"tagline": "Ein Preis für den ganzen Tag"
+		},
+		"istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar": {
+			"slug": "private-shopping-tour-mit-grossem-basar-und-gewuerzbasar",
+			"name": "Private Shopping-Tour mit Großem Basar und Gewürzbasar",
+			"tagline": "Zwei Basare mit jemandem, der die Händler kennt"
+		},
+		"istanbul-private-shore-excursion-city-highlights-by-luxury-van": {
+			"slug": "privater-landausflug-in-istanbul-hoehepunkte-der-stadt-im-luxus-van",
+			"name": "Privater Landausflug in Istanbul: Höhepunkte der Stadt im Luxus-Van",
+			"tagline": "Vom Galataport in die Altstadt im privaten Van"
+		},
+		"istanbul-airport-private-luxury-transfer-for-large-groups": {
+			"slug": "privater-luxustransfer-vom-flughafen-istanbul-fuer-grosse-gruppen",
+			"name": "Privater Luxustransfer vom Flughafen Istanbul für große Gruppen",
+			"tagline": "Von der Ankunftshalle bis vor die Hoteltür, als Gruppe"
+		},
+		"3-day-vip-private-guided-tour-in-istanbul": {
+			"slug": "3-taegige-private-vip-tour-in-istanbul",
+			"name": "3-tägige private VIP-Tour in Istanbul",
+			"tagline": "Drei Tage, eine Reiseleitung, in Ihrem Tempo"
+		},
+		"discover-istanbul-in-2-days-culture-cuisine-hidden-gems": {
+			"slug": "istanbul-in-2-tagen-kultur-kueche-und-geheimtipps",
+			"name": "Istanbul in 2 Tagen: Kultur, Küche und Geheimtipps",
+			"tagline": "Sehenswürdigkeiten, Viertel und Fährfahrten"
+		},
+		"incredible-turkiye-in-11-days-east-meets-west-in-style": {
+			"slug": "unglaubliche-tuerkei-in-11-tagen-ost-trifft-west-mit-stil",
+			"name": "Unglaubliche Türkei in 11 Tagen: Ost trifft West mit Stil",
+			"tagline": "Istanbul, Kappadokien, Ephesos und die Küste"
+		},
+		"exploring-turkiye-a-two-week-adventure-of-a-lifetime": {
+			"slug": "tuerkei-entdecken-zwei-wochen-abenteuer",
+			"name": "Türkei entdecken: zwei Wochen Abenteuer",
+			"tagline": "Vom Bosporus zu den Terrassen von Pamukkale"
+		}
+	},
+	"guides": {
+		"davut-ishaki": {
+			"languages": "Englisch, Spanisch, Portugiesisch",
+			"bio": "Davut ist in Istanbul geboren und aufgewachsen und hat an der Universität Kappadokien Reiseleitung studiert. Davut führt auf Englisch, Spanisch und Portugiesisch."
+		},
+		"celal-akgul": {
+			"languages": "Englisch",
+			"bio": "Celal führt beruflich Gäste durch Istanbul, mit einem Abschluss in Geschichte an der Marmara-Universität (2002) und einem in Reiseleitung an der Universität Kappadokien (2023). Celal führt auf Englisch."
+		}
+	},
+	"pages": {
+		"home": {
+			"slug": "startseite",
+			"title": "Startseite",
+			"sections": [
+				{
+					"widget": "ltist-hero",
+					"settings": {
+						"title": "Private Touren in Istanbul, <em>mit unseren eigenen Reiseleitern</em>",
+						"text": "Reiseleitung und Fahrzeug für Ihren Kreuzfahrttag, Ihren Zwischenstopp oder Ihre Woche in der Stadt. Sagen Sie uns, wie viel Zeit Sie haben, den Rest planen wir.",
+						"image": "@hero"
+					}
+				},
+				{
+					"widget": "ltist-tours",
+					"settings": {
+						"title": "Touren",
+						"limit": 10
+					}
+				},
+				{
+					"widget": "ltist-why",
+					"settings": {
+						"title": "Warum mit uns",
+						"text": "Wir sind eine kleine Agentur in Istanbul. Die Reiseleiter, die Fahrzeuge und die Menschen, die Ihre Nachrichten beantworten, gehören zu uns.",
+						"image": "@tea",
+						"points": [
+							{
+								"title": "Eigene Reiseleiter vor Ort",
+								"text": "Reiseleiter, die in Istanbul leben und direkt mit uns arbeiten, nicht über ein Buchungsportal. Der Tag richtet sich nach Ihrem Tempo und Ihren Fragen."
+							},
+							{
+								"title": "Privatfahrzeug mit Fahrer",
+								"text": "Ein Van mit eigenem Fahrer wartet zwischen den Stopps. Abholung vom Hotel, Schiff oder Flughafen bei den meisten Touren."
+							},
+							{
+								"title": "Keine versteckten Kosten",
+								"text": "Der Preis umfasst Reiseleitung, Fahrzeug, Treibstoff und Parken. Eintrittskarten stehen bei jeder Tour, damit Sie es vor der Buchung wissen."
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-band",
+					"settings": {
+						"title": "Touren für Kreuzfahrt und Zwischenstopp",
+						"text": "Die meisten unserer Gäste haben ein festes Zeitfenster. Wir planen nach der Rückkehrzeit zum Schiff oder Ihrem Anschlussflug.",
+						"items": [
+							{
+								"image": "@cruise",
+								"title": "Landausflüge für Kreuzfahrtgäste",
+								"text": "Ihre Reiseleitung holt Sie am Galataport ab und bringt Sie pünktlich zurück an Bord.",
+								"link_text": "Landausflüge ansehen",
+								"link": {
+									"url": "/de/touren/?type=shore"
+								}
+							},
+							{
+								"image": "@layover",
+								"title": "Zwischenstopp-Touren",
+								"text": "Abholung am Flughafen Istanbul, die Altstadt mit dem Auto und zu Fuß, und zurück zu Ihrem Anschlussflug.",
+								"link_text": "Zwischenstopp-Touren ansehen",
+								"link": {
+									"url": "/de/touren/?type=layover"
+								}
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-guides",
+					"settings": {
+						"title": "Unsere Reiseleiter"
+					}
+				},
+				{
+					"widget": "ltist-faq",
+					"settings": {
+						"title": "Häufige Fragen",
+						"items": [
+							{
+								"question": "Wo werden wir abgeholt?",
+								"answer": "Die meisten Touren beinhalten die Abholung von Hotels im Zentrum Istanbuls, vom Galataport für Kreuzfahrtgäste oder vom Flughafen Istanbul bei Zwischenstopps. Jede Tour nennt ihren Abholort."
+							},
+							{
+								"question": "Wie bezahlen wir?",
+								"answer": "Sie zahlen den vollen Preis online bei der Buchung. Die Preise sind in US-Dollar."
+							},
+							{
+								"question": "Können wir stornieren?",
+								"answer": "Volle Erstattung bei Stornierung 7 Tage oder mehr vor der Tour, 50 % bei 3 bis 6 Tagen, keine Erstattung innerhalb von 72 Stunden. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
+							},
+							{
+								"question": "Wie viele Personen können teilnehmen?",
+								"answer": "Die meisten Touren sind nur für Ihre Gruppe, mit bis zu 8 Gästen in einem Van; für größere Gruppen organisieren wir ein größeres Fahrzeug. Touren in kleiner Gruppe haben bis zu 12 Gäste, das steht dann auf der Tourseite."
+							},
+							{
+								"question": "Welche Sprachen sprechen Ihre Reiseleiter?",
+								"answer": "Unsere Reiseleiter sprechen Englisch, Spanisch und Portugiesisch. Für andere Sprachen organisieren wir eine passende Reiseleitung."
+							}
+						]
+					}
+				}
+			]
+		},
+		"tours": {
+			"slug": "touren",
+			"title": "Touren",
+			"settings": {
+				"title": "Alle Touren",
+				"text": "Die meisten Touren sind privat: nur Ihre Gruppe, mit eigener Reiseleitung. Touren in kleiner Gruppe sind auf der Karte gekennzeichnet."
+			}
+		},
+		"guides": {
+			"slug": "reiseleiter",
+			"title": "Reiseleiter",
+			"settings": {
+				"title": "Reiseleiter",
+				"text": "Unsere Reiseleiter führen jede Tour. Wenn Sie eine andere Sprache brauchen, organisieren wir eine passende Reiseleitung."
+			}
+		},
+		"terms": {
+			"slug": "agb",
+			"title": "Allgemeine Geschäftsbedingungen",
+			"settings": {
+				"title": "Allgemeine Geschäftsbedingungen",
+				"text": "Gültig ab: 1. Juni 2025.",
+				"sections": [
+					{
+						"title": "1. Angaben zum Unternehmen",
+						"text": "[ltist_company]\n<p>[ltist_company field=\"legal_name\"] („das Unternehmen“, „wir“) tritt unter der Marke Local Tour Istanbul auf und bietet geführte Touren, kulturelle Erlebnisse und Reiseleistungen in Istanbul und der gesamten Türkei an.</p>",
+						"anchor": "company"
+					},
+					{
+						"title": "2. Buchung und Zahlung",
+						"text": "<p>Buchungen sind online über www.localtouristanbul.com oder über unsere offiziellen Partner möglich. Wir bieten zwei Zahlungsoptionen:</p>\n<ul>\n<li>Vollständige Zahlung bei der Buchung.</li>\n<li>Anzahlung: ein Prozentsatz des Gesamtbetrags (zwischen 25 % und 50 %) zur Sicherung der Buchung. Der Restbetrag ist mindestens 24 Stunden vor Beginn der Tour zu zahlen, sofern nichts anderes vereinbart ist.</li>\n</ul>\n<p>Zahlungen sind über sichere Online-Zahlungssysteme möglich (Kredit- oder Debitkarte, Banküberweisung oder andere an der Kasse angebotene Methoden).</p>",
+						"anchor": "booking"
+					},
+					{
+						"title": "3. Stornierung und Erstattung",
+						"text": "<h3>Durch den Kunden</h3>\n<ul>\n<li>7 Tage oder mehr vor dem Tourdatum: volle Erstattung des gezahlten Betrags.</li>\n<li>3 bis 6 Tage vor dem Tourdatum: 50 % Erstattung.</li>\n<li>Weniger als 72 Stunden vor der Tour: keine Erstattung.</li>\n</ul>\n<h3>Durch das Unternehmen</h3>\n<p>Wir können Touren aus betrieblichen Gründen oder aus Sicherheitsgründen absagen oder verschieben, einschließlich Wetter und höherer Gewalt. In diesem Fall bieten wir Ihnen eine volle Erstattung oder einen Ersatztermin beziehungsweise eine gleichwertige Leistung an.</p>",
+						"anchor": "cancellations"
+					},
+					{
+						"title": "4. Änderungen",
+						"text": "<p>Sie können Änderungen Ihrer Buchung bis 72 Stunden vor der Tour anfragen. Änderungen hängen von der Verfügbarkeit ab und können zu einer Preisanpassung führen.</p>",
+						"anchor": "amendments"
+					},
+					{
+						"title": "5. Reiseversicherung",
+						"text": "<p>Wir empfehlen allen Teilnehmenden eine umfassende Reiseversicherung, die Reiserücktritt, medizinische Notfälle, Diebstahl und Verlust persönlicher Gegenstände abdeckt. Das Unternehmen haftet nicht für solche Fälle.</p>",
+						"anchor": "insurance"
+					},
+					{
+						"title": "6. Haftung und Verantwortung",
+						"text": "<p>Das Unternehmen tritt als Vermittler für Leistungen Dritter wie Reiseleitung, Transport und Unterkunft auf. Wir sind nicht verantwortlich für Verspätungen, Verletzungen, Unfälle oder Verluste, die durch Dritte oder unvorhergesehene Ereignisse entstehen. Alle Gäste sind selbst für ihre Sicherheit und die Einhaltung der örtlichen Gesetze und Gepflogenheiten verantwortlich.</p>",
+						"anchor": "liability"
+					},
+					{
+						"title": "7. Tourbeschreibungen und Leistungen",
+						"text": "<p>Alle Leistungen, Abläufe und Inklusivleistungen sind auf unserer Website beschrieben. Wir behalten uns vor, Abläufe zu ändern, wenn Sicherheit, Logistik oder Servicequalität es erfordern.</p>",
+						"anchor": "inclusions"
+					},
+					{
+						"title": "8. Verhalten der Gäste",
+						"text": "<p>Wir erwarten von allen Gästen ein respektvolles Verhalten während der Touren. Wir behalten uns vor, Teilnehmende bei störendem, beleidigendem oder gefährlichem Verhalten ohne Erstattung von der Tour auszuschließen.</p>",
+						"anchor": "behaviour"
+					},
+					{
+						"title": "9. Datenschutz",
+						"text": "<p>Ihre personenbezogenen Daten werden sicher behandelt und nur für Buchung und Kommunikation verwendet. Wir verkaufen Ihre Daten nicht und geben sie nicht an Dritte weiter, außer wenn es zur Erbringung der Leistung nötig ist.</p>",
+						"anchor": "privacy"
+					},
+					{
+						"title": "10. Anwendbares Recht",
+						"text": "<p>Diese Bedingungen unterliegen dem Recht der Republik Türkei. Für Streitigkeiten sind die Gerichte in Istanbul zuständig.</p>",
+						"anchor": "law"
+					},
+					{
+						"title": "11. Kontaktdaten",
+						"text": "<p>[ltist_company field=\"legal_name\"]<br>\nE-Mail: [ltist_company field=\"email\"]<br>\nTelefon und WhatsApp: [ltist_company field=\"phone\"], [ltist_company field=\"phone2\"]<br>\nWebsite: www.localtouristanbul.com<br>\nBüro: [ltist_company field=\"address\"]</p>",
+						"anchor": "contact-details"
+					}
+				]
+			}
+		},
+		"checkout": {
+			"slug": "kasse",
+			"title": "Buchung abschließen"
+		},
+		"cart": {
+			"slug": "warenkorb",
+			"title": "Warenkorb"
+		}
+	},
+	"settings": {
+		"custom": "Nennen Sie uns Ihre Daten, Ihre Gruppe und was Sie sehen möchten. Wir planen danach eine private Tour, und Sie können eine bestimmte Reiseleitung wünschen.",
+		"cancel": "7 Tage oder mehr vor der Tour: volle Erstattung\n3 bis 6 Tage vorher: 50 % Erstattung\nWeniger als 72 Stunden vorher: keine Erstattung",
+		"cancel_note": "Änderungen Ihrer Buchung sind bis 72 Stunden vor der Tour möglich, je nach Verfügbarkeit. Wenn wir wegen Wetter oder Sicherheit absagen müssen, wählen Sie zwischen voller Erstattung und einem anderen Termin.",
+		"vehicle": "Ein Mercedes-Van mit Ledersitzen und eigenem Fahrer, nur für Ihre Gruppe."
+	},
+	"menu": {
+		"Shore excursions": "Landausflüge",
+		"Layover": "Zwischenstopp",
+		"Custom tour": "Individuelle Tour",
+		"Privacy": "Datenschutz",
+		"Terms and conditions": "AGB",
+		"Tours": "Touren",
+		"Guides": "Reiseleiter",
+		"Contact": "Kontakt",
+		"Cancellation policy": "Stornobedingungen"
+	},
+	"strings": {
+		"City tour": "Stadttour",
+		"One day across two continents. The morning is on the European side: the Hippodrome, the Blue Mosque and Hagia Sophia, then the Grand Bazaar. After lunch at a local restaurant you cross the Bosphorus by ferry or over the bridge.": "Ein Tag auf zwei Kontinenten. Der Vormittag gehört der europäischen Seite: Hippodrom, Blaue Moschee und Hagia Sophia, danach der Große Basar. Nach dem Mittagessen in einem lokalen Restaurant überqueren Sie den Bosporus mit der Fähre oder über die Brücke.",
+		"On the Asian side you walk the quieter streets of Üsküdar and Kuzguncuk, then drive up Çamlıca Hill for the view back over both shores. A private guide and a van with its own driver stay with you all day.": "Auf der asiatischen Seite gehen Sie durch die ruhigeren Straßen von Üsküdar und Kuzguncuk und fahren dann auf den Çamlıca-Hügel mit Blick zurück auf beide Ufer. Eine private Reiseleitung und ein Van mit eigenem Fahrer begleiten Sie den ganzen Tag.",
+		"Hippodrome and the Blue Mosque": "Hippodrom und Blaue Moschee",
+		"The old chariot track and the mosque across the square.": "Die alte Wagenrennbahn und die Moschee auf der anderen Seite des Platzes.",
+		"Hagia Sophia": "Hagia Sophia",
+		"Entry ticket not included; your guide helps you buy it on site.": "Eintritt nicht enthalten; Ihre Reiseleitung hilft Ihnen beim Kauf vor Ort.",
+		"Grand Bazaar": "Großer Basar",
+		"Time to walk the covered streets and shop.": "Zeit für die überdachten Gassen und zum Einkaufen.",
+		"Lunch at a local restaurant": "Mittagessen in einem lokalen Restaurant",
+		"Turkish cooking, before you cross to the Asian side.": "Türkische Küche, bevor es auf die asiatische Seite geht.",
+		"Across the Bosphorus": "Über den Bosporus",
+		"By ferry or over the Bosphorus Bridge.": "Mit der Fähre oder über die Bosporus-Brücke.",
+		"Üsküdar and Kuzguncuk": "Üsküdar und Kuzguncuk",
+		"Two old neighbourhoods on the Asian shore.": "Zwei alte Viertel am asiatischen Ufer.",
+		"Çamlıca Hill": "Çamlıca-Hügel",
+		"The view back over both continents.": "Der Blick zurück auf beide Kontinente.",
+		"Can we change the order or skip a stop?": "Können wir die Reihenfolge ändern oder einen Stopp auslassen?",
+		"Yes. It is a private tour, so your guide adjusts the day to your interests.": "Ja. Es ist eine private Tour, Ihre Reiseleitung richtet den Tag nach Ihren Interessen aus.",
+		"Is it suitable for children and older travellers?": "Ist die Tour für Kinder und ältere Reisende geeignet?",
+		"Yes. The tour is rated easy and suits all ages.": "Ja. Die Tour ist leicht und für jedes Alter geeignet.",
+		"Private professional guide": "Private professionelle Reiseleitung",
+		"Luxury van with a dedicated driver": "Luxus-Van mit eigenem Fahrer",
+		"Fuel and parking fees": "Treibstoff und Parkgebühren",
+		"Entrance tickets for Hagia Sophia, and the Basilica Cistern if you choose to visit": "Eintritt in die Hagia Sophia und, wenn Sie sie besuchen möchten, in die Basilika-Zisterne",
+		"Clothes that cover shoulders and knees for the mosques": "Kleidung, die in den Moscheen Schultern und Knie bedeckt",
+		"A headscarf for women (scarves are usually available at the entrance)": "Ein Kopftuch für Frauen (Tücher gibt es meist am Eingang)",
+		"Comfortable walking shoes": "Bequeme Schuhe",
+		"More than 8 guests? Tell us in advance and we arrange a larger van. Each extra guest is US$50, paid during the tour.": "Mehr als 8 Gäste? Sagen Sie uns vorher Bescheid, dann organisieren wir einen größeren Van. Jeder weitere Gast kostet 50 US$, zahlbar während der Tour.",
+		"Shore excursion": "Landausflug",
+		"Ship pickup and drop-off": "Abholung und Rückfahrt zum Schiff",
+		"A private tour for cruise guests. Your driver and guide pick you up at the ship and bring you back to it, at a pace that leaves time to spare.": "Eine private Tour für Kreuzfahrtgäste. Fahrer und Reiseleitung holen Sie am Schiff ab und bringen Sie dorthin zurück, in einem Tempo, das genug Zeitreserve lässt.",
+		"You see the Blue Mosque, Hagia Sophia and Sultanahmet Square, then the Grand Bazaar or the Spice Bazaar. The Basilica Cistern and a lunch stop can be added if there is time.": "Sie sehen die Blaue Moschee, die Hagia Sophia und den Sultanahmet-Platz, danach den Großen Basar oder den Gewürzbasar. Wenn Zeit bleibt, sind auch die Basilika-Zisterne und eine Mittagspause möglich.",
+		"Pickup at the ship": "Abholung am Schiff",
+		"At the Galataport or Sarayburnu terminal, with your own van and driver.": "Am Terminal Galataport oder Sarayburnu, mit eigenem Van und Fahrer.",
+		"Blue Mosque": "Blaue Moschee",
+		"Ottoman architecture and tilework. Entry is free.": "Osmanische Architektur und Fliesenkunst. Der Eintritt ist frei.",
+		"Your guide helps you buy a digital ticket in advance.": "Ihre Reiseleitung hilft Ihnen, vorab ein digitales Ticket zu kaufen.",
+		"Sultanahmet Square": "Sultanahmet-Platz",
+		"The old Hippodrome, with the Obelisk of Theodosius and the Serpent Column.": "Das alte Hippodrom mit dem Theodosius-Obelisken und der Schlangensäule.",
+		"Basilica Cistern (optional)": "Basilika-Zisterne (optional)",
+		"If you wish, with skip-the-line access. Ticket not included.": "Auf Wunsch ohne Anstehen. Eintritt nicht enthalten.",
+		"Grand Bazaar or Spice Bazaar": "Großer Basar oder Gewürzbasar",
+		"Time to look around, with no pressure to buy.": "Zeit zum Umsehen, ohne Kaufdruck.",
+		"Back to the ship": "Zurück zum Schiff",
+		"In time for boarding.": "Rechtzeitig zum Einsteigen.",
+		"Professional, English-speaking licensed guide": "Professionelle, lizenzierte Reiseleitung auf Englisch",
+		"Air-conditioned van with a separate driver, only for your group": "Klimatisierter Van mit separatem Fahrer, nur für Ihre Gruppe",
+		"Pickup and drop-off at the ship": "Abholung und Rückfahrt zum Schiff",
+		"Taxes": "Steuern",
+		"Entrance tickets for Hagia Sophia and the Basilica Cistern": "Eintritt in die Hagia Sophia und die Basilika-Zisterne",
+		"We pick you up at your ship, at the Galataport or Sarayburnu terminal, and bring you back there.": "Wir holen Sie an Ihrem Schiff ab, am Terminal Galataport oder Sarayburnu, und bringen Sie dorthin zurück.",
+		"A lunch stop at a rooftop or traditional Turkish restaurant can be added if there is time.": "Wenn Zeit bleibt, ist ein Mittagessen auf einer Dachterrasse oder in einem traditionellen türkischen Restaurant möglich.",
+		"Layover": "Zwischenstopp",
+		"Airport pickup and drop-off": "Abholung und Rückfahrt zum Flughafen",
+		"See the city between two flights. We pick you up at Istanbul Airport (IST), plan the route around the time you have and bring you back for your connection.": "Sehen Sie die Stadt zwischen zwei Flügen. Wir holen Sie am Flughafen Istanbul (IST) ab, planen die Route nach Ihrer Zeit und bringen Sie zu Ihrem Anschlussflug zurück.",
+		"Depending on your schedule, the route can include Hagia Sophia, the Blue Mosque, the Grand Bazaar, the Bosphorus shore, Galata Tower and a few good viewpoints. It works with as little as four hours or a full day.": "Je nach Zeitplan kann die Route die Hagia Sophia, die Blaue Moschee, den Großen Basar, das Bosporusufer, den Galataturm und einige gute Aussichtspunkte umfassen. Das geht mit nur vier Stunden ebenso wie mit einem ganzen Tag.",
+		"Professional guide": "Professionelle Reiseleitung",
+		"Food and drinks": "Speisen und Getränke",
+		"We pick you up at Istanbul Airport (IST) and bring you back there. Send us your flight times and we plan the route around them.": "Wir holen Sie am Flughafen Istanbul (IST) ab und bringen Sie dorthin zurück. Schicken Sie uns Ihre Flugzeiten, wir planen die Route danach.",
+		"A headscarf for women": "Ein Kopftuch für Frauen",
+		"The Blue Mosque and the Grand Bazaar are free to enter.": "Der Eintritt in die Blaue Moschee und den Großen Basar ist frei.",
+		"Walking tour": "Stadtrundgang",
+		"Hotel pickup": "Abholung vom Hotel",
+		"A full day on foot in the old city with a private guide. You visit Hagia Sophia, the Blue Mosque, the Hippodrome, the Basilica Cistern and the Grand Bazaar, with Topkapı Palace if there is time.": "Ein ganzer Tag zu Fuß in der Altstadt mit privater Reiseleitung. Sie besuchen die Hagia Sophia, die Blaue Moschee, das Hippodrom, die Basilika-Zisterne und den Großen Basar, dazu den Topkapı-Palast, wenn Zeit bleibt.",
+		"There is room for photos and breaks, and your guide helps with tickets on the spot.": "Es bleibt Zeit für Fotos und Pausen, und Ihre Reiseleitung hilft vor Ort mit den Tickets.",
+		"The dome, the calligraphy and the Christian mosaics. Ticket not included.": "Die Kuppel, die Kalligrafie und die christlichen Mosaike. Eintritt nicht enthalten.",
+		"An active mosque with blue İznik tiles. Entry is free.": "Eine aktive Moschee mit blauen İznik-Fliesen. Der Eintritt ist frei.",
+		"The Hippodrome of Constantinople, with the Obelisk of Theodosius and the Serpent Column.": "Das Hippodrom von Konstantinopel mit dem Theodosius-Obelisken und der Schlangensäule.",
+		"Basilica Cistern": "Basilika-Zisterne",
+		"Marble columns and the two Medusa heads underground. Ticket not included.": "Marmorsäulen und die beiden Medusenhäupter unter der Erde. Eintritt nicht enthalten.",
+		"Topkapı Palace (optional)": "Topkapı-Palast (optional)",
+		"Courtyards, imperial rooms and gardens over the Bosphorus. Ticket not included.": "Höfe, kaiserliche Räume und Gärten über dem Bosporus. Eintritt nicht enthalten.",
+		"Over 4,000 shops under one roof.": "Über 4.000 Geschäfte unter einem Dach.",
+		"Pickup from centrally located hotels": "Abholung von zentral gelegenen Hotels",
+		"Help with buying tickets": "Hilfe beim Ticketkauf",
+		"Entrance tickets for Hagia Sophia, the Basilica Cistern and Topkapı Palace": "Eintritt in die Hagia Sophia, die Basilika-Zisterne und den Topkapı-Palast",
+		"We pick you up from centrally located hotels.": "Wir holen Sie von zentral gelegenen Hotels ab.",
+		"The price is the same for one guest or up to 8.": "Der Preis ist für einen Gast derselbe wie für bis zu 8.",
+		"Private yacht": "Privatyacht",
+		"Two hours on a private yacht between Europe and Asia. We drive you from your hotel to the marina, where the yacht and its crew are waiting.": "Zwei Stunden auf einer Privatyacht zwischen Europa und Asien. Wir fahren Sie vom Hotel zum Yachthafen, wo Yacht und Crew auf Sie warten.",
+		"You pass Dolmabahçe Palace, Ortaköy Mosque, Rumeli Fortress, the Bosphorus Bridge and the old wooden mansions on the shore. Champagne and soft drinks are served on board. You can sail by day or at sunset.": "Sie fahren vorbei am Dolmabahçe-Palast, an der Ortaköy-Moschee, der Festung Rumeli, der Bosporus-Brücke und den alten Holzvillen am Ufer. An Bord gibt es Champagner und alkoholfreie Getränke. Sie können tagsüber oder bei Sonnenuntergang fahren.",
+		"By van to the marina.": "Mit dem Van zum Yachthafen.",
+		"Dolmabahçe and Ortaköy": "Dolmabahçe und Ortaköy",
+		"The palace and the mosque, seen from the water.": "Der Palast und die Moschee, vom Wasser aus gesehen.",
+		"Bosphorus Bridge and Rumeli Fortress": "Bosporus-Brücke und Festung Rumeli",
+		"Under the bridge and along the European shore.": "Unter der Brücke hindurch und am europäischen Ufer entlang.",
+		"Bosphorus mansions": "Bosporus-Villen",
+		"The Ottoman houses that line the shore.": "Die osmanischen Häuser entlang des Ufers.",
+		"Back to your hotel": "Zurück zu Ihrem Hotel",
+		"By van from the marina.": "Mit dem Van vom Yachthafen.",
+		"Private yacht with crew for 2 hours": "Privatyacht mit Crew für 2 Stunden",
+		"Hotel pickup and drop-off by van": "Abholung und Rückfahrt zum Hotel mit dem Van",
+		"Waiter on board": "Kellner an Bord",
+		"Champagne and soft drinks": "Champagner und alkoholfreie Getränke",
+		"We pick you up at your hotel and bring you back there.": "Wir holen Sie an Ihrem Hotel ab und bringen Sie dorthin zurück.",
+		"Evening": "Abends",
+		"Three hours in the city after sunset. Your guide meets you at your hotel, asks what you have already seen and plans the evening with you.": "Drei Stunden in der Stadt nach Sonnenuntergang. Ihre Reiseleitung trifft Sie im Hotel, fragt, was Sie schon gesehen haben, und plant den Abend mit Ihnen.",
+		"It can be Sultanahmet Square with the lights on, İstiklal Street, the waterfront at Karaköy and Galataport, or the markets and street food of Kadıköy on the Asian side. Along the way you can try simit, stuffed mussels or baklava.": "Das kann der beleuchtete Sultanahmet-Platz sein, die İstiklal-Straße, das Ufer in Karaköy und Galataport oder die Märkte und das Streetfood von Kadıköy auf der asiatischen Seite. Unterwegs können Sie Simit, gefüllte Muscheln oder Baklava probieren.",
+		"Private local guide": "Private lokale Reiseleitung",
+		"Meeting at your hotel, if it is central": "Treffen an Ihrem Hotel, wenn es zentral liegt",
+		"Your guide meets you at your hotel, if it is centrally located.": "Ihre Reiseleitung trifft Sie an Ihrem Hotel, wenn es zentral liegt.",
+		"This is a walking tour with a moderate pace.": "Dies ist ein Rundgang zu Fuß in mäßigem Tempo.",
+		"More than 4 guests? Each extra guest is US$25, paid to the guide.": "Mehr als 4 Gäste? Jeder weitere Gast kostet 25 US$, zahlbar an die Reiseleitung.",
+		"Shopping": "Shopping",
+		"A full day of shopping with a private guide, a van and a driver. You go from the designer shops of Nişantaşı to the Grand Bazaar, then to wholesalers and selected factories.": "Ein ganzer Shopping-Tag mit privater Reiseleitung, Van und Fahrer. Von den Designerläden in Nişantaşı geht es zum Großen Basar, danach zu Großhändlern und ausgewählten Fabriken.",
+		"In the afternoon there is time for carpets, leather and jewellery, the Spice Bazaar and the small design shops of Galata and Karaköy. Tell us what you are looking for and we plan the day around it.": "Am Nachmittag ist Zeit für Teppiche, Leder und Schmuck, den Gewürzbasar und die kleinen Designläden in Galata und Karaköy. Sagen Sie uns, was Sie suchen, und wir planen den Tag danach.",
+		"Nişantaşı": "Nişantaşı",
+		"Turkish designers and international brands.": "Türkische Designer und internationale Marken.",
+		"Jewellery, textiles, leather and ceramics.": "Schmuck, Textilien, Leder und Keramik.",
+		"Wholesalers and factories": "Großhändler und Fabriken",
+		"Selected addresses that are not on the usual route.": "Ausgewählte Adressen abseits der üblichen Route.",
+		"Turkish cooking.": "Türkische Küche.",
+		"Carpets, leather and jewellery": "Teppiche, Leder und Schmuck",
+		"Workshops and showrooms chosen by your guide.": "Werkstätten und Ausstellungsräume, von Ihrer Reiseleitung ausgesucht.",
+		"Spice Bazaar and Eminönü": "Gewürzbasar und Eminönü",
+		"Turkish delight and spices to take home.": "Lokum und Gewürze zum Mitnehmen.",
+		"Galata and Karaköy": "Galata und Karaköy",
+		"Local designers and concept stores.": "Lokale Designer und Concept-Stores.",
+		"Luxury van with a dedicated driver for the full day": "Luxus-Van mit eigenem Fahrer für den ganzen Tag",
+		"Pickup and drop-off at Galataport or your hotel": "Abholung und Rückfahrt zum Galataport oder zu Ihrem Hotel",
+		"Access to wholesalers and selected factories": "Zugang zu Großhändlern und ausgewählten Fabriken",
+		"We pick you up at Galataport or at your hotel and bring you back there.": "Wir holen Sie am Galataport oder an Ihrem Hotel ab und bringen Sie dorthin zurück.",
+		"Suitable for all ages.": "Für jedes Alter geeignet.",
+		"Europe and Asia in one day, with a private car, a driver and a licensed guide. You start in the old city and end above the Bosphorus on the Asian side.": "Europa und Asien an einem Tag, mit Privatwagen, Fahrer und lizenzierter Reiseleitung. Sie beginnen in der Altstadt und enden über dem Bosporus auf der asiatischen Seite.",
+		"It is a good first day in Istanbul: the main sights in the morning, then a slower afternoon in Kuzguncuk and at Çamlıca Mosque.": "Ein guter erster Tag in Istanbul: vormittags die wichtigsten Sehenswürdigkeiten, dann ein ruhigerer Nachmittag in Kuzguncuk und an der Çamlıca-Moschee.",
+		"Hippodrome": "Hippodrom",
+		"The centre of public life in Byzantine times.": "Das Zentrum des öffentlichen Lebens in byzantinischer Zeit.",
+		"Blue İznik tiles and a wide central dome. Entry is free.": "Blaue İznik-Fliesen und eine weite zentrale Kuppel. Der Eintritt ist frei.",
+		"A church, a mosque and a museum over 1,500 years.": "Kirche, Moschee und Museum in über 1.500 Jahren.",
+		"An underground reservoir from Roman times.": "Ein unterirdischer Wasserspeicher aus römischer Zeit.",
+		"Lunch": "Mittagessen",
+		"At a local restaurant, chosen with you.": "In einem lokalen Restaurant, das Sie mit aussuchen.",
+		"Spice Bazaar": "Gewürzbasar",
+		"Spices, sweets, teas and souvenirs.": "Gewürze, Süßes, Tee und Andenken.",
+		"Kuzguncuk": "Kuzguncuk",
+		"Colourful Ottoman houses and quiet cafés on the Asian side.": "Bunte osmanische Häuser und ruhige Cafés auf der asiatischen Seite.",
+		"Çamlıca Mosque": "Çamlıca-Moschee",
+		"The largest mosque in Türkiye, on a hill above the Bosphorus.": "Die größte Moschee der Türkei, auf einem Hügel über dem Bosporus.",
+		"Air-conditioned private car with driver": "Klimatisierter Privatwagen mit Fahrer",
+		"Licensed professional guide": "Lizenzierte professionelle Reiseleitung",
+		"Pickup and drop-off at your hotel or cruise port": "Abholung und Rückfahrt zu Ihrem Hotel oder zum Kreuzfahrthafen",
+		"We pick you up at your hotel or cruise port and bring you back there.": "Wir holen Sie an Ihrem Hotel oder am Kreuzfahrthafen ab und bringen Sie dorthin zurück.",
+		"A headscarf for women (we can lend you one if needed)": "Ein Kopftuch für Frauen (bei Bedarf leihen wir Ihnen eines)",
+		"The tour is for up to 4 guests. If you are more, write to us first: we arrange a larger vehicle and send you a new price.": "Die Tour ist für bis zu 4 Gäste. Wenn Sie mehr sind, schreiben Sie uns vorher: Wir organisieren ein größeres Fahrzeug und schicken Ihnen einen neuen Preis.",
+		"An evening tour for the summer months, when the days are hot. You see the old city after the heat, with a private guide and a van.": "Eine Abendtour für die Sommermonate, wenn die Tage heiß sind. Sie sehen die Altstadt nach der Hitze, mit privater Reiseleitung und Van.",
+		"The route goes from Sultanahmet Square to the Blue Mosque, Hagia Sophia and Süleymaniye Mosque, and ends by the water at Galataport.": "Die Route führt vom Sultanahmet-Platz zur Blauen Moschee, zur Hagia Sophia und zur Süleymaniye-Moschee und endet am Wasser im Galataport.",
+		"The Hippodrome, the Obelisk of Theodosius and the German Fountain.": "Das Hippodrom, der Theodosius-Obelisk und der Deutsche Brunnen.",
+		"The blue İznik tiles inside.": "Die blauen İznik-Fliesen im Inneren.",
+		"Inside if it is open during your visit, or from the courtyards. Ticket not included.": "Von innen, wenn sie während Ihres Besuchs geöffnet ist, sonst von den Höfen aus. Eintritt nicht enthalten.",
+		"Süleymaniye Mosque": "Süleymaniye-Moschee",
+		"The courtyards and the view over the Golden Horn; inside if there is time.": "Die Höfe und der Blick über das Goldene Horn; auch von innen, wenn Zeit bleibt.",
+		"Galataport": "Galataport",
+		"A walk or a coffee by the Bosphorus.": "Ein Spaziergang oder ein Kaffee am Bosporus.",
+		"Fuel, parking and tolls": "Treibstoff, Parken und Maut",
+		"Entrance ticket for Hagia Sophia": "Eintritt in die Hagia Sophia",
+		"A headscarf for women (often available on site)": "Ein Kopftuch für Frauen (oft vor Ort erhältlich)",
+		"No shorts for men in the mosques": "Keine kurzen Hosen für Männer in den Moscheen",
+		"A full day on a private yacht: the Bosphorus first, then the Sea of Marmara and the Princes’ Islands, with stops to swim.": "Ein ganzer Tag auf einer Privatyacht: zuerst der Bosporus, dann das Marmarameer und die Prinzeninseln, mit Badestopps.",
+		"On Büyükada or Heybeliada you have free time to walk or cycle through streets without cars. Lunch can be arranged on board, or you can eat fish at a restaurant on the island.": "Auf Büyükada oder Heybeliada haben Sie freie Zeit, um durch autofreie Straßen zu gehen oder Rad zu fahren. Das Mittagessen können wir an Bord organisieren, oder Sie essen Fisch in einem Restaurant auf der Insel.",
+		"Bosphorus cruise": "Fahrt auf dem Bosporus",
+		"Palaces, mosques and bridges on both shores.": "Paläste, Moscheen und Brücken an beiden Ufern.",
+		"First swim": "Erster Badestopp",
+		"The yacht anchors in a quiet bay.": "Die Yacht ankert in einer ruhigen Bucht.",
+		"Büyükada or Heybeliada": "Büyükada oder Heybeliada",
+		"Free time on the island, on foot or by bike.": "Freie Zeit auf der Insel, zu Fuß oder mit dem Rad.",
+		"Lunch (optional)": "Mittagessen (optional)",
+		"On board or at a seafood restaurant on the island.": "An Bord oder in einem Fischrestaurant auf der Insel.",
+		"Way back": "Rückfahrt",
+		"Another swim, or time on deck.": "Noch einmal schwimmen oder Zeit an Deck.",
+		"Private yacht with crew": "Privatyacht mit Crew",
+		"Hotel pickup by van": "Abholung vom Hotel mit dem Van",
+		"We pick you up at your hotel and drive you to the marina.": "Wir holen Sie an Ihrem Hotel ab und fahren Sie zum Yachthafen.",
+		"Swimsuit and towel": "Badekleidung und Handtuch",
+		"Sunscreen, hat and sunglasses": "Sonnencreme, Hut und Sonnenbrille",
+		"Light clothes and something to change into for the island": "Leichte Kleidung und etwas zum Umziehen für die Insel",
+		"The tour is for up to 10 guests. If you are more, write to us first: we arrange a larger yacht and send you a new price.": "Die Tour ist für bis zu 10 Gäste. Wenn Sie mehr sind, schreiben Sie uns vorher: Wir organisieren eine größere Yacht und schicken Ihnen einen neuen Preis.",
+		"Three hours in the old city with a licensed guide who is also a historian. You start on the Hippodrome, continue inside the Blue Mosque and finish at Hagia Sophia.": "Drei Stunden in der Altstadt mit einer lizenzierten Reiseleitung mit historischer Ausbildung. Sie beginnen am Hippodrom, gehen weiter in die Blaue Moschee und enden in der Hagia Sophia.",
+		"Your Hagia Sophia ticket is included, so you do not queue at the ticket desk.": "Ihr Ticket für die Hagia Sophia ist enthalten, Sie stehen also nicht an der Kasse an.",
+		"Chariot races and emperors on what is now Sultanahmet Square.": "Wagenrennen und Kaiser auf dem heutigen Sultanahmet-Platz.",
+		"Its Ottoman history, architecture and İznik tiles.": "Ihre osmanische Geschichte, Architektur und İznik-Fliesen.",
+		"More than 1,500 years of Byzantine and Ottoman history. Ticket included.": "Mehr als 1.500 Jahre byzantinische und osmanische Geschichte. Eintritt enthalten.",
+		"Licensed historian guide": "Lizenzierte Reiseleitung mit historischer Ausbildung",
+		"Hagia Sophia ticket with skip-the-ticket-line access": "Ticket für die Hagia Sophia ohne Anstehen an der Kasse",
+		"The tour starts at Sultanahmet Square.": "Die Tour beginnt am Sultanahmet-Platz.",
+		"Security checks at the entrance cannot be skipped.": "Die Sicherheitskontrolle am Eingang lässt sich nicht umgehen.",
+		"Wheelchair and stroller accessible.": "Mit Rollstuhl und Kinderwagen zugänglich.",
+		"Not suitable for pets.": "Nicht für Haustiere geeignet.",
+		"The main sights of the old city in one day with a local guide: the Blue Mosque, Hagia Sophia, the Basilica Cistern, the Hippodrome and the German Fountain, and the streets around them.": "Die wichtigsten Sehenswürdigkeiten der Altstadt an einem Tag mit lokaler Reiseleitung: Blaue Moschee, Hagia Sophia, Basilika-Zisterne, Hippodrom und Deutscher Brunnen, dazu die Straßen ringsum.",
+		"The pace is comfortable, with time for questions and for your guide’s own tips. It suits first-time visitors and travellers on their own, in couples or with family.": "Das Tempo ist angenehm, mit Zeit für Fragen und für die Tipps Ihrer Reiseleitung. Gut geeignet für den ersten Besuch, ob allein, zu zweit oder mit der Familie.",
+		"Skip-the-line tickets for the Basilica Cistern and Hagia Sophia": "Tickets ohne Anstehen für die Basilika-Zisterne und die Hagia Sophia",
+		"We meet at the German Fountain on Sultanahmet Square, easy to reach by tram. After booking we send you your guide’s phone number.": "Wir treffen uns am Deutschen Brunnen auf dem Sultanahmet-Platz, gut mit der Straßenbahn erreichbar. Nach der Buchung schicken wir Ihnen die Telefonnummer Ihrer Reiseleitung.",
+		"Moderate walking.": "Mäßig viel zu Fuß.",
+		"Not wheelchair or stroller accessible.": "Nicht mit Rollstuhl oder Kinderwagen zugänglich.",
+		"Not recommended for people with heart conditions.": "Nicht empfohlen für Personen mit Herzbeschwerden.",
+		"A small-group day with everything in the price: guide, transport, the Hagia Sophia ticket, lunch with a view of the Bosphorus and a boat tour.": "Ein Tag in kleiner Gruppe mit allem im Preis: Reiseleitung, Transport, Ticket für die Hagia Sophia, Mittagessen mit Bosporusblick und Bootstour.",
+		"This is not a private tour. The group is 12 guests at most, and usually 6 to 8.": "Dies ist keine private Tour. Die Gruppe hat höchstens 12 Gäste, meist 6 bis 8.",
+		"Professional licensed guide": "Professionelle lizenzierte Reiseleitung",
+		"Air-conditioned van with driver, fuel and parking": "Klimatisierter Van mit Fahrer, Treibstoff und Parken",
+		"Hagia Sophia ticket": "Ticket für die Hagia Sophia",
+		"Bosphorus boat tour": "Bootstour auf dem Bosporus",
+		"Turkish lunch with Bosphorus views": "Türkisches Mittagessen mit Bosporusblick",
+		"Turkish tea or coffee": "Türkischer Tee oder Kaffee",
+		"Turkish delight tasting": "Lokum-Verkostung",
+		"Personal expenses": "Persönliche Ausgaben",
+		"We pick you up from central Istanbul hotels and from Galataport. Your guide writes to you before the tour with the exact time and place.": "Wir holen Sie von Hotels im Zentrum Istanbuls und vom Galataport ab. Ihre Reiseleitung schreibt Ihnen vor der Tour die genaue Uhrzeit und den Treffpunkt.",
+		"Stroller accessible, infant seats available.": "Mit Kinderwagen zugänglich, Kindersitze verfügbar.",
+		"Not wheelchair accessible.": "Nicht mit Rollstuhl zugänglich.",
+		"Seven hours of shopping with a private guide and an air-conditioned vehicle, planned around what you want to find: gold and diamonds, leather, handmade carpets or local crafts.": "Sieben Stunden Shopping mit privater Reiseleitung und klimatisiertem Fahrzeug, geplant nach dem, was Sie suchen: Gold und Diamanten, Leder, handgeknüpfte Teppiche oder lokales Kunsthandwerk.",
+		"You visit the Grand Bazaar, leather and carpet workshops and the Spice Bazaar. There are tastings of Turkish delight and spices, and your guide shows you how to recognise real handwork.": "Sie besuchen den Großen Basar, Leder- und Teppichwerkstätten und den Gewürzbasar. Es gibt Kostproben von Lokum und Gewürzen, und Ihre Reiseleitung zeigt Ihnen, woran Sie echte Handarbeit erkennen.",
+		"Air-conditioned private vehicle": "Klimatisiertes Privatfahrzeug",
+		"Send us your hotel or another address and we pick you up there.": "Schicken Sie uns Ihr Hotel oder eine andere Adresse, wir holen Sie dort ab.",
+		"Infant seats available.": "Kindersitze verfügbar.",
+		"Pets are allowed.": "Haustiere sind erlaubt.",
+		"Starts from Galataport": "Start am Galataport",
+		"A private shore excursion from Galataport with a licensed guide, a van and a separate driver. The route is planned around traffic, prayer times and your ship’s schedule.": "Ein privater Landausflug ab Galataport mit lizenzierter Reiseleitung, Van und separatem Fahrer. Die Route richtet sich nach Verkehr, Gebetszeiten und dem Fahrplan Ihres Schiffs.",
+		"You see the Blue Mosque, Hagia Sophia and the Grand Bazaar. Shopping is optional and the route can change with your time and interests.": "Sie sehen die Blaue Moschee, die Hagia Sophia und den Großen Basar. Einkaufen ist optional, und die Route kann sich nach Ihrer Zeit und Ihren Interessen richten.",
+		"Your guide waits in the terminal area with your name on a sign.": "Ihre Reiseleitung wartet im Terminalbereich mit einem Schild mit Ihrem Namen.",
+		"Ticket not included. If you prefer not to go in, you visit it from outside.": "Eintritt nicht enthalten. Wenn Sie nicht hineingehen möchten, sehen Sie sie von außen.",
+		"Shopping is optional.": "Einkaufen ist optional.",
+		"Back to the port": "Zurück zum Hafen",
+		"Planned around your ship.": "Abgestimmt auf Ihr Schiff.",
+		"Private van with a separate driver": "Privater Van mit separatem Fahrer",
+		"Pickup and return at Galataport": "Abholung und Rückfahrt zum Galataport",
+		"Your guide waits in the Galataport terminal area with your name on a sign. Before the tour we confirm the meeting point, your ship and your time ashore with you.": "Ihre Reiseleitung wartet im Terminalbereich des Galataport mit einem Schild mit Ihrem Namen. Vor der Tour stimmen wir Treffpunkt, Schiff und Ihre Zeit an Land mit Ihnen ab.",
+		"Infant seats available, stroller accessible.": "Kindersitze verfügbar, mit Kinderwagen zugänglich.",
+		"Transfer": "Transfer",
+		"Airport pickup": "Abholung am Flughafen",
+		"A private transfer between Istanbul Airport and your hotel in a Mercedes-Benz Sprinter. The vehicle has air conditioning, charging ports and room for luggage.": "Ein privater Transfer zwischen dem Flughafen Istanbul und Ihrem Hotel in einem Mercedes-Benz Sprinter. Das Fahrzeug hat Klimaanlage, Ladeanschlüsse und Platz für Gepäck.",
+		"No shared rides and no extra stops: a driver only for you and your group.": "Keine Mitfahrer und keine Zwischenstopps: ein Fahrer nur für Sie und Ihre Gruppe.",
+		"Private Mercedes-Benz Sprinter with driver": "Privater Mercedes-Benz Sprinter mit Fahrer",
+		"Meet and greet at the airport": "Empfang am Flughafen",
+		"At Istanbul Airport, go to Gate 13 in the arrivals area. Our representative waits at the SW39 meeting sign and takes you to the vehicle.": "Gehen Sie am Flughafen Istanbul im Ankunftsbereich zu Gate 13. Unser Team wartet am Treffpunktschild SW39 und bringt Sie zum Fahrzeug.",
+		"Please keep your phone on, so we can reach you.": "Bitte lassen Sie Ihr Telefon eingeschaltet, damit wir Sie erreichen.",
+		"Multi-day": "Mehrtägig",
+		"Three days with a private guide and a car, planned around your pace. You see the best-known places, such as Hagia Sophia and the Blue Mosque, and older neighbourhoods like Fener and Balat.": "Drei Tage mit privater Reiseleitung und Wagen, geplant nach Ihrem Tempo. Sie sehen die bekanntesten Orte wie die Hagia Sophia und die Blaue Moschee und ältere Viertel wie Fener und Balat.",
+		"Topkapı Palace, the Chora and Dolmabahçe Palace can be visited inside or seen from outside, as you prefer. You can also swap a stop for the Basilica Cistern or for Üsküdar and Kadıköy on the Asian side.": "Den Topkapı-Palast, die Chora-Kirche und den Dolmabahçe-Palast können Sie von innen besuchen oder von außen ansehen, wie Sie möchten. Sie können auch einen Stopp gegen die Basilika-Zisterne oder gegen Üsküdar und Kadıköy auf der asiatischen Seite tauschen.",
+		"Private van": "Privater Van",
+		"Pickup and drop-off at your hotel or Galataport": "Abholung und Rückfahrt zu Ihrem Hotel oder zum Galataport",
+		"Bosphorus boat ticket": "Ticket für die Bosporus-Bootsfahrt",
+		"Entrance tickets for Hagia Sophia, the Chora, Topkapı Palace and Dolmabahçe Palace": "Eintritt in die Hagia Sophia, die Chora-Kirche, den Topkapı-Palast und den Dolmabahçe-Palast",
+		"We pick you up and drop you off at any hotel in Istanbul or at Galataport. For Istanbul Airport (IST) or Sabiha Gökçen Airport (SAW) there is a small extra charge.": "Wir holen Sie an jedem Hotel in Istanbul oder am Galataport ab und bringen Sie dorthin zurück. Für den Flughafen Istanbul (IST) oder den Flughafen Sabiha Gökçen (SAW) gibt es einen kleinen Aufpreis.",
+		"Two private days: the old city on the first, the neighbourhoods where people live and work on the second.": "Zwei private Tage: am ersten die Altstadt, am zweiten die Viertel, in denen die Menschen leben und arbeiten.",
+		"Your guide adjusts both days to your pace. A van and driver take care of the distances.": "Ihre Reiseleitung richtet beide Tage nach Ihrem Tempo aus. Für die Strecken sorgen Van und Fahrer.",
+		"Day 1: Hagia Sophia, Blue Mosque and Hippodrome": "Tag 1: Hagia Sophia, Blaue Moschee und Hippodrom",
+		"The main square of the old city.": "Der Hauptplatz der Altstadt.",
+		"Day 1: Basilica Cistern": "Tag 1: Basilika-Zisterne",
+		"Underground, a few steps away.": "Unter der Erde, nur wenige Schritte entfernt.",
+		"Day 1: Grand Bazaar and Süleymaniye Mosque": "Tag 1: Großer Basar und Süleymaniye-Moschee",
+		"Craft workshops, then the view over the Golden Horn. Lunch is at a traditional Turkish restaurant.": "Handwerksstätten, dann der Blick über das Goldene Horn. Mittagessen in einem traditionellen türkischen Restaurant.",
+		"Day 2: Karaköy and Galata": "Tag 2: Karaköy und Galata",
+		"Across the Galata Bridge and up to the tower quarter.": "Über die Galatabrücke und hinauf ins Viertel am Turm.",
+		"Day 2: İstiklal Street and Taksim": "Tag 2: İstiklal-Straße und Taksim",
+		"Arcades and old passages along the way.": "Unterwegs Arkaden und alte Passagen.",
+		"Day 2: Kadıköy and Moda": "Tag 2: Kadıköy und Moda",
+		"By ferry to the Asian side: the market, bookshops and tea with a sea view.": "Mit der Fähre auf die asiatische Seite: Markt, Buchläden und Tee mit Meerblick.",
+		"The Blue Mosque and Süleymaniye Mosque are free to enter.": "Der Eintritt in die Blaue Moschee und die Süleymaniye-Moschee ist frei.",
+		"Multi-day Türkiye": "Türkei mehrtägig",
+		"Eleven days from Istanbul to the Aegean, the Mediterranean and Cappadocia, with hotels, domestic flights and transfers in the price.": "Elf Tage von Istanbul an die Ägäis, ans Mittelmeer und nach Kappadokien, mit Hotels, Inlandsflügen und Transfers im Preis.",
+		"It is a small-group tour of 8 to 12 guests and single travellers are welcome. If you are 6 or more, we can arrange it as a private tour.": "Eine Tour in kleiner Gruppe mit 8 bis 12 Gästen, Alleinreisende sind willkommen. Ab 6 Personen können wir sie als private Tour organisieren.",
+		"Istanbul, 3 nights": "Istanbul, 3 Nächte",
+		"Hagia Sophia, the Blue Mosque, the Grand Bazaar and the Bosphorus.": "Hagia Sophia, Blaue Moschee, Großer Basar und Bosporus.",
+		"Ephesus and Kuşadası, 2 nights": "Ephesos und Kuşadası, 2 Nächte",
+		"By plane to İzmir. The ancient city and the House of the Virgin Mary.": "Mit dem Flugzeug nach İzmir. Die antike Stadt und das Haus der Jungfrau Maria.",
+		"Pamukkale, 1 night": "Pamukkale, 1 Nacht",
+		"The white terraces and the ruins above them.": "Die weißen Terrassen und die Ruinen darüber.",
+		"Antalya, 2 nights": "Antalya, 2 Nächte",
+		"Waterfalls and the old town.": "Wasserfälle und die Altstadt.",
+		"Cappadocia, 2 nights": "Kappadokien, 2 Nächte",
+		"Valleys, underground cities and Uçhisar Castle. You sleep in a cave hotel and fly back to Istanbul.": "Täler, unterirdische Städte und die Burg von Uçhisar. Sie schlafen in einem Höhlenhotel und fliegen zurück nach Istanbul.",
+		"4 and 5-star hotels, with a cave hotel in Cappadocia": "4- und 5-Sterne-Hotels, in Kappadokien ein Höhlenhotel",
+		"Breakfast every day": "Täglich Frühstück",
+		"Two domestic flights in economy: Istanbul to İzmir and Cappadocia to Istanbul": "Zwei Inlandsflüge in der Economy Class: Istanbul–İzmir und Kappadokien–Istanbul",
+		"Professional guides": "Professionelle Reiseleitung",
+		"Transfers and transport by van": "Transfers und Fahrten mit dem Van",
+		"Optional boat tour in Antalya": "Optionale Bootstour in Antalya",
+		"Optional hot air balloon ride in Cappadocia": "Optionale Ballonfahrt in Kappadokien",
+		"Fifteen days around Türkiye with a driver and van: Istanbul, Cappadocia, Konya, the Mediterranean coast, Pamukkale and Ephesus.": "Fünfzehn Tage durch die Türkei mit Fahrer und Van: Istanbul, Kappadokien, Konya, die Mittelmeerküste, Pamukkale und Ephesos.",
+		"There is time to rest between the sights, on the coast and at a thermal hotel in Pamukkale. The last day in Istanbul is free for shopping, the islands or a place you want to see again.": "Zwischen den Besichtigungen bleibt Zeit zum Ausruhen, an der Küste und in einem Thermalhotel in Pamukkale. Der letzte Tag in Istanbul ist frei: zum Einkaufen, für die Inseln oder für einen Ort, den Sie noch einmal sehen möchten.",
+		"Istanbul": "Istanbul",
+		"The Blue Mosque, Hagia Sophia, Topkapı Palace, the bazaars and a Bosphorus cruise.": "Blaue Moschee, Hagia Sophia, Topkapı-Palast, die Basare und eine Fahrt auf dem Bosporus.",
+		"Cappadocia": "Kappadokien",
+		"Fairy chimneys, open-air museums and underground cities. A balloon ride at sunrise is optional.": "Feenkamine, Freilichtmuseen und unterirdische Städte. Eine Ballonfahrt bei Sonnenaufgang ist optional.",
+		"Konya": "Konya",
+		"The city of the whirling dervishes and the tomb of Mevlana.": "Die Stadt der tanzenden Derwische und das Grab Mevlanas.",
+		"Side": "Side",
+		"Ancient ruins by the sea.": "Antike Ruinen am Meer.",
+		"Antalya": "Antalya",
+		"Beaches and the old town. Boat tours are optional.": "Strände und die Altstadt. Bootstouren sind optional.",
+		"Pamukkale and Hierapolis": "Pamukkale und Hierapolis",
+		"White terraces, the Roman theatre and Cleopatra’s Pool.": "Weiße Terrassen, das römische Theater und das Kleopatra-Becken.",
+		"Kuşadası and Ephesus": "Kuşadası und Ephesos",
+		"The ancient city and the House of the Virgin Mary.": "Die antike Stadt und das Haus der Jungfrau Maria.",
+		"A free day before your transfer to the airport.": "Ein freier Tag vor dem Transfer zum Flughafen.",
+		"2 lunches in Istanbul; dinners in Konya, Pamukkale and Kuşadası": "2 Mittagessen in Istanbul; Abendessen in Konya, Pamukkale und Kuşadası",
+		"2 domestic flights, with one 15 kg bag and one carry-on": "2 Inlandsflüge, mit einem Gepäckstück bis 15 kg und Handgepäck",
+		"Airport transfers on arrival and departure": "Flughafentransfers bei An- und Abreise",
+		"Private driver and van": "Privater Fahrer und Van",
+		"Private Bosphorus cruise": "Private Bosporusfahrt",
+		"The tours in Cappadocia, Pamukkale and Ephesus, and a caravanserai visit": "Die Touren in Kappadokien, Pamukkale und Ephesos sowie der Besuch einer Karawanserei",
+		"Optional boat tours": "Optionale Bootstouren"
+	}
+}

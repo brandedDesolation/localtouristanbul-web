@@ -1,0 +1,2094 @@
+{
+	"_comment": "Content for \"wp ltist import\": the 20 tours, two guides and the home page. Photos are the client's own, read from Bokun. After the import WordPress is the source; this file is not read again.",
+	"categories": [
+		[
+			"shore",
+			"Shore excursions"
+		],
+		[
+			"layover",
+			"Layover tours"
+		],
+		[
+			"oldcity",
+			"Old City"
+		],
+		[
+			"shopping",
+			"Shopping"
+		],
+		[
+			"bosphorus",
+			"Bosphorus & yacht"
+		],
+		[
+			"evening",
+			"Evening"
+		],
+		[
+			"multiday",
+			"Multi-day Türkiye"
+		]
+	],
+	"tours": [
+		{
+			"slug": "private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees",
+			"name": "Private Istanbul Highlights Tour: One Day, Two Continents",
+			"tagline": "Old city in the morning, Çamlıca Hill by afternoon",
+			"label": "City tour",
+			"duration": 8,
+			"unit": "hours",
+			"pickup": "",
+			"price": 540,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"oldcity",
+				"bosphorus"
+			],
+			"photo": "ef03aaf0-0989-432e-8ab6-73d933d09b52.jpeg",
+			"alt": "Hagia Sophia and its minarets behind the trees of Sultanahmet Square",
+			"details": {
+				"text": [
+					"One day across two continents. The morning is on the European side: the Hippodrome, the Blue Mosque and Hagia Sophia, then the Grand Bazaar. After lunch at a local restaurant you cross the Bosphorus by ferry or over the bridge.",
+					"On the Asian side you walk the quieter streets of Üsküdar and Kuzguncuk, then drive up Çamlıca Hill for the view back over both shores. A private guide and a van with its own driver stay with you all day."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "yes",
+				"stops": [
+					{
+						"title": "Hippodrome and the Blue Mosque",
+						"text": "The old chariot track and the mosque across the square.",
+						"photo": "blue-mosque"
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Entry ticket not included; your guide helps you buy it on site.",
+						"photo": "hagia-square"
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Time to walk the covered streets and shop.",
+						"photo": "grand-bazaar"
+					},
+					{
+						"title": "Lunch at a local restaurant",
+						"text": "Turkish cooking, before you cross to the Asian side.",
+						"photo": "lunch"
+					},
+					{
+						"title": "Across the Bosphorus",
+						"text": "By ferry or over the Bosphorus Bridge.",
+						"photo": "haydarpasa"
+					},
+					{
+						"title": "Üsküdar and Kuzguncuk",
+						"text": "Two old neighbourhoods on the Asian shore.",
+						"photo": "maiden"
+					},
+					{
+						"title": "Çamlıca Hill",
+						"text": "The view back over both continents.",
+						"photo": "camlica"
+					}
+				],
+				"faq": [
+					{
+						"title": "Can we change the order or skip a stop?",
+						"text": "Yes. It is a private tour, so your guide adjusts the day to your interests."
+					},
+					{
+						"title": "Is it suitable for children and older travellers?",
+						"text": "Yes. The tour is rated easy and suits all ages."
+					}
+				],
+				"included": [
+					"Private professional guide",
+					"Luxury van with a dedicated driver",
+					"Fuel and parking fees"
+				],
+				"excluded": [
+					"Entrance tickets for Hagia Sophia, and the Basilica Cistern if you choose to visit"
+				],
+				"meeting": [],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)",
+					"Comfortable walking shoes"
+				],
+				"know": [
+					"More than 8 guests? Tell us in advance and we arrange a larger van. Each extra guest is US$50, paid during the tour."
+				],
+				"gallery": [
+					"aerial",
+					"camlica-air",
+					"domes",
+					"haydarpasa"
+				]
+			},
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests",
+			"name": "Istanbul in a Day: Private Exclusive Shore Tour for Cruise Guests",
+			"tagline": "Met at the ship, back before all-aboard",
+			"label": "Shore excursion",
+			"duration": 6,
+			"unit": "hours",
+			"pickup": "Ship pickup and drop-off",
+			"price": 540,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"shore",
+				"oldcity"
+			],
+			"photo": "d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg",
+			"alt": "A cruise ship arriving at the Istanbul port, seen from the quay",
+			"details": {
+				"text": [
+					"A private tour for cruise guests. Your driver and guide pick you up at the ship and bring you back to it, at a pace that leaves time to spare.",
+					"You see the Blue Mosque, Hagia Sophia and Sultanahmet Square, then the Grand Bazaar or the Spice Bazaar. The Basilica Cistern and a lunch stop can be added if there is time."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "yes",
+				"stops": [
+					{
+						"title": "Pickup at the ship",
+						"text": "At the Galataport or Sarayburnu terminal, with your own van and driver.",
+						"photo": "galataport"
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Ottoman architecture and tilework. Entry is free.",
+						"photo": "domes"
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Your guide helps you buy a digital ticket in advance.",
+						"photo": "hagia-square"
+					},
+					{
+						"title": "Sultanahmet Square",
+						"text": "The old Hippodrome, with the Obelisk of Theodosius and the Serpent Column.",
+						"photo": "obelisk"
+					},
+					{
+						"title": "Basilica Cistern (optional)",
+						"text": "If you wish, with skip-the-line access. Ticket not included.",
+						"photo": "cistern"
+					},
+					{
+						"title": "Grand Bazaar or Spice Bazaar",
+						"text": "Time to look around, with no pressure to buy.",
+						"photo": "grand-bazaar"
+					},
+					{
+						"title": "Back to the ship",
+						"text": "In time for boarding.",
+						"photo": "ship"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Professional, English-speaking licensed guide",
+					"Air-conditioned van with a separate driver, only for your group",
+					"Pickup and drop-off at the ship",
+					"Fuel and parking fees",
+					"Taxes"
+				],
+				"excluded": [
+					"Entrance tickets for Hagia Sophia and the Basilica Cistern"
+				],
+				"meeting": [
+					"We pick you up at your ship, at the Galataport or Sarayburnu terminal, and bring you back there."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)"
+				],
+				"know": [
+					"A lunch stop at a rooftop or traditional Turkish restaurant can be added if there is time."
+				],
+				"gallery": [
+					"galataport",
+					"chandeliers",
+					"grand-bazaar",
+					"van-lounge"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "private-layover-tour-from-istanbul-airport",
+			"name": "Private Layover Tour from Istanbul Airport",
+			"tagline": "Out of the terminal and into the old city",
+			"label": "Layover",
+			"duration": 6,
+			"unit": "hours",
+			"pickup": "Airport pickup and drop-off",
+			"price": 540,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"layover",
+				"oldcity"
+			],
+			"photo": "912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg",
+			"alt": "A plane passing over Galata Tower and the Golden Horn shoreline",
+			"details": {
+				"text": [
+					"See the city between two flights. We pick you up at Istanbul Airport (IST), plan the route around the time you have and bring you back for your connection.",
+					"Depending on your schedule, the route can include Hagia Sophia, the Blue Mosque, the Grand Bazaar, the Bosphorus shore, Galata Tower and a few good viewpoints. It works with as little as four hours or a full day."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "yes",
+				"stops": [],
+				"faq": [],
+				"included": [
+					"Professional guide",
+					"Luxury van with a dedicated driver",
+					"Airport pickup and drop-off",
+					"Fuel and parking fees"
+				],
+				"excluded": [
+					"Food and drinks",
+					"Entrance tickets for Hagia Sophia and the Basilica Cistern"
+				],
+				"meeting": [
+					"We pick you up at Istanbul Airport (IST) and bring you back there. Send us your flight times and we plan the route around them."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women"
+				],
+				"know": [
+					"The Blue Mosque and the Grand Bazaar are free to enter.",
+					"More than 8 guests? Tell us in advance and we arrange a larger van. Each extra guest is US$50, paid during the tour."
+				],
+				"gallery": [
+					"hagia-evening",
+					"eminonu",
+					"bridge",
+					"sweets"
+				]
+			},
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "explore-the-heart-of-istanbul-full-day-private-old-city-walking-tour",
+			"name": "Explore the Heart of Istanbul: Full-Day Private Old City Walking Tour",
+			"tagline": "Hagia Sophia to the Grand Bazaar, on foot",
+			"label": "Walking tour",
+			"duration": 8,
+			"unit": "hours",
+			"pickup": "Hotel pickup",
+			"price": 298,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"oldcity"
+			],
+			"photo": "20ad7566-d8ab-452e-8ef7-3cf7c91440ab.jpeg",
+			"alt": "Aerial view of Hagia Sophia and Sultanahmet Park with the Bosphorus behind",
+			"details": {
+				"text": [
+					"A full day on foot in the old city with a private guide. You visit Hagia Sophia, the Blue Mosque, the Hippodrome, the Basilica Cistern and the Grand Bazaar, with Topkapı Palace if there is time.",
+					"There is room for photos and breaks, and your guide helps with tickets on the spot."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [
+					{
+						"title": "Hagia Sophia",
+						"text": "The dome, the calligraphy and the Christian mosaics. Ticket not included.",
+						"photo": "chandeliers"
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "An active mosque with blue İznik tiles. Entry is free.",
+						"photo": "domes"
+					},
+					{
+						"title": "Sultanahmet Square",
+						"text": "The Hippodrome of Constantinople, with the Obelisk of Theodosius and the Serpent Column.",
+						"photo": "obelisk"
+					},
+					{
+						"title": "Basilica Cistern",
+						"text": "Marble columns and the two Medusa heads underground. Ticket not included.",
+						"photo": "medusa"
+					},
+					{
+						"title": "Topkapı Palace (optional)",
+						"text": "Courtyards, imperial rooms and gardens over the Bosphorus. Ticket not included.",
+						"photo": "topkapi-hall"
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Over 4,000 shops under one roof.",
+						"photo": "grand-bazaar"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Private professional guide",
+					"Pickup from centrally located hotels",
+					"Help with buying tickets"
+				],
+				"excluded": [
+					"Entrance tickets for Hagia Sophia, the Basilica Cistern and Topkapı Palace"
+				],
+				"meeting": [
+					"We pick you up from centrally located hotels."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women",
+					"Comfortable walking shoes"
+				],
+				"know": [
+					"The price is the same for one guest or up to 8."
+				],
+				"gallery": [
+					"domes",
+					"topkapi-hall",
+					"chandeliers",
+					"rooftop"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "scenic-2-hour-private-yacht-tour-on-the-bosphorus",
+			"name": "Scenic 2-Hour Private Yacht Tour on the Bosphorus",
+			"tagline": "Champagne on deck under the bridges",
+			"label": "Private yacht",
+			"duration": 2,
+			"unit": "hours",
+			"pickup": "Hotel pickup",
+			"price": 730,
+			"basis": "group",
+			"group_max": 10,
+			"categories": [
+				"bosphorus",
+				"evening"
+			],
+			"photo": "64bf3608-8023-485b-9db4-8a2305c7fbe4.jpeg",
+			"alt": "A private yacht on the Bosphorus at night under the lit bridge",
+			"details": {
+				"text": [
+					"Two hours on a private yacht between Europe and Asia. We drive you from your hotel to the marina, where the yacht and its crew are waiting.",
+					"You pass Dolmabahçe Palace, Ortaköy Mosque, Rumeli Fortress, the Bosphorus Bridge and the old wooden mansions on the shore. Champagne and soft drinks are served on board. You can sail by day or at sunset."
+				],
+				"type": "private",
+				"guests": 10,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [
+					{
+						"title": "Hotel pickup",
+						"text": "By van to the marina.",
+						"photo": ""
+					},
+					{
+						"title": "Dolmabahçe and Ortaköy",
+						"text": "The palace and the mosque, seen from the water.",
+						"photo": "ortakoy-bridge"
+					},
+					{
+						"title": "Bosphorus Bridge and Rumeli Fortress",
+						"text": "Under the bridge and along the European shore.",
+						"photo": "bridge"
+					},
+					{
+						"title": "Bosphorus mansions",
+						"text": "The Ottoman houses that line the shore.",
+						"photo": "yali"
+					},
+					{
+						"title": "Back to your hotel",
+						"text": "By van from the marina.",
+						"photo": ""
+					}
+				],
+				"faq": [],
+				"included": [
+					"Private yacht with crew for 2 hours",
+					"Hotel pickup and drop-off by van",
+					"Professional guide",
+					"Waiter on board",
+					"Champagne and soft drinks",
+					"Fuel and parking fees"
+				],
+				"excluded": [],
+				"meeting": [
+					"We pick you up at your hotel and bring you back there."
+				],
+				"bring": [],
+				"know": [],
+				"gallery": [
+					"yacht-day",
+					"yacht-table",
+					"maiden",
+					"old-city-sunset"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "istanbul-after-dark-sights-sounds-flavors",
+			"name": "Istanbul After Dark: Sights, Sounds & Flavors",
+			"tagline": "The city at night, planned around what you like",
+			"label": "Evening",
+			"duration": 3,
+			"unit": "hours",
+			"pickup": "",
+			"price": 150,
+			"basis": "group",
+			"group_max": 4,
+			"categories": [
+				"evening"
+			],
+			"photo": "6212e9ef-7434-4274-a0b7-54992df4c089.jpeg",
+			"alt": "Süleymaniye Mosque lit at night above restaurant boats on the Golden Horn",
+			"details": {
+				"text": [
+					"Three hours in the city after sunset. Your guide meets you at your hotel, asks what you have already seen and plans the evening with you.",
+					"It can be Sultanahmet Square with the lights on, İstiklal Street, the waterfront at Karaköy and Galataport, or the markets and street food of Kadıköy on the Asian side. Along the way you can try simit, stuffed mussels or baklava."
+				],
+				"type": "private",
+				"guests": 4,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [],
+				"faq": [],
+				"included": [
+					"Private local guide",
+					"Meeting at your hotel, if it is central"
+				],
+				"excluded": [],
+				"meeting": [
+					"Your guide meets you at your hotel, if it is centrally located."
+				],
+				"bring": [],
+				"know": [
+					"This is a walking tour with a moderate pace.",
+					"More than 4 guests? Each extra guest is US$25, paid to the guide."
+				],
+				"gallery": [
+					"night-galata",
+					"night-hagia",
+					"ortakoy-night",
+					"blue-sunset"
+				]
+			},
+			"extra": 25,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort",
+			"name": "Exclusive Istanbul Shopping Tour – Private Vehicle & Personal Comfort",
+			"tagline": "Boutiques, artisans and the bazaar, by private van",
+			"label": "Shopping",
+			"duration": 8,
+			"unit": "hours",
+			"pickup": "",
+			"price": 490,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"shopping"
+			],
+			"photo": "7ef3c5de-783d-446d-a648-15277becc7ad.jpeg",
+			"alt": "A woman in a long red dress on a cobbled shopping street below Galata Tower",
+			"details": {
+				"text": [
+					"A full day of shopping with a private guide, a van and a driver. You go from the designer shops of Nişantaşı to the Grand Bazaar, then to wholesalers and selected factories.",
+					"In the afternoon there is time for carpets, leather and jewellery, the Spice Bazaar and the small design shops of Galata and Karaköy. Tell us what you are looking for and we plan the day around it."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "yes",
+				"stops": [
+					{
+						"title": "Nişantaşı",
+						"text": "Turkish designers and international brands.",
+						"photo": ""
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Jewellery, textiles, leather and ceramics.",
+						"photo": "grand-bazaar"
+					},
+					{
+						"title": "Wholesalers and factories",
+						"text": "Selected addresses that are not on the usual route.",
+						"photo": "bags"
+					},
+					{
+						"title": "Lunch at a local restaurant",
+						"text": "Turkish cooking.",
+						"photo": "lunch"
+					},
+					{
+						"title": "Carpets, leather and jewellery",
+						"text": "Workshops and showrooms chosen by your guide.",
+						"photo": "carpets"
+					},
+					{
+						"title": "Spice Bazaar and Eminönü",
+						"text": "Turkish delight and spices to take home.",
+						"photo": "spice-gate"
+					},
+					{
+						"title": "Galata and Karaköy",
+						"text": "Local designers and concept stores.",
+						"photo": "galata-street"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Private professional guide",
+					"Luxury van with a dedicated driver for the full day",
+					"Pickup and drop-off at Galataport or your hotel",
+					"Access to wholesalers and selected factories",
+					"Fuel and parking fees"
+				],
+				"excluded": [],
+				"meeting": [
+					"We pick you up at Galataport or at your hotel and bring you back there."
+				],
+				"bring": [],
+				"know": [
+					"Suitable for all ages."
+				],
+				"gallery": [
+					"ceramics",
+					"carpets",
+					"delight",
+					"rings"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "timeless-istanbul-a-full-day-guided-journey-with-private-car",
+			"name": "Timeless Istanbul: A Full-Day Guided Journey with Private Car",
+			"tagline": "Europe and Asia in a day, with your own driver",
+			"label": "City tour",
+			"duration": 8,
+			"unit": "hours",
+			"pickup": "",
+			"price": 490,
+			"basis": "group",
+			"group_max": 4,
+			"categories": [
+				"oldcity"
+			],
+			"photo": "0d4b5e93-2ccd-4ff4-b492-b690fe0e297e.jpeg",
+			"alt": "Pink tulips in front of the Blue Mosque in spring",
+			"details": {
+				"text": [
+					"Europe and Asia in one day, with a private car, a driver and a licensed guide. You start in the old city and end above the Bosphorus on the Asian side.",
+					"It is a good first day in Istanbul: the main sights in the morning, then a slower afternoon in Kuzguncuk and at Çamlıca Mosque."
+				],
+				"type": "private",
+				"guests": 4,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [
+					{
+						"title": "Hippodrome",
+						"text": "The centre of public life in Byzantine times.",
+						"photo": "obelisk"
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Blue İznik tiles and a wide central dome. Entry is free.",
+						"photo": "domes"
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "A church, a mosque and a museum over 1,500 years.",
+						"photo": "hagia-square"
+					},
+					{
+						"title": "Basilica Cistern",
+						"text": "An underground reservoir from Roman times.",
+						"photo": "cistern"
+					},
+					{
+						"title": "Lunch",
+						"text": "At a local restaurant, chosen with you.",
+						"photo": "lunch"
+					},
+					{
+						"title": "Spice Bazaar",
+						"text": "Spices, sweets, teas and souvenirs.",
+						"photo": "spice"
+					},
+					{
+						"title": "Kuzguncuk",
+						"text": "Colourful Ottoman houses and quiet cafés on the Asian side.",
+						"photo": ""
+					},
+					{
+						"title": "Çamlıca Mosque",
+						"text": "The largest mosque in Türkiye, on a hill above the Bosphorus.",
+						"photo": "camlica"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Air-conditioned private car with driver",
+					"Licensed professional guide",
+					"Pickup and drop-off at your hotel or cruise port",
+					"Fuel and parking fees"
+				],
+				"excluded": [],
+				"meeting": [
+					"We pick you up at your hotel or cruise port and bring you back there."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (we can lend you one if needed)"
+				],
+				"know": [
+					"The tour is for up to 4 guests. If you are more, write to us first: we arrange a larger vehicle and send you a new price."
+				],
+				"gallery": [
+					"galata",
+					"camlica",
+					"photo-ferry",
+					"tram"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour",
+			"name": "Private Golden Evenings in Istanbul: A Summer Cultural Evening Tour",
+			"tagline": "Mosque interiors in the last light of summer",
+			"label": "Evening",
+			"duration": 5,
+			"unit": "hours",
+			"pickup": "",
+			"price": 490,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"evening",
+				"oldcity"
+			],
+			"photo": "a33f21ef-6c0c-4a3c-8840-9adce8702e07.jpeg",
+			"alt": "A glass of Turkish tea by the water with the Maiden’s Tower behind",
+			"details": {
+				"text": [
+					"An evening tour for the summer months, when the days are hot. You see the old city after the heat, with a private guide and a van.",
+					"The route goes from Sultanahmet Square to the Blue Mosque, Hagia Sophia and Süleymaniye Mosque, and ends by the water at Galataport."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "yes",
+				"stops": [
+					{
+						"title": "Sultanahmet Square",
+						"text": "The Hippodrome, the Obelisk of Theodosius and the German Fountain.",
+						"photo": "german-fountain"
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "The blue İznik tiles inside.",
+						"photo": "domes"
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Inside if it is open during your visit, or from the courtyards. Ticket not included.",
+						"photo": "night-hagia"
+					},
+					{
+						"title": "Süleymaniye Mosque",
+						"text": "The courtyards and the view over the Golden Horn; inside if there is time.",
+						"photo": "suleymaniye-dusk"
+					},
+					{
+						"title": "Galataport",
+						"text": "A walk or a coffee by the Bosphorus.",
+						"photo": "galataport"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Private professional guide",
+					"Luxury van with a dedicated driver",
+					"Fuel, parking and tolls"
+				],
+				"excluded": [
+					"Entrance ticket for Hagia Sophia"
+				],
+				"meeting": [],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (often available on site)",
+					"No shorts for men in the mosques",
+					"Comfortable walking shoes"
+				],
+				"know": [
+					"More than 8 guests? Tell us in advance and we arrange a larger van. Each extra guest is US$50, paid during the tour."
+				],
+				"gallery": [
+					"blue-sunset",
+					"night-galata",
+					"ortakoy-night",
+					"night-hagia"
+				]
+			},
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "full-day-private-yacht-experience-swim-explore-princes-islands",
+			"name": "Full-Day Private Yacht Experience – Swim & Explore Princes’ Islands",
+			"tagline": "A day at sea, with swim stops off the islands",
+			"label": "Private yacht",
+			"duration": 8,
+			"unit": "hours",
+			"pickup": "Hotel pickup",
+			"price": 2300,
+			"basis": "group",
+			"group_max": 10,
+			"categories": [
+				"bosphorus"
+			],
+			"photo": "35b8ec33-c77b-4ad6-a660-058c598e8d12.jpeg",
+			"alt": "A white yacht anchored in clear green water off a wooded island",
+			"details": {
+				"text": [
+					"A full day on a private yacht: the Bosphorus first, then the Sea of Marmara and the Princes’ Islands, with stops to swim.",
+					"On Büyükada or Heybeliada you have free time to walk or cycle through streets without cars. Lunch can be arranged on board, or you can eat fish at a restaurant on the island."
+				],
+				"type": "private",
+				"guests": 10,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [
+					{
+						"title": "Hotel pickup",
+						"text": "By van to the marina.",
+						"photo": ""
+					},
+					{
+						"title": "Bosphorus cruise",
+						"text": "Palaces, mosques and bridges on both shores.",
+						"photo": "maiden"
+					},
+					{
+						"title": "First swim",
+						"text": "The yacht anchors in a quiet bay.",
+						"photo": ""
+					},
+					{
+						"title": "Büyükada or Heybeliada",
+						"text": "Free time on the island, on foot or by bike.",
+						"photo": ""
+					},
+					{
+						"title": "Lunch (optional)",
+						"text": "On board or at a seafood restaurant on the island.",
+						"photo": "yacht-table"
+					},
+					{
+						"title": "Way back",
+						"text": "Another swim, or time on deck.",
+						"photo": "yacht-side"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Private yacht with crew",
+					"Hotel pickup by van"
+				],
+				"excluded": [],
+				"meeting": [
+					"We pick you up at your hotel and drive you to the marina."
+				],
+				"bring": [
+					"Swimsuit and towel",
+					"Sunscreen, hat and sunglasses",
+					"Light clothes and something to change into for the island"
+				],
+				"know": [
+					"The tour is for up to 10 guests. If you are more, write to us first: we arrange a larger yacht and send you a new price."
+				],
+				"gallery": [
+					"yacht-maiden",
+					"yacht-table",
+					"yacht-cabin",
+					"yali"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets",
+			"name": "Hagia Sophia and Blue Mosque Tour with Skip the Line Tickets",
+			"tagline": "Two monuments, without the queue",
+			"label": "City tour",
+			"duration": 3,
+			"unit": "hours",
+			"pickup": "",
+			"price": 79,
+			"basis": "person",
+			"group_max": 0,
+			"categories": [
+				"oldcity"
+			],
+			"photo": "ed221cad-7634-4c27-bb18-c27649d13d70.jpg",
+			"alt": "A group of visitors in headscarves smiling inside the Blue Mosque",
+			"details": {
+				"text": [
+					"Three hours in the old city with a licensed guide who is also a historian. You start on the Hippodrome, continue inside the Blue Mosque and finish at Hagia Sophia.",
+					"Your Hagia Sophia ticket is included, so you do not queue at the ticket desk."
+				],
+				"type": "",
+				"guests": 12,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [
+					{
+						"title": "Hippodrome",
+						"text": "Chariot races and emperors on what is now Sultanahmet Square.",
+						"photo": "obelisk"
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Its Ottoman history, architecture and İznik tiles.",
+						"photo": "blue-courtyard"
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "More than 1,500 years of Byzantine and Ottoman history. Ticket included.",
+						"photo": "hagia-inside"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Licensed historian guide",
+					"Hagia Sophia ticket with skip-the-ticket-line access"
+				],
+				"excluded": [],
+				"meeting": [
+					"The tour starts at Sultanahmet Square."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)"
+				],
+				"know": [
+					"Security checks at the entrance cannot be skipped.",
+					"Wheelchair and stroller accessible.",
+					"Not suitable for pets."
+				],
+				"gallery": [
+					"blue-courtyard",
+					"hagia-inside",
+					"german-fountain",
+					"blue-mosque"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "cultural-highlights-of-istanbul",
+			"name": "Cultural Highlights of Istanbul",
+			"tagline": "Sultanahmet’s monuments in one full day",
+			"label": "City tour",
+			"duration": 8,
+			"unit": "hours",
+			"pickup": "",
+			"price": 82,
+			"basis": "person",
+			"group_max": 0,
+			"categories": [
+				"oldcity"
+			],
+			"photo": "d6381bab-9269-45aa-b897-585e9c064b52.jpg",
+			"alt": "A seagull in front of Hagia Sophia and the old city ruins",
+			"details": {
+				"text": [
+					"The main sights of the old city in one day with a local guide: the Blue Mosque, Hagia Sophia, the Basilica Cistern, the Hippodrome and the German Fountain, and the streets around them.",
+					"The pace is comfortable, with time for questions and for your guide’s own tips. It suits first-time visitors and travellers on their own, in couples or with family."
+				],
+				"type": "",
+				"guests": 12,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [],
+				"faq": [],
+				"included": [
+					"Professional guide"
+				],
+				"excluded": [
+					"Skip-the-line tickets for the Basilica Cistern and Hagia Sophia"
+				],
+				"meeting": [
+					"We meet at the German Fountain on Sultanahmet Square, easy to reach by tram. After booking we send you your guide’s phone number."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)",
+					"Comfortable walking shoes"
+				],
+				"know": [
+					"Moderate walking.",
+					"Not wheelchair or stroller accessible.",
+					"Not recommended for people with heart conditions.",
+					"Not suitable for pets."
+				],
+				"gallery": [
+					"german-fountain",
+					"obelisk",
+					"bazaar-arches",
+					"cistern"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "complete-istanbul-experience-all-inclusive-no-hidden-fees",
+			"name": "Complete Istanbul Experience: All-Inclusive, No Hidden Fees",
+			"tagline": "One price that covers the whole day",
+			"label": "City tour",
+			"duration": 8,
+			"unit": "hours",
+			"pickup": "",
+			"price": 174,
+			"basis": "person",
+			"group_max": 0,
+			"categories": [
+				"oldcity",
+				"bosphorus"
+			],
+			"photo": "0097bba9-1e57-416c-9880-842488a12f3f.jpg",
+			"alt": "Galata Tower above Karaköy and the Galata Bridge on a sunny day",
+			"details": {
+				"text": [
+					"A small-group day with everything in the price: guide, transport, the Hagia Sophia ticket, lunch with a view of the Bosphorus and a boat tour.",
+					"This is not a private tour. The group is 12 guests at most, and usually 6 to 8."
+				],
+				"type": "group",
+				"guests": 12,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [],
+				"faq": [],
+				"included": [
+					"Professional licensed guide",
+					"Air-conditioned van with driver, fuel and parking",
+					"Hagia Sophia ticket",
+					"Bosphorus boat tour",
+					"Turkish lunch with Bosphorus views",
+					"Turkish tea or coffee",
+					"Turkish delight tasting"
+				],
+				"excluded": [
+					"Personal expenses"
+				],
+				"meeting": [
+					"We pick you up from central Istanbul hotels and from Galataport. Your guide writes to you before the tour with the exact time and place."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)"
+				],
+				"know": [
+					"Stroller accessible, infant seats available.",
+					"Not wheelchair accessible.",
+					"Not recommended for people with heart conditions.",
+					"Not suitable for pets."
+				],
+				"gallery": [
+					"hagia-inside",
+					"bridge",
+					"lunch",
+					"galata-bridge-boat"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 150,
+			"child_ages": "3–17"
+		},
+		{
+			"slug": "istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar",
+			"name": "Istanbul Private Shopping Tour With Grand Bazaar And Spice Bazaar",
+			"tagline": "Two bazaars with someone who knows the sellers",
+			"label": "Shopping",
+			"duration": 7,
+			"unit": "hours",
+			"pickup": "",
+			"price": 245,
+			"basis": "",
+			"group_max": 8,
+			"categories": [
+				"shopping",
+				"oldcity"
+			],
+			"photo": "2a2a9afb-fdc4-4c91-82b9-0c400aa008b1.jpg",
+			"alt": "Evil-eye charms on embroidered bags at a bazaar stall",
+			"details": {
+				"text": [
+					"Seven hours of shopping with a private guide and an air-conditioned vehicle, planned around what you want to find: gold and diamonds, leather, handmade carpets or local crafts.",
+					"You visit the Grand Bazaar, leather and carpet workshops and the Spice Bazaar. There are tastings of Turkish delight and spices, and your guide shows you how to recognise real handwork."
+				],
+				"type": "private",
+				"guests": 0,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [],
+				"faq": [],
+				"included": [
+					"Private professional guide",
+					"Air-conditioned private vehicle",
+					"Fuel and parking fees"
+				],
+				"excluded": [],
+				"meeting": [
+					"Send us your hotel or another address and we pick you up there."
+				],
+				"bring": [],
+				"know": [
+					"Wheelchair and stroller accessible.",
+					"Infant seats available.",
+					"Pets are allowed."
+				],
+				"gallery": [
+					"grand-bazaar",
+					"spice-gate",
+					"gold",
+					"bags"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "istanbul-private-shore-excursion-city-highlights-by-luxury-van",
+			"name": "Istanbul Private Shore Excursion: City Highlights by Luxury Van",
+			"tagline": "From Galataport to the old city by private van",
+			"label": "Shore excursion",
+			"duration": 7.5,
+			"unit": "hours",
+			"pickup": "Starts from Galataport",
+			"price": 490,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"shore",
+				"oldcity"
+			],
+			"photo": "e2177dcb-51e1-4033-bd44-c49deb0560f2.jpg",
+			"alt": "Guide holding a name sign at Galataport next to private vans",
+			"details": {
+				"text": [
+					"A private shore excursion from Galataport with a licensed guide, a van and a separate driver. The route is planned around traffic, prayer times and your ship’s schedule.",
+					"You see the Blue Mosque, Hagia Sophia and the Grand Bazaar. Shopping is optional and the route can change with your time and interests."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "yes",
+				"stops": [
+					{
+						"title": "Galataport",
+						"text": "Your guide waits in the terminal area with your name on a sign.",
+						"photo": "galataport"
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Blue İznik tiles and a wide central dome. Entry is free.",
+						"photo": "domes"
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Ticket not included. If you prefer not to go in, you visit it from outside.",
+						"photo": "hagia-square"
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Shopping is optional.",
+						"photo": "grand-bazaar"
+					},
+					{
+						"title": "Back to the port",
+						"text": "Planned around your ship.",
+						"photo": "ship-sunset"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Professional licensed guide",
+					"Private van with a separate driver",
+					"Pickup and return at Galataport",
+					"Fuel, parking and tolls"
+				],
+				"excluded": [
+					"Entrance ticket for Hagia Sophia"
+				],
+				"meeting": [
+					"Your guide waits in the Galataport terminal area with your name on a sign. Before the tour we confirm the meeting point, your ship and your time ashore with you."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)"
+				],
+				"know": [
+					"Infant seats available, stroller accessible.",
+					"Not recommended for people with heart conditions."
+				],
+				"gallery": [
+					"ship",
+					"hagia-inside",
+					"domes",
+					"grand-bazaar"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "istanbul-airport-private-luxury-transfer-for-large-groups",
+			"name": "Istanbul Airport Private Luxury Transfer for Large Groups",
+			"tagline": "From arrivals to your hotel door, as one group",
+			"label": "Transfer",
+			"duration": 1.5,
+			"unit": "hours",
+			"pickup": "Airport pickup",
+			"price": 110,
+			"basis": "group",
+			"group_max": 16,
+			"categories": [
+				"layover"
+			],
+			"photo": "842bef6f-7d8d-4e22-a298-3bc7a6ec6493.jpg",
+			"alt": "A black Mercedes van in front of the old city, with interior photos",
+			"details": {
+				"text": [
+					"A private transfer between Istanbul Airport and your hotel in a Mercedes-Benz Sprinter. The vehicle has air conditioning, charging ports and room for luggage.",
+					"No shared rides and no extra stops: a driver only for you and your group."
+				],
+				"type": "private",
+				"guests": 16,
+				"guide": "no",
+				"vehicle": "",
+				"stops": [],
+				"faq": [],
+				"included": [
+					"Private Mercedes-Benz Sprinter with driver",
+					"Meet and greet at the airport"
+				],
+				"excluded": [],
+				"meeting": [
+					"At Istanbul Airport, go to Gate 13 in the arrivals area. Our representative waits at the SW39 meeting sign and takes you to the vehicle.",
+					"Please keep your phone on, so we can reach you."
+				],
+				"bring": [],
+				"know": [
+					"Infant seats available, stroller accessible.",
+					"Not wheelchair accessible.",
+					"Pets are allowed."
+				],
+				"gallery": [
+					"van-front",
+					"van-seats",
+					"van-aisle"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "3-day-vip-private-guided-tour-in-istanbul",
+			"name": "3 Day VIP Private Guided Tour in Istanbul",
+			"tagline": "Three days, one guide, at your own pace",
+			"label": "Multi-day",
+			"duration": 3,
+			"unit": "days",
+			"pickup": "",
+			"price": 990,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"multiday",
+				"oldcity"
+			],
+			"photo": "ca2a68e7-bc9f-41e8-a170-0402dc2f76c6.jpg",
+			"alt": "The New Mosque and Eminönü waterfront with Turkish flags",
+			"details": {
+				"text": [
+					"Three days with a private guide and a car, planned around your pace. You see the best-known places, such as Hagia Sophia and the Blue Mosque, and older neighbourhoods like Fener and Balat.",
+					"Topkapı Palace, the Chora and Dolmabahçe Palace can be visited inside or seen from outside, as you prefer. You can also swap a stop for the Basilica Cistern or for Üsküdar and Kadıköy on the Asian side."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [],
+				"faq": [],
+				"included": [
+					"Professional licensed guide",
+					"Private van",
+					"Pickup and drop-off at your hotel or Galataport",
+					"Bosphorus boat ticket"
+				],
+				"excluded": [
+					"Entrance tickets for Hagia Sophia, the Chora, Topkapı Palace and Dolmabahçe Palace"
+				],
+				"meeting": [
+					"We pick you up and drop you off at any hotel in Istanbul or at Galataport. For Istanbul Airport (IST) or Sabiha Gökçen Airport (SAW) there is a small extra charge."
+				],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)",
+					"Comfortable walking shoes"
+				],
+				"know": [
+					"Infant seats available, stroller accessible.",
+					"Not wheelchair accessible.",
+					"Pets are allowed."
+				],
+				"gallery": [
+					"ortakoy-bridge",
+					"view",
+					"chandeliers",
+					"ortakoy"
+				]
+			},
+			"extra": 0,
+			"tiers": "3 = 990, 8 = 1290",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "discover-istanbul-in-2-days-culture-cuisine-hidden-gems",
+			"name": "Discover Istanbul in 2 Days: Culture, Cuisine & Hidden Gems",
+			"tagline": "Landmarks, neighbourhoods and ferry rides",
+			"label": "Multi-day",
+			"duration": 2,
+			"unit": "days",
+			"pickup": "",
+			"price": 980,
+			"basis": "group",
+			"group_max": 8,
+			"categories": [
+				"multiday",
+				"oldcity",
+				"bosphorus"
+			],
+			"photo": "58935313-6c3b-4b53-a49f-9f3b31a25a0b.jpeg",
+			"alt": "A collage of Istanbul landmarks: Maiden’s Tower, Ortaköy, Galata Tower and mosques",
+			"details": {
+				"text": [
+					"Two private days: the old city on the first, the neighbourhoods where people live and work on the second.",
+					"Your guide adjusts both days to your pace. A van and driver take care of the distances."
+				],
+				"type": "private",
+				"guests": 8,
+				"guide": "yes",
+				"vehicle": "yes",
+				"stops": [
+					{
+						"title": "Day 1: Hagia Sophia, Blue Mosque and Hippodrome",
+						"text": "The main square of the old city.",
+						"photo": "hagia-evening"
+					},
+					{
+						"title": "Day 1: Basilica Cistern",
+						"text": "Underground, a few steps away.",
+						"photo": "cistern"
+					},
+					{
+						"title": "Day 1: Grand Bazaar and Süleymaniye Mosque",
+						"text": "Craft workshops, then the view over the Golden Horn. Lunch is at a traditional Turkish restaurant.",
+						"photo": "suleymaniye"
+					},
+					{
+						"title": "Day 2: Karaköy and Galata",
+						"text": "Across the Galata Bridge and up to the tower quarter.",
+						"photo": "galata"
+					},
+					{
+						"title": "Day 2: İstiklal Street and Taksim",
+						"text": "Arcades and old passages along the way.",
+						"photo": "tram"
+					},
+					{
+						"title": "Day 2: Kadıköy and Moda",
+						"text": "By ferry to the Asian side: the market, bookshops and tea with a sea view.",
+						"photo": "photo-ferry"
+					}
+				],
+				"faq": [],
+				"included": [
+					"Professional guide",
+					"Luxury van with a dedicated driver",
+					"Fuel and parking fees"
+				],
+				"excluded": [
+					"Entrance tickets for Hagia Sophia and the Basilica Cistern"
+				],
+				"meeting": [],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (we can lend you one if needed)",
+					"Comfortable walking shoes"
+				],
+				"know": [
+					"The Blue Mosque and Süleymaniye Mosque are free to enter.",
+					"More than 8 guests? Tell us in advance and we arrange a larger van. Each extra guest is US$50, paid during the tour."
+				],
+				"gallery": [
+					"medusa",
+					"suleymaniye",
+					"tea-terrace",
+					"cistern"
+				]
+			},
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "incredible-turkiye-in-11-days-east-meets-west-in-style",
+			"name": "Incredible Türkiye in 11 Days: East Meets West in Style",
+			"tagline": "Istanbul, Cappadocia, Ephesus and the coast",
+			"label": "Multi-day Türkiye",
+			"duration": 11,
+			"unit": "days",
+			"pickup": "",
+			"price": 2668,
+			"basis": "person",
+			"group_max": 0,
+			"categories": [
+				"multiday"
+			],
+			"photo": "08d41b34-c451-47cb-b7ce-7fded81b7fda.jpeg",
+			"alt": "A collage of Türkiye: balloons over Cappadocia, Pamukkale, Ephesus and Istanbul",
+			"details": {
+				"text": [
+					"Eleven days from Istanbul to the Aegean, the Mediterranean and Cappadocia, with hotels, domestic flights and transfers in the price.",
+					"It is a small-group tour of 8 to 12 guests and single travellers are welcome. If you are 6 or more, we can arrange it as a private tour."
+				],
+				"type": "group",
+				"guests": 12,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [
+					{
+						"title": "Istanbul, 3 nights",
+						"text": "Hagia Sophia, the Blue Mosque, the Grand Bazaar and the Bosphorus.",
+						"photo": "aerial"
+					},
+					{
+						"title": "Ephesus and Kuşadası, 2 nights",
+						"text": "By plane to İzmir. The ancient city and the House of the Virgin Mary.",
+						"photo": "ephesus"
+					},
+					{
+						"title": "Pamukkale, 1 night",
+						"text": "The white terraces and the ruins above them.",
+						"photo": "pamukkale"
+					},
+					{
+						"title": "Antalya, 2 nights",
+						"text": "Waterfalls and the old town.",
+						"photo": "antalya"
+					},
+					{
+						"title": "Cappadocia, 2 nights",
+						"text": "Valleys, underground cities and Uçhisar Castle. You sleep in a cave hotel and fly back to Istanbul.",
+						"photo": "balloons"
+					}
+				],
+				"faq": [],
+				"included": [
+					"4 and 5-star hotels, with a cave hotel in Cappadocia",
+					"Breakfast every day",
+					"Two domestic flights in economy: Istanbul to İzmir and Cappadocia to Istanbul",
+					"Professional guides",
+					"Transfers and transport by van",
+					"Fuel and parking fees"
+				],
+				"excluded": [
+					"Entrance tickets for Hagia Sophia and the Basilica Cistern",
+					"Optional boat tour in Antalya",
+					"Optional hot air balloon ride in Cappadocia"
+				],
+				"meeting": [],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)",
+					"Comfortable walking shoes"
+				],
+				"know": [],
+				"gallery": [
+					"ephesus",
+					"pamukkale",
+					"antalya",
+					"chimneys"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		},
+		{
+			"slug": "exploring-turkiye-a-two-week-adventure-of-a-lifetime",
+			"name": "Exploring Türkiye: A Two-Week Adventure of a Lifetime",
+			"tagline": "From the Bosphorus to Pamukkale’s terraces",
+			"label": "Multi-day Türkiye",
+			"duration": 15,
+			"unit": "days",
+			"pickup": "",
+			"price": 2668,
+			"basis": "person",
+			"group_max": 0,
+			"categories": [
+				"multiday"
+			],
+			"photo": "2b8be1d3-f3cb-4fcc-963e-5bc79a545289.jpeg",
+			"alt": "The Bosphorus Bridge over blue water with sailing boats",
+			"details": {
+				"text": [
+					"Fifteen days around Türkiye with a driver and van: Istanbul, Cappadocia, Konya, the Mediterranean coast, Pamukkale and Ephesus.",
+					"There is time to rest between the sights, on the coast and at a thermal hotel in Pamukkale. The last day in Istanbul is free for shopping, the islands or a place you want to see again."
+				],
+				"type": "private",
+				"guests": 12,
+				"guide": "yes",
+				"vehicle": "",
+				"stops": [
+					{
+						"title": "Istanbul",
+						"text": "The Blue Mosque, Hagia Sophia, Topkapı Palace, the bazaars and a Bosphorus cruise.",
+						"photo": "topkapi"
+					},
+					{
+						"title": "Cappadocia",
+						"text": "Fairy chimneys, open-air museums and underground cities. A balloon ride at sunrise is optional.",
+						"photo": "balloon-valley"
+					},
+					{
+						"title": "Konya",
+						"text": "The city of the whirling dervishes and the tomb of Mevlana.",
+						"photo": "konya"
+					},
+					{
+						"title": "Side",
+						"text": "Ancient ruins by the sea.",
+						"photo": "side"
+					},
+					{
+						"title": "Antalya",
+						"text": "Beaches and the old town. Boat tours are optional.",
+						"photo": "antalya"
+					},
+					{
+						"title": "Pamukkale and Hierapolis",
+						"text": "White terraces, the Roman theatre and Cleopatra’s Pool.",
+						"photo": "pamukkale"
+					},
+					{
+						"title": "Kuşadası and Ephesus",
+						"text": "The ancient city and the House of the Virgin Mary.",
+						"photo": "ephesus"
+					},
+					{
+						"title": "Istanbul",
+						"text": "A free day before your transfer to the airport.",
+						"photo": ""
+					}
+				],
+				"faq": [],
+				"included": [
+					"4 and 5-star hotels, with a cave hotel in Cappadocia",
+					"Breakfast every day",
+					"2 lunches in Istanbul; dinners in Konya, Pamukkale and Kuşadası",
+					"2 domestic flights, with one 15 kg bag and one carry-on",
+					"Airport transfers on arrival and departure",
+					"Private driver and van",
+					"Private Bosphorus cruise",
+					"The tours in Cappadocia, Pamukkale and Ephesus, and a caravanserai visit",
+					"Fuel and parking fees"
+				],
+				"excluded": [
+					"Optional hot air balloon ride in Cappadocia",
+					"Optional boat tours"
+				],
+				"meeting": [],
+				"bring": [
+					"Clothes that cover shoulders and knees for the mosques",
+					"A headscarf for women (scarves are usually available at the entrance)",
+					"Comfortable walking shoes"
+				],
+				"know": [],
+				"gallery": [
+					"balloon-valley",
+					"konya",
+					"side",
+					"duden"
+				]
+			},
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
+		}
+	],
+	"guides": [
+		{
+			"slug": "davut-ishaki",
+			"name": "Davut İshaki",
+			"languages": "English, Spanish, Portuguese",
+			"bio": "Davut was born and raised in Istanbul and studied tourist guiding at Cappadocia University. Davut guides in English, Spanish and Portuguese.",
+			"alt": "Davut İshaki, Istanbul tour guide"
+		},
+		{
+			"slug": "celal-akgul",
+			"name": "Celal Akgül",
+			"languages": "English",
+			"bio": "Celal works as a professional tourist guide in Istanbul, with a history degree from Marmara University (2002) and a tourist guiding degree from Cappadocia University (2023). Celal guides in English.",
+			"alt": "Celal Akgül, Istanbul tour guide"
+		}
+	],
+	"photos": {
+		"hero": {
+			"photo": "20ad7566-d8ab-452e-8ef7-3cf7c91440ab.jpeg",
+			"alt": "Hagia Sophia and Sultanahmet Park from above, with the Bosphorus and the Asian shore behind"
+		},
+		"tea": {
+			"photo": "a33f21ef-6c0c-4a3c-8840-9adce8702e07.jpeg",
+			"alt": "A glass of Turkish tea on the waterfront at dusk, with the Maiden's Tower behind"
+		},
+		"cruise": {
+			"photo": "d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg",
+			"alt": "A cruise ship arriving in Istanbul, seen from the quay"
+		},
+		"layover": {
+			"photo": "912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg",
+			"alt": "A plane flying over Galata Tower and the Golden Horn"
+		}
+	},
+	"home": [
+		{
+			"widget": "ltist-hero",
+			"settings": {
+				"title": "Private tours of Istanbul, <em>with our own guides</em>",
+				"text": "A guide and a car for your cruise day, your layover or your week in the city. Tell us how much time you have and we plan the rest.",
+				"image": "@hero"
+			}
+		},
+		{
+			"widget": "ltist-tours",
+			"settings": {
+				"title": "Tours",
+				"limit": 10
+			}
+		},
+		{
+			"widget": "ltist-why",
+			"settings": {
+				"title": "Why book with us",
+				"text": "We are a small Istanbul agency. The guides, the vans and the people answering your messages are ours.",
+				"image": "@tea",
+				"points": [
+					{
+						"title": "Our own local guides",
+						"text": "Guides who live in Istanbul and work with us directly, not through a marketplace. The day follows your pace and your questions."
+					},
+					{
+						"title": "A private vehicle and driver",
+						"text": "A van with a dedicated driver waits between stops. Pickup from your hotel, ship or the airport on most tours."
+					},
+					{
+						"title": "No hidden fees",
+						"text": "The price covers your guide, vehicle, fuel and parking. Entrance tickets are listed on each tour, so you know before you book."
+					}
+				]
+			}
+		},
+		{
+			"widget": "ltist-band",
+			"settings": {
+				"title": "Cruise and layover tours",
+				"text": "Most of our guests have a fixed window. We plan around the ship's all-aboard time or your connecting flight.",
+				"items": [
+					{
+						"image": "@cruise",
+						"title": "Cruise shore excursions",
+						"text": "Your guide meets you at Galataport and has you back on board in time.",
+						"link_text": "See shore excursions",
+						"link": {
+							"url": "/tours/?type=shore"
+						}
+					},
+					{
+						"image": "@layover",
+						"title": "Layover tours",
+						"text": "Pickup at Istanbul Airport, the old city by car and on foot, and back for your connection.",
+						"link_text": "See layover tours",
+						"link": {
+							"url": "/tours/?type=layover"
+						}
+					}
+				]
+			}
+		},
+		{
+			"widget": "ltist-guides",
+			"settings": {
+				"title": "Our guides"
+			}
+		},
+		{
+			"widget": "ltist-faq",
+			"settings": {
+				"title": "FAQ",
+				"items": [
+					{
+						"question": "Where do you pick us up?",
+						"answer": "Most tours include pickup from central Istanbul hotels, Galataport for cruise guests, or Istanbul Airport for layovers. Each tour page lists its pickup."
+					},
+					{
+						"question": "How do we pay?",
+						"answer": "You pay the full price online when you book. Prices are in US dollars."
+					},
+					{
+						"question": "Can we cancel?",
+						"answer": "Full refund if you cancel 7 days or more before the tour, 50% refund at 3 to 6 days, no refund within 72 hours. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>"
+					},
+					{
+						"question": "How many people can join?",
+						"answer": "Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so."
+					},
+					{
+						"question": "Which languages do your guides speak?",
+						"answer": "Our guides speak English, Spanish and Portuguese. For other languages we arrange a guide who speaks yours."
+					}
+				]
+			}
+		}
+	],
+	"tour_photos": {
+		"aerial": {
+			"photo": "20ad7566-d8ab-452e-8ef7-3cf7c91440ab.jpeg",
+			"alt": "Hagia Sophia and Sultanahmet Park from above, with the Bosphorus behind"
+		},
+		"domes": {
+			"photo": "52aa3729-09bd-4811-89e5-f12b8996c343.jpeg",
+			"alt": "The blue-tiled domes inside the Blue Mosque"
+		},
+		"topkapi-hall": {
+			"photo": "65f83b7d-7fd3-472a-905d-1f00ebe6aff9.jpeg",
+			"alt": "A tiled hall inside Topkapı Palace"
+		},
+		"rooftop": {
+			"photo": "b79a1045-0998-4355-8967-18dc51cd579d.jpeg",
+			"alt": "Carpets and cushions on a rooftop above the Golden Horn"
+		},
+		"chandeliers": {
+			"photo": "d745af0b-c2bf-4135-9b28-3a370ed4e553.jpeg",
+			"alt": "Chandeliers under the dome of Hagia Sophia"
+		},
+		"spice": {
+			"photo": "998c013d-a9a7-41b9-8132-fef069155c4a.jpeg",
+			"alt": "Shoppers under the arches of the Spice Bazaar"
+		},
+		"hagia-square": {
+			"photo": "b3b3b5f2-3af3-4195-a61e-7b45318f9bf9.jpeg",
+			"alt": "Hagia Sophia seen from Sultanahmet Square"
+		},
+		"medusa": {
+			"photo": "943dd56b-6824-4504-94b5-4b4828c9f243.jpeg",
+			"alt": "The Medusa head at the foot of a column in the Basilica Cistern"
+		},
+		"suleymaniye": {
+			"photo": "dcf31932-35f7-4724-8dbc-5ece7bb757c8.jpeg",
+			"alt": "Süleymaniye Mosque above the ferries of the Golden Horn"
+		},
+		"tea-terrace": {
+			"photo": "00ca805c-9225-45c3-9631-5f71c5036477.jpeg",
+			"alt": "Guests at a tea garden overlooking the Golden Horn"
+		},
+		"hagia-evening": {
+			"photo": "98bfdf5b-d319-4ade-9a2c-367775b0e5ca.jpeg",
+			"alt": "Hagia Sophia in evening light"
+		},
+		"topkapi": {
+			"photo": "ce7dbcce-87dc-4dac-9e08-85d4969a334d.jpeg",
+			"alt": "The gate of Topkapı Palace"
+		},
+		"cistern": {
+			"photo": "d7f594c6-5c10-4b77-8af7-08157e6232e4.jpeg",
+			"alt": "Columns reflected in the water of the Basilica Cistern"
+		},
+		"photo-ferry": {
+			"photo": "c1911ec3-2f68-4191-a7d4-f97568875dd7.jpeg",
+			"alt": "A guest photographing a ferry on the Bosphorus"
+		},
+		"tram": {
+			"photo": "756d3af8-f6b7-4cb4-b880-0c40d922e2be.jpeg",
+			"alt": "Red trams on İstiklal Street"
+		},
+		"galata": {
+			"photo": "8ee1dbb7-095f-44e3-8b51-a10257616e63.jpeg",
+			"alt": "Seagulls around Galata Tower at dusk"
+		},
+		"camlica": {
+			"photo": "5c22e5da-fd07-4cb6-805d-625a124f2f96.jpeg",
+			"alt": "Çamlıca Mosque above its hillside gardens"
+		},
+		"galata-street": {
+			"photo": "916043af-57df-422a-abb3-e913a90fd4ef.jpeg",
+			"alt": "A street leading up to Galata Tower"
+		},
+		"eminonu": {
+			"photo": "ab2e8968-5c6c-4701-815c-99b7e3d2bacc.jpeg",
+			"alt": "Boats on the Eminönü waterfront in front of the New Mosque"
+		},
+		"sweets": {
+			"photo": "4fb8607e-eea7-4b56-9e35-ae2c6325d6ae.jpeg",
+			"alt": "Turkish sweets and spices on a bazaar stall"
+		},
+		"bridge": {
+			"photo": "ebd8db8e-5068-408d-bcfa-2594bfaa7316.jpeg",
+			"alt": "A tour boat passing under the Bosphorus Bridge"
+		},
+		"haydarpasa": {
+			"photo": "645cdd24-051a-4e35-ba44-58fceaa869bd.jpeg",
+			"alt": "A seagull over the Bosphorus with Haydarpaşa station behind"
+		},
+		"camlica-air": {
+			"photo": "799ba358-5feb-44e7-af3d-b08905c2f15b.jpeg",
+			"alt": "Çamlıca Mosque on the Asian side, seen from above"
+		},
+		"yacht-day": {
+			"photo": "fce39c8e-3fe2-4010-b78c-97829d0bbced.jpeg",
+			"alt": "White motor yacht on the Bosphorus"
+		},
+		"yacht-table": {
+			"photo": "37cb2fef-a6d8-48c2-b35f-a3f2a6671cb4.jpeg",
+			"alt": "A table set for lunch on the yacht deck"
+		},
+		"yacht-side": {
+			"photo": "636ce46d-1e66-4b5f-9768-e8fe78cc3fe5.jpeg",
+			"alt": "Motor yacht under way on the Bosphorus"
+		},
+		"maiden": {
+			"photo": "1dd026ec-6bf8-4bac-956e-595381b31a64.jpeg",
+			"alt": "The Maiden’s Tower off Üsküdar"
+		},
+		"old-city-sunset": {
+			"photo": "1fb72f59-c38f-46f1-865a-d684323eec64.jpeg",
+			"alt": "The old city skyline at sunset, seen from the water"
+		},
+		"yacht-maiden": {
+			"photo": "572b50d6-0457-4434-b838-42fa7623e519.jpeg",
+			"alt": "Motor yacht passing the Maiden’s Tower"
+		},
+		"yacht-cabin": {
+			"photo": "aa2af371-31ac-4976-a76f-7d99c9820bf9.jpeg",
+			"alt": "The cabin and galley of the yacht"
+		},
+		"yali": {
+			"photo": "8d457239-23c2-4ff7-b369-2cab5be1c6da.jpeg",
+			"alt": "Old wooden mansions on the Bosphorus shore"
+		},
+		"night-galata": {
+			"photo": "d4fa8b44-03ff-4d39-a5ac-6d633c58d5fd.jpeg",
+			"alt": "Galata Tower and the bridge lit up at night"
+		},
+		"night-hagia": {
+			"photo": "7f6408ab-5bc8-4e34-b89c-84a4165215e0.jpeg",
+			"alt": "Hagia Sophia lit up at night"
+		},
+		"ortakoy-night": {
+			"photo": "454db11c-c0be-46e3-b82d-caa57fb83ae7.jpeg",
+			"alt": "Ortaköy Mosque and the Bosphorus Bridge at night"
+		},
+		"blue-sunset": {
+			"photo": "ce267a86-d144-43d4-a1c2-17a90c016352.jpeg",
+			"alt": "The Blue Mosque at sunset"
+		},
+		"van-seats": {
+			"photo": "ffbec407-332e-47a0-bdf8-5bb29b6129b1.jpg",
+			"alt": "Leather seats inside the Sprinter"
+		},
+		"van-front": {
+			"photo": "b04ff6be-fc41-41de-b90b-d15a54945552.jpg",
+			"alt": "Black Mercedes-Benz Sprinter"
+		},
+		"van-aisle": {
+			"photo": "7eedaaa9-0a71-414b-b6bc-1db825c19b4c.jpg",
+			"alt": "Seats and screen at the front of the Sprinter cabin"
+		},
+		"van-lounge": {
+			"photo": "31846105-dbf0-477d-ab75-0375a5407392.jpeg",
+			"alt": "Facing leather seats and a table inside the van"
+		},
+		"ortakoy": {
+			"photo": "935e9254-42d5-41cd-984b-3efa572f8836.jpeg",
+			"alt": "Ortaköy Mosque at sunset"
+		},
+		"galataport": {
+			"photo": "81c3e037-13b9-4907-9526-17dafe5e2426.jpeg",
+			"alt": "The waterfront promenade at Galataport"
+		},
+		"spice-gate": {
+			"photo": "aed150cb-7954-4301-9560-18cd9b982f0d.jpg",
+			"alt": "The entrance of the Spice Bazaar, signed Mısır Çarşısı 1664"
+		},
+		"gold": {
+			"photo": "81cdbc0d-123b-453a-a828-bbbefc335b57.jpg",
+			"alt": "Gold necklaces and bracelets in a jeweller’s window"
+		},
+		"carpets": {
+			"photo": "9e621080-1517-4a67-8ef2-ba4e946d2880.jpg",
+			"alt": "Handmade carpets in a shop"
+		},
+		"ceramics": {
+			"photo": "92c91bd9-71e6-45e1-b273-dd8692e8c176.jpg",
+			"alt": "Painted ceramics and lamps in a bazaar shop"
+		},
+		"bags": {
+			"photo": "67f820e5-3dc4-481d-83cd-4cc2d9334701.jpg",
+			"alt": "Leather bags in a shop window"
+		},
+		"grand-bazaar": {
+			"photo": "08a21c57-b284-4d2a-8afd-3087c28f84f6.jpg",
+			"alt": "An entrance of the Grand Bazaar"
+		},
+		"rings": {
+			"photo": "a73cbf5b-128f-4824-878d-34b7d9df2444.jpg",
+			"alt": "Rings on display at a jeweller"
+		},
+		"delight": {
+			"photo": "b9b55248-b3ac-43e2-8db0-f786d3ee8713.jpeg",
+			"alt": "Turkish delight in many flavours"
+		},
+		"blue-mosque": {
+			"photo": "c87ec971-ced9-4ff5-9913-7ebba0c40b05.jpg",
+			"alt": "The Blue Mosque behind palm trees and fountains"
+		},
+		"german-fountain": {
+			"photo": "6a59c639-be16-4557-863c-a0e6e5e4cb9a.jpg",
+			"alt": "The German Fountain on Sultanahmet Square"
+		},
+		"blue-courtyard": {
+			"photo": "a65e0d07-52ea-4a3c-9139-5801597bb2c8.jpg",
+			"alt": "The courtyard of the Blue Mosque"
+		},
+		"hagia-inside": {
+			"photo": "95526d61-2978-4435-8024-e499c57c578a.jpg",
+			"alt": "The golden domes inside Hagia Sophia"
+		},
+		"obelisk": {
+			"photo": "bf4eb881-92f8-4233-afb5-f7cff7d1e238.jpg",
+			"alt": "The Obelisk of Theodosius on the Hippodrome"
+		},
+		"bazaar-arches": {
+			"photo": "b35fb80e-a794-457c-9f6c-c59b98e8de13.jpg",
+			"alt": "Painted arches of the Grand Bazaar"
+		},
+		"ortakoy-bridge": {
+			"photo": "b4f3f056-0a68-4ab9-9441-aa835d818f87.jpg",
+			"alt": "Ortaköy Mosque under the Bosphorus Bridge"
+		},
+		"view": {
+			"photo": "e763d322-2109-4c35-b121-40b698299269.jpg",
+			"alt": "The Golden Horn and Bosphorus seen from above the old city"
+		},
+		"galata-bridge-boat": {
+			"photo": "ae2d23df-d470-4874-bd4d-fd2c97ef2be1.jpg",
+			"alt": "Ferries in front of the old city"
+		},
+		"suleymaniye-dusk": {
+			"photo": "74cb58ce-bb07-4500-85f8-edfdf9995538.jpg",
+			"alt": "Süleymaniye Mosque above the water at dusk"
+		},
+		"ship": {
+			"photo": "2a5cdc17-431f-4a80-b8d3-f0d5e760456f.jpg",
+			"alt": "A cruise ship on the Bosphorus"
+		},
+		"ship-sunset": {
+			"photo": "81bc219b-4321-4c9d-8b8f-b94c9501d752.jpg",
+			"alt": "A cruise ship on the Bosphorus at sunset"
+		},
+		"balloons": {
+			"photo": "a33295d3-7815-4896-9cd8-107227924132.jpeg",
+			"alt": "Hot air balloons over Göreme in Cappadocia"
+		},
+		"balloon-valley": {
+			"photo": "e33059aa-67d7-46c2-95b7-3323501c35f5.jpeg",
+			"alt": "Balloons over the rock formations of Cappadocia"
+		},
+		"chimneys": {
+			"photo": "8763e333-20bb-4ba2-b0af-00681075dbb2.jpeg",
+			"alt": "Fairy chimneys in Cappadocia"
+		},
+		"ephesus": {
+			"photo": "f877c46d-6ec2-400e-ab1f-b6f83afb0354.jpeg",
+			"alt": "The Library of Celsus in Ephesus"
+		},
+		"pamukkale": {
+			"photo": "addfaef4-1b01-41e9-93d1-39d3833b032e.jpeg",
+			"alt": "The white terraces of Pamukkale at sunset"
+		},
+		"antalya": {
+			"photo": "f3deeeb4-be42-4020-abd2-b2a8f4fb56d1.jpeg",
+			"alt": "The old harbour of Antalya at sunset"
+		},
+		"duden": {
+			"photo": "16d3023d-0f12-4fe2-af5e-a52e0e297b2c.jpeg",
+			"alt": "A waterfall near Antalya"
+		},
+		"konya": {
+			"photo": "f1f91694-056d-417a-89a3-bf4473ca087f.jpeg",
+			"alt": "The Mevlana Museum with its green dome in Konya"
+		},
+		"side": {
+			"photo": "17295076-d95d-4c07-8ece-1097aa3d4269.jpeg",
+			"alt": "The Temple of Apollo in Side"
+		},
+		"lunch": {
+			"file": "lunch.webp",
+			"alt": "Turkish pide fresh from the oven, with salad"
+		},
+		"vehicle": {
+			"file": "vehicle.webp",
+			"alt": "Black Mercedes van in front of Hagia Sophia"
+		}
+	},
+	"guides_page": {
+		"title": "Guides",
+		"text": "Our guides lead every tour. If you need another language, we arrange a guide who speaks it."
+	},
+	"tours_page": {
+		"title": "All tours",
+		"text": "Most tours are private: only your group, with your own guide. Small-group tours say so on the card."
+	},
+	"terms_page": {
+		"title": "Terms and conditions",
+		"text": "Effective date: 1 June 2025.",
+		"sections": [
+			{
+				"title": "1. Company information",
+				"text": "[ltist_company]\n<p>[ltist_company field=\"legal_name\"] (“the company”, “we”) operates under the brand name Local Tour Istanbul, offering guided tours, cultural experiences and travel services in Istanbul and throughout Türkiye.</p>",
+				"anchor": "company"
+			},
+			{
+				"title": "2. Booking and payment",
+				"text": "<p>Bookings can be made online through www.localtouristanbul.com or through our official partners. We offer two payment options:</p>\n<ul>\n<li>Full payment at the time of booking.</li>\n<li>Deposit payment: a percentage of the total amount (between 25% and 50%) to secure your booking. The remaining balance must be paid at least 24 hours before the tour start time, unless otherwise agreed.</li>\n</ul>\n<p>Payments can be made using secure online payment systems (credit or debit cards, bank transfers, or other methods provided at checkout).</p>",
+				"anchor": "booking"
+			},
+			{
+				"title": "3. Cancellations and refunds",
+				"text": "<h3>By the customer</h3>\n<ul>\n<li>7 days or more before the tour date: full refund of any amount paid.</li>\n<li>3 to 6 days before the tour date: 50% refund.</li>\n<li>Less than 72 hours before the tour: no refund.</li>\n</ul>\n<h3>By the company</h3>\n<p>We may cancel or reschedule tours due to operational or safety concerns, including weather or force majeure. In such cases, you will be offered a full refund, or an alternative date or service of equal value.</p>",
+				"anchor": "cancellations"
+			},
+			{
+				"title": "4. Amendments",
+				"text": "<p>You may request changes to your booking up to 72 hours before the tour. Changes are subject to availability and may result in a price adjustment.</p>",
+				"anchor": "amendments"
+			},
+			{
+				"title": "5. Travel insurance",
+				"text": "<p>We recommend all participants purchase comprehensive travel insurance, covering trip cancellations, health emergencies, theft, or loss of personal belongings. The company is not liable for such incidents.</p>",
+				"anchor": "insurance"
+			},
+			{
+				"title": "6. Liability and responsibility",
+				"text": "<p>The company acts as an intermediary for third-party services such as guides, transport and accommodation. We are not responsible for delays, injuries, accidents or losses caused by third parties or unforeseen events. All guests are responsible for ensuring their personal safety and complying with local laws and customs.</p>",
+				"anchor": "liability"
+			},
+			{
+				"title": "7. Tour descriptions and inclusions",
+				"text": "<p>All services, itineraries and inclusions are described on our website. We reserve the right to make changes to itineraries when necessary for safety, logistics or service quality.</p>",
+				"anchor": "inclusions"
+			},
+			{
+				"title": "8. Customer behaviour",
+				"text": "<p>We expect all guests to behave respectfully during the tours. We reserve the right to remove participants from tours without a refund in cases of disruptive, offensive or unsafe behaviour.</p>",
+				"anchor": "behaviour"
+			},
+			{
+				"title": "9. Privacy policy",
+				"text": "<p>Your personal data is handled securely and used only for booking and communication purposes. We do not sell or share your information with third parties except when necessary for service fulfilment.</p>",
+				"anchor": "privacy"
+			},
+			{
+				"title": "10. Governing law",
+				"text": "<p>These terms are governed by the laws of the Republic of Türkiye. Any disputes shall be resolved under the jurisdiction of the Istanbul courts.</p>",
+				"anchor": "law"
+			},
+			{
+				"title": "11. Contact information",
+				"text": "<p>[ltist_company field=\"legal_name\"]<br>\nEmail: [ltist_company field=\"email\"]<br>\nPhone and WhatsApp: [ltist_company field=\"phone\"], [ltist_company field=\"phone2\"]<br>\nWebsite: www.localtouristanbul.com<br>\nOffice: [ltist_company field=\"address\"]</p>",
+				"anchor": "contact-details"
+			}
+		]
+	}
+}

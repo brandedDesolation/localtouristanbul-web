@@ -1,0 +1,379 @@
+<?php
+/**
+ * First content for a new site: tours, guides, photos and the home page.
+ *
+ * @package LocalTourCore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+final class LTIST_Import {
+
+	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
+
+	/** Photos of the tour pages as name => photo and alt text. */
+	private static array $photos = array();
+
+	/** Import data/import.json. Anything that already exists is left alone. */
+	public static function run(): void {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$data = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true );
+		if ( ! is_array( $data ) ) {
+			WP_CLI::error( 'data/import.json cannot be read.' );
+		}
+		$terms        = self::categories( $data['categories'] );
+		self::$photos = $data['tour_photos'];
+		foreach ( $data['tours'] as $i => $tour ) {
+			self::tour( $tour, $i + 1, $terms );
+		}
+		foreach ( $data['guides'] as $i => $guide ) {
+			self::guide( $guide, $i + 1 );
+		}
+		self::prices( $data['tours'] );
+		self::vehicle( $data['tour_photos']['vehicle'] );
+		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
+		foreach ( array(
+			'tours'  => 'ltist-list',
+			'guides' => 'ltist-guidelist',
+			'terms'  => 'ltist-terms',
+		) as $slug => $widget ) {
+			$page    = get_page_by_path( $slug );
+			$section = array(
+				'widget'   => $widget,
+				'settings' => $data[ $slug . '_page' ],
+			);
+			self::page( $page ? $page->ID : 0, ucfirst( $slug ) . ' page', array( $section ), array() );
+		}
+		self::fix_home_faq();
+	}
+
+	/**
+	 * Prices as the booking calendar of the old site has them, read on 2026-12-23. Runs once.
+	 * Tours whose price basis somebody has changed since the first import are left alone.
+	 */
+	private static function prices( array $tours ): void {
+		if ( (int) get_option( 'ltist_prices_set' ) >= 2 ) {
+			return;
+		}
+		foreach ( $tours as $row ) {
+			$post = get_page_by_path( $row['slug'], OBJECT, 'product' );
+			$tour = $post ? wc_get_product( $post->ID ) : null;
+			$now  = $tour ? $tour->get_meta( '_ltist_price_basis' ) : 'group';
+			if ( ! $tour || ( 'group' === $now && $tour->get_meta( '_ltist_group_max' ) ) ) {
+				continue;
+			}
+			foreach ( array(
+				'_ltist_price_basis' => $row['basis'],
+				'_ltist_group_max'   => $row['group_max'],
+				'_ltist_extra'       => $row['extra'],
+				'_ltist_tiers'       => $row['tiers'],
+				'_ltist_child_price' => $row['child'],
+				'_ltist_child_ages'  => $row['child_ages'],
+				'_ltist_guests'      => $row['details']['guests'],
+				'_ltist_type'        => $row['details']['type'],
+			) as $key => $value ) {
+				$tour->update_meta_data( $key, $value ? $value : '' );
+			}
+			if ( 285.0 === (float) $tour->get_regular_price() ) { // Private Shopping: the smallest group was missing.
+				$tour->set_regular_price( (string) $row['price'] );
+			}
+			$tour->save();
+			WP_CLI::log( 'Price updated: ' . $tour->get_name() );
+		}
+		update_option( 'ltist_prices_set', 2, false );
+	}
+
+	/** Answers in the first version of the home page that no longer hold: group size, and deposits. */
+	private static function fix_home_faq(): void {
+		$page = (int) get_option( 'page_on_front' );
+		$json = (string) get_post_meta( $page, '_elementor_data', true );
+		$new  = strtr(
+			$json,
+			array(
+				'Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.' => 'Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so.',
+				trim( wp_json_encode( 'Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars.' ), '"' ) => 'You pay the full price online when you book. Prices are in US dollars.',
+			)
+		);
+		if ( $new !== $json ) {
+			update_post_meta( $page, '_elementor_data', wp_slash( $new ) );
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+			WP_CLI::log( 'Home page: answers about group size and payment corrected.' );
+		}
+	}
+
+	private static function vehicle( array $photo ): void {
+		$saved = (array) get_option( LTIST_Company::OPTION, array() );
+		if ( ! isset( $saved['vehicle_img'] ) ) {
+			$saved['vehicle_img'] = (string) self::named_photo( 'vehicle', $photo );
+			update_option( LTIST_Company::OPTION, $saved );
+		}
+	}
+
+	/** Photo from data/photos/ or from Bókun. */
+	private static function named_photo( string $name, array $photo ): int {
+		if ( empty( $photo['file'] ) ) {
+			return self::photo( $photo['photo'], $photo['alt'], 'istanbul-' . $name );
+		}
+		$source = 'photos/' . $photo['file'];
+		$found  = self::found( $source );
+		if ( $found ) {
+			return $found;
+		}
+		$file = wp_tempnam( $photo['file'] );
+		copy( LTIST_PATH . 'data/' . $source, $file );
+		return self::sideload( $file, 'istanbul-' . $photo['file'], $photo['alt'], $source );
+	}
+
+	private static function categories( array $categories ): array {
+		$ids = array();
+		foreach ( $categories as $i => list( $slug, $name ) ) {
+			$term = get_term_by( 'slug', $slug, 'product_cat' );
+			if ( ! $term ) {
+				$new = wp_insert_term( $name, 'product_cat', array( 'slug' => $slug ) );
+				if ( is_wp_error( $new ) ) {
+					WP_CLI::error( $new );
+				}
+				$term = get_term( $new['term_id'] );
+				update_term_meta( $term->term_id, 'order', $i + 1 );
+			}
+			$ids[ $slug ] = $term->term_id;
+		}
+		return $ids;
+	}
+
+	private static function tour( array $tour, int $order, array $terms ): void {
+		$existing = get_page_by_path( $tour['slug'], OBJECT, 'product' );
+		if ( $existing ) {
+			self::details( wc_get_product( $existing ), $tour['details'] );
+			return;
+		}
+		$product = new WC_Product_Simple();
+		$product->set_name( $tour['name'] );
+		$product->set_slug( $tour['slug'] );
+		$product->set_status( 'publish' );
+		$product->set_virtual( true );
+		$product->set_regular_price( (string) $tour['price'] );
+		$product->set_menu_order( $order );
+		$product->set_category_ids( array_values( array_intersect_key( $terms, array_flip( $tour['categories'] ) ) ) );
+		$product->set_image_id( self::photo( $tour['photo'], $tour['alt'], $tour['slug'] ) );
+		foreach ( array(
+			'_ltist_label'         => $tour['label'],
+			'_ltist_tagline'       => $tour['tagline'],
+			'_ltist_duration'      => $tour['duration'],
+			'_ltist_duration_unit' => $tour['unit'],
+			'_ltist_pickup'        => $tour['pickup'],
+			'_ltist_price_basis'   => $tour['basis'],
+			'_ltist_group_max'     => $tour['group_max'] ? $tour['group_max'] : '',
+			'_ltist_extra'         => $tour['extra'] ? $tour['extra'] : '',
+			'_ltist_tiers'         => $tour['tiers'],
+			'_ltist_child_price'   => $tour['child'] ? $tour['child'] : '',
+			'_ltist_child_ages'    => $tour['child_ages'],
+		) as $key => $value ) {
+			$product->update_meta_data( $key, $value );
+		}
+		$product->save();
+		WP_CLI::log( 'Tour: ' . $tour['name'] );
+		self::details( $product, $tour['details'] );
+	}
+
+	/** Fill the tour page once. Afterwards the client edits it. */
+	private static function details( WC_Product $product, array $details ): void {
+		if ( $product->meta_exists( '_ltist_included' ) ) {
+			return;
+		}
+		if ( '' === $product->get_description() ) {
+			$product->set_description( '<p>' . implode( "</p>\n<p>", array_map( 'esc_html', $details['text'] ) ) . '</p>' );
+		}
+		if ( ! $product->get_gallery_image_ids() ) {
+			$product->set_gallery_image_ids( array_filter( array_map( array( __CLASS__, 'tour_photo' ), $details['gallery'] ) ) );
+		}
+		foreach ( array( 'type', 'guide', 'vehicle' ) as $key ) {
+			$product->update_meta_data( '_ltist_' . $key, $details[ $key ] );
+		}
+		$product->update_meta_data( '_ltist_guests', $details['guests'] ? $details['guests'] : '' );
+		foreach ( array( 'stops', 'faq' ) as $key ) {
+			foreach ( $details[ $key ] as $i => $row ) {
+				$details[ $key ][ $i ]['photo'] = empty( $row['photo'] ) ? 0 : self::tour_photo( $row['photo'] );
+			}
+			$product->update_meta_data( '_ltist_' . $key, LTIST_Tours::clean_rows( $details[ $key ] ) );
+		}
+		foreach ( array( 'excluded', 'meeting', 'bring', 'know', 'included' ) as $key ) {
+			$product->update_meta_data( '_ltist_' . $key, implode( "\n", $details[ $key ] ) );
+		}
+		$product->save();
+		WP_CLI::log( 'Tour page filled: ' . $product->get_name() );
+	}
+
+	private static function tour_photo( string $name ): int {
+		return self::named_photo( $name, self::$photos[ $name ] );
+	}
+
+	private static function guide( array $guide, int $order ): void {
+		if ( get_page_by_path( $guide['slug'], OBJECT, LTIST_Guides::TYPE ) ) {
+			return;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => LTIST_Guides::TYPE,
+				'post_status'  => 'publish',
+				'post_name'    => $guide['slug'],
+				'post_title'   => $guide['name'],
+				'post_content' => "<!-- wp:paragraph -->\n<p>" . esc_html( $guide['bio'] ) . "</p>\n<!-- /wp:paragraph -->",
+				'menu_order'   => $order,
+				'meta_input'   => array( '_ltist_languages' => $guide['languages'] ),
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			WP_CLI::error( $id );
+		}
+		$file = wp_tempnam( $guide['slug'] );
+		copy( LTIST_PATH . 'data/guides/' . $guide['slug'] . '.webp', $file );
+		$photo = self::sideload( $file, $guide['slug'] . '.webp', $guide['alt'], 'guides/' . $guide['slug'] );
+		if ( $photo ) {
+			set_post_thumbnail( $id, $photo );
+		}
+		WP_CLI::log( 'Guide: ' . $guide['name'] );
+	}
+
+	/** A photo imported before, or 0. Adds image sizes that did not exist then. */
+	private static function found( string $source ): int {
+		$found = get_posts(
+			array(
+				'post_type'   => 'attachment',
+				'post_status' => 'inherit',
+				'numberposts' => 1,
+				'fields'      => 'ids',
+				'meta_key'    => '_ltist_source', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'  => $source, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			)
+		);
+		if ( ! $found ) {
+			return 0;
+		}
+		if ( ! image_get_intermediate_size( $found[0], 'ltist-wide-sm' ) ) {
+			wp_update_image_subsizes( $found[0] );
+		}
+		return $found[0];
+	}
+
+	/** Photo from Bókun, downloaded once and reused. */
+	private static function photo( string $source, string $alt, string $name ): int {
+		$found = self::found( $source );
+		if ( $found ) {
+			return $found;
+		}
+		$file = download_url( sprintf( self::PHOTO_URL, $source ), 60 );
+		if ( is_wp_error( $file ) ) {
+			WP_CLI::warning( "Photo for $name not downloaded: " . $file->get_error_message() );
+			return 0;
+		}
+		return self::sideload( $file, substr( $name, 0, 60 ) . '.jpg', $alt, $source );
+	}
+
+	private static function sideload( string $file, string $name, string $alt, string $source ): int {
+		$id = media_handle_sideload(
+			array(
+				'name'     => $name,
+				'tmp_name' => $file,
+			)
+		);
+		if ( is_wp_error( $id ) ) {
+			wp_delete_file( $file );
+			WP_CLI::warning( "Photo $name not saved: " . $id->get_error_message() );
+			return 0;
+		}
+		update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+		update_post_meta( $id, '_ltist_source', $source );
+		return $id;
+	}
+
+	/** Home page of another language, with the photos of the English one. */
+	public static function home( int $page, string $label, array $sections ): void {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$data = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true );
+		self::page( $page, $label, $sections, $data['photos'] );
+	}
+
+	/** Build a page in Elementor, unless someone has already worked on it. */
+	public static function page( int $page, string $label, array $sections, array $photos ): void {
+		if ( ! $page || ! class_exists( '\Elementor\Plugin' ) || get_post_meta( $page, '_elementor_data', true ) ) {
+			WP_CLI::log( "$label left as it is." );
+			return;
+		}
+		$media = array();
+		foreach ( $photos as $name => $photo ) {
+			$id                   = self::photo( $photo['photo'], $photo['alt'], 'home-' . $name );
+			$media[ '@' . $name ] = array(
+				'id'  => $id,
+				'url' => (string) wp_get_attachment_url( $id ),
+			);
+		}
+		$elements = array();
+		foreach ( $sections as $section ) {
+			$elements[] = array(
+				'id'         => self::id(),
+				'elType'     => 'widget',
+				'widgetType' => $section['widget'],
+				'settings'   => self::settings( $section['settings'], $media ),
+				'elements'   => array(),
+			);
+		}
+		$zero     = array(
+			'unit'     => 'px',
+			'top'      => '0',
+			'right'    => '0',
+			'bottom'   => '0',
+			'left'     => '0',
+			'isLinked' => true,
+		);
+		$main     = array(
+			'id'       => self::id(),
+			'elType'   => 'container',
+			'settings' => array(
+				'content_width' => 'full',
+				'html_tag'      => 'main',
+				'_element_id'   => 'content',
+				'padding'       => $zero,
+				'flex_gap'      => array(
+					'unit'     => 'px',
+					'size'     => 0,
+					'column'   => '0',
+					'row'      => '0',
+					'isLinked' => true,
+				),
+			),
+			'elements' => $elements,
+		);
+		$document = \Elementor\Plugin::$instance->documents->get( $page, false );
+		$document->set_is_built_with_elementor( true );
+		update_post_meta( $page, '_wp_page_template', 'elementor_header_footer' );
+		update_post_meta( $page, '_elementor_version', ELEMENTOR_VERSION );
+		update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( array( $main ) ) ) );
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+		WP_CLI::log( "$label built." );
+	}
+
+	/** Replace "@name" with the photo, and give repeater rows the id Elementor needs. */
+	private static function settings( array $settings, array $media ): array {
+		foreach ( $settings as $key => $value ) {
+			if ( is_string( $value ) && isset( $media[ $value ] ) ) {
+				$settings[ $key ] = $media[ $value ];
+			} elseif ( is_array( $value ) && array_is_list( $value ) ) {
+				$settings[ $key ] = array_map(
+					static fn( array $row ): array => array( '_id' => self::id() ) + self::settings( $row, $media ),
+					$value
+				);
+			}
+		}
+		return $settings;
+	}
+
+	private static function id(): string {
+		return substr( md5( wp_generate_uuid4() ), 0, 7 );
+	}
+}

@@ -1,0 +1,641 @@
+{
+	"locale": "ja",
+	"name": "日本語",
+	"flag": "jp",
+	"categories": {
+		"shore": "寄港地ツアー",
+		"layover": "乗り継ぎツアー",
+		"oldcity": "旧市街",
+		"shopping": "ショッピング",
+		"bosphorus": "ボスポラス海峡・ヨット",
+		"evening": "夜のツアー",
+		"multiday": "トルコ周遊（複数日）"
+	},
+	"tours": {
+		"private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees": {
+			"slug": "private-istanbul-highlights-tour-one-day-two-continents-euro-ja",
+			"name": "イスタンブール・ハイライト：1日で2つの大陸をめぐるプライベートツアー",
+			"tagline": "午前は旧市街、午後はチャムルジャの丘へ"
+		},
+		"istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests": {
+			"slug": "istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-gu-ja",
+			"name": "1日でイスタンブール：クルーズ客専用プライベート寄港地ツアー",
+			"tagline": "船でお迎え、出港前にお戻り"
+		},
+		"private-layover-tour-from-istanbul-airport": {
+			"slug": "private-layover-tour-from-istanbul-airport-ja",
+			"name": "イスタンブール空港発 プライベート乗り継ぎツアー",
+			"tagline": "空港から旧市街へ"
+		},
+		"explore-the-heart-of-istanbul-full-day-private-old-city-walking-tour": {
+			"slug": "explore-the-heart-of-istanbul-full-day-private-old-city-walk-ja",
+			"name": "イスタンブールの中心を歩く：旧市街1日プライベート徒歩ツアー",
+			"tagline": "アヤソフィアからグランドバザールまで徒歩で"
+		},
+		"scenic-2-hour-private-yacht-tour-on-the-bosphorus": {
+			"slug": "scenic-2-hour-private-yacht-tour-on-the-bosphorus-ja",
+			"name": "ボスポラス海峡 2時間プライベートヨットツアー",
+			"tagline": "橋の下、デッキでシャンパンを"
+		},
+		"istanbul-after-dark-sights-sounds-flavors": {
+			"slug": "istanbul-after-dark-sights-sounds-flavors-ja",
+			"name": "夜のイスタンブール：景色・音・味",
+			"tagline": "お好みに合わせて巡る夜の街"
+		},
+		"exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort": {
+			"slug": "exclusive-istanbul-shopping-tour-private-vehicle-personal-co-ja",
+			"name": "イスタンブール特別ショッピングツアー：専用車で快適に",
+			"tagline": "ブティック、職人の店、バザールを専用バンで"
+		},
+		"timeless-istanbul-a-full-day-guided-journey-with-private-car": {
+			"slug": "timeless-istanbul-a-full-day-guided-journey-with-private-car-ja",
+			"name": "時を超えるイスタンブール：専用車で巡る1日ガイドツアー",
+			"tagline": "専属ドライバーと1日でヨーロッパとアジアへ"
+		},
+		"private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour": {
+			"slug": "private-golden-evenings-in-istanbul-a-summer-cultural-evenin-ja",
+			"name": "黄金の夕べ：夏のプライベート文化ナイトツアー",
+			"tagline": "夏の夕暮れに巡るモスクの内部"
+		},
+		"full-day-private-yacht-experience-swim-explore-princes-islands": {
+			"slug": "full-day-private-yacht-experience-swim-explore-princes-islan-ja",
+			"name": "終日プライベートヨット：プリンスィズ諸島で泳いで巡る",
+			"tagline": "島々の沖で泳ぎながら過ごす海の1日"
+		},
+		"hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets": {
+			"slug": "hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets-ja",
+			"name": "アヤソフィア＆ブルーモスク 優先入場ツアー",
+			"tagline": "2つの名所を行列なしで"
+		},
+		"cultural-highlights-of-istanbul": {
+			"slug": "cultural-highlights-of-istanbul-ja",
+			"name": "イスタンブール文化ハイライト",
+			"tagline": "スルタンアフメットの名所を1日で"
+		},
+		"complete-istanbul-experience-all-inclusive-no-hidden-fees": {
+			"slug": "complete-istanbul-experience-all-inclusive-no-hidden-fees-ja",
+			"name": "イスタンブール満喫プラン：オールインクルーシブ、追加料金なし",
+			"tagline": "1日分すべて込みの料金"
+		},
+		"istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar": {
+			"slug": "istanbul-private-shopping-tour-with-grand-bazaar-and-spice-b-ja",
+			"name": "グランドバザール＆エジプシャンバザール プライベートショッピングツアー",
+			"tagline": "店主を知るガイドと2つのバザールへ"
+		},
+		"istanbul-private-shore-excursion-city-highlights-by-luxury-van": {
+			"slug": "istanbul-private-shore-excursion-city-highlights-by-luxury-v-ja",
+			"name": "イスタンブール・プライベート寄港地ツアー：高級バンで巡る市内ハイライト",
+			"tagline": "ガラタポートから旧市街へ専用バンで"
+		},
+		"istanbul-airport-private-luxury-transfer-for-large-groups": {
+			"slug": "istanbul-airport-private-luxury-transfer-for-large-groups-ja",
+			"name": "イスタンブール空港 大人数向けプライベート高級送迎",
+			"tagline": "到着ロビーからホテルまでグループで"
+		},
+		"3-day-vip-private-guided-tour-in-istanbul": {
+			"slug": "3-day-vip-private-guided-tour-in-istanbul-ja",
+			"name": "イスタンブール3日間 VIPプライベートガイドツアー",
+			"tagline": "3日間、同じガイドと自分のペースで"
+		},
+		"discover-istanbul-in-2-days-culture-cuisine-hidden-gems": {
+			"slug": "discover-istanbul-in-2-days-culture-cuisine-hidden-gems-ja",
+			"name": "2日間で巡るイスタンブール：文化・料理・穴場",
+			"tagline": "名所、街歩き、フェリー"
+		},
+		"incredible-turkiye-in-11-days-east-meets-west-in-style": {
+			"slug": "incredible-turkiye-in-11-days-east-meets-west-in-style-ja",
+			"name": "11日間のトルコ周遊：東西が出会う旅",
+			"tagline": "イスタンブール、カッパドキア、エフェソス、地中海沿岸"
+		},
+		"exploring-turkiye-a-two-week-adventure-of-a-lifetime": {
+			"slug": "exploring-turkiye-a-two-week-adventure-of-a-lifetime-ja",
+			"name": "トルコ探訪：2週間の旅",
+			"tagline": "ボスポラス海峡からパムッカレの石灰棚まで"
+		}
+	},
+	"guides": {
+		"davut-ishaki": {
+			"languages": "英語, スペイン語, ポルトガル語",
+			"bio": "イスタンブール生まれ、イスタンブール育ち。カッパドキア大学で観光ガイドを学びました。英語、スペイン語、ポルトガル語でご案内します。"
+		},
+		"celal-akgul": {
+			"languages": "英語",
+			"bio": "イスタンブールで活動するプロの観光ガイド。マルマラ大学で歴史学（2002年）、カッパドキア大学で観光ガイド（2023年）の学位を取得しました。英語でご案内します。"
+		}
+	},
+	"pages": {
+		"home": {
+			"slug": "home-ja",
+			"title": "ホーム",
+			"sections": [
+				{
+					"widget": "ltist-hero",
+					"settings": {
+						"title": "イスタンブールの<wbr>プライベートツアー、<wbr><em>自社ガイドが<wbr>ご案内</em>",
+						"text": "クルーズの寄港日、乗り継ぎの待ち時間、市内での一週間に。ガイドと専用車をご用意します。お時間を教えていただければ、あとはこちらでプランを立てます。",
+						"image": "@hero"
+					}
+				},
+				{
+					"widget": "ltist-tours",
+					"settings": {
+						"title": "ツアー",
+						"limit": 10
+					}
+				},
+				{
+					"widget": "ltist-why",
+					"settings": {
+						"title": "選ばれる理由",
+						"text": "私たちはイスタンブールの小さな旅行会社です。ガイドも車両も、メッセージに返信するスタッフも自社です。",
+						"image": "@tea",
+						"points": [
+							{
+								"title": "地元在住の自社ガイド",
+								"text": "イスタンブールに住み、仲介サイトを通さず直接私たちと働くガイドです。一日の流れはお客様のペースとご質問に合わせます。"
+							},
+							{
+								"title": "専用車とドライバー",
+								"text": "専属ドライバー付きのバンが各スポット間でお待ちします。多くのツアーでホテル・客船・空港からの送迎付きです。"
+							},
+							{
+								"title": "明朗会計",
+								"text": "料金にはガイド、車両、燃料費、駐車料金が含まれます。入場料は各ツアーに明記しているので、予約前に確認できます。"
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-band",
+					"settings": {
+						"title": "クルーズ・乗り継ぎツアー",
+						"text": "多くのお客様は限られた時間でのご参加です。乗船時刻や乗り継ぎ便に合わせてプランを組みます。",
+						"items": [
+							{
+								"image": "@cruise",
+								"title": "クルーズ寄港地ツアー",
+								"text": "ガイドがガラタポートでお出迎えし、出港に間に合うよう船までお送りします。",
+								"link_text": "寄港地ツアーを見る",
+								"link": {
+									"url": "/ja/tours-ja/?type=shore"
+								}
+							},
+							{
+								"image": "@layover",
+								"title": "乗り継ぎツアー",
+								"text": "イスタンブール空港でお迎えし、旧市街を車と徒歩で巡って、乗り継ぎ便に間に合うようお送りします。",
+								"link_text": "乗り継ぎツアーを見る",
+								"link": {
+									"url": "/ja/tours-ja/?type=layover"
+								}
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-guides",
+					"settings": {
+						"title": "ガイド紹介"
+					}
+				},
+				{
+					"widget": "ltist-faq",
+					"settings": {
+						"title": "よくある質問",
+						"items": [
+							{
+								"question": "送迎場所はどこですか？",
+								"answer": "多くのツアーでは、イスタンブール中心部のホテル、クルーズ客はガラタポート、乗り継ぎの方はイスタンブール空港からの送迎が含まれます。送迎場所は各ツアーページに記載しています。"
+							},
+							{
+								"question": "支払い方法は？",
+								"answer": "ご予約時に全額をオンラインでお支払いいただきます。料金は米ドル表示です。"
+							},
+							{
+								"question": "キャンセルできますか？",
+								"answer": "ツアーの7日以上前のキャンセルは全額返金、3〜6日前は50％返金、72時間以内は返金なしです。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>"
+							},
+							{
+								"question": "何人まで参加できますか？",
+								"answer": "ほとんどのツアーはお客様のグループ専用で、1台のバンに最大8名まで乗車できます。それ以上の人数には大型車をご用意します。少人数グループツアーは最大12名で、ツアーページに明記しています。"
+							},
+							{
+								"question": "ガイドは何語を話しますか？",
+								"answer": "当社のガイドの対応言語は英語、スペイン語、ポルトガル語です。その他の言語も、対応できるガイドを手配します。"
+							}
+						]
+					}
+				}
+			]
+		},
+		"tours": {
+			"slug": "tours-ja",
+			"title": "ツアー",
+			"settings": {
+				"title": "すべてのツアー",
+				"text": "ほとんどのツアーはお客様のグループだけのプライベートツアーで、専属ガイドがご案内します。少人数グループツアーはカードに表示しています。"
+			}
+		},
+		"guides": {
+			"slug": "guides-ja",
+			"title": "ガイド",
+			"settings": {
+				"title": "ガイド",
+				"text": "当社のガイドがすべてのツアーをご案内します。その他の言語をご希望の場合は、対応できるガイドを手配します。"
+			}
+		},
+		"terms": {
+			"slug": "terms-ja",
+			"title": "利用規約",
+			"settings": {
+				"title": "利用規約",
+				"text": "発効日：2025年6月1日",
+				"sections": [
+					{
+						"title": "1. 会社情報",
+						"text": "[ltist_company]\n<p>[ltist_company field=\"legal_name\"]（以下「当社」）は、Local Tour Istanbulのブランド名で、イスタンブールおよびトルコ全土においてガイド付きツアー、文化体験、旅行サービスを提供しています。</p>",
+						"anchor": "company"
+					},
+					{
+						"title": "2. 予約とお支払い",
+						"text": "<p>ご予約は、www.localtouristanbul.com または当社の公式パートナーを通じてオンラインで承ります。お支払い方法は次の2通りです。</p>\n<ul>\n<li>ご予約時に全額をお支払い。</li>\n<li>前金のお支払い：ご予約を確定するため、総額の一定割合（25％〜50％）をお支払いいただきます。別段の合意がない限り、残金はツアー開始の24時間前までにお支払いください。</li>\n</ul>\n<p>お支払いには、安全なオンライン決済システム（クレジットカード・デビットカード、銀行振込、その他お支払い画面に表示される方法）をご利用いただけます。</p>",
+						"anchor": "booking"
+					},
+					{
+						"title": "3. キャンセルと返金",
+						"text": "<h3>お客様によるキャンセル</h3>\n<ul>\n<li>ツアー日の7日以上前：お支払い済み金額を全額返金。</li>\n<li>ツアー日の3〜6日前：50％返金。</li>\n<li>ツアー開始まで72時間未満：返金なし。</li>\n</ul>\n<h3>当社によるキャンセル</h3>\n<p>天候や不可抗力を含む運営上または安全上の理由により、ツアーを中止または日程変更する場合があります。その場合は、全額返金、または同等の価値の別日程もしくは別サービスをご提案します。</p>",
+						"anchor": "cancellations"
+					},
+					{
+						"title": "4. 予約の変更",
+						"text": "<p>ご予約の変更は、ツアーの72時間前までお申し出いただけます。変更は空き状況により、料金が変わる場合があります。</p>",
+						"anchor": "amendments"
+					},
+					{
+						"title": "5. 旅行保険",
+						"text": "<p>参加されるすべてのお客様に、旅行のキャンセル、急病、盗難、所持品の紛失などを補償する総合的な旅行保険へのご加入をおすすめします。これらの事態について当社は責任を負いません。</p>",
+						"anchor": "insurance"
+					},
+					{
+						"title": "6. 責任",
+						"text": "<p>当社は、ガイド、交通、宿泊など第三者が提供するサービスの仲介者として行動します。第三者または予期せぬ出来事による遅延、けが、事故、損失について、当社は責任を負いません。お客様ご自身の安全の確保と、現地の法律および習慣の遵守は、各お客様の責任となります。</p>",
+						"anchor": "liability"
+					},
+					{
+						"title": "7. ツアーの説明と含まれるもの",
+						"text": "<p>すべてのサービス、行程、含まれるものは当社のウェブサイトに記載しています。安全、運行、サービス品質のために必要な場合、当社は行程を変更する権利を有します。</p>",
+						"anchor": "inclusions"
+					},
+					{
+						"title": "8. お客様の行動",
+						"text": "<p>ツアー中は、すべてのお客様に節度ある行動をお願いしています。迷惑行為、侮辱的な行為、危険な行為があった場合、当社は返金なしで参加をお断りする権利を有します。</p>",
+						"anchor": "behaviour"
+					},
+					{
+						"title": "9. プライバシーポリシー",
+						"text": "<p>お客様の個人情報は安全に取り扱い、ご予約とご連絡の目的にのみ使用します。サービスの提供に必要な場合を除き、お客様の情報を第三者に販売または共有することはありません。</p>",
+						"anchor": "privacy"
+					},
+					{
+						"title": "10. 準拠法",
+						"text": "<p>本規約はトルコ共和国の法律に準拠します。紛争が生じた場合は、イスタンブールの裁判所の管轄とします。</p>",
+						"anchor": "law"
+					},
+					{
+						"title": "11. 連絡先",
+						"text": "<p>[ltist_company field=\"legal_name\"]<br>\nメール：[ltist_company field=\"email\"]<br>\n電話・WhatsApp：[ltist_company field=\"phone\"]、[ltist_company field=\"phone2\"]<br>\nウェブサイト：www.localtouristanbul.com<br>\n事務所：[ltist_company field=\"address\"]</p>",
+						"anchor": "contact-details"
+					}
+				]
+			}
+		},
+		"checkout": {
+			"slug": "checkout-ja",
+			"title": "予約手続き"
+		},
+		"cart": {
+			"slug": "cart-ja",
+			"title": "カート"
+		}
+	},
+	"settings": {
+		"custom": "日程、人数、見たいものを教えてください。それに合わせてプライベートツアーをご提案します。ガイドのご指名も可能です。",
+		"cancel": "ツアーの7日以上前：全額返金\n3〜6日前：50％返金\n72時間以内：返金なし",
+		"cancel_note": "予約の変更は、空きがあればツアーの72時間前まで可能です。天候や安全上の理由で当社が中止する場合は、全額返金または別の日程をお選びいただけます。",
+		"vehicle": "革張りシートと専属ドライバー付きのメルセデスのバン。お客様のグループ専用です。"
+	},
+	"menu": {
+		"Shore excursions": "寄港地ツアー",
+		"Layover": "乗り継ぎツアー",
+		"Custom tour": "オーダーメイド",
+		"Privacy": "プライバシー",
+		"Terms and conditions": "利用規約",
+		"Tours": "ツアー",
+		"Guides": "ガイド",
+		"Contact": "お問い合わせ",
+		"Cancellation policy": "キャンセルポリシー"
+	},
+	"strings": {
+		"City tour": "市内観光",
+		"One day across two continents. The morning is on the European side: the Hippodrome, the Blue Mosque and Hagia Sophia, then the Grand Bazaar. After lunch at a local restaurant you cross the Bosphorus by ferry or over the bridge.": "1日で2つの大陸をめぐります。午前はヨーロッパ側で、ヒッポドローム、ブルーモスク、アヤソフィア、そしてグランドバザールへ。地元のレストランで昼食をとった後、フェリーまたは橋でボスポラス海峡を渡ります。",
+		"On the Asian side you walk the quieter streets of Üsküdar and Kuzguncuk, then drive up Çamlıca Hill for the view back over both shores. A private guide and a van with its own driver stay with you all day.": "アジア側では、ユスキュダルとクズグンジュクの静かな通りを歩き、チャムルジャの丘へ車で上って両岸の景色を眺めます。専属ガイドとドライバー付きのバンが一日中ご一緒します。",
+		"Hippodrome and the Blue Mosque": "ヒッポドロームとブルーモスク",
+		"The old chariot track and the mosque across the square.": "かつての戦車競技場と、広場の向かいに立つモスク。",
+		"Hagia Sophia": "アヤソフィア",
+		"Entry ticket not included; your guide helps you buy it on site.": "入場料は含まれません。現地でガイドが購入をお手伝いします。",
+		"Grand Bazaar": "グランドバザール",
+		"Time to walk the covered streets and shop.": "屋根付きの通りを歩いて買い物を楽しむ時間です。",
+		"Lunch at a local restaurant": "地元のレストランで昼食",
+		"Turkish cooking, before you cross to the Asian side.": "アジア側へ渡る前に、トルコ料理を。",
+		"Across the Bosphorus": "ボスポラス海峡を渡る",
+		"By ferry or over the Bosphorus Bridge.": "フェリー、またはボスポラス大橋で。",
+		"Üsküdar and Kuzguncuk": "ユスキュダルとクズグンジュク",
+		"Two old neighbourhoods on the Asian shore.": "アジア側の岸にある2つの古い街区。",
+		"Çamlıca Hill": "チャムルジャの丘",
+		"The view back over both continents.": "2つの大陸を見渡す眺め。",
+		"Can we change the order or skip a stop?": "順番を変えたり、立ち寄り先を省いたりできますか？",
+		"Yes. It is a private tour, so your guide adjusts the day to your interests.": "はい。プライベートツアーなので、ガイドがご希望に合わせて調整します。",
+		"Is it suitable for children and older travellers?": "子どもや高齢者でも参加できますか？",
+		"Yes. The tour is rated easy and suits all ages.": "はい。負担の少ないツアーで、どの年代の方にも向いています。",
+		"Private professional guide": "専属のプロガイド",
+		"Luxury van with a dedicated driver": "専属ドライバー付きの高級バン",
+		"Fuel and parking fees": "燃料費と駐車料金",
+		"Entrance tickets for Hagia Sophia, and the Basilica Cistern if you choose to visit": "アヤソフィアの入場料、および見学を希望される場合の地下宮殿の入場料",
+		"Clothes that cover shoulders and knees for the mosques": "モスク見学用に肩と膝が隠れる服装",
+		"A headscarf for women (scarves are usually available at the entrance)": "女性はスカーフ（通常は入口で借りられます）",
+		"Comfortable walking shoes": "歩きやすい靴",
+		"More than 8 guests? Tell us in advance and we arrange a larger van. Each extra guest is US$50, paid during the tour.": "9名以上の場合は、事前にお知らせいただければ大きめのバンをご用意します。追加はお一人50米ドルで、ツアー当日にお支払いください。",
+		"Shore excursion": "寄港地ツアー",
+		"Ship pickup and drop-off": "客船送迎",
+		"A private tour for cruise guests. Your driver and guide pick you up at the ship and bring you back to it, at a pace that leaves time to spare.": "クルーズのお客様向けのプライベートツアーです。ドライバーとガイドが船までお迎えに上がり、時間に余裕をもって船までお送りします。",
+		"You see the Blue Mosque, Hagia Sophia and Sultanahmet Square, then the Grand Bazaar or the Spice Bazaar. The Basilica Cistern and a lunch stop can be added if there is time.": "ブルーモスク、アヤソフィア、スルタンアフメット広場を見学した後、グランドバザールまたはエジプシャンバザールへ。時間があれば、地下宮殿や昼食も追加できます。",
+		"Pickup at the ship": "船でお迎え",
+		"At the Galataport or Sarayburnu terminal, with your own van and driver.": "ガラタポートまたはサライブルヌのターミナルで、専用のバンとドライバーがお待ちします。",
+		"Blue Mosque": "ブルーモスク",
+		"Ottoman architecture and tilework. Entry is free.": "オスマン建築とタイル装飾。入場無料です。",
+		"Your guide helps you buy a digital ticket in advance.": "事前のデジタルチケット購入をガイドがお手伝いします。",
+		"Sultanahmet Square": "スルタンアフメット広場",
+		"The old Hippodrome, with the Obelisk of Theodosius and the Serpent Column.": "テオドシウスのオベリスクと蛇の柱が残る、かつてのヒッポドローム。",
+		"Basilica Cistern (optional)": "地下宮殿（オプション）",
+		"If you wish, with skip-the-line access. Ticket not included.": "ご希望の場合は優先入場で。入場料は含まれません。",
+		"Grand Bazaar or Spice Bazaar": "グランドバザールまたはエジプシャンバザール",
+		"Time to look around, with no pressure to buy.": "買い物を急かされることなく、自由に見て回れます。",
+		"Back to the ship": "船へ戻る",
+		"In time for boarding.": "乗船時刻に間に合うようお送りします。",
+		"Professional, English-speaking licensed guide": "英語対応の公認プロガイド",
+		"Air-conditioned van with a separate driver, only for your group": "エアコン付きバンと専任ドライバー（お客様のグループ専用）",
+		"Pickup and drop-off at the ship": "船からの送迎",
+		"Taxes": "税金",
+		"Entrance tickets for Hagia Sophia and the Basilica Cistern": "アヤソフィアと地下宮殿の入場料",
+		"We pick you up at your ship, at the Galataport or Sarayburnu terminal, and bring you back there.": "ガラタポートまたはサライブルヌのターミナルに停泊する船までお迎えに上がり、同じ場所へお送りします。",
+		"A lunch stop at a rooftop or traditional Turkish restaurant can be added if there is time.": "時間があれば、屋上レストランや伝統的なトルコ料理店での昼食を追加できます。",
+		"Layover": "乗り継ぎ",
+		"Airport pickup and drop-off": "空港送迎（往復）",
+		"See the city between two flights. We pick you up at Istanbul Airport (IST), plan the route around the time you have and bring you back for your connection.": "乗り継ぎの合間に街を観光しませんか。イスタンブール空港（IST）でお迎えし、お時間に合わせてルートを組み、乗り継ぎ便に間に合うようお送りします。",
+		"Depending on your schedule, the route can include Hagia Sophia, the Blue Mosque, the Grand Bazaar, the Bosphorus shore, Galata Tower and a few good viewpoints. It works with as little as four hours or a full day.": "ご都合に応じて、アヤソフィア、ブルーモスク、グランドバザール、ボスポラス海峡沿い、ガラタ塔、眺めのよい場所などを巡ります。4時間ほどの短い滞在でも、丸一日でも対応できます。",
+		"Professional guide": "プロガイド",
+		"Food and drinks": "飲食代",
+		"We pick you up at Istanbul Airport (IST) and bring you back there. Send us your flight times and we plan the route around them.": "イスタンブール空港（IST）でお迎えし、同空港までお送りします。フライト時刻をお知らせいただければ、それに合わせてルートを組みます。",
+		"A headscarf for women": "女性はスカーフ",
+		"The Blue Mosque and the Grand Bazaar are free to enter.": "ブルーモスクとグランドバザールは入場無料です。",
+		"Walking tour": "ウォーキングツアー",
+		"Hotel pickup": "ホテル送迎",
+		"A full day on foot in the old city with a private guide. You visit Hagia Sophia, the Blue Mosque, the Hippodrome, the Basilica Cistern and the Grand Bazaar, with Topkapı Palace if there is time.": "専属ガイドと旧市街を歩く1日です。アヤソフィア、ブルーモスク、ヒッポドローム、地下宮殿、グランドバザールを訪れ、時間があればトプカプ宮殿にも立ち寄ります。",
+		"There is room for photos and breaks, and your guide helps with tickets on the spot.": "写真や休憩の時間もあり、チケットの購入は現地でガイドがお手伝いします。",
+		"The dome, the calligraphy and the Christian mosaics. Ticket not included.": "ドーム、カリグラフィー、キリスト教のモザイク画。入場料は含まれません。",
+		"An active mosque with blue İznik tiles. Entry is free.": "青いイズニックタイルで知られる、現役のモスク。入場無料です。",
+		"The Hippodrome of Constantinople, with the Obelisk of Theodosius and the Serpent Column.": "テオドシウスのオベリスクと蛇の柱が残る、コンスタンティノープルのヒッポドローム。",
+		"Basilica Cistern": "地下宮殿",
+		"Marble columns and the two Medusa heads underground. Ticket not included.": "大理石の柱と2つのメドゥーサの頭が残る地下空間。入場料は含まれません。",
+		"Topkapı Palace (optional)": "トプカプ宮殿（オプション）",
+		"Courtyards, imperial rooms and gardens over the Bosphorus. Ticket not included.": "中庭、皇帝の部屋、ボスポラス海峡を望む庭園。入場料は含まれません。",
+		"Over 4,000 shops under one roof.": "一つ屋根の下に4,000軒以上の店が並びます。",
+		"Pickup from centrally located hotels": "中心部のホテルからの送迎",
+		"Help with buying tickets": "チケット購入のお手伝い",
+		"Entrance tickets for Hagia Sophia, the Basilica Cistern and Topkapı Palace": "アヤソフィア、地下宮殿、トプカプ宮殿の入場料",
+		"We pick you up from centrally located hotels.": "中心部のホテルまでお迎えに上がります。",
+		"The price is the same for one guest or up to 8.": "料金は1名でも最大8名でも同じです。",
+		"Private yacht": "プライベートヨット",
+		"Two hours on a private yacht between Europe and Asia. We drive you from your hotel to the marina, where the yacht and its crew are waiting.": "ヨーロッパとアジアの間を、プライベートヨットで2時間クルーズします。ホテルから、ヨットとクルーが待つマリーナまで車でお送りします。",
+		"You pass Dolmabahçe Palace, Ortaköy Mosque, Rumeli Fortress, the Bosphorus Bridge and the old wooden mansions on the shore. Champagne and soft drinks are served on board. You can sail by day or at sunset.": "ドルマバフチェ宮殿、オルタキョイ・モスク、ルメリ要塞、ボスポラス大橋、岸辺の古い木造邸宅の前を通ります。船上ではシャンパンとソフトドリンクをお出しします。日中でも夕暮れ時でも乗船できます。",
+		"By van to the marina.": "バンでマリーナへ。",
+		"Dolmabahçe and Ortaköy": "ドルマバフチェとオルタキョイ",
+		"The palace and the mosque, seen from the water.": "宮殿とモスクを海上から眺めます。",
+		"Bosphorus Bridge and Rumeli Fortress": "ボスポラス大橋とルメリ要塞",
+		"Under the bridge and along the European shore.": "橋の下をくぐり、ヨーロッパ側の岸に沿って進みます。",
+		"Bosphorus mansions": "ボスポラス海峡の邸宅",
+		"The Ottoman houses that line the shore.": "岸辺に並ぶオスマン時代の家々。",
+		"Back to your hotel": "ホテルへ戻る",
+		"By van from the marina.": "マリーナからバンで。",
+		"Private yacht with crew for 2 hours": "クルー付きプライベートヨット（2時間）",
+		"Hotel pickup and drop-off by van": "バンでのホテル送迎",
+		"Waiter on board": "船上の給仕スタッフ",
+		"Champagne and soft drinks": "シャンパンとソフトドリンク",
+		"We pick you up at your hotel and bring you back there.": "ホテルまでお迎えに上がり、ホテルまでお送りします。",
+		"Evening": "ナイトツアー",
+		"Three hours in the city after sunset. Your guide meets you at your hotel, asks what you have already seen and plans the evening with you.": "日が沈んだ後の街を3時間楽しみます。ガイドがホテルでお迎えし、これまでに見た場所を伺ったうえで、一緒に夜のプランを決めます。",
+		"It can be Sultanahmet Square with the lights on, İstiklal Street, the waterfront at Karaköy and Galataport, or the markets and street food of Kadıköy on the Asian side. Along the way you can try simit, stuffed mussels or baklava.": "ライトアップされたスルタンアフメット広場、イスティクラル通り、カラキョイやガラタポートの海沿い、アジア側カドゥキョイの市場と屋台など。途中でシミット、ムール貝の詰め物、バクラヴァも味わえます。",
+		"Private local guide": "専属の地元ガイド",
+		"Meeting at your hotel, if it is central": "ホテルでの待ち合わせ（中心部の場合）",
+		"Your guide meets you at your hotel, if it is centrally located.": "中心部のホテルであれば、ガイドがホテルまでお迎えに上がります。",
+		"This is a walking tour with a moderate pace.": "無理のないペースで歩くツアーです。",
+		"More than 4 guests? Each extra guest is US$25, paid to the guide.": "5名以上の場合、追加はお一人25米ドルで、ガイドに直接お支払いください。",
+		"Shopping": "ショッピング",
+		"A full day of shopping with a private guide, a van and a driver. You go from the designer shops of Nişantaşı to the Grand Bazaar, then to wholesalers and selected factories.": "専属ガイドとドライバー付きバンで過ごす、買い物の1日です。ニシャンタシュのデザイナーズショップからグランドバザールへ、さらに問屋や厳選した工場も訪れます。",
+		"In the afternoon there is time for carpets, leather and jewellery, the Spice Bazaar and the small design shops of Galata and Karaköy. Tell us what you are looking for and we plan the day around it.": "午後は絨毯、革製品、ジュエリー、エジプシャンバザール、そしてガラタとカラキョイの小さなデザインショップへ。お探しのものを教えていただければ、それに合わせて計画します。",
+		"Nişantaşı": "ニシャンタシュ",
+		"Turkish designers and international brands.": "トルコのデザイナーと海外ブランド。",
+		"Jewellery, textiles, leather and ceramics.": "ジュエリー、織物、革製品、陶器。",
+		"Wholesalers and factories": "問屋と工場",
+		"Selected addresses that are not on the usual route.": "一般的なコースには入らない、厳選した店。",
+		"Turkish cooking.": "トルコ料理。",
+		"Carpets, leather and jewellery": "絨毯、革製品、ジュエリー",
+		"Workshops and showrooms chosen by your guide.": "ガイドが選んだ工房とショールーム。",
+		"Spice Bazaar and Eminönü": "エジプシャンバザールとエミノニュ",
+		"Turkish delight and spices to take home.": "お土産にターキッシュデライトやスパイスを。",
+		"Galata and Karaköy": "ガラタとカラキョイ",
+		"Local designers and concept stores.": "地元デザイナーの店とセレクトショップ。",
+		"Luxury van with a dedicated driver for the full day": "専属ドライバー付きの高級バン（終日）",
+		"Pickup and drop-off at Galataport or your hotel": "ガラタポートまたはホテルからの送迎",
+		"Access to wholesalers and selected factories": "問屋と厳選した工場への訪問",
+		"We pick you up at Galataport or at your hotel and bring you back there.": "ガラタポートまたはホテルまでお迎えに上がり、同じ場所へお送りします。",
+		"Suitable for all ages.": "どの年代の方にも向いています。",
+		"Europe and Asia in one day, with a private car, a driver and a licensed guide. You start in the old city and end above the Bosphorus on the Asian side.": "専用車、ドライバー、公認ガイドとともに、1日でヨーロッパとアジアを巡ります。旧市街から始まり、ボスポラス海峡を見下ろすアジア側で終わります。",
+		"It is a good first day in Istanbul: the main sights in the morning, then a slower afternoon in Kuzguncuk and at Çamlıca Mosque.": "イスタンブール初日にぴったりです。午前は主な見どころを、午後はクズグンジュクとチャムルジャ・モスクでゆったり過ごします。",
+		"Hippodrome": "ヒッポドローム",
+		"The centre of public life in Byzantine times.": "ビザンツ時代の公共生活の中心地。",
+		"Blue İznik tiles and a wide central dome. Entry is free.": "青いイズニックタイルと大きな中央ドーム。入場無料です。",
+		"A church, a mosque and a museum over 1,500 years.": "1,500年にわたり、教会、モスク、博物館として使われてきた建物。",
+		"An underground reservoir from Roman times.": "ローマ時代の地下貯水池。",
+		"Lunch": "昼食",
+		"At a local restaurant, chosen with you.": "ご希望を伺って選んだ地元のレストランで。",
+		"Spice Bazaar": "エジプシャンバザール",
+		"Spices, sweets, teas and souvenirs.": "スパイス、お菓子、お茶、お土産。",
+		"Kuzguncuk": "クズグンジュク",
+		"Colourful Ottoman houses and quiet cafés on the Asian side.": "アジア側にある、色鮮やかなオスマン家屋と静かなカフェの街。",
+		"Çamlıca Mosque": "チャムルジャ・モスク",
+		"The largest mosque in Türkiye, on a hill above the Bosphorus.": "ボスポラス海峡を見下ろす丘に立つ、トルコ最大のモスク。",
+		"Air-conditioned private car with driver": "ドライバー付きのエアコン完備専用車",
+		"Licensed professional guide": "公認のプロガイド",
+		"Pickup and drop-off at your hotel or cruise port": "ホテルまたはクルーズ港からの送迎",
+		"We pick you up at your hotel or cruise port and bring you back there.": "ホテルまたはクルーズ港までお迎えに上がり、同じ場所へお送りします。",
+		"A headscarf for women (we can lend you one if needed)": "女性はスカーフ（必要であればお貸しします）",
+		"The tour is for up to 4 guests. If you are more, write to us first: we arrange a larger vehicle and send you a new price.": "定員は4名です。それ以上の場合は先にご連絡ください。大きめの車をご用意し、料金を改めてお知らせします。",
+		"An evening tour for the summer months, when the days are hot. You see the old city after the heat, with a private guide and a van.": "日中が暑い夏の時期のための夕方のツアーです。暑さが和らいだ旧市街を、専属ガイドとバンで巡ります。",
+		"The route goes from Sultanahmet Square to the Blue Mosque, Hagia Sophia and Süleymaniye Mosque, and ends by the water at Galataport.": "スルタンアフメット広場からブルーモスク、アヤソフィア、スレイマニエ・モスクを巡り、最後は海辺のガラタポートへ。",
+		"The Hippodrome, the Obelisk of Theodosius and the German Fountain.": "ヒッポドローム、テオドシウスのオベリスク、ドイツの泉。",
+		"The blue İznik tiles inside.": "内部を飾る青いイズニックタイル。",
+		"Inside if it is open during your visit, or from the courtyards. Ticket not included.": "見学時に開いていれば内部へ、閉まっていれば中庭から。入場料は含まれません。",
+		"Süleymaniye Mosque": "スレイマニエ・モスク",
+		"The courtyards and the view over the Golden Horn; inside if there is time.": "中庭と金角湾の眺め。時間があれば内部も見学します。",
+		"Galataport": "ガラタポート",
+		"A walk or a coffee by the Bosphorus.": "ボスポラス海峡のそばで散歩やコーヒーを。",
+		"Fuel, parking and tolls": "燃料費、駐車料金、通行料",
+		"Entrance ticket for Hagia Sophia": "アヤソフィアの入場料",
+		"A headscarf for women (often available on site)": "女性はスカーフ（現地で借りられることもあります）",
+		"No shorts for men in the mosques": "男性は、モスクでは短パン不可",
+		"A full day on a private yacht: the Bosphorus first, then the Sea of Marmara and the Princes’ Islands, with stops to swim.": "プライベートヨットで過ごす1日です。まずボスポラス海峡、続いてマルマラ海とプリンスィズ諸島へ。途中で泳ぐ時間もあります。",
+		"On Büyükada or Heybeliada you have free time to walk or cycle through streets without cars. Lunch can be arranged on board, or you can eat fish at a restaurant on the island.": "ビュユカダ島またはヘイベリアダ島では、車の走らない通りを散歩やサイクリングで自由に楽しめます。昼食は船上に手配するか、島のレストランで魚料理をどうぞ。",
+		"Bosphorus cruise": "ボスポラス海峡クルーズ",
+		"Palaces, mosques and bridges on both shores.": "両岸に並ぶ宮殿、モスク、橋。",
+		"First swim": "最初の遊泳",
+		"The yacht anchors in a quiet bay.": "静かな入り江に停泊します。",
+		"Büyükada or Heybeliada": "ビュユカダ島またはヘイベリアダ島",
+		"Free time on the island, on foot or by bike.": "徒歩や自転車で過ごす島の自由時間。",
+		"Lunch (optional)": "昼食（オプション）",
+		"On board or at a seafood restaurant on the island.": "船上、または島のシーフードレストランで。",
+		"Way back": "帰路",
+		"Another swim, or time on deck.": "もう一度泳ぐか、デッキでゆっくり。",
+		"Private yacht with crew": "クルー付きプライベートヨット",
+		"Hotel pickup by van": "バンでのホテルお迎え",
+		"We pick you up at your hotel and drive you to the marina.": "ホテルまでお迎えに上がり、マリーナまでお送りします。",
+		"Swimsuit and towel": "水着とタオル",
+		"Sunscreen, hat and sunglasses": "日焼け止め、帽子、サングラス",
+		"Light clothes and something to change into for the island": "軽い服装と、島で着替える服",
+		"The tour is for up to 10 guests. If you are more, write to us first: we arrange a larger yacht and send you a new price.": "定員は10名です。それ以上の場合は先にご連絡ください。大きめのヨットをご用意し、料金を改めてお知らせします。",
+		"Three hours in the old city with a licensed guide who is also a historian. You start on the Hippodrome, continue inside the Blue Mosque and finish at Hagia Sophia.": "歴史の専門家でもある公認ガイドと巡る、旧市街での3時間。ヒッポドロームから始まり、ブルーモスクの内部、最後にアヤソフィアを訪れます。",
+		"Your Hagia Sophia ticket is included, so you do not queue at the ticket desk.": "アヤソフィアの入場券が含まれているので、券売所に並ぶ必要がありません。",
+		"Chariot races and emperors on what is now Sultanahmet Square.": "現在のスルタンアフメット広場で繰り広げられた、戦車競走と皇帝たちの歴史。",
+		"Its Ottoman history, architecture and İznik tiles.": "オスマン時代の歴史、建築、イズニックタイル。",
+		"More than 1,500 years of Byzantine and Ottoman history. Ticket included.": "1,500年以上にわたるビザンツとオスマンの歴史。入場料込み。",
+		"Licensed historian guide": "歴史の専門家である公認ガイド",
+		"Hagia Sophia ticket with skip-the-ticket-line access": "券売所に並ばずに入れるアヤソフィア入場券",
+		"The tour starts at Sultanahmet Square.": "ツアーはスルタンアフメット広場から始まります。",
+		"Security checks at the entrance cannot be skipped.": "入口の保安検査は省略できません。",
+		"Wheelchair and stroller accessible.": "車椅子・ベビーカー対応。",
+		"Not suitable for pets.": "ペットの同伴はできません。",
+		"The main sights of the old city in one day with a local guide: the Blue Mosque, Hagia Sophia, the Basilica Cistern, the Hippodrome and the German Fountain, and the streets around them.": "地元ガイドと1日で巡る旧市街の主な見どころ。ブルーモスク、アヤソフィア、地下宮殿、ヒッポドローム、ドイツの泉と、その周辺の通りを歩きます。",
+		"The pace is comfortable, with time for questions and for your guide’s own tips. It suits first-time visitors and travellers on their own, in couples or with family.": "ゆったりしたペースで、質問やガイドのおすすめを聞く時間もあります。初めての方、お一人、カップル、ご家族での参加に向いています。",
+		"Skip-the-line tickets for the Basilica Cistern and Hagia Sophia": "地下宮殿とアヤソフィアの優先入場券",
+		"We meet at the German Fountain on Sultanahmet Square, easy to reach by tram. After booking we send you your guide’s phone number.": "トラムで行きやすいスルタンアフメット広場の「ドイツの泉」で待ち合わせます。ご予約後、ガイドの電話番号をお送りします。",
+		"Moderate walking.": "適度に歩きます。",
+		"Not wheelchair or stroller accessible.": "車椅子・ベビーカーには対応していません。",
+		"Not recommended for people with heart conditions.": "心臓に持病のある方にはおすすめしません。",
+		"A small-group day with everything in the price: guide, transport, the Hagia Sophia ticket, lunch with a view of the Bosphorus and a boat tour.": "すべて料金に含まれた少人数グループの1日です。ガイド、移動、アヤソフィアの入場券、ボスポラス海峡を望む昼食、ボートツアーが付きます。",
+		"This is not a private tour. The group is 12 guests at most, and usually 6 to 8.": "プライベートツアーではありません。グループは最大12名、通常は6〜8名です。",
+		"Professional licensed guide": "公認のプロガイド",
+		"Air-conditioned van with driver, fuel and parking": "ドライバー付きエアコン完備のバン、燃料費、駐車料金",
+		"Hagia Sophia ticket": "アヤソフィアの入場券",
+		"Bosphorus boat tour": "ボスポラス海峡のボートツアー",
+		"Turkish lunch with Bosphorus views": "ボスポラス海峡を望むトルコ料理の昼食",
+		"Turkish tea or coffee": "トルコ紅茶またはトルココーヒー",
+		"Turkish delight tasting": "ターキッシュデライトの試食",
+		"Personal expenses": "個人的な費用",
+		"We pick you up from central Istanbul hotels and from Galataport. Your guide writes to you before the tour with the exact time and place.": "イスタンブール中心部のホテルとガラタポートでお迎えします。正確な時間と場所は、ツアー前にガイドからご連絡します。",
+		"Stroller accessible, infant seats available.": "ベビーカー対応、チャイルドシートあり。",
+		"Not wheelchair accessible.": "車椅子には対応していません。",
+		"Seven hours of shopping with a private guide and an air-conditioned vehicle, planned around what you want to find: gold and diamonds, leather, handmade carpets or local crafts.": "専属ガイドとエアコン付きの専用車で過ごす7時間の買い物ツアー。金やダイヤモンド、革製品、手織り絨毯、地元の工芸品など、お探しのものに合わせて計画します。",
+		"You visit the Grand Bazaar, leather and carpet workshops and the Spice Bazaar. There are tastings of Turkish delight and spices, and your guide shows you how to recognise real handwork.": "グランドバザール、革製品と絨毯の工房、エジプシャンバザールを訪れます。ターキッシュデライトやスパイスの試食もあり、本物の手仕事の見分け方をガイドがお教えします。",
+		"Air-conditioned private vehicle": "エアコン付きの専用車",
+		"Send us your hotel or another address and we pick you up there.": "ホテルなどの住所をお知らせいただければ、そこまでお迎えに上がります。",
+		"Infant seats available.": "チャイルドシートあり。",
+		"Pets are allowed.": "ペット同伴可。",
+		"Starts from Galataport": "ガラタポート発",
+		"A private shore excursion from Galataport with a licensed guide, a van and a separate driver. The route is planned around traffic, prayer times and your ship’s schedule.": "ガラタポート発のプライベート寄港地ツアー。公認ガイドと、専任ドライバー付きのバンがご一緒します。交通状況、礼拝の時間、船の予定に合わせてルートを組みます。",
+		"You see the Blue Mosque, Hagia Sophia and the Grand Bazaar. Shopping is optional and the route can change with your time and interests.": "ブルーモスク、アヤソフィア、グランドバザールを巡ります。買い物は任意で、ルートはお時間とご興味に合わせて変更できます。",
+		"Your guide waits in the terminal area with your name on a sign.": "お名前を書いたボードを持って、ガイドがターミナルでお待ちします。",
+		"Ticket not included. If you prefer not to go in, you visit it from outside.": "入場料は含まれません。中に入らない場合は、外から見学します。",
+		"Shopping is optional.": "買い物は任意です。",
+		"Back to the port": "港へ戻る",
+		"Planned around your ship.": "船の出港時刻に合わせます。",
+		"Private van with a separate driver": "専任ドライバー付きの専用バン",
+		"Pickup and return at Galataport": "ガラタポートからの送迎",
+		"Your guide waits in the Galataport terminal area with your name on a sign. Before the tour we confirm the meeting point, your ship and your time ashore with you.": "お名前を書いたボードを持って、ガイドがガラタポートのターミナルでお待ちします。ツアー前に、待ち合わせ場所、船、寄港時間を確認させていただきます。",
+		"Infant seats available, stroller accessible.": "チャイルドシートあり、ベビーカー対応。",
+		"Transfer": "送迎",
+		"Airport pickup": "空港お迎え",
+		"A private transfer between Istanbul Airport and your hotel in a Mercedes-Benz Sprinter. The vehicle has air conditioning, charging ports and room for luggage.": "メルセデス・ベンツのスプリンターで、イスタンブール空港とホテルの間を送迎します。車内はエアコン、充電ポート、荷物スペースを備えています。",
+		"No shared rides and no extra stops: a driver only for you and your group.": "相乗りや途中の立ち寄りはなく、お客様のグループだけの専用ドライバーです。",
+		"Private Mercedes-Benz Sprinter with driver": "ドライバー付きの専用メルセデス・ベンツ・スプリンター",
+		"Meet and greet at the airport": "空港でのお出迎え",
+		"At Istanbul Airport, go to Gate 13 in the arrivals area. Our representative waits at the SW39 meeting sign and takes you to the vehicle.": "イスタンブール空港の到着エリアで、13番ゲートへお越しください。「SW39」の待ち合わせサインで担当者がお待ちし、車までご案内します。",
+		"Please keep your phone on, so we can reach you.": "連絡が取れるよう、電話の電源を入れておいてください。",
+		"Multi-day": "複数日",
+		"Three days with a private guide and a car, planned around your pace. You see the best-known places, such as Hagia Sophia and the Blue Mosque, and older neighbourhoods like Fener and Balat.": "専属ガイドと専用車で、ご自分のペースで過ごす3日間。アヤソフィアやブルーモスクなどの名所と、フェネルやバラットといった古い街区を巡ります。",
+		"Topkapı Palace, the Chora and Dolmabahçe Palace can be visited inside or seen from outside, as you prefer. You can also swap a stop for the Basilica Cistern or for Üsküdar and Kadıköy on the Asian side.": "トプカプ宮殿、カーリエ・モスク（コーラ教会）、ドルマバフチェ宮殿は、内部の見学も外からの見学も選べます。立ち寄り先を地下宮殿や、アジア側のユスキュダルとカドゥキョイに変えることもできます。",
+		"Private van": "専用バン",
+		"Pickup and drop-off at your hotel or Galataport": "ホテルまたはガラタポートからの送迎",
+		"Bosphorus boat ticket": "ボスポラス海峡のボート乗船券",
+		"Entrance tickets for Hagia Sophia, the Chora, Topkapı Palace and Dolmabahçe Palace": "アヤソフィア、カーリエ・モスク（コーラ教会）、トプカプ宮殿、ドルマバフチェ宮殿の入場料",
+		"We pick you up and drop you off at any hotel in Istanbul or at Galataport. For Istanbul Airport (IST) or Sabiha Gökçen Airport (SAW) there is a small extra charge.": "イスタンブール市内のどのホテルでも、またはガラタポートでも送迎します。イスタンブール空港（IST）とサビハ・ギョクチェン空港（SAW）は、少額の追加料金がかかります。",
+		"Two private days: the old city on the first, the neighbourhoods where people live and work on the second.": "プライベートの2日間。1日目は旧市街、2日目は人々が暮らし働く街区へ。",
+		"Your guide adjusts both days to your pace. A van and driver take care of the distances.": "2日間ともガイドがお客様のペースに合わせます。移動はドライバー付きのバンで。",
+		"Day 1: Hagia Sophia, Blue Mosque and Hippodrome": "1日目：アヤソフィア、ブルーモスク、ヒッポドローム",
+		"The main square of the old city.": "旧市街の中心となる広場。",
+		"Day 1: Basilica Cistern": "1日目：地下宮殿",
+		"Underground, a few steps away.": "すぐ近くにある地下空間。",
+		"Day 1: Grand Bazaar and Süleymaniye Mosque": "1日目：グランドバザールとスレイマニエ・モスク",
+		"Craft workshops, then the view over the Golden Horn. Lunch is at a traditional Turkish restaurant.": "職人の工房を訪れ、その後は金角湾の眺めを。昼食は伝統的なトルコ料理店で。",
+		"Day 2: Karaköy and Galata": "2日目：カラキョイとガラタ",
+		"Across the Galata Bridge and up to the tower quarter.": "ガラタ橋を渡り、塔のある街区へ上ります。",
+		"Day 2: İstiklal Street and Taksim": "2日目：イスティクラル通りとタクシム",
+		"Arcades and old passages along the way.": "途中でアーケードや古いパサージュにも立ち寄ります。",
+		"Day 2: Kadıköy and Moda": "2日目：カドゥキョイとモダ",
+		"By ferry to the Asian side: the market, bookshops and tea with a sea view.": "フェリーでアジア側へ。市場、書店、海を眺めながらのお茶。",
+		"The Blue Mosque and Süleymaniye Mosque are free to enter.": "ブルーモスクとスレイマニエ・モスクは入場無料です。",
+		"Multi-day Türkiye": "トルコ周遊",
+		"Eleven days from Istanbul to the Aegean, the Mediterranean and Cappadocia, with hotels, domestic flights and transfers in the price.": "イスタンブールからエーゲ海、地中海、カッパドキアへ。ホテル、国内線、送迎込みの11日間です。",
+		"It is a small-group tour of 8 to 12 guests and single travellers are welcome. If you are 6 or more, we can arrange it as a private tour.": "8〜12名の少人数グループツアーで、お一人での参加も歓迎です。6名以上であれば、プライベートツアーとして手配できます。",
+		"Istanbul, 3 nights": "イスタンブール 3泊",
+		"Hagia Sophia, the Blue Mosque, the Grand Bazaar and the Bosphorus.": "アヤソフィア、ブルーモスク、グランドバザール、ボスポラス海峡。",
+		"Ephesus and Kuşadası, 2 nights": "エフェソスとクシャダス 2泊",
+		"By plane to İzmir. The ancient city and the House of the Virgin Mary.": "飛行機でイズミルへ。古代都市と聖母マリアの家。",
+		"Pamukkale, 1 night": "パムッカレ 1泊",
+		"The white terraces and the ruins above them.": "白い石灰棚と、その上に広がる遺跡。",
+		"Antalya, 2 nights": "アンタルヤ 2泊",
+		"Waterfalls and the old town.": "滝と旧市街。",
+		"Cappadocia, 2 nights": "カッパドキア 2泊",
+		"Valleys, underground cities and Uçhisar Castle. You sleep in a cave hotel and fly back to Istanbul.": "渓谷、地下都市、ウチヒサル城。洞窟ホテルに泊まり、飛行機でイスタンブールへ戻ります。",
+		"4 and 5-star hotels, with a cave hotel in Cappadocia": "4〜5つ星ホテル（カッパドキアは洞窟ホテル）",
+		"Breakfast every day": "毎日の朝食",
+		"Two domestic flights in economy: Istanbul to İzmir and Cappadocia to Istanbul": "国内線エコノミークラス2回：イスタンブール→イズミル、カッパドキア→イスタンブール",
+		"Professional guides": "プロガイド",
+		"Transfers and transport by van": "バンでの送迎と移動",
+		"Optional boat tour in Antalya": "アンタルヤでのボートツアー（オプション）",
+		"Optional hot air balloon ride in Cappadocia": "カッパドキアでの熱気球（オプション）",
+		"Fifteen days around Türkiye with a driver and van: Istanbul, Cappadocia, Konya, the Mediterranean coast, Pamukkale and Ephesus.": "ドライバー付きのバンで巡るトルコ15日間。イスタンブール、カッパドキア、コンヤ、地中海沿岸、パムッカレ、エフェソスを訪れます。",
+		"There is time to rest between the sights, on the coast and at a thermal hotel in Pamukkale. The last day in Istanbul is free for shopping, the islands or a place you want to see again.": "観光の合間には、海辺やパムッカレの温泉ホテルで休む時間もあります。イスタンブールでの最終日は自由時間です。買い物、島めぐり、もう一度見たい場所へどうぞ。",
+		"Istanbul": "イスタンブール",
+		"The Blue Mosque, Hagia Sophia, Topkapı Palace, the bazaars and a Bosphorus cruise.": "ブルーモスク、アヤソフィア、トプカプ宮殿、バザール、ボスポラス海峡クルーズ。",
+		"Cappadocia": "カッパドキア",
+		"Fairy chimneys, open-air museums and underground cities. A balloon ride at sunrise is optional.": "妖精の煙突と呼ばれる奇岩、野外博物館、地下都市。日の出の熱気球はオプションです。",
+		"Konya": "コンヤ",
+		"The city of the whirling dervishes and the tomb of Mevlana.": "旋回舞踊の教団で知られる街と、メヴラーナの霊廟。",
+		"Side": "シデ",
+		"Ancient ruins by the sea.": "海辺に立つ古代遺跡。",
+		"Antalya": "アンタルヤ",
+		"Beaches and the old town. Boat tours are optional.": "ビーチと旧市街。ボートツアーはオプションです。",
+		"Pamukkale and Hierapolis": "パムッカレとヒエラポリス",
+		"White terraces, the Roman theatre and Cleopatra’s Pool.": "白い石灰棚、ローマ劇場、クレオパトラのプール。",
+		"Kuşadası and Ephesus": "クシャダスとエフェソス",
+		"The ancient city and the House of the Virgin Mary.": "古代都市と聖母マリアの家。",
+		"A free day before your transfer to the airport.": "空港へお送りするまでの自由な1日。",
+		"2 lunches in Istanbul; dinners in Konya, Pamukkale and Kuşadası": "イスタンブールでの昼食2回、コンヤ・パムッカレ・クシャダスでの夕食",
+		"2 domestic flights, with one 15 kg bag and one carry-on": "国内線2回（15kgの預け荷物1個と機内持ち込み1個）",
+		"Airport transfers on arrival and departure": "到着時と出発時の空港送迎",
+		"Private driver and van": "専属ドライバーとバン",
+		"Private Bosphorus cruise": "プライベートのボスポラス海峡クルーズ",
+		"The tours in Cappadocia, Pamukkale and Ephesus, and a caravanserai visit": "カッパドキア、パムッカレ、エフェソスのツアーとキャラバンサライの見学",
+		"Optional boat tours": "ボートツアー（オプション）"
+	}
+}

@@ -1,0 +1,762 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Local Tour Istanbul\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE_formal\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Please choose a date for your tour."
+msgstr "Bitte wählen Sie ein Datum für Ihre Tour."
+
+msgid "Previous month"
+msgstr "Voriger Monat"
+
+msgid "Next month"
+msgstr "Nächster Monat"
+
+msgid "%1$s × %2$s guests"
+msgstr "%1$s × %2$s Gäste"
+
+msgid "Extra guests: %1$s × %2$s, paid during the tour"
+msgstr "Weitere Gäste: %1$s × %2$s, zahlbar während der Tour"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Guests"
+msgstr "Gäste"
+
+msgid "Total"
+msgstr "Gesamt"
+
+msgid "Book this tour"
+msgstr "Diese Tour buchen"
+
+msgid "You pay on the next page. More than %d guests? Message us."
+msgstr "Sie zahlen auf der nächsten Seite. Mehr als %d Gäste? Schreiben Sie uns."
+
+msgid "Please check the number of guests."
+msgstr "Bitte prüfen Sie die Anzahl der Gäste."
+
+msgid "Please choose a new date for %s."
+msgstr "Bitte wählen Sie ein neues Datum für %s."
+
+msgid "your tour"
+msgstr "Ihre Tour"
+
+msgid "Tour date"
+msgstr "Tourdatum"
+
+msgid "Children"
+msgstr "Kinder"
+
+msgid "Of these, children aged %s"
+msgstr "Davon Kinder von %s Jahren"
+
+msgid "Extra guests"
+msgstr "Weitere Gäste"
+
+msgid "Remove %s"
+msgstr "%s entfernen"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Phone or WhatsApp, with country code"
+msgstr "Telefon oder WhatsApp, mit Ländervorwahl"
+
+msgid "Hotel, ship or flight, and anything we should know"
+msgstr "Hotel, Schiff oder Flug und alles, was wir wissen sollten"
+
+msgid "We use your details only for your booking."
+msgstr "Wir verwenden Ihre Daten nur für Ihre Buchung."
+
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+msgid "Pay now"
+msgstr "Jetzt bezahlen"
+
+msgid "Phone and WhatsApp"
+msgstr "Telefon und WhatsApp"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Tax office and no."
+msgstr "Finanzamt und Steuernummer"
+
+msgid "MERSİS no."
+msgstr "MERSİS-Nr."
+
+msgid "Company"
+msgstr "Unternehmen"
+
+msgid "Licensed agency"
+msgstr "Lizenzierte Agentur"
+
+msgid "Licence"
+msgstr "Lizenz"
+
+msgid "TÜRSAB A Group licence %s"
+msgstr "TÜRSAB-Lizenz Gruppe A Nr. %s"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Türkiye"
+msgstr "Türkei"
+
+msgid "Test payment"
+msgstr "Testzahlung"
+
+msgid "Only on the test site: the order is marked as paid and no money is taken."
+msgstr "Nur auf der Testseite: Die Bestellung wird als bezahlt markiert, es wird nichts abgebucht."
+
+msgid "Credit or debit card"
+msgstr "Kredit- oder Debitkarte"
+
+msgid "You pay on the secure iyzico page and come back here."
+msgstr "Sie zahlen auf der sicheren Seite von iyzico und kommen dann hierher zurück."
+
+msgid "The payment page could not be opened. Please try again or message us on WhatsApp."
+msgstr "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es noch einmal oder schreiben Sie uns auf WhatsApp."
+
+msgid "The payment did not go through and nothing was booked. You can try again."
+msgstr "Die Zahlung hat nicht geklappt, es wurde nichts gebucht. Sie können es noch einmal versuchen."
+
+msgid "Guides"
+msgstr "Reiseleiter"
+
+msgid "Guide"
+msgstr "Reiseleitung"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "WhatsApp or phone"
+msgstr "WhatsApp oder Telefon"
+
+msgid "Trip type"
+msgstr "Reiseart"
+
+msgid "Tour language"
+msgstr "Tour-Sprache"
+
+msgid "What would you like to see?"
+msgstr "Was möchten Sie sehen?"
+
+msgid "9 or more"
+msgstr "9 oder mehr"
+
+msgid "Not sure yet"
+msgstr "Noch unsicher"
+
+msgid "City tour"
+msgstr "Stadttour"
+
+msgid "Cruise shore excursion"
+msgstr "Landausflug (Kreuzfahrt)"
+
+msgid "Airport layover"
+msgstr "Zwischenstopp am Flughafen"
+
+msgid "Shopping"
+msgstr "Shopping"
+
+msgid "Yacht"
+msgstr "Yacht"
+
+msgid "Multi-day"
+msgstr "Mehrtägig"
+
+msgid "No preference"
+msgstr "Keine Präferenz"
+
+msgid "Other"
+msgstr "Andere"
+
+msgid "Custom tour"
+msgstr "Individuelle Tour"
+
+msgid "Thank you, we have your request. We will write or call you back."
+msgstr "Vielen Dank, Ihre Anfrage ist bei uns. Wir schreiben Ihnen oder rufen Sie zurück."
+
+msgid "Send request"
+msgstr "Anfrage senden"
+
+msgid "Send on WhatsApp"
+msgstr "Per WhatsApp senden"
+
+msgid "We use your details only to answer your request."
+msgstr "Wir verwenden Ihre Daten nur, um Ihre Anfrage zu beantworten."
+
+msgid "Please add your name and an email or phone number."
+msgstr "Bitte geben Sie Ihren Namen und eine E-Mail-Adresse oder Telefonnummer an."
+
+msgid "Please check your email address."
+msgstr "Bitte prüfen Sie Ihre E-Mail-Adresse."
+
+msgid "This page was open for too long. Please send your request again."
+msgstr "Diese Seite war zu lange geöffnet. Bitte senden Sie Ihre Anfrage noch einmal."
+
+msgid "Too many requests. Please try again later or message us on WhatsApp."
+msgstr "Zu viele Anfragen. Bitte versuchen Sie es später noch einmal oder schreiben Sie uns auf WhatsApp."
+
+msgid "Your request could not be sent. Please try again or message us on WhatsApp."
+msgstr "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal oder schreiben Sie uns auf WhatsApp."
+
+msgid "Private"
+msgstr "Privat"
+
+msgid "Small group"
+msgstr "Kleine Gruppe"
+
+msgid "Included"
+msgstr "Enthalten"
+
+msgid "Not included"
+msgstr "Nicht enthalten"
+
+msgid "Meeting and pickup"
+msgstr "Treffpunkt und Abholung"
+
+msgid "What to bring"
+msgstr "Was Sie mitbringen sollten"
+
+msgid "Good to know"
+msgstr "Gut zu wissen"
+
+msgid "Itinerary"
+msgstr "Ablauf"
+
+msgid "FAQ"
+msgstr "Häufige Fragen"
+
+msgid "per person"
+msgstr "pro Person"
+
+msgid "per group (up to %d)"
+msgstr "pro Gruppe (bis %d)"
+
+msgid "per group"
+msgstr "pro Gruppe"
+
+msgid "from %s"
+msgstr "ab %s"
+
+msgid "Our guides"
+msgstr "Unsere Reiseleiter"
+
+msgid "All guides"
+msgstr "Alle Reiseleiter"
+
+msgid "Find a tour"
+msgstr "Tour suchen"
+
+msgid "All tours"
+msgstr "Alle Touren"
+
+msgid "Find tours"
+msgstr "Touren finden"
+
+msgid "Prefer to talk first? %1$sMessage us on WhatsApp%2$s or call %3$s."
+msgstr "Lieber erst sprechen? %1$sSchreiben Sie uns auf WhatsApp%2$s oder rufen Sie an: %3$s."
+
+msgid "Recommended"
+msgstr "Empfohlen"
+
+msgid "Price: low to high"
+msgstr "Preis: aufsteigend"
+
+msgid "Price: high to low"
+msgstr "Preis: absteigend"
+
+msgid "Duration: shortest first"
+msgstr "Dauer: kürzeste zuerst"
+
+msgid "Duration: longest first"
+msgstr "Dauer: längste zuerst"
+
+msgid "Filter tours"
+msgstr "Touren filtern"
+
+msgid "Under $150"
+msgstr "Unter 150 US$"
+
+msgid "1 tour"
+msgstr "1 Tour"
+
+msgid "%d tours"
+msgstr "%d Touren"
+
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+msgid "Tours"
+msgstr "Touren"
+
+msgid "Terms and conditions"
+msgstr "Allgemeine Geschäftsbedingungen"
+
+msgid "Previous tours"
+msgstr "Vorherige Touren"
+
+msgid "Next tours"
+msgstr "Nächste Touren"
+
+msgid "WhatsApp (second number)"
+msgstr "WhatsApp (zweite Nummer)"
+
+msgid "Policies"
+msgstr "Richtlinien"
+
+msgid "Follow us"
+msgstr "Folgen Sie uns"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Second number if we do not answer: %1$s (%2$s)"
+msgstr "Zweite Nummer, falls wir nicht antworten: %1$s (%2$s)"
+
+msgid "Skip to content"
+msgstr "Zum Inhalt springen"
+
+msgid "localtouristanbul, home"
+msgstr "localtouristanbul, Startseite"
+
+msgid "Main"
+msgstr "Hauptmenü"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Close menu"
+msgstr "Menü schließen"
+
+msgid "Message us on WhatsApp"
+msgstr "Schreiben Sie uns auf WhatsApp"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Breadcrumb"
+msgstr "Navigationspfad"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Request this guide"
+msgstr "Diese Reiseleitung anfragen"
+
+msgid "%1$s leads every tour in %2$s."
+msgstr "%1$s leitet jede Tour auf %2$s."
+
+msgid "See all tours"
+msgstr "Alle Touren ansehen"
+
+msgid "%s: date and group size"
+msgstr "%s: Datum und Gruppengröße"
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid "What’s included"
+msgstr "Leistungen"
+
+msgid "Cancellation policy"
+msgstr "Stornobedingungen"
+
+msgid "Tour photos"
+msgstr "Fotos der Tour"
+
+msgid "%d photos, swipe to see more"
+msgstr "%d Fotos, zum Ansehen wischen"
+
+msgid "%s; other languages on request"
+msgstr "%s; weitere Sprachen auf Anfrage"
+
+msgid "Save tour details as PDF"
+msgstr "Tourdetails als PDF speichern"
+
+msgid "On this page"
+msgstr "Auf dieser Seite"
+
+msgid "Check availability"
+msgstr "Verfügbarkeit prüfen"
+
+msgid "Send us your date and group size and we check availability for you."
+msgstr "Schicken Sie uns Datum und Gruppengröße, wir prüfen die Verfügbarkeit für Sie."
+
+msgid "Ask on WhatsApp"
+msgstr "Per WhatsApp fragen"
+
+msgid "Email us"
+msgstr "E-Mail schreiben"
+
+msgid "Your vehicle"
+msgstr "Ihr Fahrzeug"
+
+msgid "Full terms"
+msgstr "Vollständige Bedingungen"
+
+msgid "Price and booking"
+msgstr "Preis und Buchung"
+
+msgid "Choose a date"
+msgstr "Datum wählen"
+
+msgid "Van with driver"
+msgstr "Van mit Fahrer"
+
+msgid "Questions first? %1$s or call %2$s."
+msgstr "Noch Fragen? %1$s oder rufen Sie an: %2$s."
+
+msgid "Related tours"
+msgstr "Ähnliche Touren"
+
+msgid "Questions? Write to %1$s or message us on WhatsApp: %2$s."
+msgstr "Fragen? Schreiben Sie an %1$s oder per WhatsApp: %2$s."
+
+msgid "F j, Y"
+msgstr "j. F Y"
+
+msgid "%s, Istanbul tour guide"
+msgstr "%s, Reiseleitung in Istanbul"
+
+msgid "Book online"
+msgstr "Online buchen"
+
+msgid ". "
+msgstr ". "
+
+msgid ", "
+msgstr ", "
+
+msgid "%1$d extra guest, %2$s, paid during the tour"
+msgid_plural "%1$d extra guests, %2$s each, paid during the tour"
+msgstr[0] "%1$d weiterer Gast, %2$s, zahlbar während der Tour"
+msgstr[1] "%1$d weitere Gäste, je %2$s, zahlbar während der Tour"
+
+msgid "up to %d guest"
+msgid_plural "up to %d guests"
+msgstr[0] "bis zu %d Gast"
+msgstr[1] "bis zu %d Gäste"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s Tag"
+msgstr[1] "%s Tage"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s Stunde"
+msgstr[1] "%s Stunden"
+
+msgid "%d tour"
+msgid_plural "%d tours"
+msgstr[0] "%d Tour"
+msgstr[1] "%d Touren"
+
+msgid "See %d tour"
+msgid_plural "See all %d tours"
+msgstr[0] "%d Tour ansehen"
+msgstr[1] "Alle %d Touren ansehen"
+
+msgid "Hagia Sophia and its minarets behind the trees of Sultanahmet Square"
+msgstr "Die Hagia Sophia und ihre Minarette hinter den Bäumen des Sultanahmet-Platzes"
+
+msgid "A cruise ship arriving at the Istanbul port, seen from the quay"
+msgstr "Ein Kreuzfahrtschiff läuft in den Hafen von Istanbul ein, vom Kai aus gesehen"
+
+msgid "A plane passing over Galata Tower and the Golden Horn shoreline"
+msgstr "Ein Flugzeug über dem Galataturm und dem Ufer des Goldenen Horns"
+
+msgid "Aerial view of Hagia Sophia and Sultanahmet Park with the Bosphorus behind"
+msgstr "Luftbild der Hagia Sophia und des Sultanahmet-Parks mit dem Bosporus dahinter"
+
+msgid "A private yacht on the Bosphorus at night under the lit bridge"
+msgstr "Eine Privatyacht nachts auf dem Bosporus unter der beleuchteten Brücke"
+
+msgid "Süleymaniye Mosque lit at night above restaurant boats on the Golden Horn"
+msgstr "Die beleuchtete Süleymaniye-Moschee über den Restaurantbooten am Goldenen Horn"
+
+msgid "A woman in a long red dress on a cobbled shopping street below Galata Tower"
+msgstr "Eine Frau in langem rotem Kleid in einer gepflasterten Einkaufsstraße unterhalb des Galataturms"
+
+msgid "Pink tulips in front of the Blue Mosque in spring"
+msgstr "Rosa Tulpen vor der Blauen Moschee im Frühling"
+
+msgid "A glass of Turkish tea by the water with the Maiden’s Tower behind"
+msgstr "Ein Glas türkischer Tee am Wasser, dahinter der Mädchenturm"
+
+msgid "A white yacht anchored in clear green water off a wooded island"
+msgstr "Eine weiße Yacht ankert in klarem grünem Wasser vor einer bewaldeten Insel"
+
+msgid "A group of visitors in headscarves smiling inside the Blue Mosque"
+msgstr "Eine Gruppe lächelnder Gäste mit Kopftüchern in der Blauen Moschee"
+
+msgid "A seagull in front of Hagia Sophia and the old city ruins"
+msgstr "Eine Möwe vor der Hagia Sophia und den Ruinen der Altstadt"
+
+msgid "Galata Tower above Karaköy and the Galata Bridge on a sunny day"
+msgstr "Der Galataturm über Karaköy und der Galatabrücke an einem sonnigen Tag"
+
+msgid "Evil-eye charms on embroidered bags at a bazaar stall"
+msgstr "Nazar-Amulette an bestickten Taschen an einem Basarstand"
+
+msgid "Guide holding a name sign at Galataport next to private vans"
+msgstr "Reiseleitung mit Namensschild am Galataport neben privaten Vans"
+
+msgid "A black Mercedes van in front of the old city, with interior photos"
+msgstr "Ein schwarzer Mercedes-Van vor der Altstadt, mit Fotos des Innenraums"
+
+msgid "The New Mosque and Eminönü waterfront with Turkish flags"
+msgstr "Die Neue Moschee und das Ufer von Eminönü mit türkischen Flaggen"
+
+msgid "A collage of Istanbul landmarks: Maiden’s Tower, Ortaköy, Galata Tower and mosques"
+msgstr "Collage mit Istanbuler Sehenswürdigkeiten: Mädchenturm, Ortaköy, Galataturm und Moscheen"
+
+msgid "A collage of Türkiye: balloons over Cappadocia, Pamukkale, Ephesus and Istanbul"
+msgstr "Collage der Türkei: Ballons über Kappadokien, Pamukkale, Ephesos und Istanbul"
+
+msgid "The Bosphorus Bridge over blue water with sailing boats"
+msgstr "Die Bosporus-Brücke über blauem Wasser mit Segelbooten"
+
+msgid "Hagia Sophia and Sultanahmet Park from above, with the Bosphorus behind"
+msgstr "Hagia Sophia und Sultanahmet-Park von oben, dahinter der Bosporus"
+
+msgid "The blue-tiled domes inside the Blue Mosque"
+msgstr "Die blau gefliesten Kuppeln in der Blauen Moschee"
+
+msgid "A tiled hall inside Topkapı Palace"
+msgstr "Ein gefliester Saal im Topkapı-Palast"
+
+msgid "Carpets and cushions on a rooftop above the Golden Horn"
+msgstr "Teppiche und Kissen auf einer Dachterrasse über dem Goldenen Horn"
+
+msgid "Chandeliers under the dome of Hagia Sophia"
+msgstr "Kronleuchter unter der Kuppel der Hagia Sophia"
+
+msgid "Shoppers under the arches of the Spice Bazaar"
+msgstr "Besucher unter den Bögen des Gewürzbasars"
+
+msgid "Hagia Sophia seen from Sultanahmet Square"
+msgstr "Die Hagia Sophia vom Sultanahmet-Platz aus"
+
+msgid "The Medusa head at the foot of a column in the Basilica Cistern"
+msgstr "Das Medusenhaupt am Fuß einer Säule in der Basilika-Zisterne"
+
+msgid "Süleymaniye Mosque above the ferries of the Golden Horn"
+msgstr "Die Süleymaniye-Moschee über den Fähren am Goldenen Horn"
+
+msgid "Guests at a tea garden overlooking the Golden Horn"
+msgstr "Gäste in einem Teegarten mit Blick auf das Goldene Horn"
+
+msgid "Hagia Sophia in evening light"
+msgstr "Die Hagia Sophia im Abendlicht"
+
+msgid "The gate of Topkapı Palace"
+msgstr "Das Tor des Topkapı-Palastes"
+
+msgid "Columns reflected in the water of the Basilica Cistern"
+msgstr "Säulen spiegeln sich im Wasser der Basilika-Zisterne"
+
+msgid "A guest photographing a ferry on the Bosphorus"
+msgstr "Ein Gast fotografiert eine Fähre auf dem Bosporus"
+
+msgid "Red trams on İstiklal Street"
+msgstr "Rote Straßenbahnen in der İstiklal-Straße"
+
+msgid "Seagulls around Galata Tower at dusk"
+msgstr "Möwen um den Galataturm in der Dämmerung"
+
+msgid "Çamlıca Mosque above its hillside gardens"
+msgstr "Die Çamlıca-Moschee über ihren Hanggärten"
+
+msgid "A street leading up to Galata Tower"
+msgstr "Eine Straße hinauf zum Galataturm"
+
+msgid "Boats on the Eminönü waterfront in front of the New Mosque"
+msgstr "Boote am Ufer von Eminönü vor der Neuen Moschee"
+
+msgid "Turkish sweets and spices on a bazaar stall"
+msgstr "Türkische Süßigkeiten und Gewürze an einem Basarstand"
+
+msgid "A tour boat passing under the Bosphorus Bridge"
+msgstr "Ein Ausflugsboot unter der Bosporus-Brücke"
+
+msgid "A seagull over the Bosphorus with Haydarpaşa station behind"
+msgstr "Eine Möwe über dem Bosporus, dahinter der Bahnhof Haydarpaşa"
+
+msgid "Çamlıca Mosque on the Asian side, seen from above"
+msgstr "Die Çamlıca-Moschee auf der asiatischen Seite, von oben gesehen"
+
+msgid "White motor yacht on the Bosphorus"
+msgstr "Weiße Motoryacht auf dem Bosporus"
+
+msgid "A table set for lunch on the yacht deck"
+msgstr "Ein gedeckter Mittagstisch an Deck der Yacht"
+
+msgid "Motor yacht under way on the Bosphorus"
+msgstr "Motoryacht in Fahrt auf dem Bosporus"
+
+msgid "The Maiden’s Tower off Üsküdar"
+msgstr "Der Mädchenturm vor Üsküdar"
+
+msgid "The old city skyline at sunset, seen from the water"
+msgstr "Die Silhouette der Altstadt bei Sonnenuntergang, vom Wasser aus"
+
+msgid "Motor yacht passing the Maiden’s Tower"
+msgstr "Motoryacht vor dem Mädchenturm"
+
+msgid "The cabin and galley of the yacht"
+msgstr "Kabine und Bordküche der Yacht"
+
+msgid "Old wooden mansions on the Bosphorus shore"
+msgstr "Alte Holzvillen am Bosporusufer"
+
+msgid "Galata Tower and the bridge lit up at night"
+msgstr "Galataturm und Brücke bei Nacht beleuchtet"
+
+msgid "Hagia Sophia lit up at night"
+msgstr "Die Hagia Sophia bei Nacht beleuchtet"
+
+msgid "Ortaköy Mosque and the Bosphorus Bridge at night"
+msgstr "Die Ortaköy-Moschee und die Bosporus-Brücke bei Nacht"
+
+msgid "The Blue Mosque at sunset"
+msgstr "Die Blaue Moschee bei Sonnenuntergang"
+
+msgid "Leather seats inside the Sprinter"
+msgstr "Ledersitze im Sprinter"
+
+msgid "Black Mercedes-Benz Sprinter"
+msgstr "Schwarzer Mercedes-Benz Sprinter"
+
+msgid "Seats and screen at the front of the Sprinter cabin"
+msgstr "Sitze und Bildschirm vorn im Sprinter"
+
+msgid "Facing leather seats and a table inside the van"
+msgstr "Gegenüberliegende Ledersitze und ein Tisch im Van"
+
+msgid "Ortaköy Mosque at sunset"
+msgstr "Die Ortaköy-Moschee bei Sonnenuntergang"
+
+msgid "The waterfront promenade at Galataport"
+msgstr "Die Uferpromenade am Galataport"
+
+msgid "The entrance of the Spice Bazaar, signed Mısır Çarşısı 1664"
+msgstr "Der Eingang des Gewürzbasars mit dem Schild Mısır Çarşısı 1664"
+
+msgid "Gold necklaces and bracelets in a jeweller’s window"
+msgstr "Goldketten und Armbänder im Schaufenster eines Juweliers"
+
+msgid "Handmade carpets in a shop"
+msgstr "Handgeknüpfte Teppiche in einem Geschäft"
+
+msgid "Painted ceramics and lamps in a bazaar shop"
+msgstr "Bemalte Keramik und Lampen in einem Basarladen"
+
+msgid "Leather bags in a shop window"
+msgstr "Ledertaschen im Schaufenster"
+
+msgid "An entrance of the Grand Bazaar"
+msgstr "Ein Eingang zum Großen Basar"
+
+msgid "Rings on display at a jeweller"
+msgstr "Ringe in der Auslage eines Juweliers"
+
+msgid "Turkish delight in many flavours"
+msgstr "Lokum in vielen Sorten"
+
+msgid "The Blue Mosque behind palm trees and fountains"
+msgstr "Die Blaue Moschee hinter Palmen und Springbrunnen"
+
+msgid "The German Fountain on Sultanahmet Square"
+msgstr "Der Deutsche Brunnen auf dem Sultanahmet-Platz"
+
+msgid "The courtyard of the Blue Mosque"
+msgstr "Der Hof der Blauen Moschee"
+
+msgid "The golden domes inside Hagia Sophia"
+msgstr "Die goldenen Kuppeln in der Hagia Sophia"
+
+msgid "The Obelisk of Theodosius on the Hippodrome"
+msgstr "Der Theodosius-Obelisk auf dem Hippodrom"
+
+msgid "Painted arches of the Grand Bazaar"
+msgstr "Bemalte Bögen im Großen Basar"
+
+msgid "Ortaköy Mosque under the Bosphorus Bridge"
+msgstr "Die Ortaköy-Moschee unter der Bosporus-Brücke"
+
+msgid "The Golden Horn and Bosphorus seen from above the old city"
+msgstr "Goldenes Horn und Bosporus, von oberhalb der Altstadt gesehen"
+
+msgid "Ferries in front of the old city"
+msgstr "Fähren vor der Altstadt"
+
+msgid "Süleymaniye Mosque above the water at dusk"
+msgstr "Die Süleymaniye-Moschee über dem Wasser in der Dämmerung"
+
+msgid "A cruise ship on the Bosphorus"
+msgstr "Ein Kreuzfahrtschiff auf dem Bosporus"
+
+msgid "A cruise ship on the Bosphorus at sunset"
+msgstr "Ein Kreuzfahrtschiff auf dem Bosporus bei Sonnenuntergang"
+
+msgid "Hot air balloons over Göreme in Cappadocia"
+msgstr "Heißluftballons über Göreme in Kappadokien"
+
+msgid "Balloons over the rock formations of Cappadocia"
+msgstr "Ballons über den Felsformationen Kappadokiens"
+
+msgid "Fairy chimneys in Cappadocia"
+msgstr "Feenkamine in Kappadokien"
+
+msgid "The Library of Celsus in Ephesus"
+msgstr "Die Celsus-Bibliothek in Ephesos"
+
+msgid "The white terraces of Pamukkale at sunset"
+msgstr "Die weißen Terrassen von Pamukkale bei Sonnenuntergang"
+
+msgid "The old harbour of Antalya at sunset"
+msgstr "Der alte Hafen von Antalya bei Sonnenuntergang"
+
+msgid "A waterfall near Antalya"
+msgstr "Ein Wasserfall bei Antalya"
+
+msgid "The Mevlana Museum with its green dome in Konya"
+msgstr "Das Mevlana-Museum mit seiner grünen Kuppel in Konya"
+
+msgid "The Temple of Apollo in Side"
+msgstr "Der Apollontempel in Side"
+
+msgid "Turkish pide fresh from the oven, with salad"
+msgstr "Türkische Pide frisch aus dem Ofen, mit Salat"
+
+msgid "Black Mercedes van in front of Hagia Sophia"
+msgstr "Schwarzer Mercedes-Van vor der Hagia Sophia"
+
+msgid "Hagia Sophia and Sultanahmet Park from above, with the Bosphorus and the Asian shore behind"
+msgstr "Hagia Sophia und Sultanahmet-Park von oben, dahinter der Bosporus und das asiatische Ufer"
+
+msgid "A glass of Turkish tea on the waterfront at dusk, with the Maiden's Tower behind"
+msgstr "Ein Glas türkischer Tee am Wasser in der Dämmerung, dahinter der Mädchenturm"
+
+msgid "A cruise ship arriving in Istanbul, seen from the quay"
+msgstr "Ein Kreuzfahrtschiff kommt in Istanbul an, vom Kai aus gesehen"
+
+msgid "A plane flying over Galata Tower and the Golden Horn"
+msgstr "Ein Flugzeug über dem Galataturm und dem Goldenen Horn"
+
+msgid "Davut İshaki, Istanbul tour guide"
+msgstr "Davut İshaki, Reiseleitung in Istanbul"
+
+msgid "Celal Akgül, Istanbul tour guide"
+msgstr "Celal Akgül, Reiseleitung in Istanbul"
+

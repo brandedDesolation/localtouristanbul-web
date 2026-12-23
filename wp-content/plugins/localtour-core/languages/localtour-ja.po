@@ -1,0 +1,756 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Local Tour Istanbul\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Please choose a date for your tour."
+msgstr "ツアーの日付を選んでください。"
+
+msgid "Previous month"
+msgstr "前の月"
+
+msgid "Next month"
+msgstr "次の月"
+
+msgid "%1$s × %2$s guests"
+msgstr "%1$s × %2$s名"
+
+msgid "Extra guests: %1$s × %2$s, paid during the tour"
+msgstr "追加人数：%1$s名 × %2$s（ツアー当日払い）"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Guests"
+msgstr "人数"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Book this tour"
+msgstr "このツアーを予約する"
+
+msgid "You pay on the next page. More than %d guests? Message us."
+msgstr "お支払いは次のページです。%d名を超える場合はご連絡ください。"
+
+msgid "Please check the number of guests."
+msgstr "人数をご確認ください。"
+
+msgid "Please choose a new date for %s."
+msgstr "%sの日付を選び直してください。"
+
+msgid "your tour"
+msgstr "ツアー"
+
+msgid "Tour date"
+msgstr "ツアー日"
+
+msgid "Children"
+msgstr "お子様"
+
+msgid "Of these, children aged %s"
+msgstr "うち%s歳のお子様"
+
+msgid "Extra guests"
+msgstr "追加人数"
+
+msgid "Remove %s"
+msgstr "%sを削除"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Phone or WhatsApp, with country code"
+msgstr "電話番号またはWhatsApp（国番号付き）"
+
+msgid "Hotel, ship or flight, and anything we should know"
+msgstr "ホテル名・船名・便名、その他お知らせいただきたいこと"
+
+msgid "We use your details only for your booking."
+msgstr "いただいた情報はご予約のためにのみ使用します。"
+
+msgid "Privacy policy"
+msgstr "プライバシーポリシー"
+
+msgid "Pay now"
+msgstr "支払う"
+
+msgid "Phone and WhatsApp"
+msgstr "電話・WhatsApp"
+
+msgid "Email"
+msgstr "メールアドレス"
+
+msgid "Tax office and no."
+msgstr "税務署・納税番号"
+
+msgid "MERSİS no."
+msgstr "MERSİS番号"
+
+msgid "Company"
+msgstr "会社名"
+
+msgid "Licensed agency"
+msgstr "免許取得旅行会社"
+
+msgid "Licence"
+msgstr "免許"
+
+msgid "TÜRSAB A Group licence %s"
+msgstr "TÜRSAB Aグループ免許 %s"
+
+msgid "Address"
+msgstr "住所"
+
+msgid "Türkiye"
+msgstr "トルコ"
+
+msgid "Test payment"
+msgstr "テスト決済"
+
+msgid "Only on the test site: the order is marked as paid and no money is taken."
+msgstr "テストサイトでのみ：注文は支払い済みになり、実際の請求はありません。"
+
+msgid "Credit or debit card"
+msgstr "クレジットカード・デビットカード"
+
+msgid "You pay on the secure iyzico page and come back here."
+msgstr "iyzicoの安全なページでお支払い後、このサイトに戻ります。"
+
+msgid "The payment page could not be opened. Please try again or message us on WhatsApp."
+msgstr "決済ページを開けませんでした。もう一度お試しいただくか、WhatsAppでご連絡ください。"
+
+msgid "The payment did not go through and nothing was booked. You can try again."
+msgstr "お支払いが完了せず、予約は成立していません。もう一度お試しいただけます。"
+
+msgid "Guides"
+msgstr "ガイド"
+
+msgid "Guide"
+msgstr "ガイド"
+
+msgid "Name"
+msgstr "お名前"
+
+msgid "WhatsApp or phone"
+msgstr "WhatsAppまたは電話番号"
+
+msgid "Trip type"
+msgstr "ツアーの種類"
+
+msgid "Tour language"
+msgstr "ツアーの言語"
+
+msgid "What would you like to see?"
+msgstr "見たいもの・ご希望"
+
+msgid "9 or more"
+msgstr "9名以上"
+
+msgid "Not sure yet"
+msgstr "未定"
+
+msgid "City tour"
+msgstr "市内観光"
+
+msgid "Cruise shore excursion"
+msgstr "クルーズ寄港地ツアー"
+
+msgid "Airport layover"
+msgstr "空港乗り継ぎ"
+
+msgid "Shopping"
+msgstr "ショッピング"
+
+msgid "Yacht"
+msgstr "ヨット"
+
+msgid "Multi-day"
+msgstr "複数日"
+
+msgid "No preference"
+msgstr "指定なし"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Custom tour"
+msgstr "オーダーメイドツアー"
+
+msgid "Thank you, we have your request. We will write or call you back."
+msgstr "リクエストを受け付けました。メールまたはお電話でご連絡します。"
+
+msgid "Send request"
+msgstr "リクエストを送信"
+
+msgid "Send on WhatsApp"
+msgstr "WhatsAppで送信"
+
+msgid "We use your details only to answer your request."
+msgstr "いただいた情報はご返信のためにのみ使用します。"
+
+msgid "Please add your name and an email or phone number."
+msgstr "お名前と、メールアドレスまたは電話番号を入力してください。"
+
+msgid "Please check your email address."
+msgstr "メールアドレスをご確認ください。"
+
+msgid "This page was open for too long. Please send your request again."
+msgstr "ページを開いてから時間が経ちすぎました。もう一度送信してください。"
+
+msgid "Too many requests. Please try again later or message us on WhatsApp."
+msgstr "送信回数が多すぎます。しばらくしてからお試しいただくか、WhatsAppでご連絡ください。"
+
+msgid "Your request could not be sent. Please try again or message us on WhatsApp."
+msgstr "送信できませんでした。もう一度お試しいただくか、WhatsAppでご連絡ください。"
+
+msgid "Private"
+msgstr "プライベート"
+
+msgid "Small group"
+msgstr "少人数グループ"
+
+msgid "Included"
+msgstr "含まれるもの"
+
+msgid "Not included"
+msgstr "含まれないもの"
+
+msgid "Meeting and pickup"
+msgstr "集合・送迎"
+
+msgid "What to bring"
+msgstr "持ち物"
+
+msgid "Good to know"
+msgstr "ご案内"
+
+msgid "Itinerary"
+msgstr "行程"
+
+msgid "FAQ"
+msgstr "よくある質問"
+
+msgid "per person"
+msgstr "（1名あたり）"
+
+msgid "per group (up to %d)"
+msgstr "（1グループ・最大%d名）"
+
+msgid "per group"
+msgstr "（1グループ）"
+
+msgid "from %s"
+msgstr "%sから"
+
+msgid "Our guides"
+msgstr "ガイド紹介"
+
+msgid "All guides"
+msgstr "すべてのガイド"
+
+msgid "Find a tour"
+msgstr "ツアーを探す"
+
+msgid "All tours"
+msgstr "すべてのツアー"
+
+msgid "Find tours"
+msgstr "ツアーを探す"
+
+msgid "Prefer to talk first? %1$sMessage us on WhatsApp%2$s or call %3$s."
+msgstr "まずはご相談したい方は%1$sWhatsAppでメッセージ%2$s、またはお電話で%3$s。"
+
+msgid "Recommended"
+msgstr "おすすめ順"
+
+msgid "Price: low to high"
+msgstr "料金の安い順"
+
+msgid "Price: high to low"
+msgstr "料金の高い順"
+
+msgid "Duration: shortest first"
+msgstr "所要時間の短い順"
+
+msgid "Duration: longest first"
+msgstr "所要時間の長い順"
+
+msgid "Filter tours"
+msgstr "ツアーを絞り込む"
+
+msgid "Under $150"
+msgstr "150ドル未満"
+
+msgid "1 tour"
+msgstr "1件のツアー"
+
+msgid "%d tours"
+msgstr "%d件のツアー"
+
+msgid "Sort by"
+msgstr "並び替え"
+
+msgid "Tours"
+msgstr "ツアー"
+
+msgid "Terms and conditions"
+msgstr "利用規約"
+
+msgid "Previous tours"
+msgstr "前のツアー"
+
+msgid "Next tours"
+msgstr "次のツアー"
+
+msgid "WhatsApp (second number)"
+msgstr "WhatsApp（第2連絡先）"
+
+msgid "Policies"
+msgstr "規約"
+
+msgid "Follow us"
+msgstr "フォローする"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Second number if we do not answer: %1$s (%2$s)"
+msgstr "つながらない場合の第2連絡先：%1$s（%2$s）"
+
+msgid "Skip to content"
+msgstr "本文へスキップ"
+
+msgid "localtouristanbul, home"
+msgstr "localtouristanbul、ホーム"
+
+msgid "Main"
+msgstr "メイン"
+
+msgid "Menu"
+msgstr "メニュー"
+
+msgid "Close menu"
+msgstr "メニューを閉じる"
+
+msgid "Message us on WhatsApp"
+msgstr "WhatsAppでメッセージ"
+
+msgid "Contact"
+msgstr "お問い合わせ"
+
+msgid "Breadcrumb"
+msgstr "パンくずリスト"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Request this guide"
+msgstr "このガイドを指名する"
+
+msgid "%1$s leads every tour in %2$s."
+msgstr "%1$sがすべてのツアーを%2$sでご案内します。"
+
+msgid "See all tours"
+msgstr "すべてのツアーを見る"
+
+msgid "%s: date and group size"
+msgstr "%s：日付と人数"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "What’s included"
+msgstr "料金に含まれるもの"
+
+msgid "Cancellation policy"
+msgstr "キャンセルポリシー"
+
+msgid "Tour photos"
+msgstr "ツアーの写真"
+
+msgid "%d photos, swipe to see more"
+msgstr "写真%d枚（スワイプで表示）"
+
+msgid "%s; other languages on request"
+msgstr "%s（その他の言語はご相談ください）"
+
+msgid "Save tour details as PDF"
+msgstr "ツアー詳細をPDFで保存"
+
+msgid "On this page"
+msgstr "このページの内容"
+
+msgid "Check availability"
+msgstr "空き状況を確認"
+
+msgid "Send us your date and group size and we check availability for you."
+msgstr "日付と人数をお送りいただければ、空き状況を確認します。"
+
+msgid "Ask on WhatsApp"
+msgstr "WhatsAppで問い合わせる"
+
+msgid "Email us"
+msgstr "メールで問い合わせる"
+
+msgid "Your vehicle"
+msgstr "ご利用の車両"
+
+msgid "Full terms"
+msgstr "規約の全文"
+
+msgid "Price and booking"
+msgstr "料金と予約"
+
+msgid "Choose a date"
+msgstr "日付を選ぶ"
+
+msgid "Van with driver"
+msgstr "ドライバー付きバン"
+
+msgid "Questions first? %1$s or call %2$s."
+msgstr "ご質問は%1$s、またはお電話で%2$s。"
+
+msgid "Related tours"
+msgstr "関連ツアー"
+
+msgid "Questions? Write to %1$s or message us on WhatsApp: %2$s."
+msgstr "ご質問は%1$s、またはWhatsApp（%2$s）までご連絡ください。"
+
+msgid "F j, Y"
+msgstr "Y年n月j日"
+
+msgid "%s, Istanbul tour guide"
+msgstr "%s、イスタンブールの観光ガイド"
+
+msgid "Book online"
+msgstr "オンライン予約"
+
+msgid ". "
+msgstr "。"
+
+msgid ", "
+msgstr "、"
+
+msgid "%1$d extra guest, %2$s, paid during the tour"
+msgid_plural "%1$d extra guests, %2$s each, paid during the tour"
+msgstr[0] "追加%1$d名、お一人%2$s（ツアー当日払い）"
+
+msgid "up to %d guest"
+msgid_plural "up to %d guests"
+msgstr[0] "最大%d名"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s日間"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s時間"
+
+msgid "%d tour"
+msgid_plural "%d tours"
+msgstr[0] "%d件のツアー"
+
+msgid "See %d tour"
+msgid_plural "See all %d tours"
+msgstr[0] "全%dツアーを見る"
+
+msgid "Hagia Sophia and its minarets behind the trees of Sultanahmet Square"
+msgstr "スルタンアフメット広場の木々の向こうに見えるアヤソフィアとミナレット"
+
+msgid "A cruise ship arriving at the Istanbul port, seen from the quay"
+msgstr "埠頭から見た、イスタンブール港に到着するクルーズ船"
+
+msgid "A plane passing over Galata Tower and the Golden Horn shoreline"
+msgstr "ガラタ塔と金角湾の岸辺の上を飛ぶ飛行機"
+
+msgid "Aerial view of Hagia Sophia and Sultanahmet Park with the Bosphorus behind"
+msgstr "ボスポラス海峡を背にしたアヤソフィアとスルタンアフメット公園の空撮"
+
+msgid "A private yacht on the Bosphorus at night under the lit bridge"
+msgstr "夜、ライトアップされた橋の下を行くプライベートヨット"
+
+msgid "Süleymaniye Mosque lit at night above restaurant boats on the Golden Horn"
+msgstr "金角湾のレストラン船の上に浮かぶ夜のスレイマニエ・モスク"
+
+msgid "A woman in a long red dress on a cobbled shopping street below Galata Tower"
+msgstr "ガラタ塔の下の石畳の商店街に立つ、赤いロングドレスの女性"
+
+msgid "Pink tulips in front of the Blue Mosque in spring"
+msgstr "春のブルーモスク前に咲くピンクのチューリップ"
+
+msgid "A glass of Turkish tea by the water with the Maiden’s Tower behind"
+msgstr "海辺のトルコ紅茶と、背後の乙女の塔"
+
+msgid "A white yacht anchored in clear green water off a wooded island"
+msgstr "緑の島の沖、澄んだ海に停泊する白いヨット"
+
+msgid "A group of visitors in headscarves smiling inside the Blue Mosque"
+msgstr "ブルーモスクの中で微笑む、スカーフ姿の見学者たち"
+
+msgid "A seagull in front of Hagia Sophia and the old city ruins"
+msgstr "アヤソフィアと旧市街の遺跡の前を飛ぶカモメ"
+
+msgid "Galata Tower above Karaköy and the Galata Bridge on a sunny day"
+msgstr "晴れた日のカラキョイ、ガラタ橋とガラタ塔"
+
+msgid "Evil-eye charms on embroidered bags at a bazaar stall"
+msgstr "バザールの店先に並ぶ、魔除けの目玉飾りが付いた刺繍バッグ"
+
+msgid "Guide holding a name sign at Galataport next to private vans"
+msgstr "ガラタポートで専用バンの横に立ち、名前のボードを持つガイド"
+
+msgid "A black Mercedes van in front of the old city, with interior photos"
+msgstr "旧市街の前の黒いメルセデスのバンと車内の写真"
+
+msgid "The New Mosque and Eminönü waterfront with Turkish flags"
+msgstr "トルコ国旗がはためくエミノニュの海沿いとイェニ・モスク"
+
+msgid "A collage of Istanbul landmarks: Maiden’s Tower, Ortaköy, Galata Tower and mosques"
+msgstr "イスタンブールの名所のコラージュ：乙女の塔、オルタキョイ、ガラタ塔、モスク"
+
+msgid "A collage of Türkiye: balloons over Cappadocia, Pamukkale, Ephesus and Istanbul"
+msgstr "トルコのコラージュ：カッパドキアの気球、パムッカレ、エフェソス、イスタンブール"
+
+msgid "The Bosphorus Bridge over blue water with sailing boats"
+msgstr "ヨットの浮かぶ青い海とボスポラス大橋"
+
+msgid "Hagia Sophia and Sultanahmet Park from above, with the Bosphorus behind"
+msgstr "上空から見たアヤソフィアとスルタンアフメット公園、奥にボスポラス海峡"
+
+msgid "The blue-tiled domes inside the Blue Mosque"
+msgstr "青いタイルで飾られたブルーモスク内部のドーム"
+
+msgid "A tiled hall inside Topkapı Palace"
+msgstr "トプカプ宮殿のタイル張りの広間"
+
+msgid "Carpets and cushions on a rooftop above the Golden Horn"
+msgstr "金角湾を見下ろす屋上の絨毯とクッション"
+
+msgid "Chandeliers under the dome of Hagia Sophia"
+msgstr "アヤソフィアのドームの下のシャンデリア"
+
+msgid "Shoppers under the arches of the Spice Bazaar"
+msgstr "エジプシャンバザールのアーチの下を歩く買い物客"
+
+msgid "Hagia Sophia seen from Sultanahmet Square"
+msgstr "スルタンアフメット広場から見たアヤソフィア"
+
+msgid "The Medusa head at the foot of a column in the Basilica Cistern"
+msgstr "地下宮殿の柱の根元にあるメドゥーサの頭"
+
+msgid "Süleymaniye Mosque above the ferries of the Golden Horn"
+msgstr "金角湾のフェリーとスレイマニエ・モスク"
+
+msgid "Guests at a tea garden overlooking the Golden Horn"
+msgstr "金角湾を見渡すティーガーデンで過ごす人々"
+
+msgid "Hagia Sophia in evening light"
+msgstr "夕暮れの光に包まれたアヤソフィア"
+
+msgid "The gate of Topkapı Palace"
+msgstr "トプカプ宮殿の門"
+
+msgid "Columns reflected in the water of the Basilica Cistern"
+msgstr "地下宮殿の水面に映る柱"
+
+msgid "A guest photographing a ferry on the Bosphorus"
+msgstr "ボスポラス海峡のフェリーを撮影する人"
+
+msgid "Red trams on İstiklal Street"
+msgstr "イスティクラル通りの赤いトラム"
+
+msgid "Seagulls around Galata Tower at dusk"
+msgstr "夕暮れのガラタ塔とカモメ"
+
+msgid "Çamlıca Mosque above its hillside gardens"
+msgstr "丘の庭園の上に立つチャムルジャ・モスク"
+
+msgid "A street leading up to Galata Tower"
+msgstr "ガラタ塔へ続く坂道"
+
+msgid "Boats on the Eminönü waterfront in front of the New Mosque"
+msgstr "イェニ・モスク前、エミノニュの岸に並ぶ船"
+
+msgid "Turkish sweets and spices on a bazaar stall"
+msgstr "バザールの店先に並ぶトルコのお菓子とスパイス"
+
+msgid "A tour boat passing under the Bosphorus Bridge"
+msgstr "ボスポラス大橋の下を通る観光船"
+
+msgid "A seagull over the Bosphorus with Haydarpaşa station behind"
+msgstr "ハイダルパシャ駅を背にボスポラス海峡を飛ぶカモメ"
+
+msgid "Çamlıca Mosque on the Asian side, seen from above"
+msgstr "上空から見たアジア側のチャムルジャ・モスク"
+
+msgid "White motor yacht on the Bosphorus"
+msgstr "ボスポラス海峡の白いモーターヨット"
+
+msgid "A table set for lunch on the yacht deck"
+msgstr "ヨットのデッキに用意された昼食のテーブル"
+
+msgid "Motor yacht under way on the Bosphorus"
+msgstr "ボスポラス海峡を進むモーターヨット"
+
+msgid "The Maiden’s Tower off Üsküdar"
+msgstr "ユスキュダル沖の乙女の塔"
+
+msgid "The old city skyline at sunset, seen from the water"
+msgstr "海から見た夕暮れの旧市街のスカイライン"
+
+msgid "Motor yacht passing the Maiden’s Tower"
+msgstr "乙女の塔の前を通るモーターヨット"
+
+msgid "The cabin and galley of the yacht"
+msgstr "ヨットのキャビンと調理場"
+
+msgid "Old wooden mansions on the Bosphorus shore"
+msgstr "ボスポラス海峡沿いの古い木造邸宅"
+
+msgid "Galata Tower and the bridge lit up at night"
+msgstr "夜にライトアップされたガラタ塔と橋"
+
+msgid "Hagia Sophia lit up at night"
+msgstr "夜にライトアップされたアヤソフィア"
+
+msgid "Ortaköy Mosque and the Bosphorus Bridge at night"
+msgstr "夜のオルタキョイ・モスクとボスポラス大橋"
+
+msgid "The Blue Mosque at sunset"
+msgstr "夕暮れのブルーモスク"
+
+msgid "Leather seats inside the Sprinter"
+msgstr "スプリンター車内の革張りシート"
+
+msgid "Black Mercedes-Benz Sprinter"
+msgstr "黒いメルセデス・ベンツ・スプリンター"
+
+msgid "Seats and screen at the front of the Sprinter cabin"
+msgstr "スプリンター車内前方の座席とモニター"
+
+msgid "Facing leather seats and a table inside the van"
+msgstr "向かい合わせの革張りシートとテーブルのあるバンの車内"
+
+msgid "Ortaköy Mosque at sunset"
+msgstr "夕暮れのオルタキョイ・モスク"
+
+msgid "The waterfront promenade at Galataport"
+msgstr "ガラタポートの海沿いの遊歩道"
+
+msgid "The entrance of the Spice Bazaar, signed Mısır Çarşısı 1664"
+msgstr "「Mısır Çarşısı 1664」と書かれたエジプシャンバザールの入口"
+
+msgid "Gold necklaces and bracelets in a jeweller’s window"
+msgstr "宝石店のショーウィンドーに並ぶ金のネックレスとブレスレット"
+
+msgid "Handmade carpets in a shop"
+msgstr "店に並ぶ手織りの絨毯"
+
+msgid "Painted ceramics and lamps in a bazaar shop"
+msgstr "バザールの店の絵付け陶器とランプ"
+
+msgid "Leather bags in a shop window"
+msgstr "ショーウィンドーに並ぶ革のバッグ"
+
+msgid "An entrance of the Grand Bazaar"
+msgstr "グランドバザールの入口"
+
+msgid "Rings on display at a jeweller"
+msgstr "宝石店に並ぶ指輪"
+
+msgid "Turkish delight in many flavours"
+msgstr "さまざまな味のターキッシュデライト"
+
+msgid "The Blue Mosque behind palm trees and fountains"
+msgstr "ヤシの木と噴水の向こうのブルーモスク"
+
+msgid "The German Fountain on Sultanahmet Square"
+msgstr "スルタンアフメット広場のドイツの泉"
+
+msgid "The courtyard of the Blue Mosque"
+msgstr "ブルーモスクの中庭"
+
+msgid "The golden domes inside Hagia Sophia"
+msgstr "アヤソフィア内部の金色のドーム"
+
+msgid "The Obelisk of Theodosius on the Hippodrome"
+msgstr "ヒッポドロームのテオドシウスのオベリスク"
+
+msgid "Painted arches of the Grand Bazaar"
+msgstr "彩色されたグランドバザールのアーチ"
+
+msgid "Ortaköy Mosque under the Bosphorus Bridge"
+msgstr "ボスポラス大橋のたもとのオルタキョイ・モスク"
+
+msgid "The Golden Horn and Bosphorus seen from above the old city"
+msgstr "旧市街の上空から見た金角湾とボスポラス海峡"
+
+msgid "Ferries in front of the old city"
+msgstr "旧市街の前を行くフェリー"
+
+msgid "Süleymaniye Mosque above the water at dusk"
+msgstr "夕暮れの水辺とスレイマニエ・モスク"
+
+msgid "A cruise ship on the Bosphorus"
+msgstr "ボスポラス海峡のクルーズ船"
+
+msgid "A cruise ship on the Bosphorus at sunset"
+msgstr "夕暮れのボスポラス海峡を行くクルーズ船"
+
+msgid "Hot air balloons over Göreme in Cappadocia"
+msgstr "カッパドキア、ギョレメの上空に浮かぶ熱気球"
+
+msgid "Balloons over the rock formations of Cappadocia"
+msgstr "カッパドキアの奇岩の上に浮かぶ気球"
+
+msgid "Fairy chimneys in Cappadocia"
+msgstr "カッパドキアの妖精の煙突"
+
+msgid "The Library of Celsus in Ephesus"
+msgstr "エフェソスのケルスス図書館"
+
+msgid "The white terraces of Pamukkale at sunset"
+msgstr "夕暮れのパムッカレの白い石灰棚"
+
+msgid "The old harbour of Antalya at sunset"
+msgstr "夕暮れのアンタルヤの旧港"
+
+msgid "A waterfall near Antalya"
+msgstr "アンタルヤ近郊の滝"
+
+msgid "The Mevlana Museum with its green dome in Konya"
+msgstr "緑のドームが目印のコンヤのメヴラーナ博物館"
+
+msgid "The Temple of Apollo in Side"
+msgstr "シデのアポロン神殿"
+
+msgid "Turkish pide fresh from the oven, with salad"
+msgstr "焼きたてのトルコのピデとサラダ"
+
+msgid "Black Mercedes van in front of Hagia Sophia"
+msgstr "アヤソフィアの前の黒いメルセデスのバン"
+
+msgid "Hagia Sophia and Sultanahmet Park from above, with the Bosphorus and the Asian shore behind"
+msgstr "上空から見たアヤソフィアとスルタンアフメット公園、奥にボスポラス海峡とアジア側の岸"
+
+msgid "A glass of Turkish tea on the waterfront at dusk, with the Maiden's Tower behind"
+msgstr "夕暮れの海辺のトルコ紅茶と、背後の乙女の塔"
+
+msgid "A cruise ship arriving in Istanbul, seen from the quay"
+msgstr "埠頭から見た、イスタンブールに到着するクルーズ船"
+
+msgid "A plane flying over Galata Tower and the Golden Horn"
+msgstr "ガラタ塔と金角湾の上空を飛ぶ飛行機"
+
+msgid "Davut İshaki, Istanbul tour guide"
+msgstr "Davut İshaki、イスタンブールの観光ガイド"
+
+msgid "Celal Akgül, Istanbul tour guide"
+msgstr "Celal Akgül、イスタンブールの観光ガイド"
+
