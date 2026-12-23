@@ -1,0 +1,88 @@
+# Project status
+
+Last updated: 2026-12-23. Read this first when starting a new session, then `docs/decisions.md` and `README.md`. Keep it up to date at the end of each working day.
+
+**Deadline: everything has to work by 5 January 2027.**
+
+## Where things are
+
+| What | State |
+|---|---|
+| Code | Branch `claude/eager-edison-cre9f0`, pull request 1 into `main`. `main` only holds the first scaffold. |
+| Local site | LocalWP on İpek's Mac, `http://localtouristanbul.local`. Its checkout is at `522551d` and needs the later commits. They only matter for the test site and emails. |
+| Test site | GoDaddy, temporary address, password-protected. Runs the code of `49494ac`. |
+| Live domain | Untouched. Still shows the old GoDaddy page. Mail runs on Google Workspace. |
+| Old site | localtouristanbul1.com (Duda + Bókun), still selling. |
+
+## Done
+
+- Design, home page, tour list, 20 tour pages, guides, custom tour form, terms page. The client edits texts in Elementor and on the product screen.
+- Booking calendar and checkout. Prices per person, per group, by group size, and for children, as on the old site's calendar.
+- iyzico payment method, tested only against a fake iyzico server. Local and test sites offer a "Test payment" without keys.
+- English, Spanish, German, Portuguese and Japanese with Polylang.
+- Yoast SEO titles and descriptions, sitemap, redirects from the old addresses (they work once the old domain points to the new host).
+- Speed: mobile Lighthouse 93 home, 97 tour list, 97 tour page, measured on a test server with cache.
+- Test site on GoDaddy: all pages checked in five languages, none opens without the password.
+- Emails through Brevo and FluentSMTP: the guest's confirmation reached the inbox with SPF, DKIM and DMARC passing; the agency's notification arrived; a failed email was sent again by itself.
+
+## Next
+
+1. Pages iyzico looks for before it approves a merchant, in five languages:
+   - Contact page: trade name, MERSİS number, address, phone, email, and the KEP address when we have it.
+   - About page, only with facts we know.
+   - iyzico, Visa and Mastercard logos in the footer and at checkout, from iyzico's own logo pack.
+   - Places for privacy/KVKK, distance sales agreement, and cancellation and refund. They stay unpublished until the lawyer's texts arrive. We do not write legal texts.
+2. Logo and browser icon, once chosen.
+3. Apply the client's answers (below).
+4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
+5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
+6. Google Workspace DKIM (`google._domainkey` has no record).
+7. Launch, planned for 2–4 January, see below.
+
+## Waiting for
+
+From the client:
+
+- iyzico: open the account, collect the documents, ask about approval time, sandbox access, US dollar payments, and whether they can review a site on a temporary address.
+- Consent that iyzico pays out in Turkish lira.
+- KEP address.
+- Logo choice. Two drafts exist; they are not in the repository.
+- Terms: may the 25–50% deposit option be removed? The site charges the full price, but the terms still offer a deposit.
+- Cancellation: 7 days for all tours, as in the terms, or 24 hours for seven tours, as in the old calendar?
+- Private Shopping: how many guests do the three group prices (US$245, 285, 335) cover? Until then it cannot be booked online.
+- Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Real guest reviews.
+- Keep localtouristanbul1.com registered, for the redirects.
+
+From the lawyer: KVKK notice (Brevo and iyzico process guest data), distance sales agreement, cancellation and refund text.
+
+If iyzico is not ready by the deadline, the site can open without online payment: tour pages then ask for a message by WhatsApp or email.
+
+## Launch steps
+
+1. Answers applied, legal pages published, plugins updated and tested on the test site.
+2. Back up the database and files.
+3. Connect the domain in the GoDaddy hosting panel. Only the website records may change (A and `www`). Never touch nameservers, MX, SPF, DMARC or the Brevo records.
+4. In `wp-config.php`: `WP_ENVIRONMENT_TYPE` = `production`, live iyzico keys and `IYZICO_BASE_URL`. This removes the password page and opens the site to search engines.
+5. "Launch My Site" in the GoDaddy panel, then "Flush Cache".
+6. Check that cart, checkout and prices are not cached, then run `wp ltist seo` (Yoast's index is only built on production).
+7. One real booking with a real card, then refund it.
+8. Point localtouristanbul1.com to the new host and check the redirects.
+9. Google Search Console, sitemap, GA4 and Meta Pixel with consent.
+
+## Good to know
+
+- GoDaddy's page cache ignores our no-store headers. The cookie `wordpress_no_cache` switches it off. WP-CLI could not clear it reliably; use "Flush Cache" in the admin bar.
+- The host is slow at first activation and photo import, so run long commands there in the background with a log file.
+- GoDaddy added its own privacy page. It is a draft on purpose, because its text does not fit.
+- Outgoing SMTP is blocked on the host, and its outgoing address changes.
+- Translations: edit `languages/localtour-*.po`, then run `wp i18n make-mo`. The files in `data/` are only read by the first import. Content is edited in the admin.
+- Third-party plugins on the test site stay on tested versions. Do not update them without testing.
+- Database backups of the local site are in LocalWP's site folder under `backups/`. The state of the test site before the setup is in the home folder of the SSH user.
+
+## Rules
+
+- Never commit anything from `/assets/` (official documents), secrets or passwords. Never ask for passwords or keys in chat; İpek enters them herself.
+- Do not push to `main`.
+- On İpek's Mac: fetch, show the commit id and the changed files, wait for a yes, then `git merge --ff-only`. Never `git pull`.
+- Ask before anything that changes the host, the domain or an outside account.
+- Never invent reviews, counts, stars or company facts. No stock or AI-generated photos.
