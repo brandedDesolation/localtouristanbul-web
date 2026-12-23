@@ -49,6 +49,12 @@ msgstr "ツアー"
 msgid "Tour date"
 msgstr "ツアー日"
 
+msgid "Children"
+msgstr "お子様"
+
+msgid "Of these, children aged %s"
+msgstr "うち%s歳のお子様"
+
 msgid "Extra guests"
 msgstr "追加人数"
 

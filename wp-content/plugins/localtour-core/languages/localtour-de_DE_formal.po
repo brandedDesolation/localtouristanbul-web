@@ -49,6 +49,12 @@ msgstr "Ihre Tour"
 msgid "Tour date"
 msgstr "Tourdatum"
 
+msgid "Children"
+msgstr "Kinder"
+
+msgid "Of these, children aged %s"
+msgstr "Davon Kinder von %s Jahren"
+
 msgid "Extra guests"
 msgstr "Weitere Gäste"
 

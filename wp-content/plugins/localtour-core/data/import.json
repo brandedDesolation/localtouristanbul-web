@@ -128,7 +128,10 @@
 					"haydarpasa"
 				]
 			},
-			"extra": 50
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests",
@@ -139,8 +142,8 @@
 			"unit": "hours",
 			"pickup": "Ship pickup and drop-off",
 			"price": 540,
-			"basis": "person",
-			"group_max": 0,
+			"basis": "group",
+			"group_max": 8,
 			"categories": [
 				"shore",
 				"oldcity"
@@ -153,7 +156,7 @@
 					"You see the Blue Mosque, Hagia Sophia and Sultanahmet Square, then the Grand Bazaar or the Spice Bazaar. The Basilica Cistern and a lunch stop can be added if there is time."
 				],
 				"type": "private",
-				"guests": 0,
+				"guests": 8,
 				"guide": "yes",
 				"vehicle": "yes",
 				"stops": [
@@ -221,7 +224,10 @@
 					"van-lounge"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "private-layover-tour-from-istanbul-airport",
@@ -279,7 +285,10 @@
 					"sweets"
 				]
 			},
-			"extra": 50
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "explore-the-heart-of-istanbul-full-day-private-old-city-walking-tour",
@@ -365,7 +374,10 @@
 					"rooftop"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "scenic-2-hour-private-yacht-tour-on-the-bosphorus",
@@ -376,8 +388,8 @@
 			"unit": "hours",
 			"pickup": "Hotel pickup",
 			"price": 730,
-			"basis": "person",
-			"group_max": 0,
+			"basis": "group",
+			"group_max": 10,
 			"categories": [
 				"bosphorus",
 				"evening"
@@ -390,7 +402,7 @@
 					"You pass Dolmabahçe Palace, Ortaköy Mosque, Rumeli Fortress, the Bosphorus Bridge and the old wooden mansions on the shore. Champagne and soft drinks are served on board. You can sail by day or at sunset."
 				],
 				"type": "private",
-				"guests": 0,
+				"guests": 10,
 				"guide": "yes",
 				"vehicle": "",
 				"stops": [
@@ -442,7 +454,10 @@
 					"old-city-sunset"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "istanbul-after-dark-sights-sounds-flavors",
@@ -491,7 +506,10 @@
 					"blue-sunset"
 				]
 			},
-			"extra": 25
+			"extra": 25,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort",
@@ -502,8 +520,8 @@
 			"unit": "hours",
 			"pickup": "",
 			"price": 490,
-			"basis": "person",
-			"group_max": 0,
+			"basis": "group",
+			"group_max": 8,
 			"categories": [
 				"shopping"
 			],
@@ -515,7 +533,7 @@
 					"In the afternoon there is time for carpets, leather and jewellery, the Spice Bazaar and the small design shops of Galata and Karaköy. Tell us what you are looking for and we plan the day around it."
 				],
 				"type": "private",
-				"guests": 0,
+				"guests": 8,
 				"guide": "yes",
 				"vehicle": "yes",
 				"stops": [
@@ -578,7 +596,10 @@
 					"rings"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "timeless-istanbul-a-full-day-guided-journey-with-private-car",
@@ -589,8 +610,8 @@
 			"unit": "hours",
 			"pickup": "",
 			"price": 490,
-			"basis": "person",
-			"group_max": 0,
+			"basis": "group",
+			"group_max": 4,
 			"categories": [
 				"oldcity"
 			],
@@ -672,7 +693,10 @@
 					"tram"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour",
@@ -753,7 +777,10 @@
 					"night-hagia"
 				]
 			},
-			"extra": 50
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "full-day-private-yacht-experience-swim-explore-princes-islands",
@@ -836,7 +863,10 @@
 					"yali"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets",
@@ -860,7 +890,7 @@
 					"Your Hagia Sophia ticket is included, so you do not queue at the ticket desk."
 				],
 				"type": "",
-				"guests": 0,
+				"guests": 12,
 				"guide": "yes",
 				"vehicle": "",
 				"stops": [
@@ -905,7 +935,10 @@
 					"blue-mosque"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "cultural-highlights-of-istanbul",
@@ -929,7 +962,7 @@
 					"The pace is comfortable, with time for questions and for your guide’s own tips. It suits first-time visitors and travellers on their own, in couples or with family."
 				],
 				"type": "",
-				"guests": 0,
+				"guests": 12,
 				"guide": "yes",
 				"vehicle": "",
 				"stops": [],
@@ -961,7 +994,10 @@
 					"cistern"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "complete-istanbul-experience-all-inclusive-no-hidden-fees",
@@ -1023,7 +1059,10 @@
 					"galata-bridge-boat"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 150,
+			"child_ages": "3–17"
 		},
 		{
 			"slug": "istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar",
@@ -1033,9 +1072,9 @@
 			"duration": 7,
 			"unit": "hours",
 			"pickup": "",
-			"price": 285,
-			"basis": "person",
-			"group_max": 0,
+			"price": 245,
+			"basis": "",
+			"group_max": 8,
 			"categories": [
 				"shopping",
 				"oldcity"
@@ -1075,7 +1114,10 @@
 					"bags"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "istanbul-private-shore-excursion-city-highlights-by-luxury-van",
@@ -1086,8 +1128,8 @@
 			"unit": "hours",
 			"pickup": "Starts from Galataport",
 			"price": 490,
-			"basis": "person",
-			"group_max": 0,
+			"basis": "group",
+			"group_max": 8,
 			"categories": [
 				"shore",
 				"oldcity"
@@ -1100,7 +1142,7 @@
 					"You see the Blue Mosque, Hagia Sophia and the Grand Bazaar. Shopping is optional and the route can change with your time and interests."
 				],
 				"type": "private",
-				"guests": 12,
+				"guests": 8,
 				"guide": "yes",
 				"vehicle": "yes",
 				"stops": [
@@ -1158,7 +1200,10 @@
 					"grand-bazaar"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "istanbul-airport-private-luxury-transfer-for-large-groups",
@@ -1169,8 +1214,8 @@
 			"unit": "hours",
 			"pickup": "Airport pickup",
 			"price": 110,
-			"basis": "person",
-			"group_max": 0,
+			"basis": "group",
+			"group_max": 16,
 			"categories": [
 				"layover"
 			],
@@ -1182,7 +1227,7 @@
 					"No shared rides and no extra stops: a driver only for you and your group."
 				],
 				"type": "private",
-				"guests": 0,
+				"guests": 16,
 				"guide": "no",
 				"vehicle": "",
 				"stops": [],
@@ -1208,7 +1253,10 @@
 					"van-aisle"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "3-day-vip-private-guided-tour-in-istanbul",
@@ -1219,8 +1267,8 @@
 			"unit": "days",
 			"pickup": "",
 			"price": 990,
-			"basis": "person",
-			"group_max": 0,
+			"basis": "group",
+			"group_max": 8,
 			"categories": [
 				"multiday",
 				"oldcity"
@@ -1233,7 +1281,7 @@
 					"Topkapı Palace, the Chora and Dolmabahçe Palace can be visited inside or seen from outside, as you prefer. You can also swap a stop for the Basilica Cistern or for Üsküdar and Kadıköy on the Asian side."
 				],
 				"type": "private",
-				"guests": 0,
+				"guests": 8,
 				"guide": "yes",
 				"vehicle": "",
 				"stops": [],
@@ -1267,7 +1315,10 @@
 					"ortakoy"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "3 = 990, 8 = 1290",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "discover-istanbul-in-2-days-culture-cuisine-hidden-gems",
@@ -1354,7 +1405,10 @@
 					"cistern"
 				]
 			},
-			"extra": 50
+			"extra": 50,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "incredible-turkiye-in-11-days-east-meets-west-in-style",
@@ -1436,7 +1490,10 @@
 					"chimneys"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		},
 		{
 			"slug": "exploring-turkiye-a-two-week-adventure-of-a-lifetime",
@@ -1459,7 +1516,7 @@
 					"Fifteen days around Türkiye with a driver and van: Istanbul, Cappadocia, Konya, the Mediterranean coast, Pamukkale and Ephesus.",
 					"There is time to rest between the sights, on the coast and at a thermal hotel in Pamukkale. The last day in Istanbul is free for shopping, the islands or a place you want to see again."
 				],
-				"type": "",
+				"type": "private",
 				"guests": 12,
 				"guide": "yes",
 				"vehicle": "",
@@ -1535,7 +1592,10 @@
 					"duden"
 				]
 			},
-			"extra": 0
+			"extra": 0,
+			"tiers": "",
+			"child": 0,
+			"child_ages": ""
 		}
 	],
 	"guides": [

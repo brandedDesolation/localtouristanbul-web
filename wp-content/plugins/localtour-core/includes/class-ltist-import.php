@@ -51,23 +51,40 @@ final class LTIST_Import {
 		self::fix_home_faq();
 	}
 
-	/** Per person or per group, set once on tours that do not have it yet. */
+	/**
+	 * Prices as the booking calendar of the old site has them, read on 2026-12-23. Runs once.
+	 * Tours whose price basis somebody has changed since the first import are left alone.
+	 */
 	private static function prices( array $tours ): void {
-		if ( get_option( 'ltist_prices_set' ) ) {
+		if ( (int) get_option( 'ltist_prices_set' ) >= 2 ) {
 			return;
 		}
 		foreach ( $tours as $row ) {
 			$post = get_page_by_path( $row['slug'], OBJECT, 'product' );
 			$tour = $post ? wc_get_product( $post->ID ) : null;
-			if ( $tour && in_array( $tour->get_meta( '_ltist_price_basis' ), array( '', $row['basis'] ), true ) ) {
-				$tour->update_meta_data( '_ltist_price_basis', $row['basis'] );
-				$tour->update_meta_data( '_ltist_group_max', $row['group_max'] ? $row['group_max'] : '' );
-				$tour->update_meta_data( '_ltist_extra', $row['extra'] ? $row['extra'] : '' );
-				$tour->save();
+			$now  = $tour ? $tour->get_meta( '_ltist_price_basis' ) : 'group';
+			if ( ! $tour || ( 'group' === $now && $tour->get_meta( '_ltist_group_max' ) ) ) {
+				continue;
 			}
+			foreach ( array(
+				'_ltist_price_basis' => $row['basis'],
+				'_ltist_group_max'   => $row['group_max'],
+				'_ltist_extra'       => $row['extra'],
+				'_ltist_tiers'       => $row['tiers'],
+				'_ltist_child_price' => $row['child'],
+				'_ltist_child_ages'  => $row['child_ages'],
+				'_ltist_guests'      => $row['details']['guests'],
+				'_ltist_type'        => $row['details']['type'],
+			) as $key => $value ) {
+				$tour->update_meta_data( $key, $value ? $value : '' );
+			}
+			if ( 285.0 === (float) $tour->get_regular_price() ) { // Private Shopping: the smallest group was missing.
+				$tour->set_regular_price( (string) $row['price'] );
+			}
+			$tour->save();
+			WP_CLI::log( 'Price updated: ' . $tour->get_name() );
 		}
-		update_option( 'ltist_prices_set', 1, false );
-		WP_CLI::log( 'Tours: price per person or per group set.' );
+		update_option( 'ltist_prices_set', 2, false );
 	}
 
 	/** Answers in the first version of the home page that no longer hold: group size, and deposits. */
@@ -151,6 +168,10 @@ final class LTIST_Import {
 			'_ltist_pickup'        => $tour['pickup'],
 			'_ltist_price_basis'   => $tour['basis'],
 			'_ltist_group_max'     => $tour['group_max'] ? $tour['group_max'] : '',
+			'_ltist_extra'         => $tour['extra'] ? $tour['extra'] : '',
+			'_ltist_tiers'         => $tour['tiers'],
+			'_ltist_child_price'   => $tour['child'] ? $tour['child'] : '',
+			'_ltist_child_ages'    => $tour['child_ages'],
 		) as $key => $value ) {
 			$product->update_meta_data( $key, $value );
 		}

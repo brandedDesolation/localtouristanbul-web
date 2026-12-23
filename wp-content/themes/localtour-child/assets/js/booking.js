@@ -12,6 +12,7 @@
 	var lang = document.documentElement.lang || 'en';
 	var input = form.elements.ltist_date;
 	var guests = form.elements.ltist_guests;
+	var children = form.elements.ltist_children; // Only when children pay less.
 	var chosen = form.querySelector('[data-ltist-chosen]');
 	var label = form.querySelector('.ltist-book__date label');
 
@@ -38,8 +39,26 @@
 		var group = parseInt(form.dataset.group, 10);
 		var extra = group ? Math.max(0, n - group) : 0;
 		var extraLine = form.querySelector('[data-ltist-extra]');
-		form.querySelector('[data-ltist-total]').textContent = money(group ? price : price * n);
-		if (!group && n > 1) {
+		var kids = children ? parseInt(children.value, 10) : 0;
+		var child = parseFloat(form.dataset.child);
+		var tiers = JSON.parse(form.dataset.tiers);
+		if (children) {
+			// At least one adult.
+			Array.prototype.forEach.call(children.options, function (o) { o.disabled = parseInt(o.value, 10) >= n; });
+			if (kids >= n) {
+				kids = n - 1;
+				children.value = kids;
+			}
+		}
+		// The first group size that fits, or the largest.
+		tiers.some(function (tier) {
+			price = tier[1];
+			return n <= tier[0];
+		});
+		form.querySelector('[data-ltist-total]').textContent = money(group ? price : price * (n - kids) + child * kids);
+		if (kids) {
+			form.querySelector('[data-ltist-how]').textContent = money(price) + ' × ' + (n - kids) + ' + ' + money(child) + ' × ' + kids;
+		} else if (!group && n > 1) {
 			form.querySelector('[data-ltist-how]').textContent = form.dataset.each.replace('%1$s', money(price)).replace('%2$s', n);
 		} else {
 			form.querySelector('[data-ltist-how]').textContent = basis;
@@ -49,6 +68,9 @@
 	};
 	var basis = form.querySelector('[data-ltist-how]').textContent;
 	guests.addEventListener('change', total);
+	if (children) {
+		children.addEventListener('change', total);
+	}
 	total();
 
 	/* ---------- Calendar ---------- */

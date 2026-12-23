@@ -20,6 +20,9 @@ final class LTIST_Languages {
 		'_ltist_vehicle',
 		'_ltist_price_basis',
 		'_ltist_group_max',
+		'_ltist_tiers',
+		'_ltist_child_price',
+		'_ltist_child_ages',
 		'_ltist_extra',
 	);
 

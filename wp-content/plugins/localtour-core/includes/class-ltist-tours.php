@@ -64,6 +64,9 @@ final class LTIST_Tours {
 				),
 			),
 			'_ltist_group_max'     => array( __( 'Group price covers up to (guests)', 'localtour' ), 'number' ),
+			'_ltist_tiers'         => array( __( 'Group prices by size, if they differ (US$), e.g. 3 = 990, 8 = 1290', 'localtour' ), 'text' ),
+			'_ltist_child_price'   => array( __( 'Price per child (US$), if children pay less', 'localtour' ), 'number' ),
+			'_ltist_child_ages'    => array( __( 'Ages that count as a child, e.g. 3–17', 'localtour' ), 'text' ),
 			'_ltist_extra'         => array( __( 'Each guest above that, paid during the tour (US$). Empty = no more guests', 'localtour' ), 'number' ),
 		);
 	}
@@ -352,9 +355,25 @@ final class LTIST_Tours {
 			: sprintf( _n( '%s hour', '%s hours', $n, 'localtour' ), $text );
 	}
 
+	/** Group prices by size as most guests => price, smallest group first. Empty when one price covers every group. */
+	public static function tiers( WC_Product $tour ): array {
+		if ( 'group' !== $tour->get_meta( '_ltist_price_basis' ) || ! preg_match_all( '/(\d+)\s*=\s*(\d+(?:\.\d+)?)/', (string) $tour->get_meta( '_ltist_tiers' ), $m ) ) {
+			return array();
+		}
+		$tiers = array_combine( array_map( 'intval', $m[1] ), array_map( 'floatval', $m[2] ) );
+		ksort( $tiers );
+		return $tiers;
+	}
+
+	/** Most guests one group price covers, or 0 when that is not stated. */
+	public static function group_max( WC_Product $tour ): int {
+		$tiers = self::tiers( $tour );
+		return $tiers ? (int) array_key_last( $tiers ) : (int) $tour->get_meta( '_ltist_group_max' );
+	}
+
 	/** "per person", "per group (up to 8)", or empty while the client has not confirmed it. */
 	public static function basis( WC_Product $tour ): string {
-		$max = (int) $tour->get_meta( '_ltist_group_max' );
+		$max = self::group_max( $tour );
 		switch ( $tour->get_meta( '_ltist_price_basis' ) ) {
 			case 'person':
 				return __( 'per person', 'localtour' );

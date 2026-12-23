@@ -88,7 +88,7 @@ final class LTIST_Booking {
 	/** Most guests in one booking. */
 	public static function max_guests( WC_Product $tour ): int {
 		if ( 'group' === $tour->get_meta( '_ltist_price_basis' ) ) {
-			$max = (int) $tour->get_meta( '_ltist_group_max' );
+			$max = LTIST_Tours::group_max( $tour );
 			return $max && ! (float) $tour->get_meta( '_ltist_extra' ) ? $max : max( $max, self::MAX_GUESTS );
 		}
 		$max = (int) $tour->get_meta( '_ltist_guests' );
@@ -96,14 +96,34 @@ final class LTIST_Booking {
 	}
 
 	/** Price of a booking. */
-	public static function total( WC_Product $tour, int $guests ): float {
+	public static function total( WC_Product $tour, int $guests, int $children = 0 ): float {
 		$price = (float) $tour->get_price( 'edit' );
-		return 'group' === $tour->get_meta( '_ltist_price_basis' ) ? $price : $price * $guests;
+		if ( 'group' !== $tour->get_meta( '_ltist_price_basis' ) ) {
+			$children = self::child_price( $tour ) ? $children : 0;
+			return $price * ( $guests - $children ) + self::child_price( $tour ) * $children;
+		}
+		foreach ( LTIST_Tours::tiers( $tour ) as $max => $tier ) {
+			$price = $tier;
+			if ( $guests <= $max ) {
+				break;
+			}
+		}
+		return $price;
+	}
+
+	/** Price per child, or 0 when children pay the same. Only for tours priced per person. */
+	private static function child_price( WC_Product $tour ): float {
+		return 'person' === $tour->get_meta( '_ltist_price_basis' ) ? (float) $tour->get_meta( '_ltist_child_price' ) : 0.0;
+	}
+
+	/** At least one guest of a booking is an adult. */
+	private static function valid_guests( WC_Product $tour, int $guests, int $children ): bool {
+		return $guests >= 1 && $guests <= self::max_guests( $tour ) && $children >= 0 && $children < $guests && ( ! $children || self::child_price( $tour ) );
 	}
 
 	/** Guests beyond the group price. They pay during the tour. */
 	private static function extra_guests( WC_Product $tour, int $guests ): int {
-		$max = (int) $tour->get_meta( '_ltist_group_max' );
+		$max = LTIST_Tours::group_max( $tour );
 		return 'group' === $tour->get_meta( '_ltist_price_basis' ) && $max ? max( 0, $guests - $max ) : 0;
 	}
 
@@ -146,13 +166,16 @@ final class LTIST_Booking {
 		$group                = 'group' === $tour->get_meta( '_ltist_price_basis' );
 		$max                  = self::max_guests( $tour );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- shows the choice again after an error.
-		$guests = isset( $_POST['ltist_guests'] ) ? absint( $_POST['ltist_guests'] ) : min( 2, $max );
-		$day    = isset( $_POST['ltist_date'] ) ? sanitize_text_field( wp_unslash( $_POST['ltist_date'] ) ) : '';
+		$guests   = isset( $_POST['ltist_guests'] ) ? absint( $_POST['ltist_guests'] ) : min( 2, $max );
+		$children = isset( $_POST['ltist_children'] ) ? absint( $_POST['ltist_children'] ) : 0;
+		$day      = isset( $_POST['ltist_date'] ) ? sanitize_text_field( wp_unslash( $_POST['ltist_date'] ) ) : '';
 		// phpcs:enable
 		?>
 		<form class="ltist-book" method="post" action="<?php echo esc_url( $tour->get_permalink() . '#availability' ); ?>" data-ltist-book
 			data-price="<?php echo esc_attr( $tour->get_price() ); ?>"
-			data-group="<?php echo esc_attr( $group ? max( 1, (int) $tour->get_meta( '_ltist_group_max' ) ) : 0 ); ?>"
+			data-group="<?php echo esc_attr( $group ? max( 1, LTIST_Tours::group_max( $tour ) ) : 0 ); ?>"
+			data-tiers="<?php echo esc_attr( wp_json_encode( array_map( null, array_keys( LTIST_Tours::tiers( $tour ) ), LTIST_Tours::tiers( $tour ) ) ) ); ?>"
+			data-child="<?php echo esc_attr( self::child_price( $tour ) ); ?>"
 			data-extra="<?php echo esc_attr( (float) $tour->get_meta( '_ltist_extra' ) ); ?>"
 			data-symbol="<?php echo esc_attr( html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) ); ?>"
 			data-thousands="<?php echo esc_attr( wc_get_price_thousand_separator() ); ?>"
@@ -179,9 +202,20 @@ final class LTIST_Booking {
 						<?php endfor; ?>
 					</select>
 				</div>
+				<?php if ( self::child_price( $tour ) ) : ?>
+					<div class="ltist-field">
+						<?php /* translators: %s: ages, e.g. 3–17. */ ?>
+						<label for="ltist-children"><?php echo esc_html( sprintf( __( 'Of these, children aged %s', 'localtour' ), $tour->get_meta( '_ltist_child_ages' ) ) ); ?></label>
+						<select id="ltist-children" name="ltist_children">
+							<?php for ( $i = 0; $i < $max; $i++ ) : ?>
+								<option value="<?php echo esc_attr( $i ); ?>"<?php selected( $i, $children ); ?>><?php echo esc_html( $i ); ?></option>
+							<?php endfor; ?>
+						</select>
+					</div>
+				<?php endif; ?>
 				<div class="ltist-book__sum" aria-live="polite">
 					<p class="ltist-book__chosen" data-ltist-chosen></p>
-					<p class="ltist-book__total"><span><?php esc_html_e( 'Total', 'localtour' ); ?></span> <strong data-ltist-total><?php echo esc_html( self::money( self::total( $tour, $guests ) ) ); ?></strong></p>
+					<p class="ltist-book__total"><span><?php esc_html_e( 'Total', 'localtour' ); ?></span> <strong data-ltist-total><?php echo esc_html( self::money( self::total( $tour, $guests, $children ) ) ); ?></strong></p>
 					<p class="ltist-book__note" data-ltist-how><?php echo esc_html( LTIST_Tours::basis( $tour ) ); ?></p>
 					<p class="ltist-book__note" data-ltist-extra hidden></p>
 				</div>
@@ -211,7 +245,7 @@ final class LTIST_Booking {
 			wc_add_notice( __( 'Please choose a date for your tour.', 'localtour' ), 'error' );
 			return false;
 		}
-		if ( $choice['ltist_guests'] < 1 || $choice['ltist_guests'] > self::max_guests( $tour ) ) {
+		if ( ! self::valid_guests( $tour, $choice['ltist_guests'], $choice['ltist_children'] ) ) {
 			wc_add_notice( __( 'Please check the number of guests.', 'localtour' ), 'error' );
 			return false;
 		}
@@ -227,8 +261,9 @@ final class LTIST_Booking {
 	private static function posted(): array {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- adding to one's own cart, as in WooCommerce.
 		return array(
-			'ltist_date'   => isset( $_POST['ltist_date'] ) && is_string( $_POST['ltist_date'] ) ? sanitize_text_field( wp_unslash( $_POST['ltist_date'] ) ) : '',
-			'ltist_guests' => isset( $_POST['ltist_guests'] ) && is_scalar( $_POST['ltist_guests'] ) ? absint( $_POST['ltist_guests'] ) : 0,
+			'ltist_date'     => isset( $_POST['ltist_date'] ) && is_string( $_POST['ltist_date'] ) ? sanitize_text_field( wp_unslash( $_POST['ltist_date'] ) ) : '',
+			'ltist_guests'   => isset( $_POST['ltist_guests'] ) && is_scalar( $_POST['ltist_guests'] ) ? absint( $_POST['ltist_guests'] ) : 0,
+			'ltist_children' => isset( $_POST['ltist_children'] ) && is_scalar( $_POST['ltist_children'] ) ? absint( $_POST['ltist_children'] ) : 0,
 		);
 		// phpcs:enable
 	}
@@ -243,7 +278,7 @@ final class LTIST_Booking {
 			// A fresh product, because set_price() changes the one in the cart and this can run more than once.
 			$tour = wc_get_product( $item['product_id'] );
 			if ( $tour ) {
-				$item['data']->set_price( self::total( $tour, max( 1, (int) ( $item['ltist_guests'] ?? 1 ) ) ) );
+				$item['data']->set_price( self::total( $tour, max( 1, (int) ( $item['ltist_guests'] ?? 1 ) ), (int) ( $item['ltist_children'] ?? 0 ) ) );
 			}
 		}
 	}
@@ -253,7 +288,7 @@ final class LTIST_Booking {
 		foreach ( WC()->cart->get_cart() as $key => $item ) {
 			$tour   = wc_get_product( $item['product_id'] );
 			$guests = (int) ( $item['ltist_guests'] ?? 0 );
-			if ( $tour && self::valid_day( (string) ( $item['ltist_date'] ?? '' ) ) && $guests >= 1 && $guests <= self::max_guests( $tour ) ) {
+			if ( $tour && self::valid_day( (string) ( $item['ltist_date'] ?? '' ) ) && self::valid_guests( $tour, $guests, (int) ( $item['ltist_children'] ?? 0 ) ) ) {
 				continue;
 			}
 			WC()->cart->remove_cart_item( $key );
@@ -263,11 +298,12 @@ final class LTIST_Booking {
 	}
 
 	/** Date and guests as label => text. */
-	private static function details( WC_Product $tour, string $day, int $guests ): array {
+	private static function details( WC_Product $tour, string $day, int $guests, int $children ): array {
 		return array_filter(
 			array(
 				__( 'Tour date', 'localtour' )    => self::day( $day ),
 				__( 'Guests', 'localtour' )       => (string) $guests,
+				__( 'Children', 'localtour' )     => $children ? (string) $children : '',
 				__( 'Extra guests', 'localtour' ) => self::extra_text( self::extra_guests( $tour, $guests ), (float) $tour->get_meta( '_ltist_extra' ) ),
 			)
 		);
@@ -278,7 +314,7 @@ final class LTIST_Booking {
 		if ( ! $tour || empty( $item['ltist_date'] ) ) {
 			return $data;
 		}
-		foreach ( self::details( $tour, $item['ltist_date'], (int) $item['ltist_guests'] ) as $label => $value ) {
+		foreach ( self::details( $tour, $item['ltist_date'], (int) $item['ltist_guests'], (int) ( $item['ltist_children'] ?? 0 ) ) as $label => $value ) {
 			$data[] = array(
 				'key'   => $label,
 				'value' => $value,
@@ -393,6 +429,9 @@ final class LTIST_Booking {
 		$extra = self::extra_guests( $tour, (int) $item['ltist_guests'] );
 		$line->add_meta_data( 'ltist_date', $item['ltist_date'] );
 		$line->add_meta_data( 'ltist_guests', (int) $item['ltist_guests'] );
+		if ( ! empty( $item['ltist_children'] ) ) {
+			$line->add_meta_data( 'ltist_children', (int) $item['ltist_children'] );
+		}
 		if ( $extra ) {
 			$line->add_meta_data( 'ltist_extra', $extra . ' x ' . (float) $tour->get_meta( '_ltist_extra' ) );
 		}
@@ -406,9 +445,10 @@ final class LTIST_Booking {
 	 */
 	public static function meta_label( $label, $meta ): string {
 		$labels = array(
-			'ltist_date'   => __( 'Tour date', 'localtour' ),
-			'ltist_guests' => __( 'Guests', 'localtour' ),
-			'ltist_extra'  => __( 'Extra guests', 'localtour' ),
+			'ltist_date'     => __( 'Tour date', 'localtour' ),
+			'ltist_guests'   => __( 'Guests', 'localtour' ),
+			'ltist_children' => __( 'Children', 'localtour' ),
+			'ltist_extra'    => __( 'Extra guests', 'localtour' ),
 		);
 		return $labels[ $meta->key ] ?? (string) $label;
 	}
