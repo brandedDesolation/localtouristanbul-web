@@ -86,8 +86,18 @@ define( 'IYZICO_BASE_URL', 'https://api.iyzipay.com' ); // live site only
 - Orders marked "On hold" need a look in the iyzico panel before the tour is confirmed. Refunds can be made from the order screen.
 - The host needs a working cron, which finds payments of guests who closed the page after paying.
 
+## Emails
+
+The host blocks SMTP, so FluentSMTP sends every email through Brevo's API as the address in Settings > Local Tour.
+
+- The domain is authenticated in Brevo with three DNS records: `brevo-code` (TXT) and `brevo1._domainkey`, `brevo2._domainkey` (CNAME). SPF, DMARC (`p=reject`) and MX stay as they are.
+- The key is `FLUENTMAIL_SENDINBLUE_API_KEY` in `wp-config.php`, never in the repository or the database. It only has the permission "Transactional email".
+- Brevo's IP blocking for API keys must stay off, because the host's outgoing address changes.
+- Email Logs in the FluentSMTP menu keep sent emails for 14 days; failed ones are tried again once and can be resent there.
+- On the first day of each month the site emails the agency, so that the key stays in use (Brevo ends keys unused for 90 days) and an outage is noticed.
+
 ## Custom tour form
 
-The custom tour form is above the footer on every page. Each request is stored under "Tour requests" in the admin (editors and administrators only) and emailed to the address in Settings > Local Tour. A request whose email failed is marked in the list. The host needs working outgoing mail (SMTP); test it on staging.
+The custom tour form is above the footer on every page. Each request is stored under "Tour requests" in the admin (editors and administrators only) and emailed to the address in Settings > Local Tour. A request whose email failed is marked in the list. See Emails for how they are sent.
 
 See `CLAUDE.md` for conventions and `docs/decisions.md` for decisions.

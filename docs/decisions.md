@@ -22,6 +22,8 @@
 - 2026-12-22 SEO plugin: Yoast SEO (free) instead of Rank Math. Redirects from the old site are done in our own code.
 - 2026-12-22 iyzico test keys and the application come later.
 - 2026-12-23 Hosting: GoDaddy Managed WordPress Ultimate, data centre Europe, PHP 8.3 (replaces the Hostinger recommendation). The new site is built on the host's temporary address as a password-protected test site; the domain is connected last.
+- 2026-12-23 Website emails go through Brevo (free plan, API) with FluentSMTP. Chosen over the Gmail API, which needs access to the whole mailbox and stops when its password changes. The mailbox stays at Google Workspace.
+- 2026-12-23 iyzico pays out in Turkish lira, converted from dollars for a fee. Waiting for the client's consent.
 
 ## Open
 
