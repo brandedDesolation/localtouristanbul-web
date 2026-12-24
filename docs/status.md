@@ -25,13 +25,15 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 - Test site on GoDaddy: all pages checked in five languages, none opens without the password.
 - Emails through Brevo and FluentSMTP: the guest's confirmation reached the inbox with SPF, DKIM and DMARC passing; the agency's notification arrived; a failed email was sent again by itself.
 - Pages for the iyzico application in five languages, tested on a throwaway site, not yet on the test site: contact, about, payment logos in the footer and under the pay button, and drafts for the three legal pages.
+- 25% deposit online and the rest in cash, with the 30-day cancellation rule: tour page, checkout, order, emails, order list and FAQ, in five languages. Tested on a throwaway site with the test payment, not with iyzico.
+- Home page: guides with their short bios, TÜRSAB licence under the trip finder, own photos for cruise and layover, less empty space under the first screen. Sharper cover photo on tour pages.
 - The privacy line at checkout, which was missing in every language but English.
 
 ## Next
 
 1. Put the pages for iyzico on the test site: deploy, then run the four commands under "Updating a site" in the README. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
 2. Logo and browser icon, once chosen.
-3. Build the 25% deposit and the new cancellation rule once the details are settled (`docs/decisions.md`, Open 0). It changes the tour page, checkout, emails, refunds, the FAQ and the terms.
+3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 30 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
 6. Google Workspace DKIM (`google._domainkey` has no record).
@@ -45,9 +47,9 @@ From the client:
 - Consent that iyzico pays out in Turkish lira.
 - KEP address (the client is asking the accountant).
 - Logo choice. Two drafts exist; they are not in the repository.
-- Details of the 25% deposit and the 1-month cancellation rule (`docs/decisions.md`, Open 0). Until it is built the site charges the full price, and the terms still offer a 25–50% deposit and 7 days.
+- Bookings made less than 30 days before the tour: is their deposit really never refunded?
 - Private Shopping: how many guests do the three group prices (US$245, 285, 335) cover? Until then it cannot be booked online.
-- Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; where is it from, and links to the others?
+- Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. They then go on the home page and the tour pages.
 - Keep localtouristanbul1.com registered, for the redirects.
 
 From the lawyer, who already has the KVKK text: KVKK notice (Brevo and iyzico process guest data), distance sales agreement, cancellation and refund text.

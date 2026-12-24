@@ -37,7 +37,7 @@ final class LTIST_Widget_Guides extends LTIST_Widget {
 				<div class="ltist-section__head">
 					<h2 id="<?php echo esc_attr( $title ); ?>"><?php echo esc_html( $s['title'] ); ?></h2>
 				</div>
-				<ul class="ltist-guides">
+				<ul class="ltist-guides ltist-guides--wide">
 					<?php foreach ( $guides as $guide ) : ?>
 						<?php LTIST_Guides::item( $guide ); ?>
 					<?php endforeach; ?>

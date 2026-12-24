@@ -209,11 +209,11 @@
 							},
 							{
 								"question": "Wie bezahlen wir?",
-								"answer": "Sie zahlen den vollen Preis online bei der Buchung. Die Preise sind in US-Dollar."
+								"answer": "Sie zahlen bei der Buchung online eine Anzahlung von 25 % und den Rest während der Tour in bar. Die Preise sind in US-Dollar."
 							},
 							{
 								"question": "Können wir stornieren?",
-								"answer": "Volle Erstattung bei Stornierung 7 Tage oder mehr vor der Tour, 50 % bei 3 bis 6 Tagen, keine Erstattung innerhalb von 72 Stunden. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
+								"answer": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie 30 Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
 							},
 							{
 								"question": "Wie viele Personen können teilnehmen?",
@@ -389,9 +389,10 @@
 	},
 	"settings": {
 		"custom": "Nennen Sie uns Ihre Daten, Ihre Gruppe und was Sie sehen möchten. Wir planen danach eine private Tour, und Sie können eine bestimmte Reiseleitung wünschen.",
-		"cancel": "7 Tage oder mehr vor der Tour: volle Erstattung\n3 bis 6 Tage vorher: 50 % Erstattung\nWeniger als 72 Stunden vorher: keine Erstattung",
+		"cancel": "30 Tage oder mehr vor der Tour: volle Erstattung der Anzahlung\nWeniger als 30 Tage vor der Tour: keine Erstattung der Anzahlung",
 		"cancel_note": "Änderungen Ihrer Buchung sind bis 72 Stunden vor der Tour möglich, je nach Verfügbarkeit. Wenn wir wegen Wetter oder Sicherheit absagen müssen, wählen Sie zwischen voller Erstattung und einem anderen Termin.",
-		"vehicle": "Ein Mercedes-Van mit Ledersitzen und eigenem Fahrer, nur für Ihre Gruppe."
+		"vehicle": "Ein Mercedes-Van mit Ledersitzen und eigenem Fahrer, nur für Ihre Gruppe.",
+		"cancel_short": "Kostenlose Stornierung bis 30 Tage vor der Tour"
 	},
 	"menu": {
 		"Shore excursions": "Landausflüge",

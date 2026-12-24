@@ -85,6 +85,10 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 							?>
 						</p>
 					<?php endif; ?>
+					<?php if ( ltist_company( 'licence_no' ) ) : ?>
+						<?php /* translators: %s: licence number. */ ?>
+						<p class="ltist-hero-split__licence"><?php echo esc_html( sprintf( __( 'TÜRSAB A Group licence %s', 'localtour' ), ltist_company( 'licence_no' ) ) ); ?></p>
+					<?php endif; ?>
 				</div>
 			</div>
 		</section>

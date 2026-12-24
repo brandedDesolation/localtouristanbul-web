@@ -27,15 +27,15 @@
 - 2026-12-24 The privacy, distance sales and cancellation pages exist as drafts in five languages. Publishing one puts it into the footer and the checkout by itself; until then links go to the matching section of the terms page.
 - 2026-12-24 "About us" is linked in the footer, because a seventh item does not fit the main menu at 1280 px in four of the five languages.
 - 2026-12-24 One real test order may be made on the new site. Never through Bókun or the old site, which charge commission (client).
+- 2026-12-24 Deposit: guests pay 25% online when booking and the rest in cash during the tour. Replaces "full price online, no deposits" (2026-12-22). The percentage is in Settings > Local Tour; 100 brings the full price online back. The client wants to review it during the season.
+- 2026-12-24 Cancellation: the deposit is refunded in full until 30 days before the tour, and kept after that. No extra rule for the last day. It holds for every tour, including the seven that had 24 hours on the old calendar.
+- 2026-12-24 Hakan also guides but is not listed among the guides (his wish). His name stays in the guest review.
+- 2026-12-24 The lawyer writes in Turkish or English; we translate the texts into the other languages.
+- 2026-12-24 Tour addresses stay as long as they are: they are the old slugs, and shortening them would add redirects without helping search.
+- 2026-12-24 No currency switcher for now: iyzico charges in US dollars, and converted prices would not match the bill.
 
 ## Open
 
-0. Deposit and cancellation, answered by the client on 2026-12-24 but not built yet: guests pay 25% when booking and the rest during the tour. Free cancellation with a full refund until 1 month before the tour; after that the 25% is kept. No extra rule for the last day. To be reviewed during the season. This would replace "full price online, no deposits" (2026-12-22) and the 7-day rule. Still to settle:
-   - Is "1 month" 30 days?
-   - How is the rest paid during the tour: cash, card, which currencies?
-   - Does it also hold for the multi-day tours, and for the seven tours with 24-hour cancellation on the old calendar?
-   - Does the lawyer use the same rule in the cancellation text and the distance sales agreement?
-
 1. Private Shopping Tour has three group prices on the old site (small US$245, middle US$285, large US$335) without saying how many guests each covers. It cannot be booked online until the client says so.
-2. Cancellation (see 0): the old calendar gives free cancellation up to 24 hours for seven tours (3 Day VIP, Private Shore Excursion, Private Shopping, Complete Istanbul, Cultural Highlights, Hagia Sophia, airport transfer), 7 days for the rest. The terms say 7 days for all.
+2. Bookings made less than 30 days before the tour: as the rule stands, their deposit is never refunded. İpek asks the client whether that is meant.
 3. Multi-day Türkiye tours: bookable online or inquiry-only.

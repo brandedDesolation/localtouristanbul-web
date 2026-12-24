@@ -209,11 +209,11 @@
 							},
 							{
 								"question": "Como pagamos?",
-								"answer": "Você paga o valor total on-line ao reservar. Os preços estão em dólares americanos."
+								"answer": "Você paga um sinal de 25% on-line ao reservar e o restante em dinheiro durante o passeio. Os preços estão em dólares americanos."
 							},
 							{
 								"question": "Podemos cancelar?",
-								"answer": "Reembolso total se cancelar com 7 dias ou mais de antecedência, 50% entre 3 e 6 dias, sem reembolso nas últimas 72 horas. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>"
+								"answer": "Você recebe o sinal de volta integralmente se cancelar com 30 dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>"
 							},
 							{
 								"question": "Quantas pessoas podem participar?",
@@ -389,9 +389,10 @@
 	},
 	"settings": {
 		"custom": "Conte suas datas, seu grupo e o que gostaria de ver. Planejamos um passeio privativo sob medida, e você pode pedir um guia específico.",
-		"cancel": "7 dias ou mais antes do passeio: reembolso total\nDe 3 a 6 dias antes: reembolso de 50%\nMenos de 72 horas antes: sem reembolso",
+		"cancel": "30 dias ou mais antes do passeio: reembolso total do sinal\nMenos de 30 dias antes do passeio: o sinal não é reembolsado",
 		"cancel_note": "Alterações na reserva são possíveis até 72 horas antes do passeio, conforme a disponibilidade. Se precisarmos cancelar por causa do tempo ou da segurança, você escolhe entre o reembolso total e outra data.",
-		"vehicle": "Uma van Mercedes com bancos de couro e motorista exclusivo, só para o seu grupo."
+		"vehicle": "Uma van Mercedes com bancos de couro e motorista exclusivo, só para o seu grupo.",
+		"cancel_short": "Cancelamento gratuito até 30 dias antes do passeio"
 	},
 	"menu": {
 		"Shore excursions": "Excursões em terra",

@@ -531,8 +531,9 @@ a:hover {
 
 /* ---------- Hero (home): text and trip finder on stone, photo beside it ---------- */
 
+/* The section below brings its own space. */
 .ltist-hero-split {
-	padding-block: 0 var(--ltist-section-sm);
+	padding-block: 0;
 }
 
 .ltist-hero-split__grid {
@@ -611,9 +612,15 @@ a:hover {
 	font-size: var(--ltist-text-sm);
 }
 
+.ltist-hero-split__licence {
+	margin-top: var(--ltist-space-xs);
+	font-size: var(--ltist-text-sm);
+	font-weight: 600;
+}
+
 @media (min-width: 64rem) {
 	.ltist-hero-split {
-		padding-block: var(--ltist-space-2xl) var(--ltist-section-md);
+		padding-block: var(--ltist-space-2xl) 0;
 	}
 
 	.ltist-hero-split__grid {
@@ -1243,12 +1250,16 @@ a:hover {
 
 .ltist-guides--page {
 	padding-bottom: var(--ltist-section-md);
+}
+
+.ltist-guides--page,
+.ltist-guides--wide {
 	grid-template-columns: minmax(0, 1fr);
 	gap: var(--ltist-space-xl) var(--ltist-space-lg);
 }
 
-/* Guides page: photo beside name, languages and bio. */
-.ltist-guides--page .ltist-guide__link {
+/* Photo beside name, languages and bio. */
+:is(.ltist-guides--page, .ltist-guides--wide) .ltist-guide__link {
 	display: grid;
 	grid-template-columns: 6.5rem minmax(0, 1fr);
 	gap: var(--ltist-space-md);
@@ -1256,14 +1267,14 @@ a:hover {
 }
 
 @media (min-width: 48rem) {
-	.ltist-guides--page .ltist-guide__link {
+	:is(.ltist-guides--page, .ltist-guides--wide) .ltist-guide__link {
 		grid-template-columns: 11rem minmax(0, 1fr);
 		gap: var(--ltist-space-lg);
 		align-items: center;
 	}
 }
 
-.ltist-guides--page .ltist-guide__name {
+:is(.ltist-guides--page, .ltist-guides--wide) .ltist-guide__name {
 	margin-top: 0;
 	font-size: var(--ltist-text-xl);
 }
@@ -1345,7 +1356,8 @@ a:hover {
 }
 
 @media (min-width: 48rem) {
-	.ltist-guides--page {
+	.ltist-guides--page,
+	.ltist-guides--wide {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--ltist-space-2xl);
 	}
@@ -2450,6 +2462,33 @@ a:hover {
 
 .ltist-book__total strong {
 	font-size: var(--ltist-text-xl);
+}
+
+.ltist-book__split {
+	display: grid;
+	gap: var(--ltist-space-2xs);
+	margin: var(--ltist-space-sm) 0 0;
+	padding-top: var(--ltist-space-sm);
+	border-top: 1px solid var(--ltist-color-line);
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-book__split > div {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--ltist-space-md);
+}
+
+.ltist-book__split dd {
+	margin: 0;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ltist-deposit {
+	display: block;
+	color: var(--ltist-color-ink-soft);
+	font-weight: 400;
 }
 
 .ltist-book__chosen:empty,

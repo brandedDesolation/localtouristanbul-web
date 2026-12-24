@@ -55,7 +55,8 @@ final class LTIST_Import {
 			$page = get_page_by_path( $slug );
 			self::page( $page ? $page->ID : 0, "Legal page $slug", self::legal( $page ? $page->post_title : '' ), array() );
 		}
-		self::fix_home_faq();
+		self::update_home( (int) get_option( 'page_on_front' ), 'en' );
+		self::update_settings();
 	}
 
 	/** An empty legal page: title and one section for the lawyer's text. */
@@ -114,21 +115,65 @@ final class LTIST_Import {
 		update_option( 'ltist_prices_set', 2, false );
 	}
 
-	/** Answers in the first version of the home page that no longer hold: group size, and deposits. */
-	private static function fix_home_faq(): void {
-		$page = (int) get_option( 'page_on_front' );
-		$json = (string) get_post_meta( $page, '_elementor_data', true );
-		$new  = strtr(
-			$json,
-			array(
-				'Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.' => 'Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so.',
-				trim( wp_json_encode( 'Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars.' ), '"' ) => 'You pay the full price online when you book. Prices are in US dollars.',
-			)
-		);
-		if ( $new !== $json ) {
-			update_post_meta( $page, '_elementor_data', wp_slash( $new ) );
+	/**
+	 * Bring a home page made by an earlier import up to date: answers about payment and cancellation, and the two
+	 * photos that were the same as on the tour cards. Whatever somebody has edited is left alone.
+	 *
+	 * @param int    $page Page ID.
+	 * @param string $lang Language of the page.
+	 */
+	public static function update_home( int $page, string $lang ): void {
+		$elements = json_decode( (string) get_post_meta( $page, '_elementor_data', true ), true );
+		if ( ! is_array( $elements ) ) {
+			return;
+		}
+		// phpcs:disable WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$updates = json_decode( file_get_contents( LTIST_PATH . 'data/updates.json' ), true );
+		$photos  = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true )['photos'];
+		// phpcs:enable
+		$swap = array();
+		foreach ( $updates['photos'] as $old => $name ) {
+			$from = self::found( $old );
+			$to   = $from ? self::photo( $photos[ $name ]['photo'], $photos[ $name ]['alt'], 'home-' . $name ) : 0;
+			if ( $to ) {
+				$swap[ $from ] = array(
+					'id'  => $to,
+					'url' => (string) wp_get_attachment_url( $to ),
+				);
+			}
+		}
+		$new = self::update_elements( $elements, $updates['answers'][ $lang ] ?? array(), $swap );
+		if ( $new !== $elements ) {
+			update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( $new ) ) );
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
-			WP_CLI::log( 'Home page: answers about group size and payment corrected.' );
+			WP_CLI::log( "Home page ($lang): answers and photos updated." );
+		}
+	}
+
+	private static function update_elements( array $elements, array $answers, array $swap ): array {
+		foreach ( $elements as $i => $element ) {
+			$elements[ $i ]['elements'] = self::update_elements( (array) ( $element['elements'] ?? array() ), $answers, $swap );
+			$type                       = $element['widgetType'] ?? '';
+			foreach ( in_array( $type, array( 'ltist-faq', 'ltist-band' ), true ) ? (array) ( $element['settings']['items'] ?? array() ) : array() as $n => $item ) {
+				if ( isset( $item['answer'], $answers[ $item['answer'] ] ) ) {
+					$elements[ $i ]['settings']['items'][ $n ]['answer'] = $answers[ $item['answer'] ];
+				}
+				if ( isset( $swap[ $item['image']['id'] ?? 0 ] ) ) {
+					$elements[ $i ]['settings']['items'][ $n ]['image'] = $swap[ $item['image']['id'] ];
+				}
+			}
+		}
+		return $elements;
+	}
+
+	/** Cancellation rules saved with the settings before the deposit came. Rules somebody has edited are left alone. */
+	private static function update_settings(): void {
+		$saved = (array) get_option( LTIST_Company::OPTION, array() );
+		$old   = "7 days or more before the tour: full refund\n3 to 6 days before: 50% refund\nLess than 72 hours before: no refund";
+		if ( isset( $saved['cancel'] ) && str_replace( "\r", '', $saved['cancel'] ) === $old ) {
+			unset( $saved['cancel'] );
+			update_option( LTIST_Company::OPTION, $saved );
+			WP_CLI::log( 'Cancellation rules updated.' );
 		}
 	}
 

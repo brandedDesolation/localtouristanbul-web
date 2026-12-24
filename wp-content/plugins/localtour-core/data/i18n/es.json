@@ -209,11 +209,11 @@
 							},
 							{
 								"question": "¿Cómo se paga?",
-								"answer": "Pagas el precio completo en línea al reservar. Los precios están en dólares estadounidenses."
+								"answer": "Pagas un depósito del 25 % en línea al reservar y el resto en efectivo durante el tour. Los precios están en dólares estadounidenses."
 							},
 							{
 								"question": "¿Podemos cancelar?",
-								"answer": "Reembolso total si cancelas con 7 días o más de antelación, 50 % entre 3 y 6 días, sin reembolso en las últimas 72 horas. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>"
+								"answer": "Te devolvemos el depósito completo si cancelas con 30 días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>"
 							},
 							{
 								"question": "¿Cuántas personas pueden participar?",
@@ -389,9 +389,10 @@
 	},
 	"settings": {
 		"custom": "Cuéntanos tus fechas, tu grupo y lo que te gustaría ver. Planificamos un tour privado a tu medida y puedes pedir un guía concreto.",
-		"cancel": "7 días o más antes del tour: reembolso total\nDe 3 a 6 días antes: reembolso del 50 %\nMenos de 72 horas antes: sin reembolso",
+		"cancel": "30 días o más antes del tour: reembolso total del depósito\nMenos de 30 días antes del tour: el depósito no se reembolsa",
 		"cancel_note": "Puedes cambiar tu reserva hasta 72 horas antes del tour, según disponibilidad. Si tenemos que cancelar por el tiempo o por seguridad, eliges entre el reembolso total u otra fecha.",
-		"vehicle": "Una furgoneta Mercedes con asientos de cuero y conductor propio, solo para tu grupo."
+		"vehicle": "Una furgoneta Mercedes con asientos de cuero y conductor propio, solo para tu grupo.",
+		"cancel_short": "Cancelación gratuita hasta 30 días antes del tour"
 	},
 	"menu": {
 		"Shore excursions": "Excursiones en tierra",

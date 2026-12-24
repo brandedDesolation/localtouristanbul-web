@@ -33,6 +33,9 @@ final class LTIST_Booking {
 		add_filter( 'woocommerce_cart_item_name', array( __CLASS__, 'remove_link' ), 10, 3 );
 		add_action( 'woocommerce_checkout_create_order_line_item', array( __CLASS__, 'order_item' ), 10, 3 );
 		add_action( 'template_redirect', array( __CLASS__, 'skip_cart' ), 5 );
+		add_filter( 'woocommerce_cart_totals_order_total_html', array( __CLASS__, 'total_html' ) );
+		add_action( 'woocommerce_review_order_after_order_total', array( __CLASS__, 'rest_row' ) );
+		add_filter( 'woocommerce_get_order_item_totals', array( __CLASS__, 'order_totals' ), 10, 2 );
 
 		add_filter( 'woocommerce_checkout_fields', array( __CLASS__, 'checkout_fields' ) );
 		// Our labels and required fields stay as they are when a country is chosen.
@@ -111,6 +114,17 @@ final class LTIST_Booking {
 		return $price;
 	}
 
+	/** Part of the price that is paid online, in percent. The rest is paid in cash during the tour. */
+	public static function deposit(): int {
+		$percent = (int) LTIST_Company::get( 'deposit' );
+		return $percent > 0 && $percent < 100 ? $percent : 100;
+	}
+
+	/** Amount paid online. Rounded like every price, so that order, email and iyzico show the same number. */
+	public static function online( float $total ): float {
+		return round( $total * self::deposit() / 100, wc_get_price_decimals() );
+	}
+
 	/** Price per child, or 0 when children pay the same. Only for tours priced per person. */
 	private static function child_price( WC_Product $tour ): float {
 		return 'person' === $tour->get_meta( '_ltist_price_basis' ) ? (float) $tour->get_meta( '_ltist_child_price' ) : 0.0;
@@ -168,6 +182,7 @@ final class LTIST_Booking {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- shows the choice again after an error.
 		$guests   = isset( $_POST['ltist_guests'] ) ? absint( $_POST['ltist_guests'] ) : min( 2, $max );
 		$children = isset( $_POST['ltist_children'] ) ? absint( $_POST['ltist_children'] ) : 0;
+		$total    = self::total( $tour, $guests, $children );
 		$day      = isset( $_POST['ltist_date'] ) ? sanitize_text_field( wp_unslash( $_POST['ltist_date'] ) ) : '';
 		// phpcs:enable
 		?>
@@ -180,6 +195,8 @@ final class LTIST_Booking {
 			data-symbol="<?php echo esc_attr( html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) ); ?>"
 			data-thousands="<?php echo esc_attr( wc_get_price_thousand_separator() ); ?>"
 			data-decimal="<?php echo esc_attr( wc_get_price_decimal_separator() ); ?>"
+			data-deposit="<?php echo esc_attr( self::deposit() ); ?>"
+			data-decimals="<?php echo esc_attr( wc_get_price_decimals() ); ?>"
 			data-week="<?php echo esc_attr( get_option( 'start_of_week' ) ); ?>"
 			data-missing="<?php esc_attr_e( 'Please choose a date for your tour.', 'localtour' ); ?>"
 			data-previous="<?php esc_attr_e( 'Previous month', 'localtour' ); ?>"
@@ -215,9 +232,16 @@ final class LTIST_Booking {
 				<?php endif; ?>
 				<div class="ltist-book__sum" aria-live="polite">
 					<p class="ltist-book__chosen" data-ltist-chosen></p>
-					<p class="ltist-book__total"><span><?php esc_html_e( 'Total', 'localtour' ); ?></span> <strong data-ltist-total><?php echo esc_html( self::money( self::total( $tour, $guests, $children ) ) ); ?></strong></p>
+					<p class="ltist-book__total"><span><?php esc_html_e( 'Total', 'localtour' ); ?></span> <strong data-ltist-total><?php echo esc_html( self::money( $total ) ); ?></strong></p>
 					<p class="ltist-book__note" data-ltist-how><?php echo esc_html( LTIST_Tours::basis( $tour ) ); ?></p>
 					<p class="ltist-book__note" data-ltist-extra hidden></p>
+					<?php if ( self::deposit() < 100 ) : ?>
+						<dl class="ltist-book__split">
+							<?php /* translators: %d: percent. */ ?>
+							<div><dt><?php echo esc_html( sprintf( __( 'Now, online (%d%%)', 'localtour' ), self::deposit() ) ); ?></dt><dd data-ltist-online><?php echo esc_html( self::money( self::online( $total ) ) ); ?></dd></div>
+							<div><dt><?php esc_html_e( 'In cash during the tour', 'localtour' ); ?></dt><dd data-ltist-rest><?php echo esc_html( self::money( $total - self::online( $total ) ) ); ?></dd></div>
+						</dl>
+					<?php endif; ?>
 				</div>
 				<button class="ltist-btn ltist-btn--primary ltist-btn--lg ltist-btn--block" type="submit"><?php esc_html_e( 'Book this tour', 'localtour' ); ?></button>
 				<?php /* translators: %d: number of guests. */ ?>
@@ -272,13 +296,29 @@ final class LTIST_Booking {
 		return array_merge( $data, self::posted() );
 	}
 
-	/** The price always comes from the tour, never from the browser. */
+	/** Full price of a tour in the cart. */
+	private static function item_total( WC_Product $tour, array $item ): float {
+		return self::total( $tour, max( 1, (int) ( $item['ltist_guests'] ?? 1 ) ), (int) ( $item['ltist_children'] ?? 0 ) );
+	}
+
+	/** Cash that is paid during the tours in the cart. */
+	private static function cart_rest(): float {
+		$rest = 0.0;
+		foreach ( WC()->cart ? WC()->cart->get_cart() : array() as $item ) {
+			$tour  = wc_get_product( $item['product_id'] );
+			$total = $tour ? self::item_total( $tour, $item ) : 0.0;
+			$rest += $total - self::online( $total );
+		}
+		return $rest;
+	}
+
+	/** The price always comes from the tour, never from the browser. It is the deposit, so that is what iyzico charges. */
 	public static function prices( WC_Cart $cart ): void {
 		foreach ( $cart->get_cart() as $item ) {
 			// A fresh product, because set_price() changes the one in the cart and this can run more than once.
 			$tour = wc_get_product( $item['product_id'] );
 			if ( $tour ) {
-				$item['data']->set_price( self::total( $tour, max( 1, (int) ( $item['ltist_guests'] ?? 1 ) ), (int) ( $item['ltist_children'] ?? 0 ) ) );
+				$item['data']->set_price( self::online( self::item_total( $tour, $item ) ) );
 			}
 		}
 	}
@@ -297,13 +337,15 @@ final class LTIST_Booking {
 		}
 	}
 
-	/** Date and guests as label => text. */
+	/** Date, guests and full price as label => text. */
 	private static function details( WC_Product $tour, string $day, int $guests, int $children ): array {
+		$total = self::total( $tour, $guests, $children );
 		return array_filter(
 			array(
 				__( 'Tour date', 'localtour' )    => self::day( $day ),
 				__( 'Guests', 'localtour' )       => (string) $guests,
 				__( 'Children', 'localtour' )     => $children ? (string) $children : '',
+				__( 'Tour price', 'localtour' )   => self::online( $total ) < $total ? self::money( $total ) : '',
 				__( 'Extra guests', 'localtour' ) => self::extra_text( self::extra_guests( $tour, $guests ), (float) $tour->get_meta( '_ltist_extra' ) ),
 			)
 		);
@@ -348,6 +390,65 @@ final class LTIST_Booking {
 			wp_safe_redirect( WC()->cart->is_empty() ? ( $tours ? $tours : LTIST_Languages::home() ) : wc_get_checkout_url() );
 			exit;
 		}
+	}
+
+	/* ---------- Deposit at checkout and on orders ---------- */
+
+	private static function deposit_label(): string {
+		/* translators: %d: percent. */
+		return sprintf( __( '%d%% deposit', 'localtour' ), self::deposit() );
+	}
+
+	/**
+	 * "US$135 25% deposit" as the total at checkout.
+	 *
+	 * @param string $html Total.
+	 */
+	public static function total_html( $html ): string {
+		return self::cart_rest() > 0 ? $html . ' <small class="ltist-deposit">' . esc_html( self::deposit_label() ) . '</small>' : (string) $html;
+	}
+
+	/** What is paid during the tour, under the total at checkout. */
+	public static function rest_row(): void {
+		$rest = self::cart_rest();
+		if ( $rest > 0 ) {
+			echo '<tr class="ltist-rest"><th>' . esc_html__( 'In cash during the tour', 'localtour' ) . '</th><td>' . esc_html( self::money( $rest ) ) . '</td></tr>';
+		}
+	}
+
+	/** Cash that is paid during the tours of an order, as agreed when it was booked. */
+	public static function order_rest( WC_Order $order ): float {
+		return array_sum( array_map( static fn( WC_Order_Item $item ): float => (float) $item->get_meta( 'ltist_rest' ), $order->get_items() ) );
+	}
+
+	/**
+	 * Totals on the confirmation page, in emails and on the payment page of an order with a deposit.
+	 *
+	 * @param array    $rows  Rows as array( label, value ).
+	 * @param WC_Order $order Order.
+	 */
+	public static function order_totals( $rows, $order ): array {
+		$rest = $order instanceof WC_Order ? self::order_rest( $order ) : 0.0;
+		if ( $rest <= 0 ) {
+			return $rows;
+		}
+		$out = array();
+		foreach ( $rows as $key => $row ) {
+			if ( 'cart_subtotal' === $key ) {
+				continue; // The same as the deposit.
+			}
+			if ( 'order_total' === $key ) {
+				$row['label'] = __( 'Deposit, paid online:', 'localtour' );
+			}
+			$out[ $key ] = $row;
+			if ( 'order_total' === $key ) {
+				$out['ltist_rest'] = array(
+					'label' => __( 'In cash during the tour:', 'localtour' ),
+					'value' => esc_html( self::money( $rest ) ),
+				);
+			}
+		}
+		return $out;
 	}
 
 	/* ---------- Checkout ---------- */
@@ -432,6 +533,11 @@ final class LTIST_Booking {
 		if ( ! empty( $item['ltist_children'] ) ) {
 			$line->add_meta_data( 'ltist_children', (int) $item['ltist_children'] );
 		}
+		$total = self::item_total( $tour, $item );
+		if ( self::online( $total ) < $total ) {
+			$line->add_meta_data( 'ltist_price', $total );
+			$line->add_meta_data( 'ltist_rest', $total - self::online( $total ) );
+		}
 		if ( $extra ) {
 			$line->add_meta_data( 'ltist_extra', $extra . ' x ' . (float) $tour->get_meta( '_ltist_extra' ) );
 		}
@@ -448,6 +554,8 @@ final class LTIST_Booking {
 			'ltist_date'     => __( 'Tour date', 'localtour' ),
 			'ltist_guests'   => __( 'Guests', 'localtour' ),
 			'ltist_children' => __( 'Children', 'localtour' ),
+			'ltist_price'    => __( 'Tour price', 'localtour' ),
+			'ltist_rest'     => __( 'In cash during the tour', 'localtour' ),
 			'ltist_extra'    => __( 'Extra guests', 'localtour' ),
 		);
 		return $labels[ $meta->key ] ?? (string) $label;
@@ -462,6 +570,9 @@ final class LTIST_Booking {
 	public static function meta_value( $value, $meta ): string {
 		if ( 'ltist_date' === $meta->key && DateTime::createFromFormat( '!Y-m-d', $meta->value ) ) {
 			return esc_html( self::day( $meta->value ) );
+		}
+		if ( in_array( $meta->key, array( 'ltist_price', 'ltist_rest' ), true ) ) {
+			return esc_html( self::money( (float) $meta->value ) );
 		}
 		if ( 'ltist_extra' === $meta->key && preg_match( '/^(\d+) x ([\d.]+)$/', $meta->value, $m ) ) {
 			return esc_html( self::extra_text( (int) $m[1], (float) $m[2] ) );
@@ -481,7 +592,7 @@ final class LTIST_Booking {
 	}
 
 	/**
-	 * Tour, date and guests in the order list.
+	 * Tour, date and cash still to collect in the order list.
 	 *
 	 * @param string   $column Column.
 	 * @param WC_Order $order  Order.
@@ -492,6 +603,11 @@ final class LTIST_Booking {
 		}
 		foreach ( $order->get_items() as $item ) {
 			echo '<strong>' . esc_html( (string) $item->get_meta( 'ltist_date' ) ) . '</strong> ' . esc_html( LTIST_Languages::agency_name( $item ) ) . '<br>';
+		}
+		$rest = self::order_rest( $order );
+		if ( $rest > 0 ) {
+			/* translators: %s: amount. */
+			echo esc_html( sprintf( __( '%s in cash during the tour', 'localtour' ), self::money( $rest ) ) );
 		}
 	}
 }

@@ -771,3 +771,23 @@ msgstr "Li e concordo com os %1$s e o %2$s"
 
 msgid "distance sales agreement"
 msgstr "contrato de venda à distância"
+
+msgid "Tour price"
+msgstr "Preço do passeio"
+
+#, php-format
+msgid "%d%% deposit"
+msgstr "Sinal de %d%%"
+
+msgid "In cash during the tour"
+msgstr "Em dinheiro durante o passeio"
+
+#, php-format
+msgid "Now, online (%d%%)"
+msgstr "Agora, on-line (%d%%)"
+
+msgid "Deposit, paid online:"
+msgstr "Sinal, pago on-line:"
+
+msgid "In cash during the tour:"
+msgstr "Em dinheiro durante o passeio:"

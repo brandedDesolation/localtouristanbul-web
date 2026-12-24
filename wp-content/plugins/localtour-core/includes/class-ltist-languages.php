@@ -27,7 +27,7 @@ final class LTIST_Languages {
 	);
 
 	/** Settings with text guests read. Translated under Languages > Translations. */
-	const SETTINGS = array( 'custom', 'cancel', 'cancel_note', 'vehicle' );
+	const SETTINGS = array( 'custom', 'cancel', 'cancel_short', 'cancel_note', 'vehicle' );
 
 	private static bool $copying = false;
 

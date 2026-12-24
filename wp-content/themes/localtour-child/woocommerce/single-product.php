@@ -96,7 +96,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 								'loading' => 'lazy',
 							)
 							: array(
-								'sizes'         => '(min-width: 72rem) 36rem, (min-width: 48rem) 50vw, 88vw',
+								'sizes'         => '(min-width: 72rem) 46rem, (min-width: 48rem) 65vw, 88vw', // Wider than its box, because the box is taller than the photo and cuts it.
 								'loading'       => 'eager',
 								'fetchpriority' => 'high',
 							)
@@ -292,6 +292,9 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 						<?php endif; ?>
 						<?php if ( $ltist_vehicle ) : ?>
 							<li><?php ltist_icon( 'i-car' ); ?><?php esc_html_e( 'Van with driver', 'localtour' ); ?></li>
+						<?php endif; ?>
+						<?php if ( ltist_company( 'cancel_short' ) ) : ?>
+							<li><?php ltist_icon( 'i-check' ); ?><?php echo esc_html( ltist_company( 'cancel_short' ) ); ?></li>
 						<?php endif; ?>
 					</ul>
 					<button class="ltist-link-arrow ltist-booking__pdf" type="button" data-ltist-print><?php ltist_icon( 'i-download' ); ?><?php esc_html_e( 'Save tour details as PDF', 'localtour' ); ?></button>

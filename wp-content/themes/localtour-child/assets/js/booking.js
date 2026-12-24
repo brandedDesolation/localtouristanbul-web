@@ -55,7 +55,16 @@
 			price = tier[1];
 			return n <= tier[0];
 		});
-		form.querySelector('[data-ltist-total]').textContent = money(group ? price : price * (n - kids) + child * kids);
+		var sum = group ? price : price * (n - kids) + child * kids;
+		form.querySelector('[data-ltist-total]').textContent = money(sum);
+		var online = form.querySelector('[data-ltist-online]');
+		if (online) {
+			// Rounded as in LTIST_Booking::online().
+			var unit = Math.pow(10, parseInt(form.dataset.decimals, 10));
+			var now = Math.round(sum * unit * parseInt(form.dataset.deposit, 10) / 100) / unit;
+			online.textContent = money(now);
+			form.querySelector('[data-ltist-rest]').textContent = money(sum - now);
+		}
 		if (kids) {
 			form.querySelector('[data-ltist-how]').textContent = money(price) + ' × ' + (n - kids) + ' + ' + money(child) + ' × ' + kids;
 		} else if (!group && n > 1) {

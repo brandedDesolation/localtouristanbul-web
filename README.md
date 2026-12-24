@@ -20,7 +20,7 @@ Contact and company details are edited in the admin under Settings > Local Tour.
 
 ## Updating a site
 
-After deploying code that brings new pages, run these on the site. They add what is missing and leave edited pages alone:
+After deploying code that brings new pages, run these on the site. They add what is missing, bring unedited answers on the home page up to date (`data/updates.json`) and leave edited content alone:
 
 ```bash
 wp ltist setup
@@ -84,7 +84,7 @@ wp ltist seo
 
 ## Booking and payment
 
-Guests choose a date and the number of guests on the tour page and pay the full price at checkout. Price basis (per person or per group), group size and the price of extra guests are set on the product screen; a tour whose basis is "Not confirmed" cannot be booked. The earliest day is in Settings > Local Tour. There is no limit on tours per day.
+Guests choose a date and the number of guests on the tour page and pay a deposit at checkout (25%, set in Settings > Local Tour). The rest is paid in cash during the tour; the amount is on the order, in the emails and in the order list. The WooCommerce total and refunds are the deposit only. Price basis (per person or per group), group size and the price of extra guests are set on the product screen; a tour whose basis is "Not confirmed" cannot be booked. The earliest day is in Settings > Local Tour. There is no limit on tours per day.
 
 Payments go through iyzico's own payment page. Put these in `wp-config.php`, never in the repository:
 

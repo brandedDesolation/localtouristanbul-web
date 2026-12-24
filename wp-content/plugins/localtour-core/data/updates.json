@@ -1,0 +1,31 @@
+{
+	"_comment": "Answers on the home page that changed after the first import, old => new. Used once by \"wp ltist import\" and \"wp ltist languages\"; answers somebody has edited are left alone.",
+	"answers": {
+		"en": {
+			"Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.": "Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so.",
+			"Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars.": "You pay a 25% deposit online when you book and the rest in cash during the tour. Prices are in US dollars.",
+			"You pay the full price online when you book. Prices are in US dollars.": "You pay a 25% deposit online when you book and the rest in cash during the tour. Prices are in US dollars.",
+			"Full refund if you cancel 7 days or more before the tour, 50% refund at 3 to 6 days, no refund within 72 hours. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>": "You get the deposit back in full if you cancel 30 days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>"
+		},
+		"es": {
+			"Pagas el precio completo en línea al reservar. Los precios están en dólares estadounidenses.": "Pagas un depósito del 25 % en línea al reservar y el resto en efectivo durante el tour. Los precios están en dólares estadounidenses.",
+			"Reembolso total si cancelas con 7 días o más de antelación, 50 % entre 3 y 6 días, sin reembolso en las últimas 72 horas. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>": "Te devolvemos el depósito completo si cancelas con 30 días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>"
+		},
+		"de": {
+			"Sie zahlen den vollen Preis online bei der Buchung. Die Preise sind in US-Dollar.": "Sie zahlen bei der Buchung online eine Anzahlung von 25 % und den Rest während der Tour in bar. Die Preise sind in US-Dollar.",
+			"Volle Erstattung bei Stornierung 7 Tage oder mehr vor der Tour, 50 % bei 3 bis 6 Tagen, keine Erstattung innerhalb von 72 Stunden. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie 30 Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
+		},
+		"pt": {
+			"Você paga o valor total on-line ao reservar. Os preços estão em dólares americanos.": "Você paga um sinal de 25% on-line ao reservar e o restante em dinheiro durante o passeio. Os preços estão em dólares americanos.",
+			"Reembolso total se cancelar com 7 dias ou mais de antecedência, 50% entre 3 e 6 dias, sem reembolso nas últimas 72 horas. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>": "Você recebe o sinal de volta integralmente se cancelar com 30 dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>"
+		},
+		"ja": {
+			"ご予約時に全額をオンラインでお支払いいただきます。料金は米ドル表示です。": "ご予約時に料金の25％を前金としてオンラインでお支払いいただき、残金はツアー当日に現金でお支払いください。料金は米ドル表示です。",
+			"ツアーの7日以上前のキャンセルは全額返金、3〜6日前は50％返金、72時間以内は返金なしです。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>": "ツアーの30日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>"
+		}
+	},
+	"photos": {
+		"d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg": "cruise",
+		"912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg": "layover"
+	}
+}

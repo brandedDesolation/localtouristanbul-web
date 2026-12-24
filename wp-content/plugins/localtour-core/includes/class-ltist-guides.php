@@ -65,7 +65,7 @@ final class LTIST_Guides {
 	 * Print one guide as a list item.
 	 *
 	 * @param WP_Post $guide Guide.
-	 * @param bool    $full  With the bio and an h2, for the guides page.
+	 * @param bool    $full  With an h2 and the photo loaded at once, for the guides page.
 	 */
 	public static function item( WP_Post $guide, bool $full = false ): void {
 		$tag   = $full ? 'h2' : 'h3';
@@ -80,9 +80,7 @@ final class LTIST_Guides {
 				<div class="ltist-guide__text">
 					<<?php echo esc_html( $tag ); ?> class="ltist-guide__name"><?php echo esc_html( get_the_title( $guide ) ); ?></<?php echo esc_html( $tag ); ?>>
 					<p><?php echo esc_html( get_post_meta( $guide->ID, '_ltist_languages', true ) ); ?></p>
-					<?php if ( $full ) : ?>
-						<p class="ltist-guide__bio"><?php echo esc_html( wp_strip_all_tags( do_blocks( $guide->post_content ), true ) ); ?></p>
-					<?php endif; ?>
+					<p class="ltist-guide__bio"><?php echo esc_html( wp_strip_all_tags( do_blocks( $guide->post_content ), true ) ); ?></p>
 				</div>
 			</a>
 		</li>
