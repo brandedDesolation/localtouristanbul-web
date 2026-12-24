@@ -1,6 +1,6 @@
 <?php
 /**
- * Long text in sections with fixed addresses, for the terms page (/terms/#privacy).
+ * Long text in sections with fixed addresses, for the terms page (/terms/#privacy) and the legal pages.
  *
  * @package LocalTourCore
  */
@@ -50,7 +50,9 @@ final class LTIST_Widget_Terms extends LTIST_Widget {
 			<div class="ltist-terms ltist-prose">
 				<?php foreach ( (array) $s['sections'] as $section ) : ?>
 					<section<?php echo $section['anchor'] ? ' id="' . esc_attr( sanitize_title( $section['anchor'] ) ) . '"' : ''; ?>>
-						<h2><?php echo esc_html( $section['title'] ); ?></h2>
+						<?php if ( $section['title'] ) : ?>
+							<h2><?php echo esc_html( $section['title'] ); ?></h2>
+						<?php endif; ?>
 						<?php echo wp_kses_post( $this->parse_text_editor( $section['text'] ) ); ?>
 					</section>
 				<?php endforeach; ?>

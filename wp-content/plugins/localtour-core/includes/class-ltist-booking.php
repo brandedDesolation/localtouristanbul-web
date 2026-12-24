@@ -389,11 +389,11 @@ final class LTIST_Booking {
 		return sprintf( __( 'Questions? Write to %1$s or message us on WhatsApp: %2$s.', 'localtour' ), LTIST_Company::get( 'email' ), LTIST_Company::get( 'phone' ) );
 	}
 
-	/** Same promise as under the custom tour form, linked to our own privacy section. */
+	/** Same promise as under the custom tour form, linked to our own privacy page or section. */
 	public static function privacy(): string {
-		$terms = LTIST_Languages::page( 'terms' );
+		$url = LTIST_Legal::url( 'privacy' );
 		return esc_html__( 'We use your details only for your booking.', 'localtour' )
-			. ( $terms ? ' <a href="' . esc_url( get_permalink( $terms ) . '#privacy' ) . '" target="_blank">' . esc_html__( 'Privacy policy', 'localtour' ) . '</a>' : '' );
+			. ( $url ? ' <a href="' . esc_url( $url ) . '" target="_blank">' . esc_html__( 'Privacy policy', 'localtour' ) . '</a>' : '' );
 	}
 
 	public static function pay_button(): string {

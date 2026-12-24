@@ -2090,5 +2090,60 @@
 				"anchor": "contact-details"
 			}
 		]
+	},
+	"about_photos": {
+		"suleymaniye": {
+			"photo": "dcf31932-35f7-4724-8dbc-5ece7bb757c8.jpeg",
+			"alt": "Süleymaniye Mosque above the ferries of the Golden Horn"
+		}
+	},
+	"about_page": [
+		{
+			"widget": "ltist-head",
+			"settings": {
+				"title": "About us",
+				"text": "Local Tour Istanbul is a small travel agency in Istanbul. We organise tours of the city and of Türkiye for visitors from abroad."
+			}
+		},
+		{
+			"widget": "ltist-why",
+			"settings": {
+				"title": "How we work",
+				"text": "The guides, the vans and the people answering your messages are ours.",
+				"image": "@suleymaniye",
+				"points": [
+					{
+						"title": "Guides",
+						"text": "Our guides live in Istanbul and work with us directly. They speak English, Spanish and Portuguese. For other languages we arrange a guide who speaks yours."
+					},
+					{
+						"title": "Vehicles",
+						"text": "A van with a dedicated driver, for up to 8 guests. For larger groups we arrange a bigger vehicle."
+					},
+					{
+						"title": "Tours",
+						"text": "Day tours of the old city and the Bosphorus, shore excursions from Galataport, layover tours from Istanbul Airport, yacht trips and multi-day tours of Türkiye. Most are private to your group."
+					}
+				]
+			}
+		},
+		{
+			"widget": "ltist-guides",
+			"settings": {
+				"title": "Our guides"
+			}
+		},
+		{
+			"widget": "ltist-company",
+			"settings": {
+				"title": "Company details"
+			}
+		}
+	],
+	"contact_page": {
+		"title": "Contact",
+		"text": "Questions about a tour or a booking? Write to us on WhatsApp, call or send an email. For a tour of your own, use the form below.",
+		"channels": "WhatsApp, phone and email",
+		"company": "Company details"
 	}
 }

@@ -30,6 +30,8 @@ add_filter( 'styles_inline_size_limit', static fn(): int => 80000 );
 add_filter( 'woocommerce_enqueue_styles', 'ltist_child_shop_styles' );
 add_filter( 'body_class', 'ltist_child_body_class' );
 add_filter( 'wp_preload_resources', 'ltist_child_preload_fonts' );
+add_action( 'woocommerce_review_order_after_submit', 'ltist_payment_logos' );
+add_action( 'woocommerce_pay_order_after_submit', 'ltist_payment_logos' );
 add_filter( 'elementor/fonts/groups', 'ltist_child_font_group' );
 add_filter( 'elementor/fonts/additional_fonts', 'ltist_child_fonts' );
 
@@ -185,6 +187,28 @@ function ltist_checklist( $items, $icon = 'i-check' ) {
  */
 function ltist_icon( $name, $css = 'ltist-icon' ) {
 	printf( '<svg class="%s" aria-hidden="true" focusable="false"><use href="#%s"/></svg>', esc_attr( $css ), esc_attr( $name ) );
+}
+
+/**
+ * Logos of iyzico and the cards it takes, in the footer and under the pay button.
+ * The files are cut from the images in iyzico's own WooCommerce plugin and must keep their colours and shape.
+ */
+function ltist_payment_logos() {
+	echo '<ul class="ltist-payments" aria-label="' . esc_attr__( 'Payment methods', 'localtour' ) . '">';
+	foreach ( array(
+		'iyzico'     => array( 'iyzico', 206, 72 ),
+		'visa'       => array( 'Visa', 124, 40 ),
+		'mastercard' => array( 'Mastercard', 78, 61 ),
+	) as $file => $logo ) {
+		printf(
+			'<li><img src="%s" alt="%s" width="%d" height="%d" loading="lazy"></li>',
+			esc_url( get_stylesheet_directory_uri() . "/assets/img/payment/$file.webp" ),
+			esc_attr( $logo[0] ),
+			(int) $logo[1],
+			(int) $logo[2]
+		);
+	}
+	echo '</ul>';
 }
 
 /**

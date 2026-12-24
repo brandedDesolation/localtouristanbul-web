@@ -42,6 +42,7 @@ final class LTIST_Company {
 			'tax_office'  => array( __( 'Tax office', 'localtour' ), 'text', 'Güneşli V.D.' ),
 			'tax_no'      => array( __( 'Tax no.', 'localtour' ), 'text', '1270039521' ),
 			'mersis'      => array( __( 'MERSİS no.', 'localtour' ), 'text', '0127003952100011' ),
+			'kep'         => array( __( 'KEP address (registered email); shown once it is filled in', 'localtour' ), 'text', '' ),
 			'custom'      => array( __( 'Custom tour form: text beside the form', 'localtour' ), 'textarea', 'Tell us your dates, your group and what you would like to see. We plan a private tour around it, and you can ask for a specific guide.' ),
 			'lead'        => array( __( 'Online booking: earliest day, counted from today (1 = tomorrow)', 'localtour' ), 'text', '1' ),
 			'cancel'      => array( __( 'Tour pages: cancellation, one rule per line', 'localtour' ), 'textarea', "7 days or more before the tour: full refund\n3 to 6 days before: 50% refund\nLess than 72 hours before: no refund" ),
@@ -72,6 +73,11 @@ final class LTIST_Company {
 		if ( $field ) {
 			return esc_html( 'address' === $field ? self::address() : self::get( $field ) );
 		}
+		return self::table();
+	}
+
+	/** Company details as a list. Empty ones are left out. */
+	public static function table(): string {
 		$join = static fn( string $between, string ...$keys ): string => implode( $between, array_filter( array_map( array( __CLASS__, 'get' ), $keys ) ) );
 		$rows = array(
 			__( 'Company', 'localtour' )            => self::get( 'legal_name' ),
@@ -83,6 +89,7 @@ final class LTIST_Company {
 			__( 'MERSİS no.', 'localtour' )         => self::get( 'mersis' ),
 			__( 'Phone and WhatsApp', 'localtour' ) => $join( ', ', 'phone', 'phone2' ),
 			__( 'Email', 'localtour' )              => self::get( 'email' ),
+			__( 'KEP address', 'localtour' )        => self::get( 'kep' ),
 		);
 		$html = '<dl class="ltist-company">';
 		foreach ( array_filter( $rows ) as $label => $value ) {

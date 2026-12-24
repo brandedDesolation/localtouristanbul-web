@@ -226,9 +226,10 @@ final class LTIST_Import_Languages {
 			'cart'     => (int) get_option( 'woocommerce_cart_page_id' ),
 		);
 		$widgets = array(
-			'tours'  => 'ltist-list',
-			'guides' => 'ltist-guidelist',
-			'terms'  => 'ltist-terms',
+			'tours'   => 'ltist-list',
+			'guides'  => 'ltist-guidelist',
+			'terms'   => 'ltist-terms',
+			'contact' => 'ltist-contact',
 		);
 		foreach ( $pages as $slug => $page ) {
 			$source = get_post( $sources[ $slug ] ?? (int) ( get_page_by_path( $slug )->ID ?? 0 ) );
@@ -238,15 +239,18 @@ final class LTIST_Import_Languages {
 			$id = wp_insert_post(
 				array(
 					'post_type'    => 'page',
-					'post_status'  => 'publish',
+					// Each legal page is published when its own text is in, whatever the English one says.
+					'post_status'  => isset( LTIST_Legal::PAGES[ $slug ] ) ? 'draft' : 'publish',
 					'post_name'    => $page['slug'],
 					'post_title'   => $page['title'],
 					'post_content' => in_array( $slug, array( 'checkout', 'cart' ), true ) ? wp_slash( $source->post_content ) : '',
 				)
 			);
 			self::link_post( $source->ID, $id, $lang );
-			if ( 'home' === $slug ) {
-				LTIST_Import::home( $id, "Home page ($lang)", $page['sections'] );
+			if ( 'home' === $slug || 'about' === $slug ) {
+				LTIST_Import::with_photos( $id, ucfirst( $slug ) . " page ($lang)", $page['sections'], 'home' === $slug ? 'photos' : 'about_photos' );
+			} elseif ( isset( LTIST_Legal::PAGES[ $slug ] ) ) {
+				LTIST_Import::page( $id, "Legal page $slug ($lang)", LTIST_Import::legal( $page['title'] ), array() );
 			} elseif ( isset( $widgets[ $slug ] ) ) {
 				$section = array(
 					'widget'   => $widgets[ $slug ],
@@ -279,7 +283,11 @@ final class LTIST_Import_Languages {
 		$locations = get_theme_mod( 'nav_menu_locations', array() );
 		foreach ( array( 'ltist_main', 'ltist_policies' ) as $location ) {
 			$source = (int) ( $assigned[ $theme ][ $location ]['en'] ?? $locations[ $location ] ?? 0 );
-			if ( ! $source || ! empty( $assigned[ $theme ][ $location ][ $lang ] ) ) {
+			if ( ! $source ) {
+				continue;
+			}
+			if ( ! empty( $assigned[ $theme ][ $location ][ $lang ] ) ) {
+				LTIST_Menus::pages( (int) $assigned[ $theme ][ $location ][ $lang ], $location, $lang, $titles );
 				continue;
 			}
 			$name = wp_get_nav_menu_object( $source )->name . " ($lang)";
@@ -307,6 +315,7 @@ final class LTIST_Import_Languages {
 					)
 				);
 			}
+			LTIST_Menus::pages( (int) $id, $location, $lang, $titles );
 			$assigned[ $theme ][ $location ]['en']    = $source;
 			$assigned[ $theme ][ $location ][ $lang ] = $id;
 		}

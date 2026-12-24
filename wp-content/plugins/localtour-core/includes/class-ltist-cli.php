@@ -12,24 +12,30 @@ final class LTIST_CLI {
 	/**
 	 * Create the pages and menus the theme expects and set the Elementor colours.
 	 *
-	 * Safe to run again: existing pages and menus are left as they are.
+	 * Safe to run again: existing pages are left as they are, and menus only get links to new pages once.
 	 *
 	 * @when after_wp_load
 	 */
 	public function setup(): void {
 		$pages = array();
 		foreach ( array(
-			'home'   => 'Home',
-			'tours'  => 'Tours',
-			'guides' => 'Guides',
-			'terms'  => 'Terms and conditions',
+			'home'           => 'Home',
+			'tours'          => 'Tours',
+			'guides'         => 'Guides',
+			'terms'          => 'Terms and conditions',
+			'about'          => 'About us',
+			'contact'        => 'Contact',
+			'privacy'        => 'Privacy policy',
+			'distance-sales' => 'Distance sales agreement',
+			'cancellation'   => 'Cancellation and refund policy',
 		) as $slug => $title ) {
 			$page = get_page_by_path( $slug );
 			if ( ! $page ) {
 				$id = wp_insert_post(
 					array(
 						'post_type'   => 'page',
-						'post_status' => 'publish',
+						// The legal pages wait for the lawyer's texts.
+						'post_status' => isset( LTIST_Legal::PAGES[ $slug ] ) ? 'draft' : 'publish',
 						'post_name'   => $slug,
 						'post_title'  => $title,
 					),
@@ -56,7 +62,6 @@ final class LTIST_CLI {
 
 		// Without the domain, so the links survive a move from local to staging to live.
 		$tours = wp_make_link_relative( get_permalink( $pages['tours'] ) );
-		$terms = wp_make_link_relative( get_permalink( $pages['terms'] ) );
 		$this->menu(
 			'Main menu',
 			'ltist_main',
@@ -66,7 +71,7 @@ final class LTIST_CLI {
 				array( 'Layover', add_query_arg( 'type', 'layover', $tours ) ),
 				array( 'Guides', $pages['guides'] ),
 				array( 'Custom tour', '#custom-tour' ),
-				array( 'Contact', '#contact' ),
+				array( 'Contact', $pages['contact'] ),
 			)
 		);
 		$this->menu(
@@ -74,8 +79,9 @@ final class LTIST_CLI {
 			'ltist_policies',
 			array(
 				array( 'Terms and conditions', $pages['terms'] ),
-				array( 'Privacy', $terms . '#privacy' ),
-				array( 'Cancellation policy', $terms . '#cancellations' ),
+				array( 'Privacy', $pages['privacy'] ),
+				array( 'Cancellation policy', $pages['cancellation'] ),
+				array( 'Distance sales agreement', $pages['distance-sales'] ),
 			)
 		);
 		$this->woocommerce();
@@ -93,6 +99,7 @@ final class LTIST_CLI {
 	private function menu( string $name, string $location, array $items ): void {
 		$locations = get_theme_mod( 'nav_menu_locations', array() );
 		if ( ! empty( $locations[ $location ] ) && wp_get_nav_menu_object( $locations[ $location ] ) ) {
+			LTIST_Menus::pages( (int) $locations[ $location ], $location );
 			return;
 		}
 		$menu = wp_get_nav_menu_object( $name );
@@ -122,6 +129,7 @@ final class LTIST_CLI {
 				);
 			}
 		}
+		LTIST_Menus::pages( (int) $id, $location );
 		$locations[ $location ] = $id;
 		set_theme_mod( 'nav_menu_locations', $locations );
 		WP_CLI::log( "Menu ready: $name" );

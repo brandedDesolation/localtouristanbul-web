@@ -39,7 +39,7 @@ $ltist_cancel   = LTIST_Tours::split( ltist_company( 'cancel' ) );
 $ltist_photos   = array_values( array_filter( array_merge( array( $ltist_tour->get_image_id() ), $ltist_tour->get_gallery_image_ids() ) ) );
 $ltist_terms    = wc_get_product_terms( $ltist_tour->get_id(), 'product_cat', array( 'orderby' => 'menu_order' ) );
 $ltist_related  = LTIST_Tours::related( $ltist_tour );
-$ltist_policy   = LTIST_Languages::page( 'terms' );
+$ltist_policy   = LTIST_Legal::url( 'cancellation' );
 /* translators: %s: tour name. */
 $ltist_message = sprintf( __( '%s: date and group size', 'localtour' ), $ltist_name );
 $ltist_open    = LTIST_Booking::open( $ltist_tour );
@@ -258,7 +258,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 						<p class="ltist-muted">
 							<?php echo esc_html( ltist_company( 'cancel_note' ) ); ?>
 							<?php if ( $ltist_policy ) : ?>
-								<a href="<?php echo esc_url( get_permalink( $ltist_policy ) . '#cancellations' ); ?>"><?php esc_html_e( 'Full terms', 'localtour' ); ?></a>
+								<a href="<?php echo esc_url( $ltist_policy ); ?>"><?php esc_html_e( 'Full terms', 'localtour' ); ?></a>
 							<?php endif; ?>
 						</p>
 					</section>

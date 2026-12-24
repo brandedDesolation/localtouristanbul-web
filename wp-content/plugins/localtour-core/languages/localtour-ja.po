@@ -754,3 +754,14 @@ msgstr "Davut İshaki、イスタンブールの観光ガイド"
 msgid "Celal Akgül, Istanbul tour guide"
 msgstr "Celal Akgül、イスタンブールの観光ガイド"
 
+msgid "KEP address"
+msgstr "KEPアドレス（登録電子メール）"
+
+msgid "Payment methods"
+msgstr "お支払い方法"
+
+msgid "I have read and agree to the %1$s and the %2$s"
+msgstr "%1$sおよび%2$sを読み、同意します"
+
+msgid "distance sales agreement"
+msgstr "通信販売契約"

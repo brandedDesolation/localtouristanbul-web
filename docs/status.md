@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-23. Read this first when starting a new session, then `docs/decisions.md` and `README.md`. Keep it up to date at the end of each working day.
+Last updated: 2026-12-24. Read this first when starting a new session, then `docs/decisions.md` and `README.md`. Keep it up to date at the end of each working day.
 
 **Deadline: everything has to work by 5 January 2027.**
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-23. Read this first when starting a new session, then `doc
 
 | What | State |
 |---|---|
-| Code | Branch `claude/eager-edison-cre9f0`, pull request 1 into `main`. `main` only holds the first scaffold. |
+| Code | Latest work: branch `claude/inspiring-bohr-6uf912`, which continues `claude/eager-edison-cre9f0` (pull request 1 into `main`). `main` only holds the first scaffold. |
 | Local site | LocalWP on İpek's Mac, `http://localtouristanbul.local`. Its checkout is at `522551d` and needs the later commits. They only matter for the test site and emails. |
 | Test site | GoDaddy, temporary address, password-protected. Runs the code of `49494ac`. |
 | Live domain | Untouched. Still shows the old GoDaddy page. Mail runs on Google Workspace. |
@@ -24,16 +24,14 @@ Last updated: 2026-12-23. Read this first when starting a new session, then `doc
 - Speed: mobile Lighthouse 93 home, 97 tour list, 97 tour page, measured on a test server with cache.
 - Test site on GoDaddy: all pages checked in five languages, none opens without the password.
 - Emails through Brevo and FluentSMTP: the guest's confirmation reached the inbox with SPF, DKIM and DMARC passing; the agency's notification arrived; a failed email was sent again by itself.
+- Pages for the iyzico application in five languages, tested on a throwaway site, not yet on the test site: contact, about, payment logos in the footer and under the pay button, and drafts for the three legal pages.
+- The privacy line at checkout, which was missing in every language but English.
 
 ## Next
 
-1. Pages iyzico looks for before it approves a merchant, in five languages:
-   - Contact page: trade name, MERSİS number, address, phone, email, and the KEP address when we have it.
-   - About page, only with facts we know.
-   - iyzico, Visa and Mastercard logos in the footer and at checkout, from iyzico's own logo pack.
-   - Places for privacy/KVKK, distance sales agreement, and cancellation and refund. They stay unpublished until the lawyer's texts arrive. We do not write legal texts.
+1. Put the pages for iyzico on the test site: deploy, then run the four commands under "Updating a site" in the README. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
 2. Logo and browser icon, once chosen.
-3. Apply the client's answers (below).
+3. Build the 25% deposit and the new cancellation rule once the details are settled (`docs/decisions.md`, Open 0). It changes the tour page, checkout, emails, refunds, the FAQ and the terms.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
 6. Google Workspace DKIM (`google._domainkey` has no record).
@@ -45,15 +43,14 @@ From the client:
 
 - iyzico: open the account, collect the documents, ask about approval time, sandbox access, US dollar payments, and whether they can review a site on a temporary address.
 - Consent that iyzico pays out in Turkish lira.
-- KEP address.
+- KEP address (the client is asking the accountant).
 - Logo choice. Two drafts exist; they are not in the repository.
-- Terms: may the 25–50% deposit option be removed? The site charges the full price, but the terms still offer a deposit.
-- Cancellation: 7 days for all tours, as in the terms, or 24 hours for seven tours, as in the old calendar?
+- Details of the 25% deposit and the 1-month cancellation rule (`docs/decisions.md`, Open 0). Until it is built the site charges the full price, and the terms still offer a 25–50% deposit and 7 days.
 - Private Shopping: how many guests do the three group prices (US$245, 285, 335) cover? Until then it cannot be booked online.
-- Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Real guest reviews.
+- Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; where is it from, and links to the others?
 - Keep localtouristanbul1.com registered, for the redirects.
 
-From the lawyer: KVKK notice (Brevo and iyzico process guest data), distance sales agreement, cancellation and refund text.
+From the lawyer, who already has the KVKK text: KVKK notice (Brevo and iyzico process guest data), distance sales agreement, cancellation and refund text.
 
 If iyzico is not ready by the deadline, the site can open without online payment: tour pages then ask for a message by WhatsApp or email.
 

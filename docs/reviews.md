@@ -1,0 +1,19 @@
+# Guest reviews
+
+Real reviews received from the client, word for word. Not on the site yet. Never change the wording, and never add a review, a count or a rating that is not backed by a source here.
+
+## Hin Hin, 5 stars
+
+Source: screenshot from the client, 2026-12-24. The platform, the date and the tour are not visible; the client has to name them before it is published.
+
+> It was a great way to see Istanbul with Hakan and we were lucky to have a private tour with him. He was friendly, knowledgeable and flexible. We’d recommend him to anyone who wants to understand Istanbul.
+>
+> He is a historian who clearly loves the city. He told us the stories behind the places, so Istanbul felt alive instead of like a checklist of sights. He is observant and noticed that we love taking pictures, so he took us to a great terrace spot for pictures. He answered all our questions patiently and let us go at our own pace.
+>
+> He also took us across to the New European side, to the Istiklal Street area. It was a lively contrast to the historic sights. We saw how modern Istanbul lives, and he gave us plenty of context and local insight along the way.
+>
+> Hakan also introduced us to many local restaurants and spots that we can go back to on our own. Our favourite so far is Bilice Kebab, and we would never have found it without him.
+>
+> Thank you, Hakan!
+
+The client says there are hundreds of reviews on several platforms. No links or numbers yet.

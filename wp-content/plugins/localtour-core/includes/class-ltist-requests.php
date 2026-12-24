@@ -121,7 +121,7 @@ final class LTIST_Requests {
 		$errors = self::errors();
 		$guide  = is_singular( LTIST_Guides::TYPE ) ? get_the_title( get_queried_object_id() ) : '';
 		$labels = self::labels();
-		$terms  = LTIST_Languages::page( 'terms' );
+		$policy = LTIST_Legal::url( 'privacy' );
 		?>
 		<section class="ltist-custom" id="custom-tour" aria-labelledby="custom-title">
 			<div class="ltist-container ltist-custom__grid">
@@ -162,8 +162,8 @@ final class LTIST_Requests {
 						</div>
 						<p class="ltist-custom__privacy">
 							<?php esc_html_e( 'We use your details only to answer your request.', 'localtour' ); ?>
-							<?php if ( $terms ) : ?>
-								<a href="<?php echo esc_url( get_permalink( $terms ) . '#privacy' ); ?>"><?php esc_html_e( 'Privacy policy', 'localtour' ); ?></a>
+							<?php if ( $policy ) : ?>
+								<a href="<?php echo esc_url( $policy ); ?>"><?php esc_html_e( 'Privacy policy', 'localtour' ); ?></a>
 							<?php endif; ?>
 						</p>
 					</form>

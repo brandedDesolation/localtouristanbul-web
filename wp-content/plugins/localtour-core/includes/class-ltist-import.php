@@ -37,9 +37,10 @@ final class LTIST_Import {
 		self::vehicle( $data['tour_photos']['vehicle'] );
 		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
 		foreach ( array(
-			'tours'  => 'ltist-list',
-			'guides' => 'ltist-guidelist',
-			'terms'  => 'ltist-terms',
+			'tours'   => 'ltist-list',
+			'guides'  => 'ltist-guidelist',
+			'terms'   => 'ltist-terms',
+			'contact' => 'ltist-contact',
 		) as $slug => $widget ) {
 			$page    = get_page_by_path( $slug );
 			$section = array(
@@ -48,7 +49,33 @@ final class LTIST_Import {
 			);
 			self::page( $page ? $page->ID : 0, ucfirst( $slug ) . ' page', array( $section ), array() );
 		}
+		$about = get_page_by_path( 'about' );
+		self::page( $about ? $about->ID : 0, 'About page', $data['about_page'], $data['about_photos'] );
+		foreach ( array_keys( LTIST_Legal::PAGES ) as $slug ) {
+			$page = get_page_by_path( $slug );
+			self::page( $page ? $page->ID : 0, "Legal page $slug", self::legal( $page ? $page->post_title : '' ), array() );
+		}
 		self::fix_home_faq();
+	}
+
+	/** An empty legal page: title and one section for the lawyer's text. */
+	public static function legal( string $title ): array {
+		return array(
+			array(
+				'widget'   => 'ltist-terms',
+				'settings' => array(
+					'title'    => $title,
+					'text'     => '',
+					'sections' => array(
+						array(
+							'title'  => '',
+							'text'   => '',
+							'anchor' => '',
+						),
+					),
+				),
+			),
+		);
 	}
 
 	/**
@@ -292,11 +319,11 @@ final class LTIST_Import {
 		return $id;
 	}
 
-	/** Home page of another language, with the photos of the English one. */
-	public static function home( int $page, string $label, array $sections ): void {
+	/** Home or about page of another language, with the photos of the English one. */
+	public static function with_photos( int $page, string $label, array $sections, string $photos ): void {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$data = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true );
-		self::page( $page, $label, $sections, $data['photos'] );
+		self::page( $page, $label, $sections, $data[ $photos ] );
 	}
 
 	/** Build a page in Elementor, unless someone has already worked on it. */

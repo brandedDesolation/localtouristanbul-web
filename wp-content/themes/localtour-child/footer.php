@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 $ltist_phone  = ltist_company( 'phone' );
 $ltist_phone2 = ltist_company( 'phone2' );
 $ltist_email  = ltist_company( 'email' );
+$ltist_about  = class_exists( 'LTIST_Languages' ) ? LTIST_Languages::page( 'about' ) : null;
 $ltist_social = array_filter(
 	array(
 		'Instagram' => ltist_company( 'instagram' ),
@@ -34,6 +35,9 @@ if ( class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) &&
 					printf( esc_html__( 'TÜRSAB A Group licence %s', 'localtour' ), esc_html( ltist_company( 'licence_no' ) ) );
 					?>
 				</p>
+				<?php if ( $ltist_about && 'publish' === $ltist_about->post_status ) : ?>
+					<p><a class="ltist-footer__about" href="<?php echo esc_url( get_permalink( $ltist_about ) ); ?>"><?php echo esc_html( get_the_title( $ltist_about ) ); ?></a></p>
+				<?php endif; ?>
 			</div>
 			<div>
 				<h2><?php esc_html_e( 'Contact', 'localtour' ); ?></h2>
@@ -77,7 +81,7 @@ if ( class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) &&
 		</div>
 		<div class="ltist-footer__base">
 			<p>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ltist_company( 'brand' ) ); ?></p>
-			<!-- Payment logos go here once iyzico is live. -->
+			<?php ltist_payment_logos(); ?>
 		</div>
 		<div class="ltist-footer__stage" aria-hidden="true" data-ltist-stage>
 			<p class="ltist-footer__wordmark"><?php ltist_wordmark(); ?></p>

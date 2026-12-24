@@ -760,3 +760,14 @@ msgstr "Davut İshaki, guía de turismo en Estambul"
 msgid "Celal Akgül, Istanbul tour guide"
 msgstr "Celal Akgül, guía de turismo en Estambul"
 
+msgid "KEP address"
+msgstr "Dirección KEP (correo certificado turco)"
+
+msgid "Payment methods"
+msgstr "Métodos de pago"
+
+msgid "I have read and agree to the %1$s and the %2$s"
+msgstr "He leído y acepto los %1$s y el %2$s"
+
+msgid "distance sales agreement"
+msgstr "contrato de venta a distancia"

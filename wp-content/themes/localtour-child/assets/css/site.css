@@ -1607,6 +1607,13 @@ a:hover {
 	font-weight: 300;
 }
 
+.ltist-footer__about {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.5rem;
+	font-weight: 600;
+}
+
 .ltist-footer h2 {
 	margin-bottom: var(--ltist-space-sm);
 	font-family: var(--ltist-font-sans);
@@ -1689,15 +1696,37 @@ a:hover {
 	fill: #7A361E; /* brick, darker: reads as the city in front of the wordmark */
 }
 
-.ltist-payments {
-	min-height: 2.5rem;
-	min-width: 12rem;
-	border: 1px dashed rgb(251 248 243 / 0.6);
-	border-radius: var(--ltist-radius-input);
+/* Payment logos, in the footer and under the pay button. Light tiles, so the brands keep their own colours. */
+.ltist-payments,
+.ltist-footer .ltist-payments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ltist-space-xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ltist-payments li {
 	display: grid;
 	place-items: center;
-	padding: 0 var(--ltist-space-md);
-	font-size: var(--ltist-text-xs);
+	width: 4.5rem;
+	height: 2.25rem;
+	border-radius: 6px;
+	background: var(--ltist-color-paper);
+}
+
+.ltist-payments img {
+	width: auto;
+	max-width: 3.25rem;
+	height: auto;
+	max-height: 1.5rem;
+}
+
+.ltist-page .woocommerce #payment .ltist-payments {
+	clear: both; /* WooCommerce floats the pay button on wide screens. */
+	justify-content: center;
+	padding-top: var(--ltist-space-md);
 }
 
 .ltist-footer .ltist-social {
@@ -1728,6 +1757,36 @@ a:hover {
 @media (min-width: 48rem) {
 	.ltist-footer__grid {
 		grid-template-columns: 1.6fr repeat(3, 1fr);
+	}
+}
+
+/* ---------- Contact page and company details ---------- */
+
+.ltist-contact {
+	padding-bottom: var(--ltist-section-md);
+}
+
+.ltist-contact__grid {
+	display: grid;
+	gap: var(--ltist-space-2xl);
+	padding-top: var(--ltist-space-md);
+}
+
+.ltist-contact__grid h2 {
+	font-size: var(--ltist-text-xl);
+}
+
+.ltist-contact__actions {
+	display: grid;
+	gap: var(--ltist-space-sm);
+	justify-items: start;
+	margin-block: var(--ltist-space-md);
+}
+
+@media (min-width: 64rem) {
+	.ltist-contact__grid {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: var(--ltist-space-3xl);
 	}
 }
 

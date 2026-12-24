@@ -128,7 +128,8 @@ final class LTIST_SEO {
 				$page = get_page_by_path( 'tours' === $path ? 'tours' : 'terms' );
 				return $page ? self::link( $page->ID, $lang ) : '';
 			case 'contact':
-				return self::home( $lang ) . '#contact';
+				$page = get_page_by_path( 'contact' );
+				return $page ? self::link( $page->ID, $lang ) : self::home( $lang ) . '#contact';
 		}
 		return '';
 	}

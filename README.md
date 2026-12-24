@@ -11,12 +11,27 @@ Only custom code lives here: the `localtour-child` theme, the `localtour-core` p
 3. Install the plugins listed in `plugins.txt`.
 4. Copy `.env.example` to `.env` and fill in local values.
 5. Activate the child theme and `localtour-core`.
-6. Run `wp ltist setup` once. It creates the pages and menus the theme expects and sets the Elementor colours; running it again changes nothing that exists.
-7. Run `wp ltist import` once for the first content: 20 tours (as WooCommerce products), two guides, their photos and the home, tours, guides and terms pages. It needs internet access for the photos, takes a few minutes, and skips anything that already exists.
+6. Run `wp ltist setup` once. It creates the pages and menus the theme expects and sets the Elementor colours; running it again only adds what is new.
+7. Run `wp ltist import` once for the first content: 20 tours (as WooCommerce products), two guides, their photos and the home, tours, guides, terms, about and contact pages. It needs internet access for the photos, takes a few minutes, and skips anything that already exists.
 
 Tour pages are edited on the product screen: overview = product description, photos = product image and gallery, everything else in the "Tour page" tab. Cancellation rules and the van are the same on every tour and live in Settings > Local Tour. The WooCommerce shop and category pages redirect to `/tours/`.
 
-Contact and company details are edited in the admin under Settings > Local Tour.
+Contact and company details are edited in the admin under Settings > Local Tour. An empty KEP address is not shown.
+
+## Updating a site
+
+After deploying code that brings new pages, run these on the site. They add what is missing and leave edited pages alone:
+
+```bash
+wp ltist setup
+wp ltist import
+wp ltist languages
+wp ltist seo
+```
+
+## Legal pages
+
+Privacy, distance sales agreement, and cancellation and refund are drafts in five languages (`LTIST_Legal`). Edit one in Elementor (widget "Terms") and publish it. It then appears in the footer, at checkout and on the tour pages by itself. A language whose page is still a draft links to the English one, and before that to the section of the terms page. Do not change the address of the English pages; the code finds them by it.
 
 ## Test site
 

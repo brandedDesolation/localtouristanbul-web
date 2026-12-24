@@ -316,6 +316,75 @@
 		"cart": {
 			"slug": "cart-ja",
 			"title": "カート"
+		},
+		"about": {
+			"slug": "about-ja",
+			"title": "会社案内",
+			"sections": [
+				{
+					"widget": "ltist-head",
+					"settings": {
+						"title": "会社案内",
+						"text": "Local Tour Istanbulは、イスタンブールの小さな旅行会社です。海外からのお客様に、市内とトルコ各地のツアーをご案内しています。"
+					}
+				},
+				{
+					"widget": "ltist-why",
+					"settings": {
+						"title": "ツアーの体制",
+						"text": "ガイドも車両も、メッセージに返信するスタッフも自社です。",
+						"image": "@suleymaniye",
+						"points": [
+							{
+								"title": "ガイド",
+								"text": "ガイドはイスタンブールに住み、直接私たちと働いています。対応言語は英語、スペイン語、ポルトガル語です。その他の言語も、対応できるガイドを手配します。"
+							},
+							{
+								"title": "車両",
+								"text": "専属ドライバー付きのバンで、最大8名まで乗車できます。それ以上の人数には大型車をご用意します。"
+							},
+							{
+								"title": "ツアー",
+								"text": "旧市街とボスポラス海峡の日帰りツアー、ガラタポート発の寄港地ツアー、イスタンブール空港発の乗り継ぎツアー、ヨット、トルコ周遊の複数日ツアー。ほとんどがお客様のグループ専用です。"
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-guides",
+					"settings": {
+						"title": "ガイド紹介"
+					}
+				},
+				{
+					"widget": "ltist-company",
+					"settings": {
+						"title": "会社情報"
+					}
+				}
+			]
+		},
+		"contact": {
+			"slug": "contact-ja",
+			"title": "お問い合わせ",
+			"settings": {
+				"title": "お問い合わせ",
+				"text": "ツアーやご予約に関するご質問は、WhatsApp、お電話、メールでお気軽にどうぞ。オーダーメイドのツアーは、下のフォームからご相談ください。",
+				"channels": "WhatsApp・電話・メール",
+				"company": "会社情報"
+			}
+		},
+		"privacy": {
+			"slug": "privacy-ja",
+			"title": "プライバシーポリシー"
+		},
+		"distance-sales": {
+			"slug": "distance-sales-ja",
+			"title": "通信販売契約"
+		},
+		"cancellation": {
+			"slug": "cancellation-ja",
+			"title": "キャンセル・返金ポリシー"
 		}
 	},
 	"settings": {
@@ -333,7 +402,8 @@
 		"Tours": "ツアー",
 		"Guides": "ガイド",
 		"Contact": "お問い合わせ",
-		"Cancellation policy": "キャンセルポリシー"
+		"Cancellation policy": "キャンセルポリシー",
+		"Distance sales agreement": "通信販売契約"
 	},
 	"strings": {
 		"City tour": "市内観光",

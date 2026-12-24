@@ -316,6 +316,75 @@
 		"cart": {
 			"slug": "carrito",
 			"title": "Carrito"
+		},
+		"about": {
+			"slug": "sobre-nosotros",
+			"title": "Sobre nosotros",
+			"sections": [
+				{
+					"widget": "ltist-head",
+					"settings": {
+						"title": "Sobre nosotros",
+						"text": "Local Tour Istanbul es una pequeña agencia de viajes de Estambul. Organizamos tours por la ciudad y por Turquía para visitantes extranjeros."
+					}
+				},
+				{
+					"widget": "ltist-why",
+					"settings": {
+						"title": "Cómo trabajamos",
+						"text": "Los guías, las furgonetas y las personas que responden a tus mensajes son nuestros.",
+						"image": "@suleymaniye",
+						"points": [
+							{
+								"title": "Guías",
+								"text": "Nuestros guías viven en Estambul y trabajan directamente con nosotros. Hablan inglés, español y portugués. Para otros idiomas organizamos un guía que hable el tuyo."
+							},
+							{
+								"title": "Vehículos",
+								"text": "Una furgoneta con conductor propio, para hasta 8 personas. Para grupos más grandes organizamos un vehículo mayor."
+							},
+							{
+								"title": "Tours",
+								"text": "Tours de un día por el casco antiguo y el Bósforo, excursiones en tierra desde Galataport, tours de escala desde el aeropuerto de Estambul, paseos en yate y viajes de varios días por Turquía. La mayoría son privados para tu grupo."
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-guides",
+					"settings": {
+						"title": "Nuestros guías"
+					}
+				},
+				{
+					"widget": "ltist-company",
+					"settings": {
+						"title": "Datos de la empresa"
+					}
+				}
+			]
+		},
+		"contact": {
+			"slug": "contacto",
+			"title": "Contacto",
+			"settings": {
+				"title": "Contacto",
+				"text": "¿Tienes preguntas sobre un tour o una reserva? Escríbenos por WhatsApp, llámanos o envíanos un correo. Para un tour a medida, usa el formulario de abajo.",
+				"channels": "WhatsApp, teléfono y correo",
+				"company": "Datos de la empresa"
+			}
+		},
+		"privacy": {
+			"slug": "privacidad",
+			"title": "Política de privacidad"
+		},
+		"distance-sales": {
+			"slug": "contrato-venta-distancia",
+			"title": "Contrato de venta a distancia"
+		},
+		"cancellation": {
+			"slug": "cancelacion",
+			"title": "Política de cancelación y reembolso"
 		}
 	},
 	"settings": {
@@ -333,7 +402,8 @@
 		"Tours": "Tours",
 		"Guides": "Guías",
 		"Contact": "Contacto",
-		"Cancellation policy": "Política de cancelación"
+		"Cancellation policy": "Política de cancelación",
+		"Distance sales agreement": "Contrato de venta a distancia"
 	},
 	"strings": {
 		"City tour": "Tour por la ciudad",

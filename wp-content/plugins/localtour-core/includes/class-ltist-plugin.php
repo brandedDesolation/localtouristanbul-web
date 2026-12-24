@@ -23,6 +23,7 @@ final class LTIST_Plugin {
 		add_action( 'change_locale', array( $this, 'load_textdomain' ) );
 		LTIST_Company::init();
 		LTIST_Languages::init();
+		LTIST_Legal::init();
 		LTIST_Images::init();
 		LTIST_Guides::init();
 		LTIST_Requests::init();
