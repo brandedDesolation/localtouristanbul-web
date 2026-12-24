@@ -12,7 +12,7 @@ final class LTIST_Import {
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
 	/** Number of rounds under "tours" in data/updates.json. A tour remembers how many it has had. */
-	const ROUNDS = 3;
+	const ROUNDS = 4;
 
 	/** Sections that came to the home page later => in which round. */
 	const ADDED = array(
@@ -255,7 +255,7 @@ final class LTIST_Import {
 				if ( ! $known ) {
 					continue;
 				}
-				$new = $row['details'][ $key ] ?? array( (string) $row[ $key ] );
+				$new = (array) ( $row['details'][ $key ] ?? $row[ $key ] );
 				if ( 'text' === $key ) {
 					$tour->set_description( '<p>' . implode( "</p>\n<p>", array_map( 'esc_html', $new ) ) . '</p>' );
 					continue;

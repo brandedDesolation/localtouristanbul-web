@@ -381,6 +381,23 @@
 					"15"
 				]
 			}
+		},
+		{
+			"istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar": {
+				"know": [
+					"More than 4 guests? Message us and we send you the price.",
+					"Wheelchair and stroller accessible.",
+					"Infant seats available.",
+					"Pets are allowed."
+				],
+				"guests": [
+					"4"
+				],
+				"group_max": [
+					"4"
+				],
+				"tiers": []
+			}
 		}
 	],
 	"small_photos": {

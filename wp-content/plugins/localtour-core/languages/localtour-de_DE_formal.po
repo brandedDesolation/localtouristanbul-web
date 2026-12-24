@@ -858,3 +858,7 @@ msgstr "Abholung"
 
 msgid "Cancellation"
 msgstr "Stornierung"
+
+#, php-format
+msgid "Up to %d guests"
+msgstr "Bis zu %d Gäste"

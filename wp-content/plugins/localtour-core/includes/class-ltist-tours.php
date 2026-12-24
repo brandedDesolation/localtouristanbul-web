@@ -385,9 +385,10 @@ final class LTIST_Tours {
 		return $tiers ? (int) array_key_last( $tiers ) : (int) $tour->get_meta( '_ltist_group_max' );
 	}
 
-	/** "per person", "per group (up to 8)", or empty while the client has not confirmed it. */
+	/** "per person", "per group (up to 8)", or empty while the client has not confirmed it. With several group prices: the size of the first one, because it stands next to the lowest price. */
 	public static function basis( WC_Product $tour ): string {
-		$max = self::group_max( $tour );
+		$tiers = self::tiers( $tour );
+		$max   = $tiers ? (int) array_key_first( $tiers ) : self::group_max( $tour );
 		switch ( $tour->get_meta( '_ltist_price_basis' ) ) {
 			case 'person':
 				return __( 'per person', 'localtour' );
@@ -400,9 +401,27 @@ final class LTIST_Tours {
 
 	/** Price as "US$540", so it is clear which dollar it is. */
 	public static function price( WC_Product $tour ): string {
+		return self::amount( (float) $tour->get_price() );
+	}
+
+	private static function amount( float $price ): string {
 		$currency = get_woocommerce_currency();
 		$symbol   = 'USD' === $currency ? 'US$' : html_entity_decode( get_woocommerce_currency_symbol( $currency ) );
-		return $symbol . number_format( (float) $tour->get_price(), 0, wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
+		return $symbol . number_format( $price, 0, wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
+	}
+
+	/** Print the group prices by size, if a tour has several. */
+	public static function tier_list( WC_Product $tour ): void {
+		$tiers = self::tiers( $tour );
+		if ( count( $tiers ) < 2 ) {
+			return;
+		}
+		echo '<ul class="ltist-tiers">';
+		foreach ( $tiers as $max => $price ) {
+			/* translators: %d: number of guests. */
+			printf( '<li><span>%s</span> <strong>%s</strong></li>', esc_html( sprintf( __( 'Up to %d guests', 'localtour' ), $max ) ), esc_html( self::amount( $price ) ) );
+		}
+		echo '</ul>';
 	}
 
 	/** Print "from US$540 per group". Nothing without a price. */

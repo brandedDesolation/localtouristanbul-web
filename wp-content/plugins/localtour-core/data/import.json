@@ -1224,7 +1224,7 @@
 			"pickup": "",
 			"price": 245,
 			"basis": "group",
-			"group_max": 4,
+			"group_max": 15,
 			"categories": [
 				"shopping",
 				"oldcity"
@@ -1237,7 +1237,7 @@
 					"You visit the Grand Bazaar, leather and carpet workshops and the Spice Bazaar. There are tastings of Turkish delight and spices, and your guide shows you how to recognise real handwork."
 				],
 				"type": "private",
-				"guests": 4,
+				"guests": 15,
 				"guide": "yes",
 				"vehicle": "",
 				"stops": [
@@ -1289,7 +1289,8 @@
 				],
 				"bring": [],
 				"know": [
-					"More than 4 guests? Message us and we send you the price.",
+					"Groups of 5 to 8 travel in a Mercedes Sprinter, groups of 9 to 15 in a minibus.",
+					"More than 15 guests? Message us and we send you the price.",
 					"Wheelchair and stroller accessible.",
 					"Infant seats available.",
 					"Pets are allowed."
@@ -1302,7 +1303,7 @@
 				]
 			},
 			"extra": 0,
-			"tiers": "",
+			"tiers": "4 = 245, 8 = 285, 15 = 335",
 			"child": 0,
 			"child_ages": ""
 		},

@@ -858,3 +858,7 @@ msgstr "Recogida"
 
 msgid "Cancellation"
 msgstr "Cancelación"
+
+#, php-format
+msgid "Up to %d guests"
+msgstr "Hasta %d personas"

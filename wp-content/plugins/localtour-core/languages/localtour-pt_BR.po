@@ -858,3 +858,7 @@ msgstr "Embarque"
 
 msgid "Cancellation"
 msgstr "Cancelamento"
+
+#, php-format
+msgid "Up to %d guests"
+msgstr "Até %d pessoas"

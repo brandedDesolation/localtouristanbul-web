@@ -2571,6 +2571,26 @@ a:hover {
 	font-family: var(--ltist-font-sans);
 }
 
+.ltist-tiers {
+	display: grid;
+	gap: var(--ltist-space-2xs);
+	max-width: 22rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-tiers li {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--ltist-space-md);
+}
+
+.ltist-tour__price-inline .ltist-tiers {
+	margin-top: var(--ltist-space-xs);
+}
+
 .ltist-booking__facts {
 	display: grid;
 	gap: var(--ltist-space-xs);

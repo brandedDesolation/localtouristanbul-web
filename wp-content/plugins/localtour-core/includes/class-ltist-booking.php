@@ -233,7 +233,7 @@ final class LTIST_Booking {
 				<div class="ltist-book__sum" aria-live="polite">
 					<p class="ltist-book__chosen" data-ltist-chosen></p>
 					<p class="ltist-book__total"><span><?php esc_html_e( 'Total', 'localtour' ); ?></span> <strong data-ltist-total><?php echo esc_html( self::money( $total ) ); ?></strong></p>
-					<p class="ltist-book__note" data-ltist-how><?php echo esc_html( LTIST_Tours::basis( $tour ) ); ?></p>
+					<p class="ltist-book__note" data-ltist-how><?php echo esc_html( LTIST_Tours::tiers( $tour ) ? __( 'per group', 'localtour' ) : LTIST_Tours::basis( $tour ) ); ?></p>
 					<p class="ltist-book__note" data-ltist-extra hidden></p>
 					<?php if ( self::deposit() < 100 ) : ?>
 						<dl class="ltist-book__split">

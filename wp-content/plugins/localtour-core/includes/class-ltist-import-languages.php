@@ -207,8 +207,8 @@ final class LTIST_Import_Languages {
 		if ( ! $old || LTIST_Import::ROUNDS !== (int) $source->get_meta( '_ltist_updated' ) ) {
 			return;
 		}
-		// The duration is a shared field: it follows the English tour by itself.
-		foreach ( array_diff( LTIST_Import::fields( $old ), array( 'duration' ) ) as $key ) {
+		// These are shared fields: they follow the English tour by themselves.
+		foreach ( array_diff( LTIST_Import::fields( $old ), array( 'duration', 'guests', 'group_max', 'tiers' ) ) as $key ) {
 			$translate = static fn( array $value ): array => 'stops' === $key ? self::rows( $value ) : array_map( array( __CLASS__, 'text' ), $value );
 			$known     = array_filter( $old, static fn( array $round ): bool => isset( $round[ $key ] ) && LTIST_Import::same_list( $tour, $key, $translate( $round[ $key ] ) ) );
 			$new       = match ( $key ) {

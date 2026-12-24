@@ -142,7 +142,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 						<span><?php ltist_icon( 'i-pin' ); ?><?php echo esc_html( $ltist_tour->get_meta( '_ltist_pickup' ) ); ?></span>
 					<?php endif; ?>
 				</p>
-				<div class="ltist-tour__price-inline"><?php LTIST_Tours::price_line( $ltist_tour ); ?></div>
+				<div class="ltist-tour__price-inline"><?php LTIST_Tours::price_line( $ltist_tour ); ?><?php LTIST_Tours::tier_list( $ltist_tour ); ?></div>
 				<p class="ltist-tour__pdf"><button class="ltist-link-arrow" type="button" data-ltist-print><?php ltist_icon( 'i-download' ); ?><?php esc_html_e( 'Save tour details as PDF', 'localtour' ); ?></button></p>
 			</header>
 
@@ -306,6 +306,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 			<aside class="ltist-booking__aside" aria-label="<?php esc_attr_e( 'Price and booking', 'localtour' ); ?>">
 				<div class="ltist-booking">
 					<?php LTIST_Tours::price_line( $ltist_tour ); ?>
+					<?php LTIST_Tours::tier_list( $ltist_tour ); ?>
 					<a class="ltist-btn ltist-btn--primary ltist-btn--lg ltist-btn--block" href="#availability"><?php $ltist_open ? esc_html_e( 'Choose a date', 'localtour' ) : esc_html_e( 'Check availability', 'localtour' ); ?></a>
 					<ul class="ltist-booking__facts">
 						<?php if ( $ltist_duration ) : ?>

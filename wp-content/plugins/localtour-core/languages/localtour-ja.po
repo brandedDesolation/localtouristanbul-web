@@ -852,3 +852,7 @@ msgstr "お迎え"
 
 msgid "Cancellation"
 msgstr "キャンセル"
+
+#, php-format
+msgid "Up to %d guests"
+msgstr "%d名様まで"
