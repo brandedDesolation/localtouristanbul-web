@@ -32,6 +32,7 @@ add_filter( 'body_class', 'ltist_child_body_class' );
 add_filter( 'wp_preload_resources', 'ltist_child_preload_fonts' );
 add_action( 'woocommerce_review_order_after_submit', 'ltist_payment_logos' );
 add_action( 'woocommerce_pay_order_after_submit', 'ltist_payment_logos' );
+add_action( 'wp_head', 'ltist_child_icon' );
 add_filter( 'elementor/fonts/groups', 'ltist_child_font_group' );
 add_filter( 'elementor/fonts/additional_fonts', 'ltist_child_fonts' );
 
@@ -212,10 +213,29 @@ function ltist_payment_logos() {
 }
 
 /**
- * Text wordmark until the client's vector logo arrives.
+ * Logo.
+ *
+ * @param bool $light One light colour, for the footer.
  */
-function ltist_wordmark() {
-	echo 'local<em>tour</em>istanbul';
+function ltist_wordmark( $light = false ) {
+	printf(
+		'<img class="ltist-logo" src="%s" alt="localtouristanbul" width="988" height="203"%s>',
+		esc_url( get_stylesheet_directory_uri() . '/assets/img/' . ( $light ? 'logo-light.svg' : 'logo.svg' ) ),
+		$light ? ' loading="lazy"' : ''
+	);
+}
+
+/**
+ * The tea glass of the logo as the browser icon, unless one is chosen under Settings > General.
+ */
+function ltist_child_icon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$path = get_stylesheet_directory_uri() . '/assets/img/';
+	echo '<link rel="icon" href="' . esc_url( $path . 'icon-48.png' ) . '" sizes="48x48">' . "\n";
+	echo '<link rel="icon" href="' . esc_url( $path . 'icon.svg' ) . '" type="image/svg+xml">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $path . 'icon-180.png' ) . '">' . "\n";
 }
 
 /**

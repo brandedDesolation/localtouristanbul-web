@@ -147,7 +147,7 @@
 					"widget": "ltist-why",
 					"settings": {
 						"title": "Por que reservar conosco",
-						"text": "Somos uma pequena agência de Istambul. Os guias, as vans e as pessoas que respondem às suas mensagens são nossos.",
+						"text": "Somos uma agência de viagens licenciada em Istambul. Planejamos o seu roteiro, conduzimos com nossos próprios guias e levamos você em nossas próprias vans: uma única equipe cuida do seu dia do início ao fim.",
 						"image": "@tea",
 						"points": [
 							{
@@ -325,14 +325,14 @@
 					"widget": "ltist-head",
 					"settings": {
 						"title": "Sobre nós",
-						"text": "A Local Tour Istanbul é uma pequena agência de viagens de Istambul. Organizamos passeios pela cidade e pela Turquia para visitantes estrangeiros."
+						"text": "A Local Tour Istanbul é uma agência de viagens licenciada em Istambul. Planejamos e realizamos passeios privativos pela cidade e pela Turquia para visitantes estrangeiros."
 					}
 				},
 				{
 					"widget": "ltist-why",
 					"settings": {
 						"title": "Como trabalhamos",
-						"text": "Os guias, as vans e as pessoas que respondem às suas mensagens são nossos.",
+						"text": "Uma única equipe planeja o seu passeio, guia e dirige, e continua disponível durante o percurso.",
 						"image": "@suleymaniye",
 						"points": [
 							{

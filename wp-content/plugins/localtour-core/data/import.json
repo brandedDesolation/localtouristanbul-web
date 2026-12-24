@@ -1652,7 +1652,7 @@
 			"widget": "ltist-why",
 			"settings": {
 				"title": "Why book with us",
-				"text": "We are a small Istanbul agency. The guides, the vans and the people answering your messages are ours.",
+				"text": "We are a licensed travel agency in Istanbul. We plan your route, lead it with our own guides and drive you in our own vans, so one team looks after your day from start to finish.",
 				"image": "@tea",
 				"points": [
 					{
@@ -2102,14 +2102,14 @@
 			"widget": "ltist-head",
 			"settings": {
 				"title": "About us",
-				"text": "Local Tour Istanbul is a small travel agency in Istanbul. We organise tours of the city and of Türkiye for visitors from abroad."
+				"text": "Local Tour Istanbul is a licensed travel agency in Istanbul. We plan and run private tours of the city and of Türkiye for visitors from abroad."
 			}
 		},
 		{
 			"widget": "ltist-why",
 			"settings": {
 				"title": "How we work",
-				"text": "The guides, the vans and the people answering your messages are ours.",
+				"text": "One team plans your tour, leads it and drives you, and stays reachable while you are on the road.",
 				"image": "@suleymaniye",
 				"points": [
 					{

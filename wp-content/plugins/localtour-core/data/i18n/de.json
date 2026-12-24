@@ -147,7 +147,7 @@
 					"widget": "ltist-why",
 					"settings": {
 						"title": "Warum mit uns",
-						"text": "Wir sind eine kleine Agentur in Istanbul. Die Reiseleiter, die Fahrzeuge und die Menschen, die Ihre Nachrichten beantworten, gehören zu uns.",
+						"text": "Wir sind eine lizenzierte Reiseagentur in Istanbul. Wir planen Ihre Route, führen sie mit eigenen Reiseleitern und fahren Sie in eigenen Fahrzeugen. So kümmert sich ein Team von Anfang bis Ende um Ihren Tag.",
 						"image": "@tea",
 						"points": [
 							{
@@ -325,14 +325,14 @@
 					"widget": "ltist-head",
 					"settings": {
 						"title": "Über uns",
-						"text": "Local Tour Istanbul ist eine kleine Reiseagentur in Istanbul. Wir organisieren Touren durch die Stadt und die Türkei für Gäste aus dem Ausland."
+						"text": "Local Tour Istanbul ist eine lizenzierte Reiseagentur in Istanbul. Wir planen und führen private Touren durch die Stadt und die Türkei für Gäste aus dem Ausland."
 					}
 				},
 				{
 					"widget": "ltist-why",
 					"settings": {
 						"title": "So arbeiten wir",
-						"text": "Die Reiseleiter, die Fahrzeuge und die Menschen, die Ihre Nachrichten beantworten, gehören zu uns.",
+						"text": "Ein Team plant Ihre Tour, führt Sie und fährt Sie, und bleibt unterwegs für Sie erreichbar.",
 						"image": "@suleymaniye",
 						"points": [
 							{

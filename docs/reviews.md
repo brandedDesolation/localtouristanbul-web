@@ -16,4 +16,16 @@ Source: screenshot from the client, 2026-12-24. The platform, the date and the t
 >
 > Thank you, Hakan!
 
+## AZgolfer1127, Tucson, Arizona, 5 stars
+
+Source: Tripadvisor, listing "local tour istanbul" (https://www.tripadvisor.com/Attraction_Review-g293974-d33264730-Reviews-Local_tour_istanbul-Istanbul.html), June 2025 according to a web search. The words are copied from the Tripadvisor section of the old site; compare them with the listing before publishing.
+
+> **Such a better experience with a local**
+>
+> Being with David was a great experience. He explained the history of the Blue Mosque, which gave even more meaning to it beauty
+
+It is the only review the search found on that listing.
+
+## Where the others are
+
 The client says there are hundreds of reviews on several platforms. No links or numbers yet.

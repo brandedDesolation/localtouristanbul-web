@@ -37,7 +37,9 @@ final class LTIST_Import_Languages {
 			self::tours( $lang, $data['tours'] );
 			self::guides( $lang, $data['guides'] );
 			self::pages( $lang, $data['pages'] );
-			LTIST_Import::update_home( (int) pll_get_post( (int) get_option( 'page_on_front' ), $lang ), $lang );
+			foreach ( array( (int) get_option( 'page_on_front' ), (int) ( get_page_by_path( 'about' )->ID ?? 0 ) ) as $page ) {
+				LTIST_Import::update_page( $page ? (int) pll_get_post( $page, $lang ) : 0, $lang );
+			}
 			self::settings( $lang, $data['settings'] );
 			self::menus( $lang, $data['menu'] );
 			WP_CLI::log( $data['name'] . ' ready.' );

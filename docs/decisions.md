@@ -33,6 +33,8 @@
 - 2026-12-24 The lawyer writes in Turkish or English; we translate the texts into the other languages.
 - 2026-12-24 Tour addresses stay as long as they are: they are the old slugs, and shortening them would add redirects without helping search.
 - 2026-12-24 No currency switcher for now: iyzico charges in US dollars, and converted prices would not match the bill.
+- 2026-12-24 Logo: the wordmark with the tea glass, the bridge and the ferry, chosen by İpek. Redrawn as SVG in our ink and sea colours (`assets/img/` of the theme); one light colour in the footer. The tea glass is the browser icon.
+- 2026-12-24 We do not call ourselves "small". Texts say "licensed travel agency" and "one team".
 
 ## Open
 

@@ -55,7 +55,8 @@ final class LTIST_Import {
 			$page = get_page_by_path( $slug );
 			self::page( $page ? $page->ID : 0, "Legal page $slug", self::legal( $page ? $page->post_title : '' ), array() );
 		}
-		self::update_home( (int) get_option( 'page_on_front' ), 'en' );
+		self::update_page( (int) get_option( 'page_on_front' ), 'en' );
+		self::update_page( $about ? $about->ID : 0, 'en' );
 		self::update_settings();
 	}
 
@@ -116,13 +117,12 @@ final class LTIST_Import {
 	}
 
 	/**
-	 * Bring a home page made by an earlier import up to date: answers about payment and cancellation, and the two
-	 * photos that were the same as on the tour cards. Whatever somebody has edited is left alone.
+	 * Bring a page made by an earlier import up to date with data/updates.json. Whatever somebody has edited is left alone.
 	 *
 	 * @param int    $page Page ID.
 	 * @param string $lang Language of the page.
 	 */
-	public static function update_home( int $page, string $lang ): void {
+	public static function update_page( int $page, string $lang ): void {
 		$elements = json_decode( (string) get_post_meta( $page, '_elementor_data', true ), true );
 		if ( ! is_array( $elements ) ) {
 			return;
@@ -142,21 +142,25 @@ final class LTIST_Import {
 				);
 			}
 		}
-		$new = self::update_elements( $elements, $updates['answers'][ $lang ] ?? array(), $swap );
+		$new = self::update_elements( $elements, $updates['texts'][ $lang ] ?? array(), $swap );
 		if ( $new !== $elements ) {
 			update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( $new ) ) );
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
-			WP_CLI::log( "Home page ($lang): answers and photos updated." );
+			WP_CLI::log( 'Texts or photos updated: ' . get_the_title( $page ) . " ($lang)" );
 		}
 	}
 
-	private static function update_elements( array $elements, array $answers, array $swap ): array {
+	private static function update_elements( array $elements, array $texts, array $swap ): array {
 		foreach ( $elements as $i => $element ) {
-			$elements[ $i ]['elements'] = self::update_elements( (array) ( $element['elements'] ?? array() ), $answers, $swap );
+			$elements[ $i ]['elements'] = self::update_elements( (array) ( $element['elements'] ?? array() ), $texts, $swap );
 			$type                       = $element['widgetType'] ?? '';
+			$text                       = $element['settings']['text'] ?? '';
+			if ( str_starts_with( $type, 'ltist-' ) && is_string( $text ) && isset( $texts[ $text ] ) ) {
+				$elements[ $i ]['settings']['text'] = $texts[ $text ];
+			}
 			foreach ( in_array( $type, array( 'ltist-faq', 'ltist-band' ), true ) ? (array) ( $element['settings']['items'] ?? array() ) : array() as $n => $item ) {
-				if ( isset( $item['answer'], $answers[ $item['answer'] ] ) ) {
-					$elements[ $i ]['settings']['items'][ $n ]['answer'] = $answers[ $item['answer'] ];
+				if ( isset( $item['answer'], $texts[ $item['answer'] ] ) ) {
+					$elements[ $i ]['settings']['items'][ $n ]['answer'] = $texts[ $item['answer'] ];
 				}
 				if ( isset( $swap[ $item['image']['id'] ?? 0 ] ) ) {
 					$elements[ $i ]['settings']['items'][ $n ]['image'] = $swap[ $item['image']['id'] ];

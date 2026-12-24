@@ -26,7 +26,7 @@ if ( class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) &&
 	<div class="ltist-container">
 		<div class="ltist-footer__grid">
 			<div class="ltist-footer__company">
-				<p class="ltist-footer__brand"><?php ltist_wordmark(); ?></p>
+				<p class="ltist-footer__brand"><?php ltist_wordmark( true ); ?></p>
 				<p><?php echo esc_html( ltist_company_address() ); ?></p>
 				<p>
 					<?php
@@ -84,7 +84,7 @@ if ( class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) &&
 			<?php ltist_payment_logos(); ?>
 		</div>
 		<div class="ltist-footer__stage" aria-hidden="true" data-ltist-stage>
-			<p class="ltist-footer__wordmark"><?php ltist_wordmark(); ?></p>
+			<p class="ltist-footer__wordmark"><?php ltist_wordmark( true ); ?></p>
 			<?php get_template_part( 'template-parts/skyline' ); ?>
 		</div>
 	</div>

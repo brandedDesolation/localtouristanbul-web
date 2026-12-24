@@ -174,6 +174,8 @@ final class LTIST_SEO {
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$data = json_decode( file_get_contents( LTIST_PATH . 'data/seo.json' ), true );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$old = json_decode( file_get_contents( LTIST_PATH . 'data/updates.json' ), true )['seo'];
 		foreach ( $data as $slug => $texts ) {
 			$source = 'home' === $slug ? (int) get_option( 'page_on_front' ) : (int) ( get_page_by_path( $slug )->ID ?? 0 );
 			foreach ( $source ? $texts : array() as $lang => $text ) {
@@ -185,7 +187,8 @@ final class LTIST_SEO {
 					'_yoast_wpseo_title'    => $text[0],
 					'_yoast_wpseo_metadesc' => $text[1],
 				) as $key => $value ) {
-					if ( ! get_post_meta( $id, $key, true ) ) {
+					$now = (string) get_post_meta( $id, $key, true );
+					if ( '' === $now || ( $old[ $now ] ?? '' ) === $value ) {
 						update_post_meta( $id, $key, wp_slash( $value ) );
 					}
 				}

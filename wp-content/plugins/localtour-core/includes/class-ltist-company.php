@@ -235,6 +235,7 @@ final class LTIST_Company {
 			'name'         => self::get( 'brand' ),
 			'legalName'    => self::get( 'legal_name' ),
 			'url'          => home_url( '/' ),
+			'logo'         => get_stylesheet_directory_uri() . '/assets/img/logo.png',
 			'telephone'    => $phones[0] ?? '',
 			'email'        => self::get( 'email' ),
 			'contactPoint' => array_map(
