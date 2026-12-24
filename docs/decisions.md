@@ -45,6 +45,7 @@
 - 2026-12-24 Stops and times of seven tours come from the client's own Tripadvisor listings (PDFs from İpek, 2026-12-24). Ticket prices are left out, because the listings name different prices for Hagia Sophia (US$29 and US$31).
 - 2026-12-24 Private Shopping: US$245 for up to 4 guests is the only price we know for certain; larger groups send a message. The US$285 and US$335 of the old site are dropped.
 - 2026-12-24 No price for the Hagia Sophia ticket on the site: it is about EUR 25 and changes often.
+- 2026-12-24 The guest photos may be used on the site (İpek).
 
 ## Open
 
