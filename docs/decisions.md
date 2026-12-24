@@ -38,6 +38,7 @@
 - 2026-12-24 Home page: "How it works" and a row of photos of real guests, from the client's own Bókun photos. No photos with children.
 - 2026-12-24 The rest of the price is paid in Istanbul at the start of the tour. The site does not name a payment method; guests ask and get the answer by message (client). Replaces "in cash during the tour".
 - 2026-12-24 Cancellation: 7 days instead of 30, until the client confirms (see Open).
+- 2026-12-24 The large word at the very bottom of the page, behind the skyline, stays the text "localtouristanbul", not the logo.
 
 ## Open
 

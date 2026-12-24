@@ -84,7 +84,7 @@ if ( class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) &&
 			<?php ltist_payment_logos(); ?>
 		</div>
 		<div class="ltist-footer__stage" aria-hidden="true" data-ltist-stage>
-			<p class="ltist-footer__wordmark"><?php ltist_wordmark( true ); ?></p>
+			<p class="ltist-footer__wordmark">local<em>tour</em>istanbul</p>
 			<?php get_template_part( 'template-parts/skyline' ); ?>
 		</div>
 	</div>
