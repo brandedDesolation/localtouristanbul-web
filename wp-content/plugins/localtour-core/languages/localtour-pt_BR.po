@@ -836,3 +836,6 @@ msgstr "Reproduzir vídeo: %s"
 
 msgid "A cruise ship at Galataport in the evening"
 msgstr "Um navio de cruzeiro no Galataport ao anoitecer"
+
+msgid "A driver at the wheel of our van"
+msgstr "Um motorista ao volante da nossa van"

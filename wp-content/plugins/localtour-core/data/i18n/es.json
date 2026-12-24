@@ -266,9 +266,19 @@
 						"title": "Vídeos",
 						"items": [
 							{
+								"title": "Lo mejor de Estambul",
+								"link": "https://youtu.be/ym4Wkwl4FnM",
+								"image": "@hagia-square"
+							},
+							{
 								"title": "Consejos para llegar a Galataport",
 								"link": "https://youtu.be/2BzxaoqEba4",
 								"image": "@port-evening"
+							},
+							{
+								"title": "Guía de llegada al aeropuerto de Estambul",
+								"link": "https://youtu.be/rZOgiYWiT5M",
+								"image": "@plane"
 							},
 							{
 								"title": "Guía para llegar a Estambul",
@@ -426,6 +436,19 @@
 							{
 								"title": "Tours",
 								"text": "Tours de un día por el casco antiguo y el Bósforo, excursiones en tierra desde Galataport, tours de escala desde el aeropuerto de Estambul, paseos en yate y viajes de varios días por Turquía. La mayoría son privados para tu grupo."
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-videos",
+					"settings": {
+						"title": "Nuestras furgonetas",
+						"items": [
+							{
+								"title": "Nuestras furgonetas",
+								"link": "https://youtu.be/_NYs-RoDJK0",
+								"image": "@driver"
 							}
 						]
 					}

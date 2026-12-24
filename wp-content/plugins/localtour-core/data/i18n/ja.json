@@ -266,9 +266,19 @@
 						"title": "動画",
 						"items": [
 							{
+								"title": "イスタンブールの見どころ",
+								"link": "https://youtu.be/ym4Wkwl4FnM",
+								"image": "@hagia-square"
+							},
+							{
 								"title": "ガラタポート到着のヒント",
 								"link": "https://youtu.be/2BzxaoqEba4",
 								"image": "@port-evening"
+							},
+							{
+								"title": "イスタンブール空港 到着ガイド",
+								"link": "https://youtu.be/rZOgiYWiT5M",
+								"image": "@plane"
 							},
 							{
 								"title": "イスタンブール到着ガイド",
@@ -426,6 +436,19 @@
 							{
 								"title": "ツアー",
 								"text": "旧市街とボスポラス海峡の日帰りツアー、ガラタポート発の寄港地ツアー、イスタンブール空港発の乗り継ぎツアー、ヨット、トルコ周遊の複数日ツアー。ほとんどがお客様のグループ専用です。"
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-videos",
+					"settings": {
+						"title": "専用車のご紹介",
+						"items": [
+							{
+								"title": "専用車のご紹介",
+								"link": "https://youtu.be/_NYs-RoDJK0",
+								"image": "@driver"
 							}
 						]
 					}

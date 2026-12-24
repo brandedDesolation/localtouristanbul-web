@@ -266,9 +266,19 @@
 						"title": "Vídeos",
 						"items": [
 							{
+								"title": "Destaques de Istambul",
+								"link": "https://youtu.be/ym4Wkwl4FnM",
+								"image": "@hagia-square"
+							},
+							{
 								"title": "Dicas para chegar ao Galataport",
 								"link": "https://youtu.be/2BzxaoqEba4",
 								"image": "@port-evening"
+							},
+							{
+								"title": "Guia de chegada ao Aeroporto de Istambul",
+								"link": "https://youtu.be/rZOgiYWiT5M",
+								"image": "@plane"
 							},
 							{
 								"title": "Guia de chegada a Istambul",
@@ -426,6 +436,19 @@
 							{
 								"title": "Passeios",
 								"text": "Passeios de um dia pela cidade velha e pelo Bósforo, excursões em terra a partir do Galataport, passeios de escala a partir do Aeroporto de Istambul, passeios de iate e viagens de vários dias pela Turquia. A maioria é privativa para o seu grupo."
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-videos",
+					"settings": {
+						"title": "Nossas vans",
+						"items": [
+							{
+								"title": "Nossas vans",
+								"link": "https://youtu.be/_NYs-RoDJK0",
+								"image": "@driver"
 							}
 						]
 					}

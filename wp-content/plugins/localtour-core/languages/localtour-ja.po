@@ -830,3 +830,6 @@ msgstr "動画を再生：%s"
 
 msgid "A cruise ship at Galataport in the evening"
 msgstr "夕暮れのガラタポートに停泊するクルーズ船"
+
+msgid "A driver at the wheel of our van"
+msgstr "専用車のハンドルを握るドライバー"

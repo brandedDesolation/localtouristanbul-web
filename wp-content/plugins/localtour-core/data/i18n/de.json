@@ -266,9 +266,19 @@
 						"title": "Videos",
 						"items": [
 							{
+								"title": "Höhepunkte von Istanbul",
+								"link": "https://youtu.be/ym4Wkwl4FnM",
+								"image": "@hagia-square"
+							},
+							{
 								"title": "Tipps zur Ankunft am Galataport",
 								"link": "https://youtu.be/2BzxaoqEba4",
 								"image": "@port-evening"
+							},
+							{
+								"title": "Ankunft am Flughafen Istanbul",
+								"link": "https://youtu.be/rZOgiYWiT5M",
+								"image": "@plane"
 							},
 							{
 								"title": "Ankunft in Istanbul: ein Wegweiser",
@@ -426,6 +436,19 @@
 							{
 								"title": "Touren",
 								"text": "Tagestouren durch die Altstadt und am Bosporus, Landausflüge ab Galataport, Zwischenstopp-Touren ab Flughafen Istanbul, Yachttouren und mehrtägige Reisen durch die Türkei. Die meisten sind nur für Ihre Gruppe."
+							}
+						]
+					}
+				},
+				{
+					"widget": "ltist-videos",
+					"settings": {
+						"title": "Unsere Fahrzeuge",
+						"items": [
+							{
+								"title": "Unsere Fahrzeuge",
+								"link": "https://youtu.be/_NYs-RoDJK0",
+								"image": "@driver"
 							}
 						]
 					}

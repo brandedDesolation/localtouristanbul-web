@@ -1678,6 +1678,14 @@
 		"rooftop": {
 			"photo": "b79a1045-0998-4355-8967-18dc51cd579d.jpeg",
 			"alt": "Carpets and cushions on a rooftop above the Golden Horn"
+		},
+		"hagia-square": {
+			"photo": "b3b3b5f2-3af3-4195-a61e-7b45318f9bf9.jpeg",
+			"alt": "Hagia Sophia seen from Sultanahmet Square"
+		},
+		"plane": {
+			"photo": "912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg",
+			"alt": "A plane flying over Galata Tower and the Golden Horn"
 		}
 	},
 	"home": [
@@ -1819,9 +1827,19 @@
 				"title": "Videos",
 				"items": [
 					{
+						"title": "Istanbul highlights",
+						"link": "https://youtu.be/ym4Wkwl4FnM",
+						"image": "@hagia-square"
+					},
+					{
 						"title": "Galataport arrival tips",
 						"link": "https://youtu.be/2BzxaoqEba4",
 						"image": "@port-evening"
+					},
+					{
+						"title": "Istanbul Airport arrival guide",
+						"link": "https://youtu.be/rZOgiYWiT5M",
+						"image": "@plane"
 					},
 					{
 						"title": "Istanbul arrival guide",
@@ -2223,6 +2241,10 @@
 		"suleymaniye": {
 			"photo": "dcf31932-35f7-4724-8dbc-5ece7bb757c8.jpeg",
 			"alt": "Süleymaniye Mosque above the ferries of the Golden Horn"
+		},
+		"driver": {
+			"photo": "802c88ae-1946-474b-98c0-6b28666957a3.jpg",
+			"alt": "A driver at the wheel of our van"
 		}
 	},
 	"about_page": [
@@ -2256,6 +2278,19 @@
 			}
 		},
 		{
+			"widget": "ltist-videos",
+			"settings": {
+				"title": "Our vans",
+				"items": [
+					{
+						"title": "Our vans",
+						"link": "https://youtu.be/_NYs-RoDJK0",
+						"image": "@driver"
+					}
+				]
+			}
+		},
+		{
 			"widget": "ltist-guides",
 			"settings": {
 				"title": "Our guides"
@@ -2276,6 +2311,9 @@
 	},
 	"tour_videos": {
 		"istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests": "https://youtu.be/2BzxaoqEba4",
-		"istanbul-private-shore-excursion-city-highlights-by-luxury-van": "https://youtu.be/2BzxaoqEba4"
+		"istanbul-private-shore-excursion-city-highlights-by-luxury-van": "https://youtu.be/2BzxaoqEba4",
+		"private-layover-tour-from-istanbul-airport": "https://youtu.be/rZOgiYWiT5M",
+		"istanbul-airport-private-luxury-transfer-for-large-groups": "https://youtu.be/rZOgiYWiT5M",
+		"private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees": "https://youtu.be/ym4Wkwl4FnM"
 	}
 }

@@ -41,6 +41,7 @@ final class LTIST_Import_Languages {
 				LTIST_Import::update_page( $page ? (int) pll_get_post( $page, $lang ) : 0, $lang );
 			}
 			LTIST_Import::add_sections( (int) pll_get_post( (int) get_option( 'page_on_front' ), $lang ), $data['pages']['home']['sections'] );
+			LTIST_Import::add_sections( (int) pll_get_post( (int) ( get_page_by_path( 'about' )->ID ?? 0 ), $lang ), $data['pages']['about']['sections'], 'about_photos' );
 			self::settings( $lang, $data['settings'] );
 			self::menus( $lang, $data['menu'] );
 			WP_CLI::log( $data['name'] . ' ready.' );

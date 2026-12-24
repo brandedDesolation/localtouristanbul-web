@@ -65,6 +65,7 @@ final class LTIST_Import {
 		}
 		self::update_page( (int) get_option( 'page_on_front' ), 'en' );
 		self::add_sections( (int) get_option( 'page_on_front' ), $data['home'] );
+		self::add_sections( $about ? $about->ID : 0, $data['about_page'], 'about_photos' );
 		self::update_page( $about ? $about->ID : 0, 'en' );
 		self::update_settings();
 	}
@@ -473,20 +474,21 @@ final class LTIST_Import {
 	}
 
 	/**
-	 * Put the sections of ADDED into a home page made before they existed. Each runs once per page,
+	 * Put the sections of ADDED into a home or about page made before they existed. Each runs once per page,
 	 * so a section the client removes does not come back.
 	 *
-	 * @param int   $page     Page ID.
-	 * @param array $sections Sections of the home page in its language.
+	 * @param int    $page     Page ID.
+	 * @param array  $sections Sections of the page in its language.
+	 * @param string $photos   Key of the photos in data/import.json.
 	 */
-	public static function add_sections( int $page, array $sections ): void {
+	public static function add_sections( int $page, array $sections, string $photos = 'photos' ): void {
 		$elements = json_decode( (string) get_post_meta( $page, '_elementor_data', true ), true );
 		if ( ! $page || empty( $elements[0]['elements'] ) ) {
 			return;
 		}
 		$done = (int) get_post_meta( $page, '_ltist_sections', true );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		$photos = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true )['photos'];
+		$photos = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true )[ $photos ];
 		$before = '';
 		$added  = false;
 		foreach ( $sections as $section ) {

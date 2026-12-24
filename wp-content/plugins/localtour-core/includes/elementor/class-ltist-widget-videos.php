@@ -53,7 +53,9 @@ final class LTIST_Widget_Videos extends LTIST_Widget {
 					<?php foreach ( $items as $item ) : ?>
 						<li>
 							<?php LTIST_Video::show( (string) $item['link'], (string) $item['title'], (int) ( $item['image']['id'] ?? 0 ) ); ?>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
+							<?php if ( $item['title'] !== $s['title'] ) : ?>
+								<h3><?php echo esc_html( $item['title'] ); ?></h3>
+							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>
