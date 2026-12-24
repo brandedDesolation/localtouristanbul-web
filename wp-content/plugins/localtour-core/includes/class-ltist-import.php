@@ -11,6 +11,9 @@ final class LTIST_Import {
 
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
+	/** Number of rounds under "tours" in data/updates.json. A tour remembers how many it has had. */
+	const ROUNDS = 2;
+
 	/** Sections that came to the home page later => in which round. */
 	const ADDED = array(
 		'ltist-steps'  => 1,
@@ -200,13 +203,15 @@ final class LTIST_Import {
 	}
 
 	/**
-	 * Lists of a tour that changed since the first import, as field => old value.
+	 * Lists of a tour that changed since it was last updated: one array per round, as field => old value.
 	 *
 	 * @param string $slug English address of the tour.
+	 * @param int    $done Rounds the tour has had.
 	 */
-	public static function old_lists( string $slug ): array {
+	public static function old_lists( string $slug, int $done ): array {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		return json_decode( file_get_contents( LTIST_PATH . 'data/updates.json' ), true )['tours'][ $slug ] ?? array();
+		$rounds = array_slice( json_decode( file_get_contents( LTIST_PATH . 'data/updates.json' ), true )['tours'], $done );
+		return array_filter( array_column( $rounds, $slug ) );
 	}
 
 	/**
@@ -223,17 +228,23 @@ final class LTIST_Import {
 			: LTIST_Tours::lines( $tour, "_ltist_$key" ) === $old;
 	}
 
+	/** Names of the fields in the given rounds. */
+	public static function fields( array $rounds ): array {
+		return array_keys( array_merge( ...array_values( $rounds ) ) );
+	}
+
 	/** Bring itineraries, notes and prices of earlier imports up to date. What somebody has edited is left alone. */
 	private static function update_tours( array $tours ): void {
 		foreach ( $tours as $row ) {
-			$old  = self::old_lists( $row['slug'] );
-			$post = $old ? get_page_by_path( $row['slug'], OBJECT, 'product' ) : null;
+			$post = get_page_by_path( $row['slug'], OBJECT, 'product' );
 			$tour = $post ? wc_get_product( $post->ID ) : null;
-			if ( ! $tour || $tour->get_meta( '_ltist_updated' ) ) {
+			$old  = $tour ? self::old_lists( $row['slug'], (int) $tour->get_meta( '_ltist_updated' ) ) : array();
+			if ( ! $old ) {
 				continue;
 			}
-			foreach ( $old as $key => $value ) {
-				if ( ! self::same_list( $tour, $key, $value ) ) {
+			foreach ( self::fields( $old ) as $key ) {
+				$known = array_filter( $old, static fn( array $round ): bool => isset( $round[ $key ] ) && self::same_list( $tour, $key, $round[ $key ] ) );
+				if ( ! $known ) {
 					continue;
 				}
 				$new = $row['details'][ $key ];
@@ -249,7 +260,7 @@ final class LTIST_Import {
 				$tour->update_meta_data( '_ltist_group_max', $row['group_max'] );
 				$tour->update_meta_data( '_ltist_guests', $row['details']['guests'] );
 			}
-			$tour->update_meta_data( '_ltist_updated', 1 );
+			$tour->update_meta_data( '_ltist_updated', self::ROUNDS );
 			$tour->save();
 			WP_CLI::log( 'Tour updated: ' . $tour->get_name() );
 		}

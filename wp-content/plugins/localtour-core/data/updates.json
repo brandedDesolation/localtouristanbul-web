@@ -85,80 +85,259 @@
 			"Free cancellation up to 30 days before the tour"
 		]
 	},
-	"tours": {
-		"hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets": {
-			"stops": [
-				{
-					"title": "Hippodrome",
-					"text": "Chariot races and emperors on what is now Sultanahmet Square."
-				},
-				{
-					"title": "Blue Mosque",
-					"text": "Its Ottoman history, architecture and İznik tiles."
-				},
-				{
-					"title": "Hagia Sophia",
-					"text": "More than 1,500 years of Byzantine and Ottoman history. Ticket included."
-				}
-			],
-			"meeting": [
-				"The tour starts at Sultanahmet Square."
-			]
+	"tours": [
+		{
+			"hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets": {
+				"stops": [
+					{
+						"title": "Hippodrome",
+						"text": "Chariot races and emperors on what is now Sultanahmet Square."
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Its Ottoman history, architecture and İznik tiles."
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "More than 1,500 years of Byzantine and Ottoman history. Ticket included."
+					}
+				],
+				"meeting": [
+					"The tour starts at Sultanahmet Square."
+				]
+			},
+			"cultural-highlights-of-istanbul": {
+				"stops": [],
+				"know": [
+					"Moderate walking.",
+					"Not wheelchair or stroller accessible.",
+					"Not recommended for people with heart conditions.",
+					"Not suitable for pets."
+				]
+			},
+			"complete-istanbul-experience-all-inclusive-no-hidden-fees": {
+				"stops": [],
+				"know": [
+					"Stroller accessible, infant seats available.",
+					"Not wheelchair accessible.",
+					"Not recommended for people with heart conditions.",
+					"Not suitable for pets."
+				]
+			},
+			"istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar": {
+				"stops": [],
+				"know": [
+					"Wheelchair and stroller accessible.",
+					"Infant seats available.",
+					"Pets are allowed."
+				]
+			},
+			"istanbul-private-shore-excursion-city-highlights-by-luxury-van": {
+				"stops": [
+					{
+						"title": "Galataport",
+						"text": "Your guide waits in the terminal area with your name on a sign."
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Blue İznik tiles and a wide central dome. Entry is free."
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Ticket not included. If you prefer not to go in, you visit it from outside."
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Shopping is optional."
+					},
+					{
+						"title": "Back to the port",
+						"text": "Planned around your ship."
+					}
+				]
+			},
+			"3-day-vip-private-guided-tour-in-istanbul": {
+				"stops": []
+			}
 		},
-		"cultural-highlights-of-istanbul": {
-			"stops": [],
-			"know": [
-				"Moderate walking.",
-				"Not wheelchair or stroller accessible.",
-				"Not recommended for people with heart conditions.",
-				"Not suitable for pets."
-			]
-		},
-		"complete-istanbul-experience-all-inclusive-no-hidden-fees": {
-			"stops": [],
-			"know": [
-				"Stroller accessible, infant seats available.",
-				"Not wheelchair accessible.",
-				"Not recommended for people with heart conditions.",
-				"Not suitable for pets."
-			]
-		},
-		"istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar": {
-			"stops": [],
-			"know": [
-				"Wheelchair and stroller accessible.",
-				"Infant seats available.",
-				"Pets are allowed."
-			]
-		},
-		"istanbul-private-shore-excursion-city-highlights-by-luxury-van": {
-			"stops": [
-				{
-					"title": "Galataport",
-					"text": "Your guide waits in the terminal area with your name on a sign."
-				},
-				{
-					"title": "Blue Mosque",
-					"text": "Blue İznik tiles and a wide central dome. Entry is free."
-				},
-				{
-					"title": "Hagia Sophia",
-					"text": "Ticket not included. If you prefer not to go in, you visit it from outside."
-				},
-				{
-					"title": "Grand Bazaar",
-					"text": "Shopping is optional."
-				},
-				{
-					"title": "Back to the port",
-					"text": "Planned around your ship."
-				}
-			]
-		},
-		"3-day-vip-private-guided-tour-in-istanbul": {
-			"stops": []
+		{
+			"private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees": {
+				"meeting": []
+			},
+			"explore-the-heart-of-istanbul-full-day-private-old-city-walking-tour": {
+				"meeting": [
+					"We pick you up from centrally located hotels."
+				]
+			},
+			"timeless-istanbul-a-full-day-guided-journey-with-private-car": {
+				"meeting": [
+					"We pick you up at your hotel or cruise port and bring you back there."
+				]
+			},
+			"full-day-private-yacht-experience-swim-explore-princes-islands": {
+				"meeting": [
+					"We pick you up at your hotel and drive you to the marina."
+				]
+			},
+			"scenic-2-hour-private-yacht-tour-on-the-bosphorus": {
+				"meeting": [
+					"We pick you up at your hotel and bring you back there."
+				]
+			},
+			"istanbul-after-dark-sights-sounds-flavors": {
+				"meeting": [
+					"Your guide meets you at your hotel, if it is centrally located."
+				]
+			},
+			"private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour": {
+				"meeting": []
+			},
+			"exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort": {
+				"stops": [
+					{
+						"title": "Nişantaşı",
+						"text": "Turkish designers and international brands."
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Jewellery, textiles, leather and ceramics."
+					},
+					{
+						"title": "Wholesalers and factories",
+						"text": "Selected addresses that are not on the usual route."
+					},
+					{
+						"title": "Lunch at a local restaurant",
+						"text": "Turkish cooking."
+					},
+					{
+						"title": "Carpets, leather and jewellery",
+						"text": "Workshops and showrooms chosen by your guide."
+					},
+					{
+						"title": "Spice Bazaar and Eminönü",
+						"text": "Turkish delight and spices to take home."
+					},
+					{
+						"title": "Galata and Karaköy",
+						"text": "Local designers and concept stores."
+					}
+				]
+			},
+			"hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets": {
+				"meeting": [
+					"We meet at the German Fountain on Sultanahmet Square. The tour ends there too."
+				]
+			},
+			"cultural-highlights-of-istanbul": {
+				"meeting": [
+					"We meet at the German Fountain on Sultanahmet Square, easy to reach by tram. After booking we send you your guide’s phone number."
+				]
+			},
+			"complete-istanbul-experience-all-inclusive-no-hidden-fees": {
+				"stops": [
+					{
+						"title": "German Fountain",
+						"text": "A gift from the German emperor Wilhelm II, on Sultanahmet Square."
+					},
+					{
+						"title": "Sultanahmet Square",
+						"text": "The square between the Blue Mosque and Hagia Sophia."
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Its Ottoman history, architecture and İznik tiles."
+					},
+					{
+						"title": "Photo stop",
+						"text": "A view over the old city."
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Ticket included."
+					},
+					{
+						"title": "Spice Bazaar",
+						"text": ""
+					},
+					{
+						"title": "Galata Bridge",
+						"text": ""
+					},
+					{
+						"title": "Bosphorus boat tour",
+						"text": "Ticket included."
+					},
+					{
+						"title": "Eminönü",
+						"text": "The waterfront in front of the New Mosque."
+					}
+				],
+				"excluded": [
+					"Personal expenses"
+				],
+				"meeting": [
+					"We pick you up from central Istanbul hotels and from Galataport. Your guide writes to you before the tour with the exact time and place."
+				]
+			},
+			"istanbul-airport-private-luxury-transfer-for-large-groups": {
+				"meeting": [
+					"At Istanbul Airport, go to Gate 13 in the arrivals area. Our representative waits at the SW39 meeting sign and takes you to the vehicle.",
+					"Please keep your phone on, so we can reach you."
+				]
+			},
+			"3-day-vip-private-guided-tour-in-istanbul": {
+				"stops": [
+					{
+						"title": "Day 1: the heart of the old city",
+						"text": "The best-known places of Istanbul."
+					},
+					{
+						"title": "Day 2: beyond the classics",
+						"text": "Lesser-known places and the life of the city."
+					},
+					{
+						"title": "Day 3: Fener, Balat and beyond",
+						"text": "Old neighbourhoods and their history."
+					}
+				],
+				"meeting": [
+					"We pick you up and drop you off at any hotel in Istanbul or at Galataport. For Istanbul Airport (IST) or Sabiha Gökçen Airport (SAW) there is a small extra charge."
+				]
+			},
+			"discover-istanbul-in-2-days-culture-cuisine-hidden-gems": {
+				"meeting": []
+			},
+			"exploring-turkiye-a-two-week-adventure-of-a-lifetime": {
+				"meeting": []
+			},
+			"incredible-turkiye-in-11-days-east-meets-west-in-style": {
+				"stops": [
+					{
+						"title": "Istanbul, 3 nights",
+						"text": "Hagia Sophia, the Blue Mosque, the Grand Bazaar and the Bosphorus."
+					},
+					{
+						"title": "Ephesus and Kuşadası, 2 nights",
+						"text": "By plane to İzmir. The ancient city and the House of the Virgin Mary."
+					},
+					{
+						"title": "Pamukkale, 1 night",
+						"text": "The white terraces and the ruins above them."
+					},
+					{
+						"title": "Antalya, 2 nights",
+						"text": "Waterfalls and the old town."
+					},
+					{
+						"title": "Cappadocia, 2 nights",
+						"text": "Valleys, underground cities and Uçhisar Castle. You sleep in a cave hotel and fly back to Istanbul."
+					}
+				],
+				"meeting": []
+			}
 		}
-	},
+	],
 	"small_photos": {
 		"81c3e037-13b9-4907-9526-17dafe5e2426.jpeg": [
 			"ship-sunset",

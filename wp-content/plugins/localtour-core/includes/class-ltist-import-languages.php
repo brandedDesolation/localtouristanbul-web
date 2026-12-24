@@ -186,7 +186,7 @@ final class LTIST_Import_Languages {
 			LTIST_Languages::copy( $source, $tour, $lang );
 			$tour->save();
 			self::link_post( $source->get_id(), $tour->get_id(), $lang );
-			$tour->update_meta_data( '_ltist_updated', 1 );
+			$tour->update_meta_data( '_ltist_updated', LTIST_Import::ROUNDS );
 			// Again, because categories can only be matched once the tour has its language.
 			LTIST_Languages::copy( $source, $tour, $lang );
 			$tour->save();
@@ -203,18 +203,24 @@ final class LTIST_Import_Languages {
 
 	/** Lists of an existing translation that are still the translation of the old English ones follow the English tour. */
 	private static function update_tour( string $slug, WC_Product $source, ?WC_Product $tour ): void {
-		$old = LTIST_Import::old_lists( $slug );
-		if ( ! $old || ! $tour || $tour->get_meta( '_ltist_updated' ) || ! $source->get_meta( '_ltist_updated' ) ) {
+		$old = $tour ? LTIST_Import::old_lists( $slug, (int) $tour->get_meta( '_ltist_updated' ) ) : array();
+		if ( ! $old || LTIST_Import::ROUNDS !== (int) $source->get_meta( '_ltist_updated' ) ) {
 			return;
 		}
-		foreach ( $old as $key => $value ) {
-			if ( 'stops' === $key && LTIST_Import::same_list( $tour, $key, self::rows( $value ) ) ) {
+		foreach ( LTIST_Import::fields( $old ) as $key ) {
+			$translate = static fn( array $value ): array => 'stops' === $key ? self::rows( $value ) : array_map( array( __CLASS__, 'text' ), $value );
+			$known     = array_filter( $old, static fn( array $round ): bool => isset( $round[ $key ] ) && LTIST_Import::same_list( $tour, $key, $translate( $round[ $key ] ) ) );
+			$new       = 'stops' === $key ? array_merge( ...array_map( static fn( array $row ): array => array( $row['title'], $row['text'] ), LTIST_Tours::rows( $source, '_ltist_stops' ) ) ) : LTIST_Tours::lines( $source, "_ltist_$key" );
+			if ( array_filter( $new, static fn( string $line ): bool => '' !== $line && ! isset( self::$strings[ $line ] ) ) ) {
+				continue; // Somebody has edited the English text, so there is no translation of it.
+			}
+			if ( $known && 'stops' === $key ) {
 				$tour->update_meta_data( '_ltist_stops', self::rows( LTIST_Tours::rows( $source, '_ltist_stops' ) ) );
-			} elseif ( 'stops' !== $key && LTIST_Import::same_list( $tour, $key, array_map( array( __CLASS__, 'text' ), $value ) ) ) {
+			} elseif ( $known ) {
 				$tour->update_meta_data( "_ltist_$key", implode( "\n", array_map( array( __CLASS__, 'text' ), LTIST_Tours::lines( $source, "_ltist_$key" ) ) ) );
 			}
 		}
-		$tour->update_meta_data( '_ltist_updated', 1 );
+		$tour->update_meta_data( '_ltist_updated', LTIST_Import::ROUNDS );
 		$tour->save();
 	}
 
