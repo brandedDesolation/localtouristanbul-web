@@ -897,17 +897,20 @@
 					{
 						"title": "Hippodrome",
 						"text": "Chariot races and emperors on what is now Sultanahmet Square.",
-						"photo": "obelisk"
+						"photo": "obelisk",
+						"minutes": 30
 					},
 					{
 						"title": "Blue Mosque",
 						"text": "Its Ottoman history, architecture and İznik tiles.",
-						"photo": "blue-courtyard"
+						"photo": "blue-courtyard",
+						"minutes": 60
 					},
 					{
 						"title": "Hagia Sophia",
 						"text": "More than 1,500 years of Byzantine and Ottoman history. Ticket included.",
-						"photo": "hagia-inside"
+						"photo": "hagia-inside",
+						"minutes": 90
 					}
 				],
 				"faq": [],
@@ -917,7 +920,7 @@
 				],
 				"excluded": [],
 				"meeting": [
-					"The tour starts at Sultanahmet Square."
+					"We meet at the German Fountain on Sultanahmet Square. The tour ends there too."
 				],
 				"bring": [
 					"Clothes that cover shoulders and knees for the mosques",
@@ -965,7 +968,68 @@
 				"guests": 12,
 				"guide": "yes",
 				"vehicle": "",
-				"stops": [],
+				"stops": [
+					{
+						"title": "German Fountain",
+						"text": "A gift from the German emperor Wilhelm II, on Sultanahmet Square.",
+						"photo": "german-fountain",
+						"minutes": 15
+					},
+					{
+						"title": "Hippodrome",
+						"text": "Chariot races and emperors on what is now Sultanahmet Square.",
+						"photo": "obelisk",
+						"minutes": 45
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Its Ottoman history, architecture and İznik tiles.",
+						"photo": "blue-mosque",
+						"minutes": 60
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Entry ticket not included; your guide helps you buy it on site.",
+						"photo": "hagia-inside",
+						"minutes": 60
+					},
+					{
+						"title": "Basilica Cistern",
+						"text": "Marble columns and the two Medusa heads underground. Ticket not included.",
+						"photo": "cistern",
+						"minutes": 60
+					},
+					{
+						"title": "Sultanahmet",
+						"text": "The streets around the monuments.",
+						"photo": "hagia-square",
+						"minutes": 60
+					},
+					{
+						"title": "Topkapı Palace",
+						"text": "",
+						"photo": "topkapi",
+						"minutes": 30
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Over 4,000 shops under one roof.",
+						"photo": "bazaar-arches",
+						"minutes": 60
+					},
+					{
+						"title": "Spice Bazaar",
+						"text": "",
+						"photo": "spice",
+						"minutes": 60
+					},
+					{
+						"title": "Eminönü",
+						"text": "The waterfront in front of the New Mosque.",
+						"photo": "eminonu",
+						"minutes": 30
+					}
+				],
 				"faq": [],
 				"included": [
 					"Professional guide"
@@ -983,6 +1047,7 @@
 				],
 				"know": [
 					"Moderate walking.",
+					"For guests aged 7 and over.",
 					"Not wheelchair or stroller accessible.",
 					"Not recommended for people with heart conditions.",
 					"Not suitable for pets."
@@ -1025,7 +1090,62 @@
 				"guests": 12,
 				"guide": "yes",
 				"vehicle": "",
-				"stops": [],
+				"stops": [
+					{
+						"title": "German Fountain",
+						"text": "A gift from the German emperor Wilhelm II, on Sultanahmet Square.",
+						"photo": "german-fountain",
+						"minutes": 30
+					},
+					{
+						"title": "Sultanahmet Square",
+						"text": "The square between the Blue Mosque and Hagia Sophia.",
+						"photo": "obelisk",
+						"minutes": 30
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Its Ottoman history, architecture and İznik tiles.",
+						"photo": "blue-mosque",
+						"minutes": 60
+					},
+					{
+						"title": "Photo stop",
+						"text": "A view over the old city.",
+						"photo": "aerial",
+						"minutes": 30
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Ticket included.",
+						"photo": "hagia-inside",
+						"minutes": 60
+					},
+					{
+						"title": "Spice Bazaar",
+						"text": "",
+						"photo": "spice",
+						"minutes": 60
+					},
+					{
+						"title": "Galata Bridge",
+						"text": "",
+						"photo": "galata-bridge-boat",
+						"minutes": 90
+					},
+					{
+						"title": "Bosphorus boat tour",
+						"text": "Ticket included.",
+						"photo": "bridge",
+						"minutes": 90
+					},
+					{
+						"title": "Eminönü",
+						"text": "The waterfront in front of the New Mosque.",
+						"photo": "eminonu",
+						"minutes": 30
+					}
+				],
 				"faq": [],
 				"included": [
 					"Professional licensed guide",
@@ -1047,6 +1167,7 @@
 					"A headscarf for women (scarves are usually available at the entrance)"
 				],
 				"know": [
+					"For guests aged 3 and over.",
 					"Stroller accessible, infant seats available.",
 					"Not wheelchair accessible.",
 					"Not recommended for people with heart conditions.",
@@ -1073,8 +1194,8 @@
 			"unit": "hours",
 			"pickup": "",
 			"price": 245,
-			"basis": "",
-			"group_max": 8,
+			"basis": "group",
+			"group_max": 4,
 			"categories": [
 				"shopping",
 				"oldcity"
@@ -1087,10 +1208,46 @@
 					"You visit the Grand Bazaar, leather and carpet workshops and the Spice Bazaar. There are tastings of Turkish delight and spices, and your guide shows you how to recognise real handwork."
 				],
 				"type": "private",
-				"guests": 0,
+				"guests": 4,
 				"guide": "yes",
 				"vehicle": "",
-				"stops": [],
+				"stops": [
+					{
+						"title": "Pickup",
+						"text": "Your guide and driver meet you at your address.",
+						"photo": "van-front",
+						"minutes": 30
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Over 4,000 shops under one roof.",
+						"photo": "grand-bazaar",
+						"minutes": 60
+					},
+					{
+						"title": "Zeytinburnu",
+						"text": "Istanbul’s leather district.",
+						"photo": "bags",
+						"minutes": 120
+					},
+					{
+						"title": "Fatih",
+						"text": "",
+						"photo": "carpets",
+						"minutes": 60
+					},
+					{
+						"title": "Eminönü",
+						"text": "The waterfront in front of the New Mosque.",
+						"photo": "spice-gate",
+						"minutes": 30
+					},
+					{
+						"title": "Nişantaşı",
+						"text": "City’s Nişantaşı shopping centre.",
+						"minutes": 120
+					}
+				],
 				"faq": [],
 				"included": [
 					"Private professional guide",
@@ -1103,6 +1260,7 @@
 				],
 				"bring": [],
 				"know": [
+					"More than 4 guests? Message us and we send you the price.",
 					"Wheelchair and stroller accessible.",
 					"Infant seats available.",
 					"Pets are allowed."
@@ -1149,22 +1307,44 @@
 					{
 						"title": "Galataport",
 						"text": "Your guide waits in the terminal area with your name on a sign.",
-						"photo": "galataport"
+						"photo": "galataport",
+						"minutes": 30
+					},
+					{
+						"title": "Hippodrome",
+						"text": "Chariot races and emperors on what is now Sultanahmet Square.",
+						"photo": "obelisk",
+						"minutes": 60
 					},
 					{
 						"title": "Blue Mosque",
 						"text": "Blue İznik tiles and a wide central dome. Entry is free.",
-						"photo": "domes"
+						"photo": "domes",
+						"minutes": 60
 					},
 					{
 						"title": "Hagia Sophia",
 						"text": "Ticket not included. If you prefer not to go in, you visit it from outside.",
-						"photo": "hagia-square"
+						"photo": "hagia-square",
+						"minutes": 60
+					},
+					{
+						"title": "Sultanahmet Square",
+						"text": "The square between the Blue Mosque and Hagia Sophia.",
+						"photo": "german-fountain",
+						"minutes": 60
 					},
 					{
 						"title": "Grand Bazaar",
 						"text": "Shopping is optional.",
-						"photo": "grand-bazaar"
+						"photo": "grand-bazaar",
+						"minutes": 90
+					},
+					{
+						"title": "Eminönü",
+						"text": "The waterfront in front of the New Mosque.",
+						"photo": "eminonu",
+						"minutes": 90
 					},
 					{
 						"title": "Back to the port",
@@ -1284,7 +1464,23 @@
 				"guests": 8,
 				"guide": "yes",
 				"vehicle": "",
-				"stops": [],
+				"stops": [
+					{
+						"title": "Day 1: the heart of the old city",
+						"text": "The best-known places of Istanbul.",
+						"photo": "hagia-square"
+					},
+					{
+						"title": "Day 2: beyond the classics",
+						"text": "Lesser-known places and the life of the city.",
+						"photo": "galata"
+					},
+					{
+						"title": "Day 3: Fener, Balat and beyond",
+						"text": "Old neighbourhoods and their history.",
+						"photo": "suleymaniye"
+					}
+				],
 				"faq": [],
 				"included": [
 					"Professional licensed guide",

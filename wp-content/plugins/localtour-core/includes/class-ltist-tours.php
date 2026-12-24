@@ -145,6 +145,9 @@ final class LTIST_Tours {
 			<div>
 				<input type="text" style="width:100%;float:none" name="<?php echo esc_attr( $name ); ?>[title]" value="<?php echo esc_attr( $row['title'] ?? '' ); ?>" placeholder="<?php echo esc_attr( $field[1] ); ?>" aria-label="<?php echo esc_attr( $field[1] ); ?>">
 				<textarea style="width:100%;float:none;height:auto;margin-top:6px" rows="2" name="<?php echo esc_attr( $name ); ?>[text]" placeholder="<?php echo esc_attr( $field[2] ); ?>" aria-label="<?php echo esc_attr( $field[2] ); ?>"><?php echo esc_textarea( $row['text'] ?? '' ); ?></textarea>
+				<?php if ( $field[3] ) : ?>
+					<label style="float:none;width:auto;margin:6px 0 0"><?php esc_html_e( 'Minutes at this stop', 'localtour' ); ?> <input type="number" min="0" step="5" style="width:80px;float:none" name="<?php echo esc_attr( $name ); ?>[minutes]" value="<?php echo esc_attr( $row['minutes'] ?? '' ); ?>"></label>
+				<?php endif; ?>
 			</div>
 			<div>
 				<button type="button" class="button" data-ltist-up aria-label="<?php esc_attr_e( 'Move up', 'localtour' ); ?>">↑</button>
@@ -257,7 +260,7 @@ final class LTIST_Tours {
 					'title' => $title,
 					'text'  => sanitize_textarea_field( $row['text'] ?? '' ),
 					'photo' => absint( $row['photo'] ?? 0 ),
-				);
+				) + array_filter( array( 'minutes' => absint( $row['minutes'] ?? 0 ) ) );
 			}
 		}
 		return $clean;
@@ -339,6 +342,16 @@ final class LTIST_Tours {
 				'order'   => 'ASC',
 			)
 		);
+	}
+
+	/** "30 min" or "2 hours" for a stop of the itinerary. */
+	public static function minutes( int $minutes ): string {
+		if ( $minutes >= 60 && 0 === $minutes % 60 ) {
+			/* translators: %s: number of hours, may be a fraction such as 1.5. */
+			return sprintf( _n( '%s hour', '%s hours', $minutes / 60, 'localtour' ), $minutes / 60 );
+		}
+		/* translators: %d: number of minutes. */
+		return sprintf( __( '%d min', 'localtour' ), $minutes );
 	}
 
 	/** "8 hours", "3 days", or an empty string. */

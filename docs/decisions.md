@@ -42,8 +42,9 @@
 - 2026-12-24 No links from our site to our listings on Viator, GetYourGuide or Airbnb: the site exists to avoid their commission. Naming them in a sentence is fine (client).
 - 2026-12-24 If iyzico does not work out, payment is connected through a bank instead (client).
 - 2026-12-24 Videos stay on the client's YouTube channel (@localtouristanbul) and are only linked. YouTube is loaded after the visitor presses play, not before. The privacy text has to name YouTube.
+- 2026-12-24 Stops and times of seven tours come from the client's own Tripadvisor listings (PDFs from İpek, 2026-12-24). Ticket prices are left out, because the listings name different prices for Hagia Sophia (US$29 and US$31).
 
 ## Open
 
-1. Private Shopping Tour has three group prices on the old site (small US$245, middle US$285, large US$335) without saying how many guests each covers. It cannot be booked online until the client says so.
+1. Private Shopping: US$245 covers up to 4 guests (client's Tripadvisor listing) and can be booked. How many guests do US$285 and US$335 cover? Until then larger groups send a message.
 2. Multi-day Türkiye tours: bookable online or inquiry-only.

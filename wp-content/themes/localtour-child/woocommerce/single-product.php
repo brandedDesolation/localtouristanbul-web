@@ -175,6 +175,9 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 								<li>
 									<div>
 										<h3><?php echo esc_html( $ltist_stop['title'] ); ?></h3>
+										<?php if ( ! empty( $ltist_stop['minutes'] ) ) : ?>
+											<p class="ltist-timeline__time"><?php ltist_icon( 'i-clock' ); ?><?php echo esc_html( LTIST_Tours::minutes( (int) $ltist_stop['minutes'] ) ); ?></p>
+										<?php endif; ?>
 										<?php if ( $ltist_stop['text'] ) : ?>
 											<p><?php echo esc_html( $ltist_stop['text'] ); ?></p>
 										<?php endif; ?>

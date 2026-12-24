@@ -839,3 +839,7 @@ msgstr "Un crucero en Galataport al anochecer"
 
 msgid "A driver at the wheel of our van"
 msgstr "Un conductor al volante de nuestra furgoneta"
+
+#, php-format
+msgid "%d min"
+msgstr "%d min"

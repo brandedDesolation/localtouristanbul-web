@@ -46,10 +46,10 @@ From the client:
 - iyzico: open the account, collect the documents, ask about approval time, sandbox access, US dollar payments, and whether they can review a site on a temporary address.
 - Consent that iyzico pays out in Turkish lira.
 - KEP address: the accountant is preparing it; it needs documents and a visit to the post office, so it may take a while. The iyzico application comes after it.
-- Private Shopping: how many guests do the three group prices (US$245, 285, 335) cover? Until then it cannot be booked online.
+- Private Shopping: how many guests do US$285 and US$335 cover? Up to 4 guests (US$245) can book.
 - Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. The client has open accounts on Airbnb, Viator and ToursByLocals or a similar site, and tours on GetYourGuide. They then go on the home page and the tour pages.
 - Are the guests in the photo row fine with being shown on the new site? The photos are already public on the old site and in Bókun. Settle this before launch.
-- Time per stop and other tour details: they are on the client's Tripadvisor listings (d34774552 and the others under d33264730). Tripadvisor turns automated readers away, so İpek saves the pages as PDF.
+- Complete Istanbul Experience: is lunch at the Galata Bridge stop (90 minutes)? The listing does not say. Times per stop for the other 13 tours.
 - Videos: start and end of the best part of the two long ones (Istanbul highlights, city arrival guide).
 - A food tour that İpek is preparing.
 - Keep localtouristanbul1.com registered, for the redirects.

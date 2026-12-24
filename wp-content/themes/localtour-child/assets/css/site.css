@@ -2294,6 +2294,13 @@ a:hover {
 	color: var(--ltist-color-ink-soft);
 }
 
+.ltist-timeline__time {
+	display: flex;
+	align-items: center;
+	gap: var(--ltist-space-2xs);
+	font-size: var(--ltist-text-sm);
+}
+
 .ltist-checklist {
 	display: grid;
 	gap: var(--ltist-space-xs);

@@ -83,5 +83,79 @@
 		"cancel_short": [
 			"Free cancellation up to 30 days before the tour"
 		]
+	},
+	"tours": {
+		"hagia-sophia-and-blue-mosque-tour-with-skip-the-line-tickets": {
+			"stops": [
+				{
+					"title": "Hippodrome",
+					"text": "Chariot races and emperors on what is now Sultanahmet Square."
+				},
+				{
+					"title": "Blue Mosque",
+					"text": "Its Ottoman history, architecture and İznik tiles."
+				},
+				{
+					"title": "Hagia Sophia",
+					"text": "More than 1,500 years of Byzantine and Ottoman history. Ticket included."
+				}
+			],
+			"meeting": [
+				"The tour starts at Sultanahmet Square."
+			]
+		},
+		"cultural-highlights-of-istanbul": {
+			"stops": [],
+			"know": [
+				"Moderate walking.",
+				"Not wheelchair or stroller accessible.",
+				"Not recommended for people with heart conditions.",
+				"Not suitable for pets."
+			]
+		},
+		"complete-istanbul-experience-all-inclusive-no-hidden-fees": {
+			"stops": [],
+			"know": [
+				"Stroller accessible, infant seats available.",
+				"Not wheelchair accessible.",
+				"Not recommended for people with heart conditions.",
+				"Not suitable for pets."
+			]
+		},
+		"istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar": {
+			"stops": [],
+			"know": [
+				"Wheelchair and stroller accessible.",
+				"Infant seats available.",
+				"Pets are allowed."
+			]
+		},
+		"istanbul-private-shore-excursion-city-highlights-by-luxury-van": {
+			"stops": [
+				{
+					"title": "Galataport",
+					"text": "Your guide waits in the terminal area with your name on a sign."
+				},
+				{
+					"title": "Blue Mosque",
+					"text": "Blue İznik tiles and a wide central dome. Entry is free."
+				},
+				{
+					"title": "Hagia Sophia",
+					"text": "Ticket not included. If you prefer not to go in, you visit it from outside."
+				},
+				{
+					"title": "Grand Bazaar",
+					"text": "Shopping is optional."
+				},
+				{
+					"title": "Back to the port",
+					"text": "Planned around your ship."
+				}
+			]
+		},
+		"3-day-vip-private-guided-tour-in-istanbul": {
+			"stops": []
+		}
 	}
 }

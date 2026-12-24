@@ -833,3 +833,7 @@ msgstr "夕暮れのガラタポートに停泊するクルーズ船"
 
 msgid "A driver at the wheel of our van"
 msgstr "専用車のハンドルを握るドライバー"
+
+#, php-format
+msgid "%d min"
+msgstr "%d分"

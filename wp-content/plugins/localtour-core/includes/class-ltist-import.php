@@ -42,6 +42,7 @@ final class LTIST_Import {
 		}
 		self::prices( $data['tours'] );
 		self::videos( $data['tour_videos'] );
+		self::update_tours( $data['tours'] );
 		self::vehicle( $data['tour_photos']['vehicle'] );
 		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
 		foreach ( array(
@@ -180,6 +181,62 @@ final class LTIST_Import {
 			}
 		}
 		return $elements;
+	}
+
+	/**
+	 * Lists of a tour that changed since the first import, as field => old value.
+	 *
+	 * @param string $slug English address of the tour.
+	 */
+	public static function old_lists( string $slug ): array {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		return json_decode( file_get_contents( LTIST_PATH . 'data/updates.json' ), true )['tours'][ $slug ] ?? array();
+	}
+
+	/**
+	 * Whether a list on a tour page is still the given one. Photos and minutes are not compared.
+	 *
+	 * @param WC_Product $tour Tour.
+	 * @param string     $key  Field without "_ltist_".
+	 * @param array      $old  Old value.
+	 */
+	public static function same_list( WC_Product $tour, string $key, array $old ): bool {
+		$text = static fn( array $row ): array => array( trim( $row['title'] ), trim( $row['text'] ) );
+		return 'stops' === $key
+			? array_map( $text, LTIST_Tours::rows( $tour, '_ltist_stops' ) ) === array_map( $text, $old )
+			: LTIST_Tours::lines( $tour, "_ltist_$key" ) === $old;
+	}
+
+	/** Bring itineraries, notes and prices of earlier imports up to date. What somebody has edited is left alone. */
+	private static function update_tours( array $tours ): void {
+		foreach ( $tours as $row ) {
+			$old  = self::old_lists( $row['slug'] );
+			$post = $old ? get_page_by_path( $row['slug'], OBJECT, 'product' ) : null;
+			$tour = $post ? wc_get_product( $post->ID ) : null;
+			if ( ! $tour || $tour->get_meta( '_ltist_updated' ) ) {
+				continue;
+			}
+			foreach ( $old as $key => $value ) {
+				if ( ! self::same_list( $tour, $key, $value ) ) {
+					continue;
+				}
+				$new = $row['details'][ $key ];
+				if ( 'stops' === $key ) {
+					foreach ( $new as $i => $stop ) {
+						$new[ $i ]['photo'] = empty( $stop['photo'] ) ? 0 : self::tour_photo( $stop['photo'] );
+					}
+				}
+				$tour->update_meta_data( "_ltist_$key", 'stops' === $key ? LTIST_Tours::clean_rows( $new ) : implode( "\n", $new ) );
+			}
+			if ( '' === (string) $tour->get_meta( '_ltist_price_basis' ) && $row['basis'] ) { // Private Shopping: the group size was unknown.
+				$tour->update_meta_data( '_ltist_price_basis', $row['basis'] );
+				$tour->update_meta_data( '_ltist_group_max', $row['group_max'] );
+				$tour->update_meta_data( '_ltist_guests', $row['details']['guests'] );
+			}
+			$tour->update_meta_data( '_ltist_updated', 1 );
+			$tour->save();
+			WP_CLI::log( 'Tour updated: ' . $tour->get_name() );
+		}
 	}
 
 	/** First videos of the tour pages, as tour => YouTube link. A tour that has had a video before is left alone. */

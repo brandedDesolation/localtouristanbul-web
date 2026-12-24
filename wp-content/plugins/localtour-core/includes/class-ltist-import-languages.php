@@ -161,7 +161,11 @@ final class LTIST_Import_Languages {
 	private static function tours( string $lang, array $tours ): void {
 		foreach ( $tours as $slug => $texts ) {
 			$post = get_page_by_path( $slug, OBJECT, 'product' );
-			if ( ! $post || pll_get_post( $post->ID, $lang ) ) {
+			if ( $post && pll_get_post( $post->ID, $lang ) ) {
+				self::update_tour( $slug, wc_get_product( $post->ID ), wc_get_product( pll_get_post( $post->ID, $lang ) ) );
+				continue;
+			}
+			if ( ! $post ) {
 				continue;
 			}
 			$source = wc_get_product( $post->ID );
@@ -177,20 +181,41 @@ final class LTIST_Import_Languages {
 				$tour->update_meta_data( "_ltist_$key", implode( "\n", array_map( array( __CLASS__, 'text' ), LTIST_Tours::lines( $source, "_ltist_$key" ) ) ) );
 			}
 			foreach ( array( 'stops', 'faq' ) as $key ) {
-				$rows = LTIST_Tours::rows( $source, "_ltist_$key" );
-				foreach ( $rows as $i => $row ) {
-					$rows[ $i ]['title'] = self::text( $row['title'] );
-					$rows[ $i ]['text']  = self::text( $row['text'] );
-				}
-				$tour->update_meta_data( "_ltist_$key", $rows );
+				$tour->update_meta_data( "_ltist_$key", self::rows( LTIST_Tours::rows( $source, "_ltist_$key" ) ) );
 			}
 			LTIST_Languages::copy( $source, $tour, $lang );
 			$tour->save();
 			self::link_post( $source->get_id(), $tour->get_id(), $lang );
+			$tour->update_meta_data( '_ltist_updated', 1 );
 			// Again, because categories can only be matched once the tour has its language.
 			LTIST_Languages::copy( $source, $tour, $lang );
 			$tour->save();
 		}
+	}
+
+	private static function rows( array $rows ): array {
+		foreach ( $rows as $i => $row ) {
+			$rows[ $i ]['title'] = self::text( $row['title'] );
+			$rows[ $i ]['text']  = self::text( $row['text'] );
+		}
+		return $rows;
+	}
+
+	/** Lists of an existing translation that are still the translation of the old English ones follow the English tour. */
+	private static function update_tour( string $slug, WC_Product $source, ?WC_Product $tour ): void {
+		$old = LTIST_Import::old_lists( $slug );
+		if ( ! $old || ! $tour || $tour->get_meta( '_ltist_updated' ) || ! $source->get_meta( '_ltist_updated' ) ) {
+			return;
+		}
+		foreach ( $old as $key => $value ) {
+			if ( 'stops' === $key && LTIST_Import::same_list( $tour, $key, self::rows( $value ) ) ) {
+				$tour->update_meta_data( '_ltist_stops', self::rows( LTIST_Tours::rows( $source, '_ltist_stops' ) ) );
+			} elseif ( 'stops' !== $key && LTIST_Import::same_list( $tour, $key, array_map( array( __CLASS__, 'text' ), $value ) ) ) {
+				$tour->update_meta_data( "_ltist_$key", implode( "\n", array_map( array( __CLASS__, 'text' ), LTIST_Tours::lines( $source, "_ltist_$key" ) ) ) );
+			}
+		}
+		$tour->update_meta_data( '_ltist_updated', 1 );
+		$tour->save();
 	}
 
 	/** Translate each paragraph of a description. The editor saves paragraphs as blank lines. */
