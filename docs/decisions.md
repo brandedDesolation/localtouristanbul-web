@@ -39,6 +39,8 @@
 - 2026-12-24 The rest of the price is paid in Istanbul at the start of the tour. The site does not name a payment method; guests ask and get the answer by message (client). Replaces "in cash during the tour".
 - 2026-12-24 Cancellation: 7 days instead of 30, until the client confirms (see Open).
 - 2026-12-24 The large word at the very bottom of the page, behind the skyline, stays the text "localtouristanbul", not the logo.
+- 2026-12-24 No links from our site to our listings on Viator, GetYourGuide or Airbnb: the site exists to avoid their commission. Naming them in a sentence is fine (client).
+- 2026-12-24 If iyzico does not work out, payment is connected through a bank instead (client).
 
 ## Open
 

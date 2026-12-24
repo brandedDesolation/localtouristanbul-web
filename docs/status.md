@@ -45,12 +45,14 @@ From the client:
 
 - iyzico: open the account, collect the documents, ask about approval time, sandbox access, US dollar payments, and whether they can review a site on a temporary address.
 - Consent that iyzico pays out in Turkish lira.
-- KEP address (the client is asking the accountant).
+- KEP address: the accountant is preparing it; it needs documents and a visit to the post office, so it may take a while. The iyzico application comes after it.
 - The final word on 7 days for free cancellation (`docs/decisions.md`, Open 2).
 - Private Shopping: how many guests do the three group prices (US$245, 285, 335) cover? Until then it cannot be booked online.
-- Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. They then go on the home page and the tour pages.
+- Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. The client has open accounts on Airbnb, Viator and ToursByLocals or a similar site, and tours on GetYourGuide. They then go on the home page and the tour pages.
 - Are the guests in the photo row fine with being shown on the new site? The photos are already public on the old site and in Bókun. Settle this before launch.
 - Time per stop: neither the old site nor the public Bókun pages have it; İpek saw it on another listing and sends the link.
+- Short videos of 2 to 3 minutes from the client's YouTube tour videos, for the site. İpek cuts them.
+- A food tour that İpek is preparing.
 - Keep localtouristanbul1.com registered, for the redirects.
 
 From the lawyer, who already has the KVKK text: KVKK notice (Brevo and iyzico process guest data), distance sales agreement, cancellation and refund text.
