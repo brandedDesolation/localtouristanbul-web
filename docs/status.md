@@ -10,7 +10,7 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 |---|---|
 | Code | Latest work: branch `claude/inspiring-bohr-6uf912`, which continues `claude/eager-edison-cre9f0` (pull request 1 into `main`). `main` only holds the first scaffold. |
 | Local site | LocalWP on İpek's Mac, `http://localtouristanbul.local`. Its checkout is at `522551d` and needs the later commits. They only matter for the test site and emails. |
-| Test site | GoDaddy, temporary address, password-protected. Runs the code of `49494ac`. |
+| Test site | GoDaddy, temporary address, password-protected. Runs the code of `869fad0` since 2026-12-24. The backup from before is in `backup-20261224/` in the home folder of the SSH user (database and our code). |
 | Live domain | Untouched. Still shows the old GoDaddy page. Mail runs on Google Workspace. |
 | Old site | localtouristanbul1.com (Duda + Bókun), still selling. |
 
@@ -24,14 +24,14 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 - Speed: mobile Lighthouse 93 home, 97 tour list, 97 tour page, measured on a test server with cache.
 - Test site on GoDaddy: all pages checked in five languages, none opens without the password.
 - Emails through Brevo and FluentSMTP: the guest's confirmation reached the inbox with SPF, DKIM and DMARC passing; the agency's notification arrived; a failed email was sent again by itself.
-- Pages for the iyzico application in five languages, tested on a throwaway site, not yet on the test site: contact, about, payment logos in the footer and under the pay button, and drafts for the three legal pages.
-- 25% deposit online and the rest in cash, with the 30-day cancellation rule: tour page, checkout, order, emails, order list and FAQ, in five languages. Tested on a throwaway site with the test payment, not with iyzico.
+- Pages for the iyzico application in five languages, on the test site: contact, about, payment logos in the footer and under the pay button, and drafts for the three legal pages.
+- 25% deposit online and the rest in cash, with the 30-day cancellation rule: tour page, checkout, order, emails, order list and FAQ, in five languages. On the test site; ordered only on a throwaway copy with the test payment, not with iyzico.
 - Home page: guides with their short bios, TÜRSAB licence under the trip finder, own photos for cruise and layover, less empty space under the first screen. Sharper cover photo on tour pages.
 - The privacy line at checkout, which was missing in every language but English.
 
 ## Next
 
-1. Put the pages for iyzico on the test site: deploy, then run the four commands under "Updating a site" in the README. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
+1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
 2. Logo and browser icon, once chosen.
 3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 30 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
@@ -71,7 +71,8 @@ If iyzico is not ready by the deadline, the site can open without online payment
 ## Good to know
 
 - GoDaddy's page cache ignores our no-store headers. The cookie `wordpress_no_cache` switches it off. WP-CLI could not clear it reliably; use "Flush Cache" in the admin bar.
-- The host is slow at first activation and photo import, so run long commands there in the background with a log file.
+- The host is slow at first activation and photo import, so run long commands there in the background with a log file. A command can sit for minutes after its "Success" line before the next one starts.
+- GoDaddy's own draft at `/privacy/` became our privacy draft in English; its generic text is only in the backup.
 - GoDaddy added its own privacy page. It is a draft on purpose, because its text does not fit.
 - Outgoing SMTP is blocked on the host, and its outgoing address changes.
 - Translations: edit `languages/localtour-*.po`, then run `wp i18n make-mo`. The files in `data/` are only read by the first import. Content is edited in the admin.
