@@ -28,4 +28,9 @@ It is the only review the search found on that listing.
 
 ## Where the others are
 
+Two profiles of Istanbul guides called Hakan who present themselves as historians came up in a search on 2026-12-24. It is not known whether either is our Hakan; do not use their reviews before İpek confirms it:
+
+- ToursByLocals, "Hakan Ç.", 54 reviews: https://www.toursbylocals.com/tour-guides/turkiye/istanbul/guide-profile/hakan-c-664d21ff96689af3433535f3
+- Withlocals, "Hakan", 76 to 79 reviews: https://www.withlocals.com/host/hakancd0778ec93/
+
 The client says there are hundreds of reviews on several platforms. No links or numbers yet.

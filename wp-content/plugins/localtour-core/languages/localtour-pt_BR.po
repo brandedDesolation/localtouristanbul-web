@@ -791,3 +791,39 @@ msgstr "Sinal, pago on-line:"
 
 msgid "In cash during the tour:"
 msgstr "Em dinheiro durante o passeio:"
+
+msgid "Previous photos"
+msgstr "Fotos anteriores"
+
+msgid "Next photos"
+msgstr "Próximas fotos"
+
+msgid "A guide and two guests on a ferry, with a mosque on the shore behind"
+msgstr "Um guia e duas clientes em um ferry, com uma mesquita na margem ao fundo"
+
+msgid "Guests on a terrace with the Blue Mosque behind"
+msgstr "Clientes em um terraço com a Mesquita Azul ao fundo"
+
+msgid "A guide explaining the inside of a mosque to guests"
+msgstr "Um guia explica o interior de uma mesquita aos clientes"
+
+msgid "Two guests on a ferry bench, looking at the water"
+msgstr "Duas clientes no banco de um ferry, olhando para a água"
+
+msgid "Two guests with champagne in the van"
+msgstr "Dois clientes com champanhe na van"
+
+msgid "A group in the courtyard of a mosque"
+msgstr "Um grupo no pátio de uma mesquita"
+
+msgid "Guests at a long table in a garden restaurant"
+msgstr "Clientes em uma mesa comprida no jardim de um restaurante"
+
+msgid "A group in front of ancient columns"
+msgstr "Um grupo em frente a colunas antigas"
+
+msgid "Guests raising their glasses in a field, with balloons behind"
+msgstr "Clientes brindando em um campo, com balões ao fundo"
+
+msgid "A group in front of a Roman gate in the evening"
+msgstr "Um grupo em frente a um portão romano à noite"

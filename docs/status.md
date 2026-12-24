@@ -32,7 +32,7 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 ## Next
 
 1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
-2. Deploy the logo and the new texts to the test site (`wp ltist import`, `languages`, `seo` update them there).
+2. Deploy the logo, the new texts, "How it works", the photo row and the branded emails to the test site (`wp ltist import`, `languages`, `seo` update it).
 3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 30 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
@@ -49,6 +49,8 @@ From the client:
 - Bookings made less than 30 days before the tour: is their deposit really never refunded?
 - Private Shopping: how many guests do the three group prices (US$245, 285, 335) cover? Until then it cannot be booked online.
 - Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. They then go on the home page and the tour pages.
+- Are the guests in the photo row fine with being shown on the new site? The photos are already public on the old site and in Bókun. Settle this before launch.
+- Time per stop: neither the old site nor the public Bókun pages have it; İpek saw it on another listing and sends the link.
 - Keep localtouristanbul1.com registered, for the redirects.
 
 From the lawyer, who already has the KVKK text: KVKK notice (Brevo and iyzico process guest data), distance sales agreement, cancellation and refund text.

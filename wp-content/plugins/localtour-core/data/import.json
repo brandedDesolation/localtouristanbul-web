@@ -1630,6 +1630,46 @@
 		"layover": {
 			"photo": "31846105-dbf0-477d-ab75-0375a5407392.jpeg",
 			"alt": "Facing leather seats and a table inside the van"
+		},
+		"ferry": {
+			"photo": "7c42373c-b979-4594-b0fb-9960744165b4.jpeg",
+			"alt": "A guide and two guests on a ferry, with a mosque on the shore behind"
+		},
+		"terrace": {
+			"photo": "65d3b951-5c36-493a-9322-e54948ca298d.jpg",
+			"alt": "Guests on a terrace with the Blue Mosque behind"
+		},
+		"mosque": {
+			"photo": "9dddc98c-cc48-408c-be31-e4ec2a61ecb2.jpg",
+			"alt": "A guide explaining the inside of a mosque to guests"
+		},
+		"bench": {
+			"photo": "96b95ae9-a1d4-4043-b2a7-4ace9b6335c2.jpg",
+			"alt": "Two guests on a ferry bench, looking at the water"
+		},
+		"van-toast": {
+			"photo": "8db5e37e-0006-47dc-b0ba-e903900b3529.jpg",
+			"alt": "Two guests with champagne in the van"
+		},
+		"courtyard": {
+			"photo": "2dce42ca-cf4f-4e14-9159-c09eabcf51a0.jpg",
+			"alt": "A group in the courtyard of a mosque"
+		},
+		"dinner": {
+			"photo": "96db53bb-e818-45cc-bc5a-8d71389af6c4.jpeg",
+			"alt": "Guests at a long table in a garden restaurant"
+		},
+		"columns": {
+			"photo": "83620c31-ed68-48a1-a52c-35f449bd99b8.jpeg",
+			"alt": "A group in front of ancient columns"
+		},
+		"toast": {
+			"photo": "da569e65-1c11-4a25-b7f8-f97391c113d6.jpeg",
+			"alt": "Guests raising their glasses in a field, with balloons behind"
+		},
+		"gate": {
+			"photo": "59cfe346-21f4-419b-aac0-74e53f985527.jpeg",
+			"alt": "A group in front of a Roman gate in the evening"
 		}
 	},
 	"home": [
@@ -1671,6 +1711,30 @@
 			}
 		},
 		{
+			"widget": "ltist-steps",
+			"settings": {
+				"title": "How it works",
+				"items": [
+					{
+						"title": "Choose your tour and date",
+						"text": "Each tour page shows the price for your group before you book."
+					},
+					{
+						"title": "Pay a 25% deposit online",
+						"text": "Cancel 30 days or more before the tour and you get it back in full."
+					},
+					{
+						"title": "Tell us where to pick you up",
+						"text": "You get a confirmation by email. Send us your hotel, ship or flight on WhatsApp."
+					},
+					{
+						"title": "Meet your guide",
+						"text": "You pay the rest in cash during the tour."
+					}
+				]
+			}
+		},
+		{
 			"widget": "ltist-band",
 			"settings": {
 				"title": "Cruise and layover tours",
@@ -1701,6 +1765,44 @@
 			"widget": "ltist-guides",
 			"settings": {
 				"title": "Our guides"
+			}
+		},
+		{
+			"widget": "ltist-photos",
+			"settings": {
+				"title": "Photos from our tours",
+				"items": [
+					{
+						"image": "@ferry"
+					},
+					{
+						"image": "@terrace"
+					},
+					{
+						"image": "@mosque"
+					},
+					{
+						"image": "@bench"
+					},
+					{
+						"image": "@van-toast"
+					},
+					{
+						"image": "@courtyard"
+					},
+					{
+						"image": "@dinner"
+					},
+					{
+						"image": "@columns"
+					},
+					{
+						"image": "@toast"
+					},
+					{
+						"image": "@gate"
+					}
+				]
 			}
 		},
 		{

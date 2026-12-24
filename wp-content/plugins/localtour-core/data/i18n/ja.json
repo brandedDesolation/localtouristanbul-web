@@ -166,6 +166,30 @@
 					}
 				},
 				{
+					"widget": "ltist-steps",
+					"settings": {
+						"title": "ご予約の流れ",
+						"items": [
+							{
+								"title": "ツアーと日付を選ぶ",
+								"text": "各ツアーページで、ご予約前にグループの料金を確認できます。"
+							},
+							{
+								"title": "前金25％をオンラインで支払う",
+								"text": "ツアーの30日以上前のキャンセルは、前金を全額返金します。"
+							},
+							{
+								"title": "お迎え場所を伝える",
+								"text": "確認メールをお送りします。ホテル、客船、フライトをWhatsAppでお知らせください。"
+							},
+							{
+								"title": "ガイドと合流",
+								"text": "残金はツアー中に現金でお支払いください。"
+							}
+						]
+					}
+				},
+				{
 					"widget": "ltist-band",
 					"settings": {
 						"title": "クルーズ・乗り継ぎツアー",
@@ -196,6 +220,44 @@
 					"widget": "ltist-guides",
 					"settings": {
 						"title": "ガイド紹介"
+					}
+				},
+				{
+					"widget": "ltist-photos",
+					"settings": {
+						"title": "ツアーの写真",
+						"items": [
+							{
+								"image": "@ferry"
+							},
+							{
+								"image": "@terrace"
+							},
+							{
+								"image": "@mosque"
+							},
+							{
+								"image": "@bench"
+							},
+							{
+								"image": "@van-toast"
+							},
+							{
+								"image": "@courtyard"
+							},
+							{
+								"image": "@dinner"
+							},
+							{
+								"image": "@columns"
+							},
+							{
+								"image": "@toast"
+							},
+							{
+								"image": "@gate"
+							}
+						]
 					}
 				},
 				{

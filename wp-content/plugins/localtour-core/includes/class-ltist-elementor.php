@@ -20,7 +20,7 @@ final class LTIST_Elementor {
 
 	public static function widgets( $manager ): void {
 		require_once LTIST_PATH . 'includes/elementor/class-ltist-widget.php';
-		foreach ( array( 'hero', 'tours', 'why', 'band', 'guides', 'faq', 'list', 'guidelist', 'terms', 'head', 'contact', 'company' ) as $name ) {
+		foreach ( array( 'hero', 'tours', 'why', 'band', 'guides', 'faq', 'list', 'guidelist', 'terms', 'head', 'contact', 'company', 'steps', 'photos' ) as $name ) {
 			require_once LTIST_PATH . "includes/elementor/class-ltist-widget-$name.php";
 			$class = 'LTIST_Widget_' . ucfirst( $name );
 			$manager->register( new $class() );

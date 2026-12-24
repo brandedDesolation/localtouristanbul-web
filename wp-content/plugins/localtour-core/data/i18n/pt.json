@@ -166,6 +166,30 @@
 					}
 				},
 				{
+					"widget": "ltist-steps",
+					"settings": {
+						"title": "Como funciona",
+						"items": [
+							{
+								"title": "Escolha o passeio e a data",
+								"text": "A página de cada passeio mostra o preço para o seu grupo antes de reservar."
+							},
+							{
+								"title": "Pague um sinal de 25% on-line",
+								"text": "Se cancelar com 30 dias ou mais de antecedência, você o recebe de volta integralmente."
+							},
+							{
+								"title": "Diga onde buscar você",
+								"text": "Você recebe a confirmação por e-mail. Envie o seu hotel, navio ou voo pelo WhatsApp."
+							},
+							{
+								"title": "Encontre o seu guia",
+								"text": "O restante você paga em dinheiro durante o passeio."
+							}
+						]
+					}
+				},
+				{
 					"widget": "ltist-band",
 					"settings": {
 						"title": "Passeios para cruzeiros e escalas",
@@ -196,6 +220,44 @@
 					"widget": "ltist-guides",
 					"settings": {
 						"title": "Nossos guias"
+					}
+				},
+				{
+					"widget": "ltist-photos",
+					"settings": {
+						"title": "Fotos dos nossos passeios",
+						"items": [
+							{
+								"image": "@ferry"
+							},
+							{
+								"image": "@terrace"
+							},
+							{
+								"image": "@mosque"
+							},
+							{
+								"image": "@bench"
+							},
+							{
+								"image": "@van-toast"
+							},
+							{
+								"image": "@courtyard"
+							},
+							{
+								"image": "@dinner"
+							},
+							{
+								"image": "@columns"
+							},
+							{
+								"image": "@toast"
+							},
+							{
+								"image": "@gate"
+							}
+						]
 					}
 				},
 				{

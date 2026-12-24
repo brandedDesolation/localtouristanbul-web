@@ -785,3 +785,39 @@ msgstr "前金（オンライン払い）："
 
 msgid "In cash during the tour:"
 msgstr "ツアー当日に現金で："
+
+msgid "Previous photos"
+msgstr "前の写真"
+
+msgid "Next photos"
+msgstr "次の写真"
+
+msgid "A guide and two guests on a ferry, with a mosque on the shore behind"
+msgstr "フェリーに乗るガイドと2人のお客様、後ろの岸にモスク"
+
+msgid "Guests on a terrace with the Blue Mosque behind"
+msgstr "ブルーモスクを背にテラスに立つお客様"
+
+msgid "A guide explaining the inside of a mosque to guests"
+msgstr "モスクの内部をお客様に説明するガイド"
+
+msgid "Two guests on a ferry bench, looking at the water"
+msgstr "フェリーのベンチから海を眺める2人のお客様"
+
+msgid "Two guests with champagne in the van"
+msgstr "車内でシャンパンを楽しむ2人のお客様"
+
+msgid "A group in the courtyard of a mosque"
+msgstr "モスクの中庭に集まるグループ"
+
+msgid "Guests at a long table in a garden restaurant"
+msgstr "ガーデンレストランの長いテーブルを囲むお客様"
+
+msgid "A group in front of ancient columns"
+msgstr "古代の柱の前に立つグループ"
+
+msgid "Guests raising their glasses in a field, with balloons behind"
+msgstr "気球を背に野原で乾杯するお客様"
+
+msgid "A group in front of a Roman gate in the evening"
+msgstr "夜のローマ時代の門の前に立つグループ"

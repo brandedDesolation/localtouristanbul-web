@@ -166,6 +166,30 @@
 					}
 				},
 				{
+					"widget": "ltist-steps",
+					"settings": {
+						"title": "So funktioniert es",
+						"items": [
+							{
+								"title": "Tour und Datum wählen",
+								"text": "Jede Tourseite zeigt den Preis für Ihre Gruppe, bevor Sie buchen."
+							},
+							{
+								"title": "25 % online anzahlen",
+								"text": "Bei Stornierung 30 Tage oder mehr vor der Tour erhalten Sie die Anzahlung vollständig zurück."
+							},
+							{
+								"title": "Abholort mitteilen",
+								"text": "Sie erhalten eine Bestätigung per E-Mail. Senden Sie uns Hotel, Schiff oder Flug per WhatsApp."
+							},
+							{
+								"title": "Reiseleitung treffen",
+								"text": "Den Rest zahlen Sie während der Tour in bar."
+							}
+						]
+					}
+				},
+				{
 					"widget": "ltist-band",
 					"settings": {
 						"title": "Touren für Kreuzfahrt und Zwischenstopp",
@@ -196,6 +220,44 @@
 					"widget": "ltist-guides",
 					"settings": {
 						"title": "Unsere Reiseleiter"
+					}
+				},
+				{
+					"widget": "ltist-photos",
+					"settings": {
+						"title": "Fotos von unseren Touren",
+						"items": [
+							{
+								"image": "@ferry"
+							},
+							{
+								"image": "@terrace"
+							},
+							{
+								"image": "@mosque"
+							},
+							{
+								"image": "@bench"
+							},
+							{
+								"image": "@van-toast"
+							},
+							{
+								"image": "@courtyard"
+							},
+							{
+								"image": "@dinner"
+							},
+							{
+								"image": "@columns"
+							},
+							{
+								"image": "@toast"
+							},
+							{
+								"image": "@gate"
+							}
+						]
 					}
 				},
 				{

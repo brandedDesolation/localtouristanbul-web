@@ -1758,6 +1758,55 @@ a:hover {
 	}
 }
 
+/* ---------- How it works ---------- */
+
+.ltist-steps {
+	display: grid;
+	gap: var(--ltist-space-lg);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ltist-steps li {
+	padding-top: var(--ltist-space-md);
+	border-top: 1px solid var(--ltist-color-ink);
+}
+
+.ltist-steps h3 {
+	font-size: var(--ltist-text-lg);
+}
+
+.ltist-steps p {
+	margin-top: var(--ltist-space-xs);
+	max-width: 46ch;
+	color: var(--ltist-color-ink-soft);
+}
+
+@media (min-width: 48rem) {
+	.ltist-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 72rem) {
+	.ltist-steps {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* ---------- Photo row ---------- */
+
+.ltist-photos img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--ltist-radius-card);
+	background: var(--ltist-color-stone-deep);
+}
+
 /* ---------- Contact page and company details ---------- */
 
 .ltist-contact {

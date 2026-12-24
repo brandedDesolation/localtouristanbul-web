@@ -35,9 +35,11 @@
 - 2026-12-24 No currency switcher for now: iyzico charges in US dollars, and converted prices would not match the bill.
 - 2026-12-24 Logo: the wordmark with the tea glass, the bridge and the ferry, chosen by İpek. Redrawn as SVG in our ink and sea colours (`assets/img/` of the theme); one light colour in the footer. The tea glass is the browser icon.
 - 2026-12-24 We do not call ourselves "small". Texts say "licensed travel agency" and "one team".
+- 2026-12-24 Home page: "How it works" and a row of photos of real guests, from the client's own Bókun photos. No photos with children.
 
 ## Open
 
 1. Private Shopping Tour has three group prices on the old site (small US$245, middle US$285, large US$335) without saying how many guests each covers. It cannot be booked online until the client says so.
 2. Bookings made less than 30 days before the tour: as the rule stands, their deposit is never refunded. İpek asks the client whether that is meant.
-3. Multi-day Türkiye tours: bookable online or inquiry-only.
+3. The rest of the price: only in cash, or also by card or transfer? İpek asks. The tour page, checkout, emails, FAQ and "How it works" say cash.
+4. Multi-day Türkiye tours: bookable online or inquiry-only.

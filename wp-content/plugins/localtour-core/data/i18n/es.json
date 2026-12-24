@@ -166,6 +166,30 @@
 					}
 				},
 				{
+					"widget": "ltist-steps",
+					"settings": {
+						"title": "Cómo funciona",
+						"items": [
+							{
+								"title": "Elige tu tour y la fecha",
+								"text": "La página de cada tour muestra el precio para tu grupo antes de reservar."
+							},
+							{
+								"title": "Paga un depósito del 25 % en línea",
+								"text": "Si cancelas con 30 días o más de antelación, te lo devolvemos completo."
+							},
+							{
+								"title": "Dinos dónde recogerte",
+								"text": "Recibes la confirmación por correo. Envíanos tu hotel, barco o vuelo por WhatsApp."
+							},
+							{
+								"title": "Conoce a tu guía",
+								"text": "El resto lo pagas en efectivo durante el tour."
+							}
+						]
+					}
+				},
+				{
 					"widget": "ltist-band",
 					"settings": {
 						"title": "Tours para cruceros y escalas",
@@ -196,6 +220,44 @@
 					"widget": "ltist-guides",
 					"settings": {
 						"title": "Nuestros guías"
+					}
+				},
+				{
+					"widget": "ltist-photos",
+					"settings": {
+						"title": "Fotos de nuestros tours",
+						"items": [
+							{
+								"image": "@ferry"
+							},
+							{
+								"image": "@terrace"
+							},
+							{
+								"image": "@mosque"
+							},
+							{
+								"image": "@bench"
+							},
+							{
+								"image": "@van-toast"
+							},
+							{
+								"image": "@courtyard"
+							},
+							{
+								"image": "@dinner"
+							},
+							{
+								"image": "@columns"
+							},
+							{
+								"image": "@toast"
+							},
+							{
+								"image": "@gate"
+							}
+						]
 					}
 				},
 				{

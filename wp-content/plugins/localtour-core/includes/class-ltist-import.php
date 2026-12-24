@@ -56,6 +56,7 @@ final class LTIST_Import {
 			self::page( $page ? $page->ID : 0, "Legal page $slug", self::legal( $page ? $page->post_title : '' ), array() );
 		}
 		self::update_page( (int) get_option( 'page_on_front' ), 'en' );
+		self::add_sections( (int) get_option( 'page_on_front' ), $data['home'] );
 		self::update_page( $about ? $about->ID : 0, 'en' );
 		self::update_settings();
 	}
@@ -381,24 +382,6 @@ final class LTIST_Import {
 			WP_CLI::log( "$label left as it is." );
 			return;
 		}
-		$media = array();
-		foreach ( $photos as $name => $photo ) {
-			$id                   = self::photo( $photo['photo'], $photo['alt'], 'home-' . $name );
-			$media[ '@' . $name ] = array(
-				'id'  => $id,
-				'url' => (string) wp_get_attachment_url( $id ),
-			);
-		}
-		$elements = array();
-		foreach ( $sections as $section ) {
-			$elements[] = array(
-				'id'         => self::id(),
-				'elType'     => 'widget',
-				'widgetType' => $section['widget'],
-				'settings'   => self::settings( $section['settings'], $media ),
-				'elements'   => array(),
-			);
-		}
 		$zero     = array(
 			'unit'     => 'px',
 			'top'      => '0',
@@ -423,7 +406,7 @@ final class LTIST_Import {
 					'isLinked' => true,
 				),
 			),
-			'elements' => $elements,
+			'elements' => self::widgets( $sections, $photos ),
 		);
 		$document = \Elementor\Plugin::$instance->documents->get( $page, false );
 		$document->set_is_built_with_elementor( true );
@@ -432,6 +415,66 @@ final class LTIST_Import {
 		update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( array( $main ) ) ) );
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
 		WP_CLI::log( "$label built." );
+	}
+
+	/** Sections as Elementor widgets. Only the photos they use are downloaded. */
+	private static function widgets( array $sections, array $photos ): array {
+		$used  = (string) wp_json_encode( $sections );
+		$media = array();
+		foreach ( $photos as $name => $photo ) {
+			if ( ! str_contains( $used, '"@' . $name . '"' ) ) {
+				continue;
+			}
+			$id                   = self::photo( $photo['photo'], $photo['alt'], 'home-' . $name );
+			$media[ '@' . $name ] = array(
+				'id'  => $id,
+				'url' => (string) wp_get_attachment_url( $id ),
+			);
+		}
+		$widgets = array();
+		foreach ( $sections as $section ) {
+			$widgets[] = array(
+				'id'         => self::id(),
+				'elType'     => 'widget',
+				'widgetType' => $section['widget'],
+				'settings'   => self::settings( $section['settings'], $media ),
+				'elements'   => array(),
+			);
+		}
+		return $widgets;
+	}
+
+	/**
+	 * Put "How it works" and the photo row into a home page made before they existed. Runs once per page,
+	 * so a section the client removes does not come back.
+	 *
+	 * @param int   $page     Page ID.
+	 * @param array $sections Sections of the home page in its language.
+	 */
+	public static function add_sections( int $page, array $sections ): void {
+		$elements = json_decode( (string) get_post_meta( $page, '_elementor_data', true ), true );
+		if ( ! $page || empty( $elements[0]['elements'] ) || get_post_meta( $page, '_ltist_sections', true ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$photos = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true )['photos'];
+		$before = '';
+		$added  = false;
+		foreach ( $sections as $section ) {
+			$types = array_map( static fn( array $element ): string => (string) ( $element['widgetType'] ?? '' ), $elements[0]['elements'] );
+			if ( in_array( $section['widget'], array( 'ltist-steps', 'ltist-photos' ), true ) && ! in_array( $section['widget'], $types, true ) ) {
+				$at = array_search( $before, $types, true );
+				array_splice( $elements[0]['elements'], false === $at ? count( $types ) : $at + 1, 0, self::widgets( array( $section ), $photos ) );
+				$added = true;
+			}
+			$before = $section['widget'];
+		}
+		if ( $added ) {
+			update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( $elements ) ) );
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+			WP_CLI::log( 'Sections added: ' . get_the_title( $page ) );
+		}
+		update_post_meta( $page, '_ltist_sections', 1 );
 	}
 
 	/** Replace "@name" with the photo, and give repeater rows the id Elementor needs. */
