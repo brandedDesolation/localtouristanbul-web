@@ -1760,7 +1760,7 @@
 			"name": "Exploring Türkiye: A Two-Week Adventure of a Lifetime",
 			"tagline": "From the Bosphorus to Pamukkale’s terraces",
 			"label": "Multi-day Türkiye",
-			"duration": 15,
+			"duration": 13,
 			"unit": "days",
 			"pickup": "",
 			"price": 2668,
@@ -1773,7 +1773,7 @@
 			"alt": "The Bosphorus Bridge over blue water with sailing boats",
 			"details": {
 				"text": [
-					"Fifteen days around Türkiye with a driver and van: Istanbul, Cappadocia, Konya, the Mediterranean coast, Pamukkale and Ephesus.",
+					"Thirteen days around Türkiye with a driver and van: Istanbul, Cappadocia, Konya, the Mediterranean coast, Pamukkale and Ephesus.",
 					"There is time to rest between the sights, on the coast and at a thermal hotel in Pamukkale. The last day in Istanbul is free for shopping, the islands or a place you want to see again."
 				],
 				"type": "private",
@@ -1782,44 +1782,68 @@
 				"vehicle": "",
 				"stops": [
 					{
-						"title": "Istanbul",
-						"text": "The Blue Mosque, Hagia Sophia, Topkapı Palace, the bazaars and a Bosphorus cruise.",
-						"photo": "topkapi"
+						"title": "Day 1: arrival in Istanbul",
+						"text": "Transfer from the airport to your hotel. Night in Istanbul.",
+						"photo": "aerial"
 					},
 					{
-						"title": "Cappadocia",
-						"text": "Fairy chimneys, open-air museums and underground cities. A balloon ride at sunrise is optional.",
+						"title": "Day 2: Bosphorus, bazaars and Balat",
+						"text": "A Bosphorus cruise, the Spice Bazaar, the Grand Bazaar, Balat and Ortaköy. Lunch included. Night in Istanbul.",
+						"photo": "ortakoy"
+					},
+					{
+						"title": "Day 3: the old city",
+						"text": "The Hippodrome, the Blue Mosque, Hagia Sophia, the Basilica Cistern and Topkapı Palace from outside. Free time in the afternoon. Night in Istanbul.",
+						"photo": "hagia-square"
+					},
+					{
+						"title": "Day 4: flight to Cappadocia",
+						"text": "An afternoon flight, then sunset at Red Valley. Night in Cappadocia.",
+						"photo": "chimneys"
+					},
+					{
+						"title": "Day 5: Cappadocia",
+						"text": "Göreme Open-Air Museum, Zelve Valley, Uçhisar Castle and an underground city. A balloon ride at sunrise is optional. Night in Cappadocia.",
 						"photo": "balloon-valley"
 					},
 					{
-						"title": "Konya",
-						"text": "The city of the whirling dervishes and the tomb of Mevlana.",
+						"title": "Day 6: Konya",
+						"text": "The Sultanhanı caravanserai on the way, and the whirling dervishes ceremony in the evening. Night in Konya.",
 						"photo": "konya"
 					},
 					{
-						"title": "Side",
-						"text": "Ancient ruins by the sea.",
+						"title": "Day 7: Side",
+						"text": "The tomb of Mevlana in the morning, then the ancient ruins by the sea, with time to swim. Night in Antalya.",
 						"photo": "side"
 					},
 					{
-						"title": "Antalya",
-						"text": "Beaches and the old town. Boat tours are optional.",
+						"title": "Day 8: Antalya",
+						"text": "A slow day by the sea. A boat tour or a beach is optional. Night in Antalya.",
 						"photo": "antalya"
 					},
 					{
-						"title": "Pamukkale and Hierapolis",
-						"text": "White terraces, the Roman theatre and Cleopatra’s Pool.",
+						"title": "Day 9: Pamukkale",
+						"text": "The white terraces and the Roman theatre of Hierapolis. Night in a thermal hotel, with dinner.",
 						"photo": "pamukkale"
 					},
 					{
-						"title": "Kuşadası and Ephesus",
-						"text": "The ancient city and the House of the Virgin Mary.",
+						"title": "Day 10: Ephesus",
+						"text": "The ancient city and the House of the Virgin Mary. Night in Kuşadası.",
 						"photo": "ephesus"
 					},
 					{
-						"title": "Istanbul",
-						"text": "A free day before your transfer to the airport.",
-						"photo": ""
+						"title": "Day 11: back to Istanbul",
+						"text": "A free morning in Kuşadası, then a flight. Night in Istanbul.",
+						"photo": "view"
+					},
+					{
+						"title": "Day 12: free day in Istanbul",
+						"text": "For shopping, the Princes’ Islands or a hammam. We help you plan it. Night in Istanbul.",
+						"photo": "photo-ferry"
+					},
+					{
+						"title": "Day 13: departure",
+						"text": "Transfer to the airport."
 					}
 				],
 				"faq": [],

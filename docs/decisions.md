@@ -47,6 +47,7 @@
 - 2026-12-24 No price for the Hagia Sophia ticket on the site: it is about EUR 25 and changes often.
 - 2026-12-24 The guest photos may be used on the site (İpek).
 - 2026-12-24 Programmes, start times and meeting points also come from the public Bókun data of the old site's booking window (no login needed). A time per stop is only shown where the client's own listings give one.
+- 2026-12-24 The Two-Week Adventure takes 13 days, as in its programme (client). The old site and Bókun still say 15.
 
 ## Open
 

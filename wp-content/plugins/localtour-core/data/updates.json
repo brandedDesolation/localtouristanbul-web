@@ -336,6 +336,51 @@
 				],
 				"meeting": []
 			}
+		},
+		{
+			"exploring-turkiye-a-two-week-adventure-of-a-lifetime": {
+				"stops": [
+					{
+						"title": "Istanbul",
+						"text": "The Blue Mosque, Hagia Sophia, Topkapı Palace, the bazaars and a Bosphorus cruise."
+					},
+					{
+						"title": "Cappadocia",
+						"text": "Fairy chimneys, open-air museums and underground cities. A balloon ride at sunrise is optional."
+					},
+					{
+						"title": "Konya",
+						"text": "The city of the whirling dervishes and the tomb of Mevlana."
+					},
+					{
+						"title": "Side",
+						"text": "Ancient ruins by the sea."
+					},
+					{
+						"title": "Antalya",
+						"text": "Beaches and the old town. Boat tours are optional."
+					},
+					{
+						"title": "Pamukkale and Hierapolis",
+						"text": "White terraces, the Roman theatre and Cleopatra’s Pool."
+					},
+					{
+						"title": "Kuşadası and Ephesus",
+						"text": "The ancient city and the House of the Virgin Mary."
+					},
+					{
+						"title": "Istanbul",
+						"text": "A free day before your transfer to the airport."
+					}
+				],
+				"text": [
+					"Fifteen days around Türkiye with a driver and van: Istanbul, Cappadocia, Konya, the Mediterranean coast, Pamukkale and Ephesus.",
+					"There is time to rest between the sights, on the coast and at a thermal hotel in Pamukkale. The last day in Istanbul is free for shopping, the islands or a place you want to see again."
+				],
+				"duration": [
+					"15"
+				]
+			}
 		}
 	],
 	"small_photos": {

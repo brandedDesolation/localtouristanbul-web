@@ -207,15 +207,22 @@ final class LTIST_Import_Languages {
 		if ( ! $old || LTIST_Import::ROUNDS !== (int) $source->get_meta( '_ltist_updated' ) ) {
 			return;
 		}
-		foreach ( LTIST_Import::fields( $old ) as $key ) {
+		// The duration is a shared field: it follows the English tour by itself.
+		foreach ( array_diff( LTIST_Import::fields( $old ), array( 'duration' ) ) as $key ) {
 			$translate = static fn( array $value ): array => 'stops' === $key ? self::rows( $value ) : array_map( array( __CLASS__, 'text' ), $value );
 			$known     = array_filter( $old, static fn( array $round ): bool => isset( $round[ $key ] ) && LTIST_Import::same_list( $tour, $key, $translate( $round[ $key ] ) ) );
-			$new       = 'stops' === $key ? array_merge( ...array_map( static fn( array $row ): array => array( $row['title'], $row['text'] ), LTIST_Tours::rows( $source, '_ltist_stops' ) ) ) : LTIST_Tours::lines( $source, "_ltist_$key" );
+			$new       = match ( $key ) {
+				'stops' => array_merge( ...array_map( static fn( array $row ): array => array( $row['title'], $row['text'] ), LTIST_Tours::rows( $source, '_ltist_stops' ) ) ),
+				'text'  => LTIST_Import::description( $source ),
+				default => LTIST_Tours::lines( $source, "_ltist_$key" ),
+			};
 			if ( array_filter( $new, static fn( string $line ): bool => '' !== $line && ! isset( self::$strings[ $line ] ) ) ) {
 				continue; // Somebody has edited the English text, so there is no translation of it.
 			}
 			if ( $known && 'stops' === $key ) {
 				$tour->update_meta_data( '_ltist_stops', self::rows( LTIST_Tours::rows( $source, '_ltist_stops' ) ) );
+			} elseif ( $known && 'text' === $key ) {
+				$tour->set_description( self::paragraphs( $source->get_description( 'edit' ) ) );
 			} elseif ( $known ) {
 				$tour->update_meta_data( "_ltist_$key", implode( "\n", array_map( array( __CLASS__, 'text' ), LTIST_Tours::lines( $source, "_ltist_$key" ) ) ) );
 			}

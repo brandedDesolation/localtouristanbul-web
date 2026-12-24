@@ -12,7 +12,7 @@ final class LTIST_Import {
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
 	/** Number of rounds under "tours" in data/updates.json. A tour remembers how many it has had. */
-	const ROUNDS = 2;
+	const ROUNDS = 3;
 
 	/** Sections that came to the home page later => in which round. */
 	const ADDED = array(
@@ -223,9 +223,17 @@ final class LTIST_Import {
 	 */
 	public static function same_list( WC_Product $tour, string $key, array $old ): bool {
 		$text = static fn( array $row ): array => array( trim( $row['title'] ), trim( $row['text'] ) );
+		if ( 'text' === $key ) {
+			return self::description( $tour ) === $old;
+		}
 		return 'stops' === $key
 			? array_map( $text, LTIST_Tours::rows( $tour, '_ltist_stops' ) ) === array_map( $text, $old )
 			: LTIST_Tours::lines( $tour, "_ltist_$key" ) === $old;
+	}
+
+	/** Paragraphs of the description as plain text. */
+	public static function description( WC_Product $tour ): array {
+		return LTIST_Tours::split( html_entity_decode( wp_strip_all_tags( str_replace( '</p>', "</p>\n", wpautop( $tour->get_description( 'edit' ) ) ) ), ENT_QUOTES, 'UTF-8' ) );
 	}
 
 	/** Names of the fields in the given rounds. */
@@ -247,7 +255,11 @@ final class LTIST_Import {
 				if ( ! $known ) {
 					continue;
 				}
-				$new = $row['details'][ $key ];
+				$new = $row['details'][ $key ] ?? array( (string) $row[ $key ] );
+				if ( 'text' === $key ) {
+					$tour->set_description( '<p>' . implode( "</p>\n<p>", array_map( 'esc_html', $new ) ) . '</p>' );
+					continue;
+				}
 				if ( 'stops' === $key ) {
 					foreach ( $new as $i => $stop ) {
 						$new[ $i ]['photo'] = empty( $stop['photo'] ) ? 0 : self::tour_photo( $stop['photo'] );

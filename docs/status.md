@@ -32,7 +32,7 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 ## Next
 
 1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
-2. The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
+2. Deploy the 13-day programme of the Two-Week Adventure (`wp ltist import`, `languages`). The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
 3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 7 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
@@ -47,9 +47,8 @@ From the client:
 - Consent that iyzico pays out in Turkish lira.
 - KEP address: the accountant is preparing it; it needs documents and a visit to the post office, so it may take a while. The iyzico application comes after it.
 - Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. The client has open accounts on Airbnb, Viator and ToursByLocals or a similar site, and tours on GetYourGuide. They then go on the home page and the tour pages.
-- TÜRSAB digital verification (DDS): the agency applies at https://www.tursab.org.tr/dijital-dogrulama-sistemi-dds and gets a logo that guests can click. It only works on the approved domain, so apply for localtouristanbul.com. Whether it is required by law is not checked.
+- TÜRSAB digital verification (DDS): the agency applies at https://www.tursab.org.tr/dijital-dogrulama-sistemi-dds and gets a logo that guests can click. It only works on the approved domain, so apply for localtouristanbul.com. Whether it is required by law is not checked. The client is looking into it (2026-12-24); the old site does not show the logo.
 - Instagram: the site links to @ramsesezar, as the old site does. Is there an account in the name of the agency?
-- Two-Week Adventure: the title and the duration say 15 days, the programme in Bókun has 13. Which one is right? Until then its itinerary stays by place, not by day.
 - Private Shopping: how many guests are the "middle" (US$285) and "large" (US$335) groups in Bókun? The sizes are not entered there.
 - Videos: start and end of the best part of the two long ones (Istanbul highlights, city arrival guide).
 - A food tour that İpek is preparing.
