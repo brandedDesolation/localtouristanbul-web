@@ -271,7 +271,7 @@ final class LTIST_Import_Languages {
 		$mo       = new PLL_MO();
 		$mo->import_from_db( $language );
 		foreach ( $texts as $key => $text ) {
-			$english = LTIST_Company::get( $key );
+			$english = LTIST_Company::raw( $key );
 			// Only for the text the translation was made from.
 			if ( str_replace( "\r", '', $english ) === LTIST_Company::fields()[ $key ][2] && $english === $mo->translate( $english ) ) {
 				$mo->add_entry( $mo->make_entry( $english, $text ) );

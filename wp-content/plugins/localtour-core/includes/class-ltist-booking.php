@@ -114,7 +114,7 @@ final class LTIST_Booking {
 		return $price;
 	}
 
-	/** Part of the price that is paid online, in percent. The rest is paid in cash during the tour. */
+	/** Part of the price that is paid online, in percent. The rest is paid at the start of the tour. */
 	public static function deposit(): int {
 		$percent = (int) LTIST_Company::get( 'deposit' );
 		return $percent > 0 && $percent < 100 ? $percent : 100;
@@ -239,7 +239,7 @@ final class LTIST_Booking {
 						<dl class="ltist-book__split">
 							<?php /* translators: %d: percent. */ ?>
 							<div><dt><?php echo esc_html( sprintf( __( 'Now, online (%d%%)', 'localtour' ), self::deposit() ) ); ?></dt><dd data-ltist-online><?php echo esc_html( self::money( self::online( $total ) ) ); ?></dd></div>
-							<div><dt><?php esc_html_e( 'In cash during the tour', 'localtour' ); ?></dt><dd data-ltist-rest><?php echo esc_html( self::money( $total - self::online( $total ) ) ); ?></dd></div>
+							<div><dt><?php esc_html_e( 'At the start of the tour', 'localtour' ); ?></dt><dd data-ltist-rest><?php echo esc_html( self::money( $total - self::online( $total ) ) ); ?></dd></div>
 						</dl>
 					<?php endif; ?>
 				</div>
@@ -301,7 +301,7 @@ final class LTIST_Booking {
 		return self::total( $tour, max( 1, (int) ( $item['ltist_guests'] ?? 1 ) ), (int) ( $item['ltist_children'] ?? 0 ) );
 	}
 
-	/** Cash that is paid during the tours in the cart. */
+	/** Rest that is paid at the start of the tours in the cart. */
 	private static function cart_rest(): float {
 		$rest = 0.0;
 		foreach ( WC()->cart ? WC()->cart->get_cart() : array() as $item ) {
@@ -408,15 +408,15 @@ final class LTIST_Booking {
 		return self::cart_rest() > 0 ? $html . ' <small class="ltist-deposit">' . esc_html( self::deposit_label() ) . '</small>' : (string) $html;
 	}
 
-	/** What is paid during the tour, under the total at checkout. */
+	/** What is paid at the start of the tour, under the total at checkout. */
 	public static function rest_row(): void {
 		$rest = self::cart_rest();
 		if ( $rest > 0 ) {
-			echo '<tr class="ltist-rest"><th>' . esc_html__( 'In cash during the tour', 'localtour' ) . '</th><td>' . esc_html( self::money( $rest ) ) . '</td></tr>';
+			echo '<tr class="ltist-rest"><th>' . esc_html__( 'At the start of the tour', 'localtour' ) . '</th><td>' . esc_html( self::money( $rest ) ) . '</td></tr>';
 		}
 	}
 
-	/** Cash that is paid during the tours of an order, as agreed when it was booked. */
+	/** Rest that is paid at the start of the tours of an order, as agreed when it was booked. */
 	public static function order_rest( WC_Order $order ): float {
 		return array_sum( array_map( static fn( WC_Order_Item $item ): float => (float) $item->get_meta( 'ltist_rest' ), $order->get_items() ) );
 	}
@@ -443,7 +443,7 @@ final class LTIST_Booking {
 			$out[ $key ] = $row;
 			if ( 'order_total' === $key ) {
 				$out['ltist_rest'] = array(
-					'label' => __( 'In cash during the tour:', 'localtour' ),
+					'label' => __( 'At the start of the tour:', 'localtour' ),
 					'value' => esc_html( self::money( $rest ) ),
 				);
 			}
@@ -555,7 +555,7 @@ final class LTIST_Booking {
 			'ltist_guests'   => __( 'Guests', 'localtour' ),
 			'ltist_children' => __( 'Children', 'localtour' ),
 			'ltist_price'    => __( 'Tour price', 'localtour' ),
-			'ltist_rest'     => __( 'In cash during the tour', 'localtour' ),
+			'ltist_rest'     => __( 'At the start of the tour', 'localtour' ),
 			'ltist_extra'    => __( 'Extra guests', 'localtour' ),
 		);
 		return $labels[ $meta->key ] ?? (string) $label;
@@ -592,7 +592,7 @@ final class LTIST_Booking {
 	}
 
 	/**
-	 * Tour, date and cash still to collect in the order list.
+	 * Tour, date and the rest still to collect in the order list.
 	 *
 	 * @param string   $column Column.
 	 * @param WC_Order $order  Order.
@@ -607,7 +607,7 @@ final class LTIST_Booking {
 		$rest = self::order_rest( $order );
 		if ( $rest > 0 ) {
 			/* translators: %s: amount. */
-			echo esc_html( sprintf( __( '%s in cash during the tour', 'localtour' ), self::money( $rest ) ) );
+			echo esc_html( sprintf( __( '%s due at the start of the tour', 'localtour' ), self::money( $rest ) ) );
 		}
 	}
 }

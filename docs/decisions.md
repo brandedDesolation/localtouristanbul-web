@@ -36,10 +36,11 @@
 - 2026-12-24 Logo: the wordmark with the tea glass, the bridge and the ferry, chosen by İpek. Redrawn as SVG in our ink and sea colours (`assets/img/` of the theme); one light colour in the footer. The tea glass is the browser icon.
 - 2026-12-24 We do not call ourselves "small". Texts say "licensed travel agency" and "one team".
 - 2026-12-24 Home page: "How it works" and a row of photos of real guests, from the client's own Bókun photos. No photos with children.
+- 2026-12-24 The rest of the price is paid in Istanbul at the start of the tour. The site does not name a payment method; guests ask and get the answer by message (client). Replaces "in cash during the tour".
+- 2026-12-24 Cancellation: 7 days instead of 30, until the client confirms (see Open).
 
 ## Open
 
 1. Private Shopping Tour has three group prices on the old site (small US$245, middle US$285, large US$335) without saying how many guests each covers. It cannot be booked online until the client says so.
-2. Bookings made less than 30 days before the tour: as the rule stands, their deposit is never refunded. İpek asks the client whether that is meant.
-3. The rest of the price: only in cash, or also by card or transfer? İpek asks. The tour page, checkout, emails, FAQ and "How it works" say cash.
-4. Multi-day Türkiye tours: bookable online or inquiry-only.
+2. Cancellation: 7 days or 30? On the phone with İpek the client leaned towards 7 days, because many guests book two weeks ahead, and will confirm. The site says 7; the number is one field in Settings > Local Tour.
+3. Multi-day Türkiye tours: bookable online or inquiry-only.

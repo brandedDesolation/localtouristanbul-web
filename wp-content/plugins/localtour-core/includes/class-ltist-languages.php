@@ -146,7 +146,7 @@ final class LTIST_Languages {
 		}
 		$fields = LTIST_Company::fields();
 		foreach ( self::SETTINGS as $key ) {
-			pll_register_string( $fields[ $key ][0], LTIST_Company::get( $key ), 'Local Tour', true );
+			pll_register_string( $fields[ $key ][0], LTIST_Company::raw( $key ), 'Local Tour', true );
 		}
 	}
 

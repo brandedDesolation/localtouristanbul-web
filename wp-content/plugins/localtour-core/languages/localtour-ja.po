@@ -773,8 +773,8 @@ msgstr "ツアー料金"
 msgid "%d%% deposit"
 msgstr "前金%d％"
 
-msgid "In cash during the tour"
-msgstr "ツアー当日に現金で"
+msgid "At the start of the tour"
+msgstr "ツアー開始時"
 
 #, php-format
 msgid "Now, online (%d%%)"
@@ -783,8 +783,8 @@ msgstr "今すぐオンラインで（%d％）"
 msgid "Deposit, paid online:"
 msgstr "前金（オンライン払い）："
 
-msgid "In cash during the tour:"
-msgstr "ツアー当日に現金で："
+msgid "At the start of the tour:"
+msgstr "ツアー開始時："
 
 msgid "Previous photos"
 msgstr "前の写真"

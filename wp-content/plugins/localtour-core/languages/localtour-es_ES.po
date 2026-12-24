@@ -779,8 +779,8 @@ msgstr "Precio del tour"
 msgid "%d%% deposit"
 msgstr "Depósito del %d %%"
 
-msgid "In cash during the tour"
-msgstr "En efectivo durante el tour"
+msgid "At the start of the tour"
+msgstr "Al empezar el tour"
 
 #, php-format
 msgid "Now, online (%d%%)"
@@ -789,8 +789,8 @@ msgstr "Ahora, en línea (%d %%)"
 msgid "Deposit, paid online:"
 msgstr "Depósito, pagado en línea:"
 
-msgid "In cash during the tour:"
-msgstr "En efectivo durante el tour:"
+msgid "At the start of the tour:"
+msgstr "Al empezar el tour:"
 
 msgid "Previous photos"
 msgstr "Fotos anteriores"

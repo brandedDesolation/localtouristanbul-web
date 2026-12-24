@@ -175,8 +175,8 @@
 								"text": "Jede Tourseite zeigt den Preis für Ihre Gruppe, bevor Sie buchen."
 							},
 							{
-								"title": "25 % online anzahlen",
-								"text": "Bei Stornierung 30 Tage oder mehr vor der Tour erhalten Sie die Anzahlung vollständig zurück."
+								"title": "{deposit} % online anzahlen",
+								"text": "Bei Stornierung {cancel_days} Tage oder mehr vor der Tour erhalten Sie die Anzahlung vollständig zurück."
 							},
 							{
 								"title": "Abholort mitteilen",
@@ -184,7 +184,7 @@
 							},
 							{
 								"title": "Reiseleitung treffen",
-								"text": "Den Rest zahlen Sie während der Tour in bar."
+								"text": "Den Rest zahlen Sie in Istanbul zu Beginn der Tour."
 							}
 						]
 					}
@@ -271,11 +271,11 @@
 							},
 							{
 								"question": "Wie bezahlen wir?",
-								"answer": "Sie zahlen bei der Buchung online eine Anzahlung von 25 % und den Rest während der Tour in bar. Die Preise sind in US-Dollar."
+								"answer": "Sie zahlen bei der Buchung online eine Anzahlung von {deposit} % und den Rest in Istanbul zu Beginn der Tour. Die Preise sind in US-Dollar."
 							},
 							{
 								"question": "Können wir stornieren?",
-								"answer": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie 30 Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
+								"answer": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie {cancel_days} Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
 							},
 							{
 								"question": "Wie viele Personen können teilnehmen?",
@@ -451,10 +451,10 @@
 	},
 	"settings": {
 		"custom": "Nennen Sie uns Ihre Daten, Ihre Gruppe und was Sie sehen möchten. Wir planen danach eine private Tour, und Sie können eine bestimmte Reiseleitung wünschen.",
-		"cancel": "30 Tage oder mehr vor der Tour: volle Erstattung der Anzahlung\nWeniger als 30 Tage vor der Tour: keine Erstattung der Anzahlung",
+		"cancel": "{cancel_days} Tage oder mehr vor der Tour: volle Erstattung der Anzahlung\nWeniger als {cancel_days} Tage vor der Tour: keine Erstattung der Anzahlung",
 		"cancel_note": "Änderungen Ihrer Buchung sind bis 72 Stunden vor der Tour möglich, je nach Verfügbarkeit. Wenn wir wegen Wetter oder Sicherheit absagen müssen, wählen Sie zwischen voller Erstattung und einem anderen Termin.",
 		"vehicle": "Ein Mercedes-Van mit Ledersitzen und eigenem Fahrer, nur für Ihre Gruppe.",
-		"cancel_short": "Kostenlose Stornierung bis 30 Tage vor der Tour"
+		"cancel_short": "Kostenlose Stornierung bis {cancel_days} Tage vor der Tour"
 	},
 	"menu": {
 		"Shore excursions": "Landausflüge",

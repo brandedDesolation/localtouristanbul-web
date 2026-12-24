@@ -25,15 +25,15 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 - Test site on GoDaddy: all pages checked in five languages, none opens without the password.
 - Emails through Brevo and FluentSMTP: the guest's confirmation reached the inbox with SPF, DKIM and DMARC passing; the agency's notification arrived; a failed email was sent again by itself.
 - Pages for the iyzico application in five languages, on the test site: contact, about, payment logos in the footer and under the pay button, and drafts for the three legal pages.
-- 25% deposit online and the rest in cash, with the 30-day cancellation rule: tour page, checkout, order, emails, order list and FAQ, in five languages. On the test site; ordered only on a throwaway copy with the test payment, not with iyzico.
+- 25% deposit online and the rest at the start of the tour, with the cancellation rule: tour page, checkout, order, emails, order list and FAQ, in five languages. On the test site; ordered only on a throwaway copy with the test payment, not with iyzico.
 - Home page: guides with their short bios, TÜRSAB licence under the trip finder, own photos for cruise and layover, less empty space under the first screen. Sharper cover photo on tour pages.
 - The privacy line at checkout, which was missing in every language but English.
 
 ## Next
 
 1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
-2. With the next deploy: the logo in emails sent in the background gets https (small fix after `683cab3`).
-3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 30 days before. The lawyer's texts have to replace both sections in five languages.
+2. Deploy: 7-day cancellation, "the rest at the start of the tour" without a payment method, https for the logo in background emails (`wp ltist import`, `languages`).
+3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 7 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
 6. Google Workspace DKIM (`google._domainkey` has no record).
@@ -46,7 +46,7 @@ From the client:
 - iyzico: open the account, collect the documents, ask about approval time, sandbox access, US dollar payments, and whether they can review a site on a temporary address.
 - Consent that iyzico pays out in Turkish lira.
 - KEP address (the client is asking the accountant).
-- Bookings made less than 30 days before the tour: is their deposit really never refunded?
+- The final word on 7 days for free cancellation (`docs/decisions.md`, Open 2).
 - Private Shopping: how many guests do the three group prices (US$245, 285, 335) cover? Until then it cannot be booked online.
 - Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. They then go on the home page and the tour pages.
 - Are the guests in the photo row fine with being shown on the new site? The photos are already public on the old site and in Bókun. Settle this before launch.

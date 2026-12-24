@@ -1,5 +1,5 @@
 {
-	"_comment": "Texts and photos that changed after the first import, old => new. Used by \"wp ltist import\", \"wp ltist languages\" and \"wp ltist seo\"; whatever somebody has edited is left alone.",
+	"_comment": "What changed after the first import, old => new: texts of pages, photos, descriptions; and old defaults of the settings. Used by \"wp ltist import\", \"wp ltist languages\" and \"wp ltist seo\"; whatever somebody has edited is left alone.",
 	"photos": {
 		"d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg": "cruise",
 		"912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg": "layover"
@@ -7,40 +7,65 @@
 	"texts": {
 		"en": {
 			"Every tour is private to your group. Day tours take up to 8 guests in one van; for larger groups we arrange a bigger vehicle.": "Most tours are private to your group, with up to 8 guests in one van; for larger groups we arrange a bigger vehicle. Small-group tours take up to 12 guests, and the tour page says so.",
-			"Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars.": "You pay a 25% deposit online when you book and the rest in cash during the tour. Prices are in US dollars.",
-			"You pay the full price online when you book. Prices are in US dollars.": "You pay a 25% deposit online when you book and the rest in cash during the tour. Prices are in US dollars.",
-			"Full refund if you cancel 7 days or more before the tour, 50% refund at 3 to 6 days, no refund within 72 hours. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>": "You get the deposit back in full if you cancel 30 days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>",
+			"Pay in full when you book, or pay a deposit of 25–50% and the rest at least 24 hours before the tour. Prices are in US dollars.": "You pay a {deposit}% deposit online when you book and the rest in Istanbul at the start of the tour. Prices are in US dollars.",
+			"You pay the full price online when you book. Prices are in US dollars.": "You pay a {deposit}% deposit online when you book and the rest in Istanbul at the start of the tour. Prices are in US dollars.",
+			"Full refund if you cancel 7 days or more before the tour, 50% refund at 3 to 6 days, no refund within 72 hours. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>": "You get the deposit back in full if you cancel {cancel_days} days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>",
 			"We are a small Istanbul agency. The guides, the vans and the people answering your messages are ours.": "We are a licensed travel agency in Istanbul. We plan your route, lead it with our own guides and drive you in our own vans, so one team looks after your day from start to finish.",
 			"Local Tour Istanbul is a small travel agency in Istanbul. We organise tours of the city and of Türkiye for visitors from abroad.": "Local Tour Istanbul is a licensed travel agency in Istanbul. We plan and run private tours of the city and of Türkiye for visitors from abroad.",
-			"The guides, the vans and the people answering your messages are ours.": "One team plans your tour, leads it and drives you, and stays reachable while you are on the road."
+			"The guides, the vans and the people answering your messages are ours.": "One team plans your tour, leads it and drives you, and stays reachable while you are on the road.",
+			"Pay a 25% deposit online": "Pay a {deposit}% deposit online",
+			"Cancel 30 days or more before the tour and you get it back in full.": "Cancel {cancel_days} days or more before the tour and you get it back in full.",
+			"You pay the rest in cash during the tour.": "You pay the rest in Istanbul at the start of the tour.",
+			"You pay a 25% deposit online when you book and the rest in cash during the tour. Prices are in US dollars.": "You pay a {deposit}% deposit online when you book and the rest in Istanbul at the start of the tour. Prices are in US dollars.",
+			"You get the deposit back in full if you cancel 30 days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>": "You get the deposit back in full if you cancel {cancel_days} days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>"
 		},
 		"es": {
-			"Pagas el precio completo en línea al reservar. Los precios están en dólares estadounidenses.": "Pagas un depósito del 25 % en línea al reservar y el resto en efectivo durante el tour. Los precios están en dólares estadounidenses.",
-			"Reembolso total si cancelas con 7 días o más de antelación, 50 % entre 3 y 6 días, sin reembolso en las últimas 72 horas. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>": "Te devolvemos el depósito completo si cancelas con 30 días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>",
+			"Pagas el precio completo en línea al reservar. Los precios están en dólares estadounidenses.": "Pagas un depósito del {deposit} % en línea al reservar y el resto en Estambul al empezar el tour. Los precios están en dólares estadounidenses.",
+			"Reembolso total si cancelas con 7 días o más de antelación, 50 % entre 3 y 6 días, sin reembolso en las últimas 72 horas. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>": "Te devolvemos el depósito completo si cancelas con {cancel_days} días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>",
 			"Somos una pequeña agencia de Estambul. Los guías, las furgonetas y las personas que responden a tus mensajes son nuestros.": "Somos una agencia de viajes con licencia en Estambul. Planificamos tu ruta, la recorres con nuestros propios guías y en nuestras propias furgonetas: un solo equipo se ocupa de tu día de principio a fin.",
 			"Local Tour Istanbul es una pequeña agencia de viajes de Estambul. Organizamos tours por la ciudad y por Turquía para visitantes extranjeros.": "Local Tour Istanbul es una agencia de viajes con licencia en Estambul. Planificamos y realizamos tours privados por la ciudad y por Turquía para visitantes extranjeros.",
-			"Los guías, las furgonetas y las personas que responden a tus mensajes son nuestros.": "Un solo equipo planifica tu tour, te guía y te lleva, y sigue disponible durante el recorrido."
+			"Los guías, las furgonetas y las personas que responden a tus mensajes son nuestros.": "Un solo equipo planifica tu tour, te guía y te lleva, y sigue disponible durante el recorrido.",
+			"Paga un depósito del 25 % en línea": "Paga un depósito del {deposit} % en línea",
+			"Si cancelas con 30 días o más de antelación, te lo devolvemos completo.": "Si cancelas con {cancel_days} días o más de antelación, te lo devolvemos completo.",
+			"El resto lo pagas en efectivo durante el tour.": "El resto lo pagas en Estambul al empezar el tour.",
+			"Pagas un depósito del 25 % en línea al reservar y el resto en efectivo durante el tour. Los precios están en dólares estadounidenses.": "Pagas un depósito del {deposit} % en línea al reservar y el resto en Estambul al empezar el tour. Los precios están en dólares estadounidenses.",
+			"Te devolvemos el depósito completo si cancelas con 30 días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>": "Te devolvemos el depósito completo si cancelas con {cancel_days} días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>"
 		},
 		"de": {
-			"Sie zahlen den vollen Preis online bei der Buchung. Die Preise sind in US-Dollar.": "Sie zahlen bei der Buchung online eine Anzahlung von 25 % und den Rest während der Tour in bar. Die Preise sind in US-Dollar.",
-			"Volle Erstattung bei Stornierung 7 Tage oder mehr vor der Tour, 50 % bei 3 bis 6 Tagen, keine Erstattung innerhalb von 72 Stunden. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie 30 Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>",
+			"Sie zahlen den vollen Preis online bei der Buchung. Die Preise sind in US-Dollar.": "Sie zahlen bei der Buchung online eine Anzahlung von {deposit} % und den Rest in Istanbul zu Beginn der Tour. Die Preise sind in US-Dollar.",
+			"Volle Erstattung bei Stornierung 7 Tage oder mehr vor der Tour, 50 % bei 3 bis 6 Tagen, keine Erstattung innerhalb von 72 Stunden. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie {cancel_days} Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>",
 			"Wir sind eine kleine Agentur in Istanbul. Die Reiseleiter, die Fahrzeuge und die Menschen, die Ihre Nachrichten beantworten, gehören zu uns.": "Wir sind eine lizenzierte Reiseagentur in Istanbul. Wir planen Ihre Route, führen sie mit eigenen Reiseleitern und fahren Sie in eigenen Fahrzeugen. So kümmert sich ein Team von Anfang bis Ende um Ihren Tag.",
 			"Local Tour Istanbul ist eine kleine Reiseagentur in Istanbul. Wir organisieren Touren durch die Stadt und die Türkei für Gäste aus dem Ausland.": "Local Tour Istanbul ist eine lizenzierte Reiseagentur in Istanbul. Wir planen und führen private Touren durch die Stadt und die Türkei für Gäste aus dem Ausland.",
-			"Die Reiseleiter, die Fahrzeuge und die Menschen, die Ihre Nachrichten beantworten, gehören zu uns.": "Ein Team plant Ihre Tour, führt Sie und fährt Sie, und bleibt unterwegs für Sie erreichbar."
+			"Die Reiseleiter, die Fahrzeuge und die Menschen, die Ihre Nachrichten beantworten, gehören zu uns.": "Ein Team plant Ihre Tour, führt Sie und fährt Sie, und bleibt unterwegs für Sie erreichbar.",
+			"25 % online anzahlen": "{deposit} % online anzahlen",
+			"Bei Stornierung 30 Tage oder mehr vor der Tour erhalten Sie die Anzahlung vollständig zurück.": "Bei Stornierung {cancel_days} Tage oder mehr vor der Tour erhalten Sie die Anzahlung vollständig zurück.",
+			"Den Rest zahlen Sie während der Tour in bar.": "Den Rest zahlen Sie in Istanbul zu Beginn der Tour.",
+			"Sie zahlen bei der Buchung online eine Anzahlung von 25 % und den Rest während der Tour in bar. Die Preise sind in US-Dollar.": "Sie zahlen bei der Buchung online eine Anzahlung von {deposit} % und den Rest in Istanbul zu Beginn der Tour. Die Preise sind in US-Dollar.",
+			"Sie erhalten die Anzahlung vollständig zurück, wenn Sie 30 Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie {cancel_days} Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
 		},
 		"pt": {
-			"Você paga o valor total on-line ao reservar. Os preços estão em dólares americanos.": "Você paga um sinal de 25% on-line ao reservar e o restante em dinheiro durante o passeio. Os preços estão em dólares americanos.",
-			"Reembolso total se cancelar com 7 dias ou mais de antecedência, 50% entre 3 e 6 dias, sem reembolso nas últimas 72 horas. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>": "Você recebe o sinal de volta integralmente se cancelar com 30 dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>",
+			"Você paga o valor total on-line ao reservar. Os preços estão em dólares americanos.": "Você paga um sinal de {deposit}% on-line ao reservar e o restante em Istambul, no início do passeio. Os preços estão em dólares americanos.",
+			"Reembolso total se cancelar com 7 dias ou mais de antecedência, 50% entre 3 e 6 dias, sem reembolso nas últimas 72 horas. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>": "Você recebe o sinal de volta integralmente se cancelar com {cancel_days} dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>",
 			"Somos uma pequena agência de Istambul. Os guias, as vans e as pessoas que respondem às suas mensagens são nossos.": "Somos uma agência de viagens licenciada em Istambul. Planejamos o seu roteiro, conduzimos com nossos próprios guias e levamos você em nossas próprias vans: uma única equipe cuida do seu dia do início ao fim.",
 			"A Local Tour Istanbul é uma pequena agência de viagens de Istambul. Organizamos passeios pela cidade e pela Turquia para visitantes estrangeiros.": "A Local Tour Istanbul é uma agência de viagens licenciada em Istambul. Planejamos e realizamos passeios privativos pela cidade e pela Turquia para visitantes estrangeiros.",
-			"Os guias, as vans e as pessoas que respondem às suas mensagens são nossos.": "Uma única equipe planeja o seu passeio, guia e dirige, e continua disponível durante o percurso."
+			"Os guias, as vans e as pessoas que respondem às suas mensagens são nossos.": "Uma única equipe planeja o seu passeio, guia e dirige, e continua disponível durante o percurso.",
+			"Pague um sinal de 25% on-line": "Pague um sinal de {deposit}% on-line",
+			"Se cancelar com 30 dias ou mais de antecedência, você o recebe de volta integralmente.": "Se cancelar com {cancel_days} dias ou mais de antecedência, você o recebe de volta integralmente.",
+			"O restante você paga em dinheiro durante o passeio.": "O restante você paga em Istambul, no início do passeio.",
+			"Você paga um sinal de 25% on-line ao reservar e o restante em dinheiro durante o passeio. Os preços estão em dólares americanos.": "Você paga um sinal de {deposit}% on-line ao reservar e o restante em Istambul, no início do passeio. Os preços estão em dólares americanos.",
+			"Você recebe o sinal de volta integralmente se cancelar com 30 dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>": "Você recebe o sinal de volta integralmente se cancelar com {cancel_days} dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>"
 		},
 		"ja": {
-			"ご予約時に全額をオンラインでお支払いいただきます。料金は米ドル表示です。": "ご予約時に料金の25％を前金としてオンラインでお支払いいただき、残金はツアー当日に現金でお支払いください。料金は米ドル表示です。",
-			"ツアーの7日以上前のキャンセルは全額返金、3〜6日前は50％返金、72時間以内は返金なしです。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>": "ツアーの30日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>",
+			"ご予約時に全額をオンラインでお支払いいただきます。料金は米ドル表示です。": "ご予約時に料金の{deposit}％を前金としてオンラインでお支払いいただき、残金はイスタンブールでツアー開始時にお支払いください。料金は米ドル表示です。",
+			"ツアーの7日以上前のキャンセルは全額返金、3〜6日前は50％返金、72時間以内は返金なしです。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>": "ツアーの{cancel_days}日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>",
 			"私たちはイスタンブールの小さな旅行会社です。ガイドも車両も、メッセージに返信するスタッフも自社です。": "イスタンブールの認可旅行会社です。ルートの計画からガイド、専用車での移動まで自社のスタッフが担当し、一日を通して一つのチームがお世話します。",
 			"Local Tour Istanbulは、イスタンブールの小さな旅行会社です。海外からのお客様に、市内とトルコ各地のツアーをご案内しています。": "Local Tour Istanbulは、イスタンブールの認可旅行会社です。海外からのお客様に、市内とトルコ各地のプライベートツアーを企画・催行しています。",
-			"ガイドも車両も、メッセージに返信するスタッフも自社です。": "ツアーの計画、ご案内、運転までを一つのチームが担当し、ツアー中もいつでもご連絡いただけます。"
+			"ガイドも車両も、メッセージに返信するスタッフも自社です。": "ツアーの計画、ご案内、運転までを一つのチームが担当し、ツアー中もいつでもご連絡いただけます。",
+			"前金25％をオンラインで支払う": "前金{deposit}％をオンラインで支払う",
+			"ツアーの30日以上前のキャンセルは、前金を全額返金します。": "ツアーの{cancel_days}日以上前のキャンセルは、前金を全額返金します。",
+			"残金はツアー中に現金でお支払いください。": "残金はイスタンブールでツアー開始時にお支払いください。",
+			"ご予約時に料金の25％を前金としてオンラインでお支払いいただき、残金はツアー当日に現金でお支払いください。料金は米ドル表示です。": "ご予約時に料金の{deposit}％を前金としてオンラインでお支払いいただき、残金はイスタンブールでツアー開始時にお支払いください。料金は米ドル表示です。",
+			"ツアーの30日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>": "ツアーの{cancel_days}日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>"
 		}
 	},
 	"seo": {
@@ -49,5 +74,14 @@
 		"Eine kleine Reiseagentur in Istanbul mit eigenen Reiseleitern und Fahrzeugen. So arbeiten wir, unsere Reiseleiter und die Angaben zum Unternehmen.": "Lizenzierte Reiseagentur in Istanbul mit eigenen Reiseleitern und Fahrzeugen. So arbeiten wir, unsere Reiseleiter und die Angaben zum Unternehmen.",
 		"Uma pequena agência de viagens de Istambul com guias e vans próprios. Como trabalhamos, quem são nossos guias e os dados da empresa.": "Agência de viagens licenciada em Istambul, com guias e vans próprios. Como trabalhamos, quem são nossos guias e os dados da empresa.",
 		"自社のガイドと車両でご案内する、イスタンブールの小さな旅行会社です。ツアーの体制、ガイド、会社情報と登録番号をご紹介します。": "自社のガイドと車両でご案内する、イスタンブールの認可旅行会社です。ツアーの体制、ガイド、会社情報と登録番号をご紹介します。"
+	},
+	"settings": {
+		"cancel": [
+			"7 days or more before the tour: full refund\n3 to 6 days before: 50% refund\nLess than 72 hours before: no refund",
+			"30 days or more before the tour: full refund of the deposit\nLess than 30 days before the tour: the deposit is not refunded"
+		],
+		"cancel_short": [
+			"Free cancellation up to 30 days before the tour"
+		]
 	}
 }

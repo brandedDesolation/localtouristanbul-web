@@ -47,7 +47,7 @@ final class LTIST_Widget_Steps extends LTIST_Widget {
 				<ol class="ltist-steps">
 					<?php foreach ( (array) $s['items'] as $item ) : ?>
 						<li>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
+							<h3><?php echo esc_html( LTIST_Company::fill( (string) $item['title'] ) ); ?></h3>
 							<p><?php echo self::rich( $item['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 						</li>
 					<?php endforeach; ?>

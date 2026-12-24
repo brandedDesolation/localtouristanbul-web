@@ -45,24 +45,40 @@ final class LTIST_Company {
 			'kep'          => array( __( 'KEP address (registered email); shown once it is filled in', 'localtour' ), 'text', '' ),
 			'custom'       => array( __( 'Custom tour form: text beside the form', 'localtour' ), 'textarea', 'Tell us your dates, your group and what you would like to see. We plan a private tour around it, and you can ask for a specific guide.' ),
 			'lead'         => array( __( 'Online booking: earliest day, counted from today (1 = tomorrow)', 'localtour' ), 'text', '1' ),
-			'deposit'      => array( __( 'Online booking: deposit in percent; guests pay the rest in cash during the tour (100 = full price online)', 'localtour' ), 'text', '25' ),
-			'cancel'       => array( __( 'Tour pages: cancellation, one rule per line', 'localtour' ), 'textarea', "30 days or more before the tour: full refund of the deposit\nLess than 30 days before the tour: the deposit is not refunded" ),
-			'cancel_short' => array( __( 'Tour pages: cancellation in a few words, in the price box', 'localtour' ), 'text', 'Free cancellation up to 30 days before the tour' ),
+			'deposit'      => array( __( 'Online booking: deposit in percent; guests pay the rest at the start of the tour (100 = full price online)', 'localtour' ), 'text', '25' ),
+			'cancel_days'  => array( __( 'Cancellation: days before the tour until which the deposit is refunded', 'localtour' ), 'text', '7' ),
+			'cancel'       => array( __( 'Tour pages: cancellation, one rule per line', 'localtour' ), 'textarea', "{cancel_days} days or more before the tour: full refund of the deposit\nLess than {cancel_days} days before the tour: the deposit is not refunded" ),
+			'cancel_short' => array( __( 'Tour pages: cancellation in a few words, in the price box', 'localtour' ), 'text', 'Free cancellation up to {cancel_days} days before the tour' ),
 			'cancel_note'  => array( __( 'Tour pages: text under the cancellation rules', 'localtour' ), 'textarea', 'Changes to your booking are possible up to 72 hours before the tour, subject to availability. If we have to cancel for weather or safety, you choose a full refund or another date.' ),
 			'vehicle'      => array( __( 'Tour pages: text about our van', 'localtour' ), 'textarea', 'A Mercedes van with leather seats and a dedicated driver, for your group only.' ),
 			'vehicle_img'  => array( __( 'Tour pages: photo of our van', 'localtour' ), 'image', '' ),
 		);
 	}
 
-	/** A saved field, including one saved empty on purpose; the default only when it was never saved. */
+	/** A field as visitors see it: in their language, with the numbers filled in. */
 	public static function get( string $key ): string {
+		return self::fill( LTIST_Languages::setting( $key, self::raw( $key ) ) );
+	}
+
+	/** Put the current numbers into a text: {deposit} in percent, {cancel_days}. Works in the settings and in our Elementor widgets. */
+	public static function fill( string $text ): string {
+		return str_contains( $text, '{' ) ? strtr(
+			$text,
+			array(
+				'{deposit}'     => (string) absint( self::raw( 'deposit' ) ),
+				'{cancel_days}' => (string) absint( self::raw( 'cancel_days' ) ),
+			)
+		) : $text;
+	}
+
+	/** A field as it is saved, including one saved empty on purpose; the default only when it was never saved. */
+	public static function raw( string $key ): string {
 		$fields = self::fields();
 		if ( ! isset( $fields[ $key ] ) ) {
 			return '';
 		}
 		$saved = get_option( self::OPTION, array() );
-		$value = is_array( $saved ) && isset( $saved[ $key ] ) ? (string) $saved[ $key ] : $fields[ $key ][2];
-		return LTIST_Languages::setting( $key, $value );
+		return is_array( $saved ) && isset( $saved[ $key ] ) ? (string) $saved[ $key ] : $fields[ $key ][2];
 	}
 
 	/**
@@ -175,7 +191,7 @@ final class LTIST_Company {
 	 */
 	public static function field( array $args ): void {
 		$name  = self::OPTION . '[' . $args['key'] . ']';
-		$value = self::get( $args['key'] );
+		$value = self::raw( $args['key'] );
 		if ( 'textarea' === $args['type'] ) {
 			printf( '<textarea class="large-text" rows="4" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $args['label_for'] ), esc_attr( $name ), esc_textarea( $value ) );
 			return;
@@ -211,7 +227,7 @@ final class LTIST_Company {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Company details', 'localtour' ); ?></h1>
-			<p><?php esc_html_e( 'Shown in the menu, the footer, the contact links and the tour pages. WhatsApp buttons open the first number.', 'localtour' ); ?></p>
+			<p><?php esc_html_e( 'Shown in the menu, the footer, the contact links and the tour pages. WhatsApp buttons open the first number. {deposit} and {cancel_days} in a text show the current numbers.', 'localtour' ); ?></p>
 			<form method="post" action="options.php">
 				<?php
 				settings_fields( 'ltist_company' );

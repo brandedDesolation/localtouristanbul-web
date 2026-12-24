@@ -175,8 +175,8 @@
 								"text": "A página de cada passeio mostra o preço para o seu grupo antes de reservar."
 							},
 							{
-								"title": "Pague um sinal de 25% on-line",
-								"text": "Se cancelar com 30 dias ou mais de antecedência, você o recebe de volta integralmente."
+								"title": "Pague um sinal de {deposit}% on-line",
+								"text": "Se cancelar com {cancel_days} dias ou mais de antecedência, você o recebe de volta integralmente."
 							},
 							{
 								"title": "Diga onde buscar você",
@@ -184,7 +184,7 @@
 							},
 							{
 								"title": "Encontre o seu guia",
-								"text": "O restante você paga em dinheiro durante o passeio."
+								"text": "O restante você paga em Istambul, no início do passeio."
 							}
 						]
 					}
@@ -271,11 +271,11 @@
 							},
 							{
 								"question": "Como pagamos?",
-								"answer": "Você paga um sinal de 25% on-line ao reservar e o restante em dinheiro durante o passeio. Os preços estão em dólares americanos."
+								"answer": "Você paga um sinal de {deposit}% on-line ao reservar e o restante em Istambul, no início do passeio. Os preços estão em dólares americanos."
 							},
 							{
 								"question": "Podemos cancelar?",
-								"answer": "Você recebe o sinal de volta integralmente se cancelar com 30 dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>"
+								"answer": "Você recebe o sinal de volta integralmente se cancelar com {cancel_days} dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>"
 							},
 							{
 								"question": "Quantas pessoas podem participar?",
@@ -451,10 +451,10 @@
 	},
 	"settings": {
 		"custom": "Conte suas datas, seu grupo e o que gostaria de ver. Planejamos um passeio privativo sob medida, e você pode pedir um guia específico.",
-		"cancel": "30 dias ou mais antes do passeio: reembolso total do sinal\nMenos de 30 dias antes do passeio: o sinal não é reembolsado",
+		"cancel": "{cancel_days} dias ou mais antes do passeio: reembolso total do sinal\nMenos de {cancel_days} dias antes do passeio: o sinal não é reembolsado",
 		"cancel_note": "Alterações na reserva são possíveis até 72 horas antes do passeio, conforme a disponibilidade. Se precisarmos cancelar por causa do tempo ou da segurança, você escolhe entre o reembolso total e outra data.",
 		"vehicle": "Uma van Mercedes com bancos de couro e motorista exclusivo, só para o seu grupo.",
-		"cancel_short": "Cancelamento gratuito até 30 dias antes do passeio"
+		"cancel_short": "Cancelamento gratuito até {cancel_days} dias antes do passeio"
 	},
 	"menu": {
 		"Shore excursions": "Excursões em terra",

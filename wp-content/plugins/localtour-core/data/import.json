@@ -1720,8 +1720,8 @@
 						"text": "Each tour page shows the price for your group before you book."
 					},
 					{
-						"title": "Pay a 25% deposit online",
-						"text": "Cancel 30 days or more before the tour and you get it back in full."
+						"title": "Pay a {deposit}% deposit online",
+						"text": "Cancel {cancel_days} days or more before the tour and you get it back in full."
 					},
 					{
 						"title": "Tell us where to pick you up",
@@ -1729,7 +1729,7 @@
 					},
 					{
 						"title": "Meet your guide",
-						"text": "You pay the rest in cash during the tour."
+						"text": "You pay the rest in Istanbul at the start of the tour."
 					}
 				]
 			}
@@ -1816,11 +1816,11 @@
 					},
 					{
 						"question": "How do we pay?",
-						"answer": "You pay a 25% deposit online when you book and the rest in cash during the tour. Prices are in US dollars."
+						"answer": "You pay a {deposit}% deposit online when you book and the rest in Istanbul at the start of the tour. Prices are in US dollars."
 					},
 					{
 						"question": "Can we cancel?",
-						"answer": "You get the deposit back in full if you cancel 30 days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>"
+						"answer": "You get the deposit back in full if you cancel {cancel_days} days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>"
 					},
 					{
 						"question": "How many people can join?",

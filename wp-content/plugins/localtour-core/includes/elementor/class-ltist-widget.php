@@ -66,10 +66,10 @@ abstract class LTIST_Widget extends \Elementor\Widget_Base {
 		return 'ltist-' . $name . '-' . $this->get_id();
 	}
 
-	/** Text where <em> gives the italic phrase and links are allowed. */
+	/** Text where <em> gives the italic phrase and links are allowed, with the numbers from the settings. */
 	protected static function rich( ?string $text ): string {
 		return wp_kses(
-			(string) $text,
+			LTIST_Company::fill( (string) $text ),
 			array(
 				'em'  => array(),
 				'a'   => array( 'href' => array() ),

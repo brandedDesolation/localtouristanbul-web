@@ -159,9 +159,11 @@ final class LTIST_Import {
 			if ( str_starts_with( $type, 'ltist-' ) && is_string( $text ) && isset( $texts[ $text ] ) ) {
 				$elements[ $i ]['settings']['text'] = $texts[ $text ];
 			}
-			foreach ( in_array( $type, array( 'ltist-faq', 'ltist-band' ), true ) ? (array) ( $element['settings']['items'] ?? array() ) : array() as $n => $item ) {
-				if ( isset( $item['answer'], $texts[ $item['answer'] ] ) ) {
-					$elements[ $i ]['settings']['items'][ $n ]['answer'] = $texts[ $item['answer'] ];
+			foreach ( in_array( $type, array( 'ltist-faq', 'ltist-band', 'ltist-steps' ), true ) ? (array) ( $element['settings']['items'] ?? array() ) : array() as $n => $item ) {
+				foreach ( array( 'answer', 'title', 'text' ) as $key ) {
+					if ( is_string( $item[ $key ] ?? null ) && isset( $texts[ $item[ $key ] ] ) ) {
+						$elements[ $i ]['settings']['items'][ $n ][ $key ] = $texts[ $item[ $key ] ];
+					}
 				}
 				if ( isset( $swap[ $item['image']['id'] ?? 0 ] ) ) {
 					$elements[ $i ]['settings']['items'][ $n ]['image'] = $swap[ $item['image']['id'] ];
@@ -171,13 +173,18 @@ final class LTIST_Import {
 		return $elements;
 	}
 
-	/** Cancellation rules saved with the settings before the deposit came. Rules somebody has edited are left alone. */
+	/** Drop texts that were saved with the settings while they were our default, so that the new default shows. */
 	private static function update_settings(): void {
 		$saved = (array) get_option( LTIST_Company::OPTION, array() );
-		$old   = "7 days or more before the tour: full refund\n3 to 6 days before: 50% refund\nLess than 72 hours before: no refund";
-		if ( isset( $saved['cancel'] ) && str_replace( "\r", '', $saved['cancel'] ) === $old ) {
-			unset( $saved['cancel'] );
-			update_option( LTIST_Company::OPTION, $saved );
+		$new   = $saved;
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		foreach ( json_decode( file_get_contents( LTIST_PATH . 'data/updates.json' ), true )['settings'] as $key => $old ) {
+			if ( isset( $saved[ $key ] ) && in_array( str_replace( "\r", '', $saved[ $key ] ), $old, true ) ) {
+				unset( $new[ $key ] );
+			}
+		}
+		if ( $new !== $saved ) {
+			update_option( LTIST_Company::OPTION, $new );
 			WP_CLI::log( 'Cancellation rules updated.' );
 		}
 	}
