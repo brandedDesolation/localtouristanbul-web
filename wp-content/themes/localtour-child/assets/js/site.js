@@ -260,10 +260,10 @@
 			}
 			var lines = [document.getElementById('custom-title').textContent];
 			form.querySelectorAll('.ltist-field').forEach(function (field) {
-				var control = field.querySelector('input, select, textarea');
-				var text = control.tagName === 'SELECT' ? control.selectedOptions[0].text : control.value.trim();
+				var control = field.querySelector('input:checked, input:not([type="radio"]), select, textarea');
+				var text = control.tagName === 'SELECT' ? control.selectedOptions[0].text : control.type === 'radio' ? control.nextElementSibling.textContent : control.value.trim();
 				if (text) {
-					lines.push(field.querySelector('label').textContent + ': ' + text);
+					lines.push(field.querySelector('legend, label').textContent + ': ' + text);
 				}
 			});
 			window.open(form.getAttribute('data-whatsapp') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');

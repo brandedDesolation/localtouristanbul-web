@@ -133,6 +133,9 @@ final class LTIST_Requests {
 						ltist_backup_number();
 					}
 					?>
+					<?php if ( LTIST_Company::get( 'custom_img' ) ) : ?>
+						<figure class="ltist-custom__photo"><?php echo wp_get_attachment_image( (int) LTIST_Company::get( 'custom_img' ), 'ltist-feature-sm', false, array( 'sizes' => '(min-width: 64rem) 26rem, 100vw', 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Arrays ?></figure>
+					<?php endif; ?>
 				</div>
 				<div>
 					<p class="ltist-custom__done" role="status" tabindex="-1" data-ltist-done<?php echo 'sent' === $state ? '' : ' hidden'; ?>><?php esc_html_e( 'Thank you, we have your request. We will write or call you back.', 'localtour' ); ?></p>
@@ -142,19 +145,21 @@ final class LTIST_Requests {
 						<input type="hidden" name="page" value="<?php echo esc_attr( is_singular() ? get_queried_object_id() : 0 ); ?>">
 						<p class="ltist-visually-hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
 						<?php
-						self::input( 'name', $labels['name'], 'text', 'name', 'ltist-field--full-sm', 'required maxlength="100"' );
-						self::input( 'email', $labels['email'], 'email', 'email', 'ltist-field--full-sm', 'maxlength="150"' );
-						self::input( 'phone', $labels['phone'], 'tel', 'tel', 'ltist-field--full-sm', 'maxlength="40"' );
-						self::select( 'guide', $labels['guide'], $guide, 'ltist-field--full-sm' );
-						self::input( 'date', $labels['date'], 'date', 'off', 'ltist-field--full-sm', 'min="' . esc_attr( wp_date( 'Y-m-d' ) ) . '"' );
-						self::select( 'type', $labels['type'], '', 'ltist-field--full-sm' );
-						self::select( 'guests', $labels['guests'] );
-						self::select( 'language', $labels['language'], self::language() );
 						?>
 						<div class="ltist-field ltist-field--wide">
 							<label for="ct-message"><?php echo esc_html( $labels['message'] ); ?></label>
-							<textarea id="ct-message" name="message" rows="4" maxlength="3000"></textarea>
+							<textarea id="ct-message" name="message" rows="2" maxlength="3000"></textarea>
 						</div>
+						<?php
+						self::choice( 'type', $labels['type'], 'ltist-field--wide' );
+						self::choice( 'guests', $labels['guests'], 'ltist-field--full-sm' );
+						self::input( 'date', $labels['date'], 'date', 'off', 'ltist-field--full-sm', 'min="' . esc_attr( wp_date( 'Y-m-d' ) ) . '"' );
+						self::select( 'guide', $labels['guide'], $guide, 'ltist-field--full-sm' );
+						self::select( 'language', $labels['language'], self::language(), 'ltist-field--full-sm' );
+						self::input( 'name', $labels['name'], 'text', 'name', 'ltist-field--wide', 'required maxlength="100"' );
+						self::input( 'email', $labels['email'], 'email', 'email', 'ltist-field--full-sm', 'maxlength="150"' );
+						self::input( 'phone', $labels['phone'], 'tel', 'tel', 'ltist-field--full-sm', 'maxlength="40"' );
+						?>
 						<p class="ltist-custom__error" role="alert" data-ltist-custom-error data-messages="<?php echo esc_attr( wp_json_encode( $errors ) ); ?>"<?php echo isset( $errors[ $state ] ) ? '' : ' hidden'; ?>><?php echo esc_html( $errors[ $state ] ?? '' ); ?></p>
 						<div class="ltist-custom__actions">
 							<button class="ltist-btn ltist-btn--primary ltist-btn--lg" type="submit"><?php esc_html_e( 'Send request', 'localtour' ); ?></button>
@@ -183,6 +188,15 @@ final class LTIST_Requests {
 			esc_attr( $autocomplete ),
 			$attr // phpcs:ignore WordPress.Security.EscapeOutput -- fixed attributes from form().
 		);
+	}
+
+	/** Choices to tap instead of a list to open. The first one is chosen. */
+	private static function choice( string $name, string $label, string $css ): void {
+		printf( '<fieldset class="ltist-field %s ltist-choice"><legend>%s</legend><div class="ltist-choice__list">', esc_attr( $css ), esc_html( $label ) );
+		foreach ( self::options()[ $name ] as $value => $text ) {
+			printf( '<label><input type="radio" name="%s" value="%s"%s><span>%s</span></label>', esc_attr( $name ), esc_attr( $value ), checked( $value, array_key_first( self::options()[ $name ] ), false ), esc_html( $text ) );
+		}
+		echo '</div></fieldset>';
 	}
 
 	private static function select( string $name, string $label, string $selected = '', string $css = '' ): void {

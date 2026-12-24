@@ -843,3 +843,12 @@ msgstr "Un conductor al volante de nuestra furgoneta"
 #, php-format
 msgid "%d min"
 msgstr "%d min"
+
+msgid "A group on the quay beside a yacht"
+msgstr "Un grupo en el muelle junto a un yate"
+
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+msgid "This address does not exist, or the page has moved. Our tours are one click away."
+msgstr "Esta dirección no existe o la página ha cambiado de lugar. Nuestros tours están a un clic."

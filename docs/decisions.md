@@ -43,8 +43,9 @@
 - 2026-12-24 If iyzico does not work out, payment is connected through a bank instead (client).
 - 2026-12-24 Videos stay on the client's YouTube channel (@localtouristanbul) and are only linked. YouTube is loaded after the visitor presses play, not before. The privacy text has to name YouTube.
 - 2026-12-24 Stops and times of seven tours come from the client's own Tripadvisor listings (PDFs from İpek, 2026-12-24). Ticket prices are left out, because the listings name different prices for Hagia Sophia (US$29 and US$31).
+- 2026-12-24 Private Shopping: US$245 for up to 4 guests is the only price we know for certain; larger groups send a message. The US$285 and US$335 of the old site are dropped.
+- 2026-12-24 No price for the Hagia Sophia ticket on the site: it is about EUR 25 and changes often.
 
 ## Open
 
-1. Private Shopping: US$245 covers up to 4 guests (client's Tripadvisor listing) and can be booked. How many guests do US$285 and US$335 cover? Until then larger groups send a message.
-2. Multi-day Türkiye tours: bookable online or inquiry-only.
+1. Multi-day Türkiye tours: bookable online or inquiry-only.

@@ -202,16 +202,20 @@
 								"link_text": "Ver excursiones",
 								"link": {
 									"url": "/es/tours-estambul/?type=shore"
-								}
+								},
+								"image2": "@ship-sunset",
+								"image3": "@bazaar-arches"
 							},
 							{
-								"image": "@layover",
+								"image": "@eminonu",
 								"title": "Tours de escala",
 								"text": "Recogida en el aeropuerto de Estambul, el casco antiguo en coche y a pie, y de vuelta para tu conexión.",
 								"link_text": "Ver tours de escala",
 								"link": {
 									"url": "/es/tours-estambul/?type=layover"
-								}
+								},
+								"image2": "@layover",
+								"image3": "@hagia-evening"
 							}
 						]
 					}

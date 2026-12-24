@@ -202,16 +202,20 @@
 								"link_text": "Landausflüge ansehen",
 								"link": {
 									"url": "/de/touren/?type=shore"
-								}
+								},
+								"image2": "@ship-sunset",
+								"image3": "@bazaar-arches"
 							},
 							{
-								"image": "@layover",
+								"image": "@eminonu",
 								"title": "Zwischenstopp-Touren",
 								"text": "Abholung am Flughafen Istanbul, die Altstadt mit dem Auto und zu Fuß, und zurück zu Ihrem Anschlussflug.",
 								"link_text": "Zwischenstopp-Touren ansehen",
 								"link": {
 									"url": "/de/touren/?type=layover"
-								}
+								},
+								"image2": "@layover",
+								"image3": "@hagia-evening"
 							}
 						]
 					}

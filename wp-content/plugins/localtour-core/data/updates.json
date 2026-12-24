@@ -2,7 +2,8 @@
 	"_comment": "What changed after the first import, old => new: texts of pages, photos, descriptions; and old defaults of the settings. Used by \"wp ltist import\", \"wp ltist languages\" and \"wp ltist seo\"; whatever somebody has edited is left alone.",
 	"photos": {
 		"d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg": "cruise",
-		"912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg": "layover"
+		"912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg": "eminonu",
+		"31846105-dbf0-477d-ab75-0375a5407392.jpeg": "eminonu"
 	},
 	"texts": {
 		"en": {
@@ -157,5 +158,15 @@
 		"3-day-vip-private-guided-tour-in-istanbul": {
 			"stops": []
 		}
+	},
+	"small_photos": {
+		"81c3e037-13b9-4907-9526-17dafe5e2426.jpeg": [
+			"ship-sunset",
+			"bazaar-arches"
+		],
+		"ab2e8968-5c6c-4701-815c-99b7e3d2bacc.jpeg": [
+			"layover",
+			"hagia-evening"
+		]
 	}
 }

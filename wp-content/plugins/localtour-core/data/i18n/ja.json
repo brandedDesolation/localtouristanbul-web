@@ -202,16 +202,20 @@
 								"link_text": "寄港地ツアーを見る",
 								"link": {
 									"url": "/ja/tours-ja/?type=shore"
-								}
+								},
+								"image2": "@ship-sunset",
+								"image3": "@bazaar-arches"
 							},
 							{
-								"image": "@layover",
+								"image": "@eminonu",
 								"title": "乗り継ぎツアー",
 								"text": "イスタンブール空港でお迎えし、旧市街を車と徒歩で巡って、乗り継ぎ便に間に合うようお送りします。",
 								"link_text": "乗り継ぎツアーを見る",
 								"link": {
 									"url": "/ja/tours-ja/?type=layover"
-								}
+								},
+								"image2": "@layover",
+								"image3": "@hagia-evening"
 							}
 						]
 					}

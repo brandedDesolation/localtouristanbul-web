@@ -44,6 +44,7 @@ final class LTIST_Company {
 			'mersis'       => array( __( 'MERSİS no.', 'localtour' ), 'text', '0127003952100011' ),
 			'kep'          => array( __( 'KEP address (registered email); shown once it is filled in', 'localtour' ), 'text', '' ),
 			'custom'       => array( __( 'Custom tour form: text beside the form', 'localtour' ), 'textarea', 'Tell us your dates, your group and what you would like to see. We plan a private tour around it, and you can ask for a specific guide.' ),
+			'custom_img'   => array( __( 'Custom tour form: photo beside the form', 'localtour' ), 'image', '' ),
 			'lead'         => array( __( 'Online booking: earliest day, counted from today (1 = tomorrow)', 'localtour' ), 'text', '1' ),
 			'deposit'      => array( __( 'Online booking: deposit in percent; guests pay the rest at the start of the tour (100 = full price online)', 'localtour' ), 'text', '25' ),
 			'cancel_days'  => array( __( 'Cancellation: days before the tour until which the deposit is refunded', 'localtour' ), 'text', '7' ),

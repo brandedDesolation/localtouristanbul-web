@@ -32,7 +32,7 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 ## Next
 
 1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
-2. The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
+2. Deploy: less space between sections, hover on "How it works", more photos in the cruise and layover section, the new custom tour form and our own "page not found" (`wp ltist import`, `languages`). The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
 3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 7 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
@@ -46,7 +46,6 @@ From the client:
 - iyzico: open the account, collect the documents, ask about approval time, sandbox access, US dollar payments, and whether they can review a site on a temporary address.
 - Consent that iyzico pays out in Turkish lira.
 - KEP address: the accountant is preparing it; it needs documents and a visit to the post office, so it may take a while. The iyzico application comes after it.
-- Private Shopping: how many guests do US$285 and US$335 cover? Up to 4 guests (US$245) can book.
 - Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. The client has open accounts on Airbnb, Viator and ToursByLocals or a similar site, and tours on GetYourGuide. They then go on the home page and the tour pages.
 - Are the guests in the photo row fine with being shown on the new site? The photos are already public on the old site and in Bókun. Settle this before launch.
 - Complete Istanbul Experience: is lunch at the Galata Bridge stop (90 minutes)? The listing does not say. Times per stop for the other 13 tours.

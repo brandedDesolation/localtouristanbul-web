@@ -43,7 +43,7 @@ final class LTIST_Import {
 		self::prices( $data['tours'] );
 		self::videos( $data['tour_videos'] );
 		self::update_tours( $data['tours'] );
-		self::vehicle( $data['tour_photos']['vehicle'] );
+		self::vehicle( $data['tour_photos']['vehicle'], $data['custom_photo'] );
 		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
 		foreach ( array(
 			'tours'   => 'ltist-list',
@@ -153,7 +153,19 @@ final class LTIST_Import {
 				);
 			}
 		}
-		$new = self::update_elements( $elements, $updates['texts'][ $lang ] ?? array(), $swap );
+		$small = array();
+		foreach ( $updates['small_photos'] as $large => $names ) {
+			$id = self::found( $large );
+			foreach ( $id ? $names : array() as $i => $name ) {
+				$photo                              = self::photo( $photos[ $name ]['photo'], $photos[ $name ]['alt'], 'home-' . $name );
+				$small[ $id ][ 'image' . ( $i + 2 ) ] = array(
+					'id'  => $photo,
+					'url' => (string) wp_get_attachment_url( $photo ),
+				);
+			}
+		}
+		$new = self::update_elements( $elements, $updates['texts'][ $lang ] ?? array(), $swap, get_post_meta( $page, '_ltist_small_photos', true ) ? array() : $small );
+		update_post_meta( $page, '_ltist_small_photos', 1 ); // Once, so that photos the client takes out stay out.
 		if ( $new !== $elements ) {
 			update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( $new ) ) );
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
@@ -161,9 +173,9 @@ final class LTIST_Import {
 		}
 	}
 
-	private static function update_elements( array $elements, array $texts, array $swap ): array {
+	private static function update_elements( array $elements, array $texts, array $swap, array $small ): array {
 		foreach ( $elements as $i => $element ) {
-			$elements[ $i ]['elements'] = self::update_elements( (array) ( $element['elements'] ?? array() ), $texts, $swap );
+			$elements[ $i ]['elements'] = self::update_elements( (array) ( $element['elements'] ?? array() ), $texts, $swap, $small );
 			$type                       = $element['widgetType'] ?? '';
 			$text                       = $element['settings']['text'] ?? '';
 			if ( str_starts_with( $type, 'ltist-' ) && is_string( $text ) && isset( $texts[ $text ] ) ) {
@@ -177,6 +189,10 @@ final class LTIST_Import {
 				}
 				if ( isset( $swap[ $item['image']['id'] ?? 0 ] ) ) {
 					$elements[ $i ]['settings']['items'][ $n ]['image'] = $swap[ $item['image']['id'] ];
+				}
+				if ( 'ltist-band' === $type && empty( $item['image2']['id'] ) && empty( $item['image3']['id'] ) ) {
+					$large = $elements[ $i ]['settings']['items'][ $n ]['image']['id'] ?? 0;
+					$elements[ $i ]['settings']['items'][ $n ] = array_merge( $elements[ $i ]['settings']['items'][ $n ], $small[ $large ] ?? array() );
 				}
 			}
 		}
@@ -268,8 +284,12 @@ final class LTIST_Import {
 		}
 	}
 
-	private static function vehicle( array $photo ): void {
+	private static function vehicle( array $photo, array $custom ): void {
 		$saved = (array) get_option( LTIST_Company::OPTION, array() );
+		if ( ! isset( $saved['custom_img'] ) ) {
+			$saved['custom_img'] = (string) self::photo( $custom['photo'], $custom['alt'], 'custom-tour' );
+			update_option( LTIST_Company::OPTION, $saved );
+		}
 		if ( ! isset( $saved['vehicle_img'] ) ) {
 			$saved['vehicle_img'] = (string) self::named_photo( 'vehicle', $photo );
 			update_option( LTIST_Company::OPTION, $saved );

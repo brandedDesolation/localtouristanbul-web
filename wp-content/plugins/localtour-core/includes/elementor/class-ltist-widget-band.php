@@ -23,6 +23,8 @@ final class LTIST_Widget_Band extends LTIST_Widget {
 		$this->control( 'text', __( 'Text', 'localtour' ), 'textarea' );
 		$items = new \Elementor\Repeater();
 		$items->add_control( 'image', self::field( __( 'Photo', 'localtour' ), 'media' ) );
+		$items->add_control( 'image2', self::field( __( 'Small photo', 'localtour' ), 'media' ) );
+		$items->add_control( 'image3', self::field( __( 'Second small photo', 'localtour' ), 'media' ) );
 		$items->add_control( 'title', self::field( __( 'Title', 'localtour' ) ) );
 		$items->add_control( 'text', self::field( __( 'Text', 'localtour' ), 'textarea' ) );
 		$items->add_control( 'link_text', self::field( __( 'Link text', 'localtour' ) ) );
@@ -48,9 +50,19 @@ final class LTIST_Widget_Band extends LTIST_Widget {
 				<h2 id="<?php echo esc_attr( $title ); ?>"><?php echo esc_html( $s['title'] ); ?></h2>
 				<p class="ltist-band__lede"><?php echo self::rich( $s['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 				<div class="ltist-band__grid">
-					<?php foreach ( (array) $s['items'] as $item ) : ?>
+					<?php
+					foreach ( (array) $s['items'] as $item ) :
+						$small = array_filter( array( self::image( $item['image2'] ?? null, 'ltist-feature-sm', array( 'sizes' => '(min-width: 48rem) 20vw, 50vw' ) ), self::image( $item['image3'] ?? null, 'ltist-feature-sm', array( 'sizes' => '(min-width: 48rem) 20vw, 50vw' ) ) ) );
+						?>
 						<a class="ltist-feature" href="<?php echo esc_url( $item['link']['url'] ?? '' ); ?>">
 							<span class="ltist-feature__media"><?php echo self::image( $item['image'], 'ltist-feature', array( 'sizes' => '(min-width: 48rem) 50vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<?php if ( $small ) : ?>
+								<span class="ltist-feature__more">
+									<?php foreach ( $small as $photo ) : ?>
+										<span class="ltist-feature__media"><?php echo $photo; // phpcs:ignore WordPress.Security.EscapeOutput -- from wp_get_attachment_image(). ?></span>
+									<?php endforeach; ?>
+								</span>
+							<?php endif; ?>
 							<div class="ltist-feature__text">
 								<h3><?php echo esc_html( $item['title'] ); ?></h3>
 								<p><?php echo esc_html( $item['text'] ); ?></p>

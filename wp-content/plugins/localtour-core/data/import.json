@@ -1882,6 +1882,22 @@
 		"plane": {
 			"photo": "912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg",
 			"alt": "A plane flying over Galata Tower and the Golden Horn"
+		},
+		"ship-sunset": {
+			"photo": "81bc219b-4321-4c9d-8b8f-b94c9501d752.jpg",
+			"alt": "A cruise ship on the Bosphorus at sunset"
+		},
+		"bazaar-arches": {
+			"photo": "b35fb80e-a794-457c-9f6c-c59b98e8de13.jpg",
+			"alt": "Painted arches of the Grand Bazaar"
+		},
+		"eminonu": {
+			"photo": "ab2e8968-5c6c-4701-815c-99b7e3d2bacc.jpeg",
+			"alt": "Boats on the Eminönü waterfront in front of the New Mosque"
+		},
+		"hagia-evening": {
+			"photo": "98bfdf5b-d319-4ade-9a2c-367775b0e5ca.jpeg",
+			"alt": "Hagia Sophia in evening light"
 		}
 	},
 	"home": [
@@ -1959,16 +1975,20 @@
 						"link_text": "See shore excursions",
 						"link": {
 							"url": "/tours/?type=shore"
-						}
+						},
+						"image2": "@ship-sunset",
+						"image3": "@bazaar-arches"
 					},
 					{
-						"image": "@layover",
+						"image": "@eminonu",
 						"title": "Layover tours",
 						"text": "Pickup at Istanbul Airport, the old city by car and on foot, and back for your connection.",
 						"link_text": "See layover tours",
 						"link": {
 							"url": "/tours/?type=layover"
-						}
+						},
+						"image2": "@layover",
+						"image3": "@hagia-evening"
 					}
 				]
 			}
@@ -2511,5 +2531,9 @@
 		"private-layover-tour-from-istanbul-airport": "https://youtu.be/rZOgiYWiT5M",
 		"istanbul-airport-private-luxury-transfer-for-large-groups": "https://youtu.be/rZOgiYWiT5M",
 		"private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees": "https://youtu.be/ym4Wkwl4FnM"
+	},
+	"custom_photo": {
+		"photo": "01f43cc7-f4e0-4da3-9f45-59a802e4bbfb.jpeg",
+		"alt": "A group on the quay beside a yacht"
 	}
 }

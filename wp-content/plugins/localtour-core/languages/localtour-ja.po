@@ -837,3 +837,12 @@ msgstr "専用車のハンドルを握るドライバー"
 #, php-format
 msgid "%d min"
 msgstr "%d分"
+
+msgid "A group on the quay beside a yacht"
+msgstr "ヨットのそばの岸壁に立つグループ"
+
+msgid "Page not found"
+msgstr "ページが見つかりません"
+
+msgid "This address does not exist, or the page has moved. Our tours are one click away."
+msgstr "このアドレスは存在しないか、ページが移動しました。ツアー一覧はこちらからご覧ください。"

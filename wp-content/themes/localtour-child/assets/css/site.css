@@ -730,7 +730,7 @@ a:hover {
 /* ---------- Section scaffolding ---------- */
 
 .ltist-section {
-	padding-block: var(--ltist-section-md);
+	padding-block: var(--ltist-section-gap);
 }
 
 .ltist-section--tight {
@@ -1070,6 +1070,8 @@ a:hover {
 /* ---------- Sea band (cruise + layover) ---------- */
 
 .ltist-band {
+	padding-block: var(--ltist-section-md);
+	margin-block: var(--ltist-space-md);
 	background: var(--ltist-color-sea);
 	color: var(--ltist-color-paper);
 }
@@ -1159,6 +1161,18 @@ a:hover {
 	.ltist-feature:last-child {
 		margin-top: var(--ltist-space-3xl);
 	}
+}
+
+/* Two small photos under the large one. */
+.ltist-feature__more {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ltist-space-sm);
+	margin-top: calc(var(--ltist-space-2xs) * -1);
+}
+
+.ltist-feature .ltist-feature__more img {
+	aspect-ratio: 3 / 2;
 }
 
 /* ---------- Guides ---------- */
@@ -1368,6 +1382,7 @@ a:hover {
 }
 
 /* ---------- Custom tour request (above the footer on every page) ---------- */
+/* Written like a note, not a data sheet: lines instead of boxes, choices instead of lists. */
 
 .ltist-custom {
 	padding-block: var(--ltist-section-md);
@@ -1389,8 +1404,17 @@ a:hover {
 	color: var(--ltist-color-ink-soft);
 }
 
-.ltist-custom__intro .ltist-custom__note {
-	font-size: var(--ltist-text-sm);
+.ltist-custom__photo {
+	margin: var(--ltist-space-lg) 0 0;
+}
+
+.ltist-custom__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--ltist-radius-card);
 }
 
 .ltist-backup {
@@ -1405,31 +1429,100 @@ a:hover {
 .ltist-custom__form {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--ltist-space-md);
-	padding: var(--ltist-space-lg);
-	background: var(--ltist-color-paper);
-	border-radius: var(--ltist-radius-card);
+	gap: var(--ltist-space-xl) var(--ltist-space-lg);
 }
 
-.ltist-custom__form .ltist-field input,
-.ltist-custom__form .ltist-field select,
-.ltist-custom__form .ltist-field textarea {
-	font-size: 1rem;
-}
-
-.ltist-field textarea {
-	width: 100%;
-	padding: var(--ltist-space-sm) var(--ltist-space-md);
-	border: 1px solid var(--ltist-color-line);
-	border-radius: var(--ltist-radius-input);
-	background: var(--ltist-color-stone);
+.ltist-custom__form .ltist-field > label,
+.ltist-custom__form legend {
+	padding: 0;
 	color: var(--ltist-color-ink);
-	font: 500 var(--ltist-text-md) / 1.5 var(--ltist-font-sans);
+	font: 400 var(--ltist-text-lg) / 1.3 var(--ltist-font-serif);
+}
+
+.ltist-custom__form .ltist-field :is(input, select, textarea) {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: var(--ltist-space-xs) 0;
+	border: 0;
+	border-bottom: 1px solid var(--ltist-color-ink-soft);
+	border-radius: 0;
+	background-color: transparent;
+	color: var(--ltist-color-ink);
+	font: 400 1rem / 1.5 var(--ltist-font-sans); /* 16px stops iOS from zooming into the field */
+	transition: border-color var(--ltist-duration) var(--ltist-ease-out), box-shadow var(--ltist-duration) var(--ltist-ease-out);
+}
+
+.ltist-custom__form .ltist-field select {
+	padding-inline-end: 1.75rem;
+	background-position: right 0 center;
+}
+
+.ltist-custom__form .ltist-field textarea {
 	resize: vertical;
 }
 
-.ltist-field textarea:hover {
-	border-color: var(--ltist-color-ink-soft);
+.ltist-custom__form .ltist-field :is(input, select, textarea):hover {
+	border-color: var(--ltist-color-ink);
+}
+
+.ltist-custom__form .ltist-field :is(input, select, textarea):focus {
+	outline: none;
+	border-color: var(--ltist-color-brick);
+	box-shadow: 0 2px 0 var(--ltist-color-brick);
+}
+
+/* Choices */
+.ltist-choice {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.ltist-choice__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ltist-space-xs);
+	margin-top: var(--ltist-space-sm);
+}
+
+.ltist-choice__list label {
+	position: relative;
+	cursor: pointer;
+}
+
+.ltist-choice__list input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.ltist-choice__list span {
+	pointer-events: none;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--ltist-tap);
+	padding: 0 var(--ltist-space-md);
+	border: 1px solid var(--ltist-color-ink-soft);
+	border-radius: var(--ltist-radius-pill);
+	font-size: var(--ltist-text-sm);
+	transition: background-color var(--ltist-duration) var(--ltist-ease-out), color var(--ltist-duration) var(--ltist-ease-out), border-color var(--ltist-duration) var(--ltist-ease-out);
+}
+
+.ltist-choice__list input:hover + span {
+	border-color: var(--ltist-color-ink);
+}
+
+.ltist-choice__list input:checked + span {
+	border-color: var(--ltist-color-ink);
+	background: var(--ltist-color-ink);
+	color: var(--ltist-color-paper);
+}
+
+.ltist-choice__list input:focus-visible + span {
+	outline: 2px solid var(--ltist-color-brick);
+	outline-offset: 2px;
 }
 
 .ltist-custom__error {
@@ -1439,14 +1532,13 @@ a:hover {
 }
 
 .ltist-custom__done {
-	padding: var(--ltist-space-lg);
-	border-radius: var(--ltist-radius-card);
-	background: var(--ltist-color-paper);
-	font-size: var(--ltist-text-lg);
+	padding: var(--ltist-space-lg) 0;
+	font: 300 var(--ltist-text-xl) / 1.3 var(--ltist-font-serif);
 }
 
 .ltist-custom__privacy {
 	grid-column: 1 / -1;
+	margin-top: calc(var(--ltist-space-md) * -1);
 	color: var(--ltist-color-ink-soft);
 	font-size: var(--ltist-text-sm);
 }
@@ -1483,10 +1575,28 @@ a:hover {
 		gap: var(--ltist-space-3xl);
 		align-items: start;
 	}
+}
 
-	.ltist-custom__form {
-		padding: var(--ltist-space-xl);
-	}
+/* ---------- Page not found ---------- */
+
+.ltist-lost {
+	padding-block: var(--ltist-section-md);
+}
+
+.ltist-lost h1 {
+	font-size: var(--ltist-text-3xl);
+}
+
+.ltist-lost p {
+	max-width: 46ch;
+	margin-block: var(--ltist-space-md) var(--ltist-space-lg);
+	color: var(--ltist-color-ink-soft);
+}
+
+.ltist-lost__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ltist-space-sm);
 }
 
 /* ---------- Reviews placeholder ---------- */
@@ -1774,12 +1884,66 @@ a:hover {
 }
 
 .ltist-steps li {
+	position: relative;
 	padding-top: var(--ltist-space-md);
-	border-top: 1px solid var(--ltist-color-ink);
+	border-top: 1px solid var(--ltist-color-line);
+	transition: transform 360ms var(--ltist-ease-out);
+}
+
+/* A brick line draws along the top: on hover, and once by itself as the step scrolls into view. */
+.ltist-steps li::before {
+	content: "";
+	position: absolute;
+	top: -2px;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: var(--ltist-color-brick);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 520ms var(--ltist-ease-out);
 }
 
 .ltist-steps h3 {
 	font-size: var(--ltist-text-lg);
+	transition: color var(--ltist-duration) var(--ltist-ease-out);
+}
+
+@media (hover: hover) {
+	.ltist-steps li:hover::before {
+		transform: scaleX(1);
+	}
+
+	.ltist-steps li:hover h3 {
+		color: var(--ltist-color-brick);
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ltist-steps li:hover {
+		transform: translateY(-4px);
+	}
+}
+
+/* Phones have no mouse: the line follows the scrolling instead. */
+@supports (animation-timeline: view()) {
+	@media (hover: none) and (prefers-reduced-motion: no-preference) {
+		.ltist-steps li::before {
+			animation: ltist-draw linear both;
+			animation-timeline: view();
+			animation-range: entry 60% cover 45%;
+		}
+	}
+}
+
+@keyframes ltist-draw {
+	from {
+		transform: scaleX(0);
+	}
+
+	to {
+		transform: scaleX(1);
+	}
 }
 
 .ltist-steps p {
