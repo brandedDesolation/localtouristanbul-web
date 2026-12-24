@@ -47,7 +47,9 @@ final class LTIST_Booking {
 		add_filter( 'woocommerce_order_button_text', array( __CLASS__, 'pay_button' ) );
 		add_filter( 'woocommerce_get_privacy_policy_text', array( __CLASS__, 'privacy' ) );
 		add_filter( 'woocommerce_currency_symbol', array( __CLASS__, 'symbol' ), 10, 2 );
-		add_filter( 'woocommerce_email_recipient_new_order', array( __CLASS__, 'recipient' ) );
+		foreach ( array( 'new_order', 'cancelled_order', 'failed_order' ) as $email ) {
+			add_filter( "woocommerce_email_recipient_$email", array( __CLASS__, 'recipient' ) );
+		}
 
 		add_filter( 'woocommerce_order_item_display_meta_key', array( __CLASS__, 'meta_label' ), 10, 2 );
 		add_filter( 'woocommerce_order_item_display_meta_value', array( __CLASS__, 'meta_value' ), 10, 2 );

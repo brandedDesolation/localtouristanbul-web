@@ -18,7 +18,8 @@
 			"Cancel 30 days or more before the tour and you get it back in full.": "Cancel {cancel_days} days or more before the tour and you get it back in full.",
 			"You pay the rest in cash during the tour.": "You pay the rest in Istanbul at the start of the tour.",
 			"You pay a 25% deposit online when you book and the rest in cash during the tour. Prices are in US dollars.": "You pay a {deposit}% deposit online when you book and the rest in Istanbul at the start of the tour. Prices are in US dollars.",
-			"You get the deposit back in full if you cancel 30 days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>": "You get the deposit back in full if you cancel {cancel_days} days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>"
+			"You get the deposit back in full if you cancel 30 days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>": "You get the deposit back in full if you cancel {cancel_days} days or more before the tour. After that it is not refunded. You can change your booking up to 72 hours before the tour. <a href=\"/terms/#cancellations\">Full terms</a>",
+			"The price covers your guide, vehicle, fuel and parking. Entrance tickets are listed on each tour, so you know before you book.": "The price covers your guide and, on tours by van, the vehicle, fuel and parking. Entrance tickets are listed on each tour, so you know before you book."
 		},
 		"es": {
 			"Pagas el precio completo en línea al reservar. Los precios están en dólares estadounidenses.": "Pagas un depósito del {deposit} % en línea al reservar y el resto en Estambul al empezar el tour. Los precios están en dólares estadounidenses.",
@@ -30,7 +31,8 @@
 			"Si cancelas con 30 días o más de antelación, te lo devolvemos completo.": "Si cancelas con {cancel_days} días o más de antelación, te lo devolvemos completo.",
 			"El resto lo pagas en efectivo durante el tour.": "El resto lo pagas en Estambul al empezar el tour.",
 			"Pagas un depósito del 25 % en línea al reservar y el resto en efectivo durante el tour. Los precios están en dólares estadounidenses.": "Pagas un depósito del {deposit} % en línea al reservar y el resto en Estambul al empezar el tour. Los precios están en dólares estadounidenses.",
-			"Te devolvemos el depósito completo si cancelas con 30 días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>": "Te devolvemos el depósito completo si cancelas con {cancel_days} días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>"
+			"Te devolvemos el depósito completo si cancelas con 30 días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>": "Te devolvemos el depósito completo si cancelas con {cancel_days} días o más de antelación. Después no se reembolsa. Puedes cambiar tu reserva hasta 72 horas antes del tour. <a href=\"/es/condiciones/#cancellations\">Condiciones completas</a>",
+			"El precio incluye guía, vehículo, combustible y aparcamiento. Las entradas se indican en cada tour, para que lo sepas antes de reservar.": "El precio incluye el guía y, en los tours en furgoneta, el vehículo, el combustible y el aparcamiento. Las entradas se indican en cada tour, para que lo sepas antes de reservar."
 		},
 		"de": {
 			"Sie zahlen den vollen Preis online bei der Buchung. Die Preise sind in US-Dollar.": "Sie zahlen bei der Buchung online eine Anzahlung von {deposit} % und den Rest in Istanbul zu Beginn der Tour. Die Preise sind in US-Dollar.",
@@ -42,7 +44,8 @@
 			"Bei Stornierung 30 Tage oder mehr vor der Tour erhalten Sie die Anzahlung vollständig zurück.": "Bei Stornierung {cancel_days} Tage oder mehr vor der Tour erhalten Sie die Anzahlung vollständig zurück.",
 			"Den Rest zahlen Sie während der Tour in bar.": "Den Rest zahlen Sie in Istanbul zu Beginn der Tour.",
 			"Sie zahlen bei der Buchung online eine Anzahlung von 25 % und den Rest während der Tour in bar. Die Preise sind in US-Dollar.": "Sie zahlen bei der Buchung online eine Anzahlung von {deposit} % und den Rest in Istanbul zu Beginn der Tour. Die Preise sind in US-Dollar.",
-			"Sie erhalten die Anzahlung vollständig zurück, wenn Sie 30 Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie {cancel_days} Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>"
+			"Sie erhalten die Anzahlung vollständig zurück, wenn Sie 30 Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>": "Sie erhalten die Anzahlung vollständig zurück, wenn Sie {cancel_days} Tage oder mehr vor der Tour stornieren. Danach wird sie nicht erstattet. Änderungen sind bis 72 Stunden vor der Tour möglich. <a href=\"/de/agb/#cancellations\">Vollständige Bedingungen</a>",
+			"Der Preis umfasst Reiseleitung, Fahrzeug, Treibstoff und Parken. Eintrittskarten stehen bei jeder Tour, damit Sie es vor der Buchung wissen.": "Der Preis umfasst die Reiseleitung und bei Touren mit dem Van auch Fahrzeug, Treibstoff und Parken. Eintrittskarten stehen bei jeder Tour, damit Sie es vor der Buchung wissen."
 		},
 		"pt": {
 			"Você paga o valor total on-line ao reservar. Os preços estão em dólares americanos.": "Você paga um sinal de {deposit}% on-line ao reservar e o restante em Istambul, no início do passeio. Os preços estão em dólares americanos.",
@@ -54,7 +57,8 @@
 			"Se cancelar com 30 dias ou mais de antecedência, você o recebe de volta integralmente.": "Se cancelar com {cancel_days} dias ou mais de antecedência, você o recebe de volta integralmente.",
 			"O restante você paga em dinheiro durante o passeio.": "O restante você paga em Istambul, no início do passeio.",
 			"Você paga um sinal de 25% on-line ao reservar e o restante em dinheiro durante o passeio. Os preços estão em dólares americanos.": "Você paga um sinal de {deposit}% on-line ao reservar e o restante em Istambul, no início do passeio. Os preços estão em dólares americanos.",
-			"Você recebe o sinal de volta integralmente se cancelar com 30 dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>": "Você recebe o sinal de volta integralmente se cancelar com {cancel_days} dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>"
+			"Você recebe o sinal de volta integralmente se cancelar com 30 dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>": "Você recebe o sinal de volta integralmente se cancelar com {cancel_days} dias ou mais de antecedência. Depois disso, ele não é reembolsado. Você pode alterar a reserva até 72 horas antes do passeio. <a href=\"/pt/termos/#cancellations\">Termos completos</a>",
+			"O preço inclui guia, veículo, combustível e estacionamento. Os ingressos são indicados em cada passeio, para você saber antes de reservar.": "O preço inclui o guia e, nos passeios de van, o veículo, o combustível e o estacionamento. Os ingressos são indicados em cada passeio, para você saber antes de reservar."
 		},
 		"ja": {
 			"ご予約時に全額をオンラインでお支払いいただきます。料金は米ドル表示です。": "ご予約時に料金の{deposit}％を前金としてオンラインでお支払いいただき、残金はイスタンブールでツアー開始時にお支払いください。料金は米ドル表示です。",
@@ -66,7 +70,8 @@
 			"ツアーの30日以上前のキャンセルは、前金を全額返金します。": "ツアーの{cancel_days}日以上前のキャンセルは、前金を全額返金します。",
 			"残金はツアー中に現金でお支払いください。": "残金はイスタンブールでツアー開始時にお支払いください。",
 			"ご予約時に料金の25％を前金としてオンラインでお支払いいただき、残金はツアー当日に現金でお支払いください。料金は米ドル表示です。": "ご予約時に料金の{deposit}％を前金としてオンラインでお支払いいただき、残金はイスタンブールでツアー開始時にお支払いください。料金は米ドル表示です。",
-			"ツアーの30日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>": "ツアーの{cancel_days}日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>"
+			"ツアーの30日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>": "ツアーの{cancel_days}日以上前のキャンセルは前金を全額返金します。それ以降は返金されません。予約の変更はツアーの72時間前まで可能です。<a href=\"/ja/terms-ja/#cancellations\">規約の全文</a>",
+			"料金にはガイド、車両、燃料費、駐車料金が含まれます。入場料は各ツアーに明記しているので、予約前に確認できます。": "料金にはガイド料が、バンでのツアーでは車両・燃料費・駐車料金も含まれます。入場料は各ツアーに明記しているので、予約前に確認できます。"
 		}
 	},
 	"seo": {
@@ -397,6 +402,156 @@
 					"4"
 				],
 				"tiers": []
+			}
+		},
+		{
+			"private-istanbul-highlights-tour-one-day-two-continents-european-and-asian-sides-all-must-sees": {
+				"pickup": []
+			},
+			"exclusive-istanbul-shopping-tour-private-vehicle-personal-comfort": {
+				"pickup": []
+			},
+			"timeless-istanbul-a-full-day-guided-journey-with-private-car": {
+				"pickup": []
+			},
+			"private-golden-evenings-in-istanbul-a-summer-cultural-evening-tour": {
+				"pickup": []
+			},
+			"istanbul-private-shopping-tour-with-grand-bazaar-and-spice-bazaar": {
+				"pickup": []
+			},
+			"3-day-vip-private-guided-tour-in-istanbul": {
+				"pickup": []
+			},
+			"discover-istanbul-in-2-days-culture-cuisine-hidden-gems": {
+				"pickup": []
+			},
+			"incredible-turkiye-in-11-days-east-meets-west-in-style": {
+				"pickup": []
+			},
+			"exploring-turkiye-a-two-week-adventure-of-a-lifetime": {
+				"pickup": []
+			},
+			"cultural-highlights-of-istanbul": {
+				"stops": [
+					{
+						"title": "German Fountain",
+						"text": "A gift from the German emperor Wilhelm II, on Sultanahmet Square."
+					},
+					{
+						"title": "Hippodrome",
+						"text": "Chariot races and emperors on what is now Sultanahmet Square."
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Its Ottoman history, architecture and İznik tiles."
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Entry ticket not included; your guide helps you buy it on site."
+					},
+					{
+						"title": "Basilica Cistern",
+						"text": "Marble columns and the two Medusa heads underground. Ticket not included."
+					},
+					{
+						"title": "Sultanahmet",
+						"text": "The streets around the monuments."
+					},
+					{
+						"title": "Topkapı Palace",
+						"text": ""
+					},
+					{
+						"title": "Grand Bazaar",
+						"text": "Over 4,000 shops under one roof."
+					},
+					{
+						"title": "Spice Bazaar",
+						"text": ""
+					},
+					{
+						"title": "Eminönü",
+						"text": "The waterfront in front of the New Mosque."
+					}
+				],
+				"spoken": []
+			},
+			"complete-istanbul-experience-all-inclusive-no-hidden-fees": {
+				"stops": [
+					{
+						"title": "German Fountain",
+						"text": "A gift from the German emperor Wilhelm II, on Sultanahmet Square."
+					},
+					{
+						"title": "Sultanahmet Square",
+						"text": "The square between the Blue Mosque and Hagia Sophia."
+					},
+					{
+						"title": "Blue Mosque",
+						"text": "Its Ottoman history, architecture and İznik tiles."
+					},
+					{
+						"title": "Photo stop",
+						"text": "From the terrace of the Seven Hills Hotel, with the Blue Mosque, Hagia Sophia and the Bosphorus in view."
+					},
+					{
+						"title": "Hagia Sophia",
+						"text": "Ticket included."
+					},
+					{
+						"title": "Spice Bazaar",
+						"text": ""
+					},
+					{
+						"title": "Lunch at the Galata Bridge",
+						"text": "Starters, salad, a main course and fruit at a fish restaurant. You choose fish, meatballs, chicken or a vegetarian dish."
+					},
+					{
+						"title": "Bosphorus boat tour",
+						"text": "Ticket included."
+					},
+					{
+						"title": "Eminönü",
+						"text": "The waterfront in front of the New Mosque."
+					}
+				]
+			},
+			"full-day-private-yacht-experience-swim-explore-princes-islands": {
+				"stops": [
+					{
+						"title": "Hotel pickup",
+						"text": "By van to the marina."
+					},
+					{
+						"title": "Bosphorus cruise",
+						"text": "Palaces, mosques and bridges on both shores."
+					},
+					{
+						"title": "First swim",
+						"text": "The yacht anchors in a quiet bay."
+					},
+					{
+						"title": "Büyükada or Heybeliada",
+						"text": "Free time on the island, on foot or by bike."
+					},
+					{
+						"title": "Lunch (optional)",
+						"text": "On board or at a seafood restaurant on the island."
+					},
+					{
+						"title": "Way back",
+						"text": "Another swim, or time on deck."
+					}
+				],
+				"included": [
+					"Private yacht with crew",
+					"Hotel pickup by van"
+				],
+				"meeting": [
+					"We pick you up at your hotel and drive you to the marina.",
+					"You choose the start time, from 8:00."
+				]
 			}
 		}
 	],

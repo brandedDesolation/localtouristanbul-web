@@ -27,12 +27,13 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 - Pages for the iyzico application in five languages, on the test site: contact, about, payment logos in the footer and under the pay button, and drafts for the three legal pages.
 - 25% deposit online and the rest at the start of the tour, with the cancellation rule: tour page, checkout, order, emails, order list and FAQ, in five languages. On the test site; ordered only on a throwaway copy with the test payment, not with iyzico.
 - Home page: guides with their short bios, TÜRSAB licence under the trip finder, own photos for cruise and layover, less empty space under the first screen. Sharper cover photo on tour pages.
+- Full check on 2026-12-24 on a throwaway copy: all 187 pages in five languages, every tour field against Bókun, test orders in five languages, email subjects, accessibility, phone weight, and search engine settings in production mode. What it found is fixed; not checked with real iyzico payments.
 - The privacy line at checkout, which was missing in every language but English.
 
 ## Next
 
 1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
-2. Deploy the 13-day programme of the Two-Week Adventure and the three group prices of Private Shopping (`wp ltist import`, `languages`). The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
+2. Deploy the 13-day programme of the Two-Week Adventure, the three group prices of Private Shopping and the fixes of the full check (`wp ltist import`, `languages`). The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
 3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 7 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
@@ -46,6 +47,8 @@ From the client:
 - iyzico: open the account, collect the documents, ask about approval time, sandbox access, US dollar payments, and whether they can review a site on a temporary address.
 - Consent that iyzico pays out in Turkish lira.
 - KEP address: the accountant is preparing it; it needs documents and a visit to the post office, so it may take a while. The iyzico application comes after it.
+- Multi-day Türkiye tours: online or by message, and how many days ahead (see Open in `decisions.md`). For the 13-day tour: are museum tickets included?
+- Which months do Golden Evenings (a summer tour) and the yacht day with swimming run? The calendar takes them all year.
 - Not urgent: is lunch included in Highlights, Timeless, Exclusive Shopping and the 2-day tour? Reviews: one is in `docs/reviews.md`; İpek looks for its source and for the others. The client has open accounts on Airbnb, Viator and ToursByLocals or a similar site, and tours on GetYourGuide. They then go on the home page and the tour pages.
 - TÜRSAB digital verification (DDS): the agency applies at https://www.tursab.org.tr/dijital-dogrulama-sistemi-dds and gets a logo that guests can click. It only works on the approved domain, so apply for localtouristanbul.com. Whether it is required by law is not checked. The client is looking into it (2026-12-24); the old site does not show the logo.
 - Instagram: the site links to @ramsesezar, as the old site does. Is there an account in the name of the agency?
@@ -76,7 +79,7 @@ If iyzico is not ready by the deadline, the site can open without online payment
 - GoDaddy's own draft at `/privacy/` became our privacy draft in English; its generic text is only in the backup.
 - GoDaddy added its own privacy page. It is a draft on purpose, because its text does not fit.
 - Outgoing SMTP is blocked on the host, and its outgoing address changes.
-- Translations: edit `languages/localtour-*.po`, then run `wp i18n make-mo`. The files in `data/` are only read by the first import. Content is edited in the admin.
+- Translations: edit `languages/localtour-*.po`, then run `wp i18n make-mo`. The files in `data/` fill a new site; changes to existing tours need a round in `data/updates.json`, which leaves edited content alone. Content is edited in the admin.
 - Third-party plugins on the test site stay on tested versions. Do not update them without testing.
 - Database backups of the local site are in LocalWP's site folder under `backups/`. The state of the test site before the setup is in the home folder of the SSH user.
 

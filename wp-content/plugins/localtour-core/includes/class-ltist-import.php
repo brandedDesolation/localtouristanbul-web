@@ -12,7 +12,7 @@ final class LTIST_Import {
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
 	/** Number of rounds under "tours" in data/updates.json. A tour remembers how many it has had. */
-	const ROUNDS = 4;
+	const ROUNDS = 5;
 
 	/** Sections that came to the home page later => in which round. */
 	const ADDED = array(
@@ -183,6 +183,11 @@ final class LTIST_Import {
 			$text                       = $element['settings']['text'] ?? '';
 			if ( str_starts_with( $type, 'ltist-' ) && is_string( $text ) && isset( $texts[ $text ] ) ) {
 				$elements[ $i ]['settings']['text'] = $texts[ $text ];
+			}
+			foreach ( 'ltist-why' === $type ? (array) ( $element['settings']['points'] ?? array() ) : array() as $n => $point ) {
+				if ( isset( $texts[ $point['text'] ?? '' ] ) ) {
+					$elements[ $i ]['settings']['points'][ $n ]['text'] = $texts[ $point['text'] ];
+				}
 			}
 			foreach ( in_array( $type, array( 'ltist-faq', 'ltist-band', 'ltist-steps' ), true ) ? (array) ( $element['settings']['items'] ?? array() ) : array() as $n => $item ) {
 				foreach ( array( 'answer', 'title', 'text' ) as $key ) {
@@ -372,6 +377,7 @@ final class LTIST_Import {
 			'_ltist_duration'      => $tour['duration'],
 			'_ltist_duration_unit' => $tour['unit'],
 			'_ltist_pickup'        => $tour['pickup'],
+			'_ltist_spoken'        => $tour['spoken'] ?? '',
 			'_ltist_price_basis'   => $tour['basis'],
 			'_ltist_group_max'     => $tour['group_max'] ? $tour['group_max'] : '',
 			'_ltist_extra'         => $tour['extra'] ? $tour['extra'] : '',

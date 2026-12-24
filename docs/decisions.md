@@ -49,7 +49,8 @@
 - 2026-12-24 Programmes, start times and meeting points also come from the public Bókun data of the old site's booking window (no login needed). A time per stop is only shown where the client's own listings give one.
 - 2026-12-24 The Two-Week Adventure takes 13 days, as in its programme (client). The old site and Bókun still say 15.
 - 2026-12-24 Private Shopping: US$245 up to 4 guests, US$285 up to 8 (Mercedes Sprinter), US$335 up to 15 (minibus), from the client's own Tripadvisor listing. All three can be booked online; larger groups send a message. Replaces the entry above that drops US$285 and US$335.
+- 2026-12-24 A tour can name its own languages on the product screen. Cultural Highlights is in English only, as in the client's listings; all others show the languages of our guides.
 
 ## Open
 
-1. Multi-day Türkiye tours: bookable online or inquiry-only.
+1. Multi-day Türkiye tours (11 and 13 days): bookable online or inquiry-only, and how many days ahead? Today the calendar takes them from tomorrow on, with a 25% deposit.

@@ -18,7 +18,7 @@ $ltist_social = array_filter(
 		'YouTube'   => ltist_company( 'youtube' ),
 	)
 );
-if ( class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) && ( is_cart() || is_checkout() || is_account_page() ) ) ) {
+if ( ltist_has_custom_form() ) {
 	LTIST_Requests::form();
 }
 ?>

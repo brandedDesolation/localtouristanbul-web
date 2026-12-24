@@ -27,6 +27,7 @@ $ltist_email    = ltist_company( 'email' );
 $ltist_duration = LTIST_Tours::duration( $ltist_tour );
 $ltist_group    = LTIST_Tours::group( $ltist_tour );
 $ltist_spoken   = 'no' === $ltist_tour->get_meta( '_ltist_guide' ) ? '' : LTIST_Guides::languages();
+$ltist_only     = $ltist_spoken ? (string) $ltist_tour->get_meta( '_ltist_spoken' ) : '';
 $ltist_vehicle  = 'yes' === $ltist_tour->get_meta( '_ltist_vehicle' );
 $ltist_stops    = LTIST_Tours::rows( $ltist_tour, '_ltist_stops' );
 $ltist_faq      = LTIST_Tours::rows( $ltist_tour, '_ltist_faq' );
@@ -96,7 +97,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 			</ol>
 		</nav>
 
-		<ul class="ltist-gallery" data-count="<?php echo esc_attr( min( 5, count( $ltist_photos ) ) ); ?>" aria-label="<?php esc_attr_e( 'Tour photos', 'localtour' ); ?>">
+		<ul class="ltist-gallery" tabindex="0" data-count="<?php echo esc_attr( min( 5, count( $ltist_photos ) ) ); ?>" aria-label="<?php esc_attr_e( 'Tour photos', 'localtour' ); ?>">
 			<?php foreach ( array_slice( $ltist_photos, 0, 5 ) as $ltist_i => $ltist_photo ) : ?>
 				<li>
 					<?php
@@ -136,7 +137,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 					<?php endif; ?>
 					<?php if ( $ltist_spoken ) : ?>
 						<?php /* translators: %s: languages, e.g. English, Spanish. */ ?>
-						<span><?php ltist_icon( 'i-lang' ); ?><?php echo esc_html( sprintf( __( '%s; other languages on request', 'localtour' ), $ltist_spoken ) ); ?></span>
+						<span><?php ltist_icon( 'i-lang' ); ?><?php echo esc_html( $ltist_only ? $ltist_only : sprintf( __( '%s; other languages on request', 'localtour' ), $ltist_spoken ) ); ?></span>
 					<?php endif; ?>
 					<?php if ( $ltist_tour->get_meta( '_ltist_pickup' ) ) : ?>
 						<span><?php ltist_icon( 'i-pin' ); ?><?php echo esc_html( $ltist_tour->get_meta( '_ltist_pickup' ) ); ?></span>

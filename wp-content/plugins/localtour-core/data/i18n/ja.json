@@ -160,7 +160,7 @@
 							},
 							{
 								"title": "明朗会計",
-								"text": "料金にはガイド、車両、燃料費、駐車料金が含まれます。入場料は各ツアーに明記しているので、予約前に確認できます。"
+								"text": "料金にはガイド料が、バンでのツアーでは車両・燃料費・駐車料金も含まれます。入場料は各ツアーに明記しているので、予約前に確認できます。"
 							}
 						]
 					}
@@ -912,6 +912,9 @@
 		"Day 13: departure": "13日目：出発",
 		"Transfer to the airport.": "空港へ送迎します。",
 		"Groups of 5 to 8 travel in a Mercedes Sprinter, groups of 9 to 15 in a minibus.": "5～8名様はメルセデス・スプリンター、9～15名様はミニバスでご案内します。",
-		"More than 15 guests? Message us and we send you the price.": "16名以上の場合はご連絡ください。料金をお知らせします。"
+		"More than 15 guests? Message us and we send you the price.": "16名以上の場合はご連絡ください。料金をお知らせします。",
+		"Your guide introduces you to Turkish food, and you can try some if you like.": "ガイドがトルコ料理をご紹介します。ご希望でしたらお試しください。",
+		"The first courtyard, and the history of the Ottoman Empire.": "第一の中庭とオスマン帝国の歴史。",
+		"English": "英語"
 	}
 }

@@ -160,7 +160,7 @@
 							},
 							{
 								"title": "Sem taxas ocultas",
-								"text": "O preço inclui guia, veículo, combustível e estacionamento. Os ingressos são indicados em cada passeio, para você saber antes de reservar."
+								"text": "O preço inclui o guia e, nos passeios de van, o veículo, o combustível e o estacionamento. Os ingressos são indicados em cada passeio, para você saber antes de reservar."
 							}
 						]
 					}
@@ -912,6 +912,9 @@
 		"Day 13: departure": "Dia 13: partida",
 		"Transfer to the airport.": "Traslado ao aeroporto.",
 		"Groups of 5 to 8 travel in a Mercedes Sprinter, groups of 9 to 15 in a minibus.": "Grupos de 5 a 8 viajam em um Mercedes Sprinter; grupos de 9 a 15, em um micro-ônibus.",
-		"More than 15 guests? Message us and we send you the price.": "Mais de 15 pessoas? Escreva para nós e enviamos o preço."
+		"More than 15 guests? Message us and we send you the price.": "Mais de 15 pessoas? Escreva para nós e enviamos o preço.",
+		"Your guide introduces you to Turkish food, and you can try some if you like.": "Seu guia apresenta a culinária turca e, se quiser, você pode provar.",
+		"The first courtyard, and the history of the Ottoman Empire.": "O primeiro pátio e a história do Império Otomano.",
+		"English": "Inglês"
 	}
 }

@@ -174,7 +174,7 @@ final class LTIST_Import_Languages {
 			$tour->set_slug( $texts['slug'] );
 			$tour->set_description( self::paragraphs( $source->get_description() ) );
 			$tour->update_meta_data( '_ltist_tagline', $texts['tagline'] );
-			foreach ( array( 'label', 'pickup' ) as $key ) {
+			foreach ( array( 'label', 'pickup', 'spoken' ) as $key ) {
 				$tour->update_meta_data( "_ltist_$key", self::text( (string) $source->get_meta( "_ltist_$key" ) ) );
 			}
 			foreach ( array( 'included', 'excluded', 'meeting', 'bring', 'know' ) as $key ) {

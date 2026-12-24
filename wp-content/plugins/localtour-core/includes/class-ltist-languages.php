@@ -331,6 +331,7 @@ final class LTIST_Languages {
 
 		self::$agency_email = ! $guest;
 		self::$switched[]   = switch_to_locale( $language ? $language->locale : pll_default_language( 'locale' ) );
+		$email->init_settings(); // WooCommerce keeps the subject and heading of the email it sent before, in that guest's language.
 		return false;
 	}
 

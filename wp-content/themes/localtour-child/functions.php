@@ -291,3 +291,21 @@ function ltist_backup_number() {
 	);
 	echo '</p>';
 }
+
+/** Whether the footer of this page has the custom tour form. Cart, checkout and account pages do not. */
+function ltist_has_custom_form() {
+	return class_exists( 'LTIST_Requests' ) && ! ( function_exists( 'is_checkout' ) && ( is_cart() || is_checkout() || is_account_page() ) );
+}
+
+/**
+ * On pages without the form, "Custom tour" in the menu opens the form on the home page.
+ *
+ * @param array $atts Attributes of a menu link.
+ */
+function ltist_custom_tour_link( $atts ) {
+	if ( '#custom-tour' === ( $atts['href'] ?? '' ) && ! ltist_has_custom_form() ) {
+		$atts['href'] = ( class_exists( 'LTIST_Languages' ) ? LTIST_Languages::home() : home_url( '/' ) ) . '#custom-tour';
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'ltist_custom_tour_link' );

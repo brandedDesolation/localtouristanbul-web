@@ -41,6 +41,7 @@ final class LTIST_Tours {
 				),
 			),
 			'_ltist_pickup'        => array( __( 'Pickup', 'localtour' ), 'text' ),
+			'_ltist_spoken'        => array( __( 'Tour languages, if not all languages of our guides', 'localtour' ), 'text' ),
 			'_ltist_guide'         => array(
 				__( 'With a guide', 'localtour' ),
 				array(

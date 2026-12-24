@@ -160,7 +160,7 @@
 							},
 							{
 								"title": "Sin costes ocultos",
-								"text": "El precio incluye guía, vehículo, combustible y aparcamiento. Las entradas se indican en cada tour, para que lo sepas antes de reservar."
+								"text": "El precio incluye el guía y, en los tours en furgoneta, el vehículo, el combustible y el aparcamiento. Las entradas se indican en cada tour, para que lo sepas antes de reservar."
 							}
 						]
 					}
@@ -912,6 +912,9 @@
 		"Day 13: departure": "Día 13: salida",
 		"Transfer to the airport.": "Traslado al aeropuerto.",
 		"Groups of 5 to 8 travel in a Mercedes Sprinter, groups of 9 to 15 in a minibus.": "Los grupos de 5 a 8 viajan en un Mercedes Sprinter y los de 9 a 15, en un minibús.",
-		"More than 15 guests? Message us and we send you the price.": "¿Sois más de 15? Escríbenos y te enviamos el precio."
+		"More than 15 guests? Message us and we send you the price.": "¿Sois más de 15? Escríbenos y te enviamos el precio.",
+		"Your guide introduces you to Turkish food, and you can try some if you like.": "Tu guía te presenta la cocina turca y, si quieres, puedes probarla.",
+		"The first courtyard, and the history of the Ottoman Empire.": "El primer patio y la historia del Imperio otomano.",
+		"English": "Inglés"
 	}
 }
