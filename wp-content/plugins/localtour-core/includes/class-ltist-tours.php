@@ -68,6 +68,7 @@ final class LTIST_Tours {
 			'_ltist_child_price'   => array( __( 'Price per child (US$), if children pay less', 'localtour' ), 'number' ),
 			'_ltist_child_ages'    => array( __( 'Ages that count as a child, e.g. 3–17', 'localtour' ), 'text' ),
 			'_ltist_extra'         => array( __( 'Each guest above that, paid during the tour (US$). Empty = no more guests', 'localtour' ), 'number' ),
+			'_ltist_video'         => array( __( 'YouTube video. For a part of it add ?t=260&end=390 (seconds) to the link', 'localtour' ), 'text' ),
 		);
 	}
 

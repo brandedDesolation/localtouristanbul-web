@@ -821,3 +821,12 @@ msgstr "気球を背に野原で乾杯するお客様"
 
 msgid "A group in front of a Roman gate in the evening"
 msgstr "夜のローマ時代の門の前に立つグループ"
+
+msgid "Video"
+msgstr "動画"
+
+msgid "Play video: %s"
+msgstr "動画を再生：%s"
+
+msgid "A cruise ship at Galataport in the evening"
+msgstr "夕暮れのガラタポートに停泊するクルーズ船"

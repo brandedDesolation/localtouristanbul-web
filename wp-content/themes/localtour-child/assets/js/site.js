@@ -59,6 +59,25 @@
 		});
 	}
 
+	/* ---------- Videos: YouTube is loaded only after a click ---------- */
+
+	document.querySelectorAll('[data-ltist-video]').forEach(function (link) {
+		link.addEventListener('click', function (e) {
+			if (e.ctrlKey || e.metaKey || e.shiftKey) {
+				return;
+			}
+			e.preventDefault();
+			var frame = document.createElement('iframe');
+			frame.src = link.getAttribute('data-ltist-video');
+			frame.title = link.getAttribute('data-title');
+			frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			frame.referrerPolicy = 'strict-origin-when-cross-origin'; // The player refuses to start without a referrer.
+			frame.className = 'ltist-video';
+			link.replaceWith(frame);
+			frame.focus();
+		});
+	});
+
 	/* ---------- Carousel buttons ---------- */
 	/* Prev/next buttons sit in the section head: <div data-ltist-controls="<track id>">. */
 

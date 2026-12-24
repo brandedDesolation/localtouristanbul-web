@@ -827,3 +827,12 @@ msgstr "Gäste stoßen auf einem Feld an, dahinter Ballons"
 
 msgid "A group in front of a Roman gate in the evening"
 msgstr "Eine Gruppe am Abend vor einem römischen Tor"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Play video: %s"
+msgstr "Video abspielen: %s"
+
+msgid "A cruise ship at Galataport in the evening"
+msgstr "Ein Kreuzfahrtschiff am Galataport am Abend"

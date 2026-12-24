@@ -261,6 +261,24 @@
 					}
 				},
 				{
+					"widget": "ltist-videos",
+					"settings": {
+						"title": "Videos",
+						"items": [
+							{
+								"title": "Tipps zur Ankunft am Galataport",
+								"link": "https://youtu.be/2BzxaoqEba4",
+								"image": "@port-evening"
+							},
+							{
+								"title": "Ankunft in Istanbul: ein Wegweiser",
+								"link": "https://youtu.be/B-bPdWh5P1Y",
+								"image": "@rooftop"
+							}
+						]
+					}
+				},
+				{
 					"widget": "ltist-faq",
 					"settings": {
 						"title": "Häufige Fragen",

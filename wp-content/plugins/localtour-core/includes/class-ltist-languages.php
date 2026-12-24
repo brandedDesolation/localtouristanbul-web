@@ -24,6 +24,7 @@ final class LTIST_Languages {
 		'_ltist_child_price',
 		'_ltist_child_ages',
 		'_ltist_extra',
+		'_ltist_video',
 	);
 
 	/** Settings with text guests read. Translated under Languages > Translations. */

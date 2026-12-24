@@ -261,6 +261,24 @@
 					}
 				},
 				{
+					"widget": "ltist-videos",
+					"settings": {
+						"title": "Vídeos",
+						"items": [
+							{
+								"title": "Consejos para llegar a Galataport",
+								"link": "https://youtu.be/2BzxaoqEba4",
+								"image": "@port-evening"
+							},
+							{
+								"title": "Guía para llegar a Estambul",
+								"link": "https://youtu.be/B-bPdWh5P1Y",
+								"image": "@rooftop"
+							}
+						]
+					}
+				},
+				{
 					"widget": "ltist-faq",
 					"settings": {
 						"title": "Preguntas frecuentes",

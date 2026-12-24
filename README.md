@@ -20,6 +20,10 @@ Contact and company details are edited in the admin under Settings > Local Tour.
 
 The deposit in percent and the days for free cancellation are one field each. Texts use them as `{deposit}` and `{cancel_days}`, in the settings and in our Elementor widgets, so a change shows everywhere and in every language. The terms page and the legal pages are written by hand.
 
+## Videos
+
+Paste a YouTube link into the "Videos" widget, or into the video field on the product screen of the English tour. For a part of a video add `?t=260&end=390` (seconds). Embedding has to be allowed for the video in YouTube Studio.
+
 ## Updating a site
 
 After deploying code that brings new pages, run these on the site. They add what is missing, bring unedited answers on the home page up to date (`data/updates.json`) and leave edited content alone:

@@ -57,6 +57,7 @@ $ltist_sections = array_filter(
 	array(
 		'overview'     => $ltist_tour->get_description() ? __( 'Overview', 'localtour' ) : '',
 		'itinerary'    => $ltist_stops ? __( 'Itinerary', 'localtour' ) : '',
+		'video'        => LTIST_Video::id( (string) $ltist_tour->get_meta( '_ltist_video' ) ) ? __( 'Video', 'localtour' ) : '',
 		'included'     => $ltist_included || $ltist_excluded ? __( 'What’s included', 'localtour' ) : '',
 		'pickup'       => $ltist_meeting ? __( 'Meeting and pickup', 'localtour' ) : '',
 		'bring'        => $ltist_bring ? __( 'What to bring', 'localtour' ) : '',
@@ -193,6 +194,13 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 								</li>
 							<?php endforeach; ?>
 						</ol>
+					</section>
+				<?php endif; ?>
+
+				<?php if ( isset( $ltist_sections['video'] ) ) : ?>
+					<section id="video" class="ltist-tour__video" aria-labelledby="video-title">
+						<h2 id="video-title"><?php echo esc_html( $ltist_sections['video'] ); ?></h2>
+						<?php LTIST_Video::show( (string) $ltist_tour->get_meta( '_ltist_video' ), $ltist_name, (int) $ltist_tour->get_image_id() ); ?>
 					</section>
 				<?php endif; ?>
 

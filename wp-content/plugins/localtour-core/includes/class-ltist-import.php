@@ -11,6 +11,13 @@ final class LTIST_Import {
 
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
+	/** Sections that came to the home page later => in which round. */
+	const ADDED = array(
+		'ltist-steps'  => 1,
+		'ltist-photos' => 1,
+		'ltist-videos' => 2,
+	);
+
 	/** Photos of the tour pages as name => photo and alt text. */
 	private static array $photos = array();
 
@@ -34,6 +41,7 @@ final class LTIST_Import {
 			self::guide( $guide, $i + 1 );
 		}
 		self::prices( $data['tours'] );
+		self::videos( $data['tour_videos'] );
 		self::vehicle( $data['tour_photos']['vehicle'] );
 		self::page( (int) get_option( 'page_on_front' ), 'Home page', $data['home'], $data['photos'] );
 		foreach ( array(
@@ -171,6 +179,19 @@ final class LTIST_Import {
 			}
 		}
 		return $elements;
+	}
+
+	/** First videos of the tour pages, as tour => YouTube link. A tour that has had a video before is left alone. */
+	private static function videos( array $videos ): void {
+		foreach ( $videos as $slug => $link ) {
+			$post = get_page_by_path( $slug, OBJECT, 'product' );
+			$tour = $post ? wc_get_product( $post->ID ) : null;
+			if ( $tour && ! $tour->meta_exists( '_ltist_video' ) ) {
+				$tour->update_meta_data( '_ltist_video', $link );
+				$tour->save();
+				WP_CLI::log( 'Video added: ' . $tour->get_name() );
+			}
+		}
 	}
 
 	/** Drop texts that were saved with the settings while they were our default, so that the new default shows. */
@@ -452,7 +473,7 @@ final class LTIST_Import {
 	}
 
 	/**
-	 * Put "How it works" and the photo row into a home page made before they existed. Runs once per page,
+	 * Put the sections of ADDED into a home page made before they existed. Each runs once per page,
 	 * so a section the client removes does not come back.
 	 *
 	 * @param int   $page     Page ID.
@@ -460,16 +481,17 @@ final class LTIST_Import {
 	 */
 	public static function add_sections( int $page, array $sections ): void {
 		$elements = json_decode( (string) get_post_meta( $page, '_elementor_data', true ), true );
-		if ( ! $page || empty( $elements[0]['elements'] ) || get_post_meta( $page, '_ltist_sections', true ) ) {
+		if ( ! $page || empty( $elements[0]['elements'] ) ) {
 			return;
 		}
+		$done = (int) get_post_meta( $page, '_ltist_sections', true );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$photos = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true )['photos'];
 		$before = '';
 		$added  = false;
 		foreach ( $sections as $section ) {
 			$types = array_map( static fn( array $element ): string => (string) ( $element['widgetType'] ?? '' ), $elements[0]['elements'] );
-			if ( in_array( $section['widget'], array( 'ltist-steps', 'ltist-photos' ), true ) && ! in_array( $section['widget'], $types, true ) ) {
+			if ( ( self::ADDED[ $section['widget'] ] ?? 0 ) > $done && ! in_array( $section['widget'], $types, true ) ) {
 				$at = array_search( $before, $types, true );
 				array_splice( $elements[0]['elements'], false === $at ? count( $types ) : $at + 1, 0, self::widgets( array( $section ), $photos ) );
 				$added = true;
@@ -481,7 +503,7 @@ final class LTIST_Import {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 			WP_CLI::log( 'Sections added: ' . get_the_title( $page ) );
 		}
-		update_post_meta( $page, '_ltist_sections', 1 );
+		update_post_meta( $page, '_ltist_sections', max( self::ADDED ) );
 	}
 
 	/** Replace "@name" with the photo, and give repeater rows the id Elementor needs. */

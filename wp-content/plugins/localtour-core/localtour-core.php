@@ -24,6 +24,7 @@ require_once LTIST_PATH . 'includes/class-ltist-company.php';
 require_once LTIST_PATH . 'includes/class-ltist-languages.php';
 require_once LTIST_PATH . 'includes/class-ltist-legal.php';
 require_once LTIST_PATH . 'includes/class-ltist-images.php';
+require_once LTIST_PATH . 'includes/class-ltist-video.php';
 require_once LTIST_PATH . 'includes/class-ltist-tours.php';
 require_once LTIST_PATH . 'includes/class-ltist-guides.php';
 require_once LTIST_PATH . 'includes/class-ltist-requests.php';

@@ -1670,6 +1670,14 @@
 		"gate": {
 			"photo": "59cfe346-21f4-419b-aac0-74e53f985527.jpeg",
 			"alt": "A group in front of a Roman gate in the evening"
+		},
+		"port-evening": {
+			"photo": "025de0ed-1642-49d2-a39b-78eec737d2d0.jpg",
+			"alt": "A cruise ship at Galataport in the evening"
+		},
+		"rooftop": {
+			"photo": "b79a1045-0998-4355-8967-18dc51cd579d.jpeg",
+			"alt": "Carpets and cushions on a rooftop above the Golden Horn"
 		}
 	},
 	"home": [
@@ -1801,6 +1809,24 @@
 					},
 					{
 						"image": "@gate"
+					}
+				]
+			}
+		},
+		{
+			"widget": "ltist-videos",
+			"settings": {
+				"title": "Videos",
+				"items": [
+					{
+						"title": "Galataport arrival tips",
+						"link": "https://youtu.be/2BzxaoqEba4",
+						"image": "@port-evening"
+					},
+					{
+						"title": "Istanbul arrival guide",
+						"link": "https://youtu.be/B-bPdWh5P1Y",
+						"image": "@rooftop"
 					}
 				]
 			}
@@ -2247,5 +2273,9 @@
 		"text": "Questions about a tour or a booking? Write to us on WhatsApp, call or send an email. For a tour of your own, use the form below.",
 		"channels": "WhatsApp, phone and email",
 		"company": "Company details"
+	},
+	"tour_videos": {
+		"istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests": "https://youtu.be/2BzxaoqEba4",
+		"istanbul-private-shore-excursion-city-highlights-by-luxury-van": "https://youtu.be/2BzxaoqEba4"
 	}
 }
