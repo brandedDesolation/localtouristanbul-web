@@ -33,4 +33,6 @@ Two profiles of Istanbul guides called Hakan who present themselves as historian
 - ToursByLocals, "Hakan Ç.", 54 reviews: https://www.toursbylocals.com/tour-guides/turkiye/istanbul/guide-profile/hakan-c-664d21ff96689af3433535f3
 - Withlocals, "Hakan", 76 to 79 reviews: https://www.withlocals.com/host/hakancd0778ec93/
 
+Bókun knows the agency as "BAL TOURISM". Tripadvisor has a "BAL TUR" in Istanbul with layover and cruise tours, without reviews in a search on 2026-12-24; not confirmed as ours: https://www.tripadvisor.com/Attraction_Review-g293974-d17738058-Reviews-BAL_TUR-Istanbul.html
+
 The client says there are hundreds of reviews on several platforms. No links or numbers yet.

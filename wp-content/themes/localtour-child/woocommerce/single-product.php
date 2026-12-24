@@ -67,6 +67,19 @@ $ltist_sections = array_filter(
 	)
 );
 
+// Short labels keep the section menu on one line. "What to bring" sits right above "Good to know".
+$ltist_nav = array_replace(
+	array_diff_key( $ltist_sections, $ltist_know ? array( 'bring' => '' ) : array() ),
+	array_intersect_key(
+		array(
+			'included'     => __( 'Included', 'localtour' ),
+			'pickup'       => __( 'Pickup', 'localtour' ),
+			'cancellation' => __( 'Cancellation', 'localtour' ),
+		),
+		$ltist_sections
+	)
+);
+
 WC()->structured_data->generate_product_data( $ltist_tour );
 ?>
 <main id="content">
@@ -135,7 +148,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 
 			<div class="ltist-tour__body">
 				<ul class="ltist-tour__nav" aria-label="<?php esc_attr_e( 'On this page', 'localtour' ); ?>">
-					<?php foreach ( $ltist_sections as $ltist_id => $ltist_label ) : ?>
+					<?php foreach ( $ltist_nav as $ltist_id => $ltist_label ) : ?>
 						<li><a href="#<?php echo esc_attr( $ltist_id ); ?>"><?php echo esc_html( $ltist_label ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
@@ -307,8 +320,11 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 						<?php if ( ltist_company( 'cancel_short' ) ) : ?>
 							<li><?php ltist_icon( 'i-check' ); ?><?php echo esc_html( ltist_company( 'cancel_short' ) ); ?></li>
 						<?php endif; ?>
+						<?php if ( ltist_company( 'licence_no' ) ) : ?>
+							<?php /* translators: %s: licence number. */ ?>
+							<li><?php ltist_icon( 'i-shield' ); ?><?php echo esc_html( sprintf( __( 'TÜRSAB A Group licence %s', 'localtour' ), ltist_company( 'licence_no' ) ) ); ?></li>
+						<?php endif; ?>
 					</ul>
-					<button class="ltist-link-arrow ltist-booking__pdf" type="button" data-ltist-print><?php ltist_icon( 'i-download' ); ?><?php esc_html_e( 'Save tour details as PDF', 'localtour' ); ?></button>
 					<p class="ltist-booking__ask">
 						<?php
 						printf(

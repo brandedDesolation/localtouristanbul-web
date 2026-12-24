@@ -852,3 +852,9 @@ msgstr "Página no encontrada"
 
 msgid "This address does not exist, or the page has moved. Our tours are one click away."
 msgstr "Esta dirección no existe o la página ha cambiado de lugar. Nuestros tours están a un clic."
+
+msgid "Pickup"
+msgstr "Recogida"
+
+msgid "Cancellation"
+msgstr "Cancelación"

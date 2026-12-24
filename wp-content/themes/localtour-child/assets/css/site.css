@@ -610,6 +610,17 @@ a:hover {
 	font-size: var(--ltist-text-sm);
 }
 
+.ltist-licence {
+	display: flex;
+	align-items: center;
+	gap: var(--ltist-space-xs);
+}
+
+.ltist-licence .ltist-icon {
+	flex: none;
+	color: var(--ltist-color-sea);
+}
+
 .ltist-hero-split__licence {
 	margin-top: var(--ltist-space-xs);
 	font-size: var(--ltist-text-sm);
@@ -1148,18 +1159,9 @@ a:hover {
 
 @media (min-width: 48rem) {
 	.ltist-band__grid {
-		grid-template-columns: 1.2fr 1fr;
-		gap: var(--ltist-space-2xl);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--ltist-space-xl);
 		align-items: start;
-	}
-
-	/* Uneven pair: the cruise photo is taller, the layover card sits lower. */
-	.ltist-feature:first-child img {
-		aspect-ratio: 5 / 4;
-	}
-
-	.ltist-feature:last-child {
-		margin-top: var(--ltist-space-3xl);
 	}
 }
 
@@ -1282,7 +1284,6 @@ a:hover {
 	:is(.ltist-guides--page, .ltist-guides--wide) .ltist-guide__link {
 		grid-template-columns: 11rem minmax(0, 1fr);
 		gap: var(--ltist-space-lg);
-		align-items: center;
 	}
 }
 
@@ -2530,11 +2531,6 @@ a:hover {
 	margin-top: var(--ltist-space-xs);
 }
 
-.ltist-booking__pdf {
-	font-size: var(--ltist-text-sm);
-	min-height: 2.5rem;
-}
-
 .ltist-includes {
 	display: grid;
 	gap: var(--ltist-space-xl);
@@ -2549,54 +2545,7 @@ a:hover {
 }
 
 @media (min-width: 40rem) {
-	.ltist-vehicle {
-	display: grid;
-	grid-template-columns: 7rem 1fr;
-	gap: var(--ltist-space-md);
-	align-items: center;
-	margin: var(--ltist-space-md) 0 0;
-	padding: var(--ltist-space-sm);
-	background: var(--ltist-color-paper);
-	border-radius: var(--ltist-radius-card);
-	font-size: var(--ltist-text-sm);
-	color: var(--ltist-color-ink-soft);
-}
-
-.ltist-vehicle img {
-	width: 100%;
-	aspect-ratio: 4 / 3;
-	object-fit: cover;
-	border-radius: var(--ltist-radius-input);
-}
-
-.ltist-vehicle .ltist-draft-tag {
-	white-space: normal;
-	margin-inline-start: 0;
-	margin-top: var(--ltist-space-2xs);
-}
-
-.ltist-vehicle strong {
-	display: block;
-	color: var(--ltist-color-ink);
-	font-weight: 600;
-}
-
-@media (min-width: 40rem) {
-	.ltist-vehicle {
-		grid-template-columns: 9rem 1fr;
-	}
-}
-
-.ltist-tour__pdf {
-	margin-top: var(--ltist-space-xs);
-}
-
-.ltist-booking__pdf {
-	font-size: var(--ltist-text-sm);
-	min-height: 2.5rem;
-}
-
-.ltist-includes {
+	.ltist-includes {
 		grid-template-columns: 1fr 1fr;
 	}
 }
@@ -3295,8 +3244,8 @@ button.ltist-link-arrow {
 
 @media (min-width: 64rem) {
 	.ltist-tour__nav {
-		flex-wrap: wrap;
-		gap: 0 var(--ltist-space-md);
+		justify-content: space-between;
+		gap: var(--ltist-space-xs);
 	}
 }
 
