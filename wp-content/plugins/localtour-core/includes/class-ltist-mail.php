@@ -31,7 +31,7 @@ final class LTIST_Mail {
 			add_filter( "option_$option", static fn( $value ) => in_array( strtolower( (string) $value ), $values[0], true ) ? $values[1] : $value );
 			add_filter( "default_option_$option", static fn() => $values[1] );
 		}
-		$logo = static fn( $value ) => $value ? $value : get_stylesheet_directory_uri() . '/assets/img/logo.png';
+		$logo = static fn( $value ) => $value ? $value : set_url_scheme( get_stylesheet_directory_uri() . '/assets/img/logo.png', (string) wp_parse_url( get_option( 'home' ), PHP_URL_SCHEME ) ); // Emails sent in the background would get http.
 		add_filter( 'option_woocommerce_email_header_image', $logo );
 		add_filter( 'default_option_woocommerce_email_header_image', $logo );
 		add_filter( 'option_woocommerce_email_footer_text', array( __CLASS__, 'footer' ) );

@@ -10,7 +10,7 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 |---|---|
 | Code | Latest work: branch `claude/inspiring-bohr-6uf912`, which continues `claude/eager-edison-cre9f0` (pull request 1 into `main`). `main` only holds the first scaffold. |
 | Local site | LocalWP on İpek's Mac, `http://localtouristanbul.local`. Its checkout is at `522551d` and needs the later commits. They only matter for the test site and emails. |
-| Test site | GoDaddy, temporary address, password-protected. Runs the code of `869fad0` since 2026-12-24. The backup from before is in `backup-20261224/` in the home folder of the SSH user (database and our code). |
+| Test site | GoDaddy, temporary address, password-protected. Runs the code of `683cab3` since 2026-12-24. Backups from before each update are in `backup-20261224/` in the home folder of the SSH user (database and our code). |
 | Live domain | Untouched. Still shows the old GoDaddy page. Mail runs on Google Workspace. |
 | Old site | localtouristanbul1.com (Duda + Bókun), still selling. |
 
@@ -32,7 +32,7 @@ Last updated: 2026-12-24. Read this first when starting a new session, then `doc
 ## Next
 
 1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
-2. Deploy the logo, the new texts, "How it works", the photo row and the branded emails to the test site (`wp ltist import`, `languages`, `seo` update it).
+2. With the next deploy: the logo in emails sent in the background gets https (small fix after `683cab3`).
 3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 30 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
