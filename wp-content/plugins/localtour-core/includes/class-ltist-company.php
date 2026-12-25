@@ -26,8 +26,8 @@ final class LTIST_Company {
 		$test = LTIST_Staging::on() ? array( 'test_password' => array( __( 'Password for visitors of this test site', 'localtour' ), 'text', '' ) ) : array();
 		return $test + array(
 			'brand'        => array( __( 'Brand name', 'localtour' ), 'text', 'Local Tour Istanbul' ),
-			'phone'        => array( __( 'Phone and WhatsApp', 'localtour' ), 'text', '+90 536 450 30 19' ),
-			'phone2'       => array( __( 'Second phone and WhatsApp', 'localtour' ), 'text', '+90 532 325 15 57' ),
+			'phone'        => array( __( 'Phone and WhatsApp', 'localtour' ), 'text', '+90 532 325 15 57' ),
+			'phone2'       => array( __( 'Second phone and WhatsApp', 'localtour' ), 'text', '+90 534 556 28 07' ),
 			'email'        => array( __( 'Email', 'localtour' ), 'email', 'info@localtouristanbul.com' ),
 			'instagram'    => array( 'Instagram', 'url', 'https://instagram.com/ramsesezar/' ),
 			'facebook'     => array( 'Facebook', 'url', 'https://facebook.com/profile.php?id=61577687071787' ),

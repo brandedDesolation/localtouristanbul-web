@@ -50,6 +50,7 @@
 - 2026-12-24 The Two-Week Adventure takes 13 days, as in its programme (client). The old site and Bókun still say 15.
 - 2026-12-24 Private Shopping: US$245 up to 4 guests, US$285 up to 8 (Mercedes Sprinter), US$335 up to 15 (minibus), from the client's own Tripadvisor listing. All three can be booked online; larger groups send a message. Replaces the entry above that drops US$285 and US$335.
 - 2026-12-24 A tour can name its own languages on the product screen. Cultural Highlights is in English only, as in the client's listings; all others show the languages of our guides.
+- 2026-12-25 Phone and WhatsApp: main number +90 532 325 15 57, second number +90 534 556 28 07 (client). +90 536 450 30 19 is no longer on the site.
 
 ## Open
 

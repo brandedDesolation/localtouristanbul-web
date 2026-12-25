@@ -308,7 +308,7 @@ final class LTIST_Import {
 		}
 		if ( $new !== $saved ) {
 			update_option( LTIST_Company::OPTION, $new );
-			WP_CLI::log( 'Cancellation rules updated.' );
+			WP_CLI::log( 'Settings updated.' );
 		}
 	}
 
