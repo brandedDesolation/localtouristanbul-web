@@ -883,6 +883,50 @@ a:hover {
 	}
 }
 
+/* Cover: the photo comes first and settles slowly, then the shade and the text arrive by themselves. */
+@media (prefers-reduced-motion: no-preference) {
+	.ltist-hero-split--cover .ltist-hero-split__media {
+		overflow: hidden;
+	}
+
+	.ltist-hero-split--cover .ltist-hero-split__media img {
+		transform-origin: 45% 40%;
+		animation: ltist-settle 2600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.ltist-hero-split--cover .ltist-hero-split__media::after {
+		animation: ltist-appear 900ms ease-out 350ms both;
+	}
+
+	.ltist-hero-split--cover :is(h1, .ltist-hero-split__lede, .ltist-finder__form, .ltist-hero-split__contact, .ltist-hero-split__licence) {
+		animation: ltist-rise 900ms var(--ltist-ease-out) 600ms both;
+	}
+
+	.ltist-hero-split--cover .ltist-hero-split__lede {
+		animation-delay: 760ms;
+	}
+
+	.ltist-hero-split--cover .ltist-finder__form {
+		animation-delay: 900ms;
+	}
+
+	.ltist-hero-split--cover :is(.ltist-hero-split__contact, .ltist-hero-split__licence) {
+		animation-delay: 1020ms;
+	}
+}
+
+@keyframes ltist-settle {
+	from {
+		transform: scale(1.09);
+	}
+}
+
+@keyframes ltist-appear {
+	from {
+		opacity: 0;
+	}
+}
+
 /* Trip finder form and fields (also reusable for inquiry forms) */
 
 .ltist-finder__form {
