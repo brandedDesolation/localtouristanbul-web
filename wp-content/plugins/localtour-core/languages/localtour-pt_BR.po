@@ -878,3 +878,66 @@ msgstr "Um guia e uma cliente rindo sentados sobre tapetes"
 
 msgid "A guide talking to guests in front of ancient ruins"
 msgstr "Um guia conversa com clientes diante de ruínas antigas"
+
+msgid "Thank you. We check your booking and then publish your review."
+msgstr "Obrigado. Vamos conferir a sua reserva e depois publicar a sua avaliação."
+
+msgid "Leave a review"
+msgstr "Escreva uma avaliação"
+
+msgid "For guests who booked with us. We check the booking and then publish your words as you wrote them."
+msgstr "Para quem fez uma reserva conosco. Conferimos a reserva e publicamos o seu texto como você escreveu."
+
+msgid "Your review"
+msgstr "A sua avaliação"
+
+msgid "Tour"
+msgstr "Passeio"
+
+msgid "Choose your tour"
+msgstr "Escolha o seu passeio"
+
+msgid "Booking number"
+msgstr "Número da reserva"
+
+msgid "It is in your confirmation email, also if you booked on another site."
+msgstr "Está no seu e-mail de confirmação, também se você reservou em outro site."
+
+msgid "Send review"
+msgstr "Enviar avaliação"
+
+msgid "Your name and review appear on the site. We use the email and booking number only for the check."
+msgstr "O seu nome e a sua avaliação aparecem no site. Usamos o e-mail e o número da reserva só para a conferência."
+
+msgid "Please fill in every field."
+msgstr "Preencha todos os campos."
+
+msgid "Please check the date. You can write a review once the tour has taken place."
+msgstr "Verifique a data. Você pode escrever uma avaliação depois que o passeio acontecer."
+
+msgid "This page was open for too long. Please send your review again."
+msgstr "Esta página ficou aberta por muito tempo. Envie a sua avaliação de novo."
+
+msgid "Too many reviews from this connection. Please try again later."
+msgstr "Muitas avaliações a partir desta conexão. Tente de novo mais tarde."
+
+msgid "Your review could not be sent. Please try again or message us on WhatsApp."
+msgstr "Não foi possível enviar a sua avaliação. Tente de novo ou fale conosco pelo WhatsApp."
+
+msgid "A cruise ship at Galataport, with the Asian shore across the Bosphorus"
+msgstr "Um navio de cruzeiro no Galataport, com a margem asiática do outro lado do Bósforo"
+
+msgid "Six guests at a table on a boat on the Bosphorus"
+msgstr "Seis clientes à mesa em um barco no Bósforo"
+
+msgid "Galata Tower above the Galata Bridge"
+msgstr "A Torre de Gálata acima da Ponte de Gálata"
+
+msgid "Painted domes and stained glass windows inside the Blue Mosque"
+msgstr "Cúpulas pintadas e vitrais no interior da Mesquita Azul"
+
+msgid "Rows of tan leather seats inside the van"
+msgstr "Fileiras de bancos de couro caramelo na van"
+
+msgid "A guide and a guest in front of the New Mosque in Eminönü"
+msgstr "Um guia e uma cliente em frente à Mesquita Nova em Eminönü"

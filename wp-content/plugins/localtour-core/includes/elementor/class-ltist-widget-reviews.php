@@ -24,7 +24,7 @@ final class LTIST_Widget_Reviews extends LTIST_Widget {
 			'note',
 			array(
 				'type' => \Elementor\Controls_Manager::RAW_HTML,
-				'raw'  => esc_html__( 'The reviews are on the product screen of each tour. Very long ones are only shown on the tour page.', 'localtour' ),
+				'raw'  => esc_html__( 'The reviews are on the product screen of each tour and in the menu Reviews. Very long ones are only shown on the tour page.', 'localtour' ),
 			)
 		);
 		$this->end_controls_section();
@@ -44,6 +44,7 @@ final class LTIST_Widget_Reviews extends LTIST_Widget {
 					<h2 id="<?php echo esc_attr( $title ); ?>"><?php echo esc_html( $s['title'] ); ?></h2>
 				</div>
 				<?php LTIST_Tours::review_list( $reviews ); ?>
+				<?php LTIST_Reviews::form(); ?>
 			</div>
 		</section>
 		<?php

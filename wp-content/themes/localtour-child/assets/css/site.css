@@ -1993,6 +1993,56 @@ a:hover {
 	}
 }
 
+/* Leave a review: a link that opens the form, written like the custom tour form. */
+.ltist-leave {
+	margin-top: var(--ltist-space-lg);
+	scroll-margin-top: 6rem;
+}
+
+.ltist-leave summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.ltist-leave summary::-webkit-details-marker {
+	display: none;
+}
+
+.ltist-leave summary .ltist-icon {
+	transition: transform var(--ltist-duration) var(--ltist-ease-out);
+}
+
+.ltist-leave details[open] summary .ltist-icon {
+	transform: rotate(90deg);
+}
+
+.ltist-leave .ltist-custom__form {
+	max-width: 46rem;
+	margin-top: var(--ltist-space-md);
+}
+
+.ltist-leave .ltist-field {
+	align-content: start;
+}
+
+.ltist-leave__note {
+	grid-column: 1 / -1;
+	max-width: 52ch;
+	color: var(--ltist-color-ink-soft);
+}
+
+.ltist-leave__hint {
+	margin-top: var(--ltist-space-xs);
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-sm);
+}
+
+@media print {
+	.ltist-leave {
+		display: none;
+	}
+}
+
 /* ---------- FAQ ---------- */
 
 .ltist-faq {

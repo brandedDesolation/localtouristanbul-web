@@ -33,6 +33,7 @@ final class LTIST_Plugin {
 		LTIST_Speed::init();
 		if ( class_exists( 'WooCommerce' ) ) {
 			LTIST_Tours::init();
+			LTIST_Reviews::init();
 			LTIST_Booking::init();
 			LTIST_Elementor::init();
 		}

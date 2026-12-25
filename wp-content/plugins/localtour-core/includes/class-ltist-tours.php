@@ -298,6 +298,11 @@ final class LTIST_Tours {
 				}
 			}
 		}
+		foreach ( LTIST_Reviews::published() as $review ) {
+			if ( mb_strlen( $review['text'] ) <= $length ) {
+				$all[ md5( $review['title'] . $review['text'] ) ] = $review;
+			}
+		}
 		usort( $all, static fn( array $a, array $b ): int => strcmp( $b['date'] ?? '', $a['date'] ?? '' ) );
 		return array_slice( $all, 0, $number );
 	}

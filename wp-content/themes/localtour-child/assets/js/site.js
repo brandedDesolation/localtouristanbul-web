@@ -191,12 +191,86 @@
 		});
 	}
 
-	/* ---------- Custom tour request: sent without leaving the page; WhatsApp gets the same text ---------- */
+	/* ---------- Forms: sent without leaving the page ---------- */
+
+	/** Ask for a fresh nonce, since the page can come from a cache, and send the form. */
+	var sendForm = function (form, button, done, showError) {
+		button.disabled = true;
+		var ajax = form.getAttribute('data-ajax');
+		fetch(ajax + '?action=ltist_nonce', { cache: 'no-store', credentials: 'same-origin' })
+			.then(function (r) { return r.json(); })
+			.then(function (nonce) {
+				form.elements.ltist_nonce.value = nonce.data;
+				return fetch(ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' });
+			})
+			.then(function (r) { return r.json(); })
+			.then(function (answer) {
+				if (answer.state !== 'sent') {
+					showError(answer.state);
+					return;
+				}
+				(form.closest('details') || form).hidden = true;
+				done.hidden = false;
+				done.focus();
+			})
+			.catch(function () { showError('failed'); })
+			.then(function () { button.disabled = false; });
+	};
+
+	/** The message starts as one line and grows with the text. */
+	var grow = function (area) {
+		area.addEventListener('input', function () {
+			area.style.height = 'auto';
+			area.style.height = area.scrollHeight + 1 + 'px';
+		});
+	};
+
+	/** Show one of the messages the server wrote into the page. */
+	var errorIn = function (box) {
+		var messages = JSON.parse(box.getAttribute('data-messages'));
+		return function (state) {
+			box.textContent = messages[state] || messages.failed;
+			box.hidden = false;
+		};
+	};
+
+	/* ---------- Leave a review ---------- */
+
+	var review = document.querySelector('[data-ltist-review-form]');
+	if (review) {
+		var reviewBox = review.closest('details');
+		var reviewError = review.querySelector('[data-ltist-review-error]');
+		var showReviewError = errorIn(reviewError);
+		var openReview = function () {
+			if (location.hash === '#leave-review') {
+				reviewBox.open = true;
+			}
+		};
+		review.noValidate = true;
+		grow(review.elements.text);
+		openReview();
+		window.addEventListener('hashchange', openReview);
+
+		review.addEventListener('submit', function (e) {
+			e.preventDefault();
+			reviewError.hidden = true;
+			var wrong = Array.prototype.filter.call(review.elements, function (field) { return !field.checkValidity(); })[0];
+			if (wrong) {
+				var state = wrong.validity.valueMissing ? 'fields' : wrong.name;
+				showReviewError(state === 'email' || state === 'date' ? state : 'fields');
+				wrong.focus();
+				return;
+			}
+			sendForm(review, review.querySelector('[type="submit"]'), document.querySelector('[data-ltist-review-done]'), showReviewError);
+		});
+	}
+
+	/* ---------- Custom tour request; WhatsApp gets the same text ---------- */
 
 	var form = document.querySelector('[data-ltist-custom-form]');
 	if (form) {
 		var error = form.querySelector('[data-ltist-custom-error]');
-		var messages = JSON.parse(error.getAttribute('data-messages'));
+		var showError = errorIn(error);
 		var submitBtn = form.querySelector('[type="submit"]');
 		var whatsappBtn = form.querySelector('[data-ltist-send-whatsapp]');
 		var f = form.elements;
@@ -206,17 +280,9 @@
 		}
 		form.noValidate = true;
 
-		// The message starts as one line and grows with the text.
-		f.message.addEventListener('input', function () {
-			f.message.style.height = 'auto';
-			f.message.style.height = f.message.scrollHeight + 1 + 'px';
-		});
+		grow(f.message);
 		whatsappBtn.hidden = false;
 
-		var showError = function (state) {
-			error.textContent = messages[state] || messages.failed;
-			error.hidden = false;
-		};
 		var valid = function () {
 			error.hidden = true;
 			if (!f.name.value.trim() || !(f.email.value.trim() || f.phone.value.trim())) {
@@ -237,27 +303,7 @@
 			if (submitBtn.disabled || !valid()) {
 				return;
 			}
-			submitBtn.disabled = true;
-			var ajax = form.getAttribute('data-ajax');
-			fetch(ajax + '?action=ltist_nonce', { cache: 'no-store', credentials: 'same-origin' })
-				.then(function (r) { return r.json(); })
-				.then(function (nonce) {
-					f.ltist_nonce.value = nonce.data;
-					return fetch(ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' });
-				})
-				.then(function (r) { return r.json(); })
-				.then(function (answer) {
-					if (answer.state !== 'sent') {
-						showError(answer.state);
-						return;
-					}
-					var done = document.querySelector('[data-ltist-done]');
-					form.hidden = true;
-					done.hidden = false;
-					done.focus();
-				})
-				.catch(function () { showError('failed'); })
-				.then(function () { submitBtn.disabled = false; });
+			sendForm(form, submitBtn, document.querySelector('[data-ltist-done]'), showError);
 		});
 
 		whatsappBtn.addEventListener('click', function () {

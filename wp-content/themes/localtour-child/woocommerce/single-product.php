@@ -31,7 +31,7 @@ $ltist_only     = $ltist_spoken ? (string) $ltist_tour->get_meta( '_ltist_spoken
 $ltist_vehicle  = 'yes' === $ltist_tour->get_meta( '_ltist_vehicle' );
 $ltist_stops    = LTIST_Tours::rows( $ltist_tour, '_ltist_stops' );
 $ltist_faq      = LTIST_Tours::rows( $ltist_tour, '_ltist_faq' );
-$ltist_reviews  = LTIST_Tours::rows( $ltist_tour, '_ltist_reviews' );
+$ltist_reviews  = LTIST_Reviews::of( $ltist_tour );
 $ltist_included = LTIST_Tours::lines( $ltist_tour, '_ltist_included' );
 $ltist_excluded = LTIST_Tours::lines( $ltist_tour, '_ltist_excluded' );
 $ltist_meeting  = LTIST_Tours::lines( $ltist_tour, '_ltist_meeting' );
@@ -227,6 +227,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 					<section id="reviews" aria-labelledby="reviews-title">
 						<h2 id="reviews-title"><?php echo esc_html( $ltist_sections['reviews'] ); ?></h2>
 						<?php LTIST_Tours::review_list( $ltist_reviews ); ?>
+						<?php LTIST_Reviews::form( $ltist_tour->get_id() ); ?>
 					</section>
 				<?php endif; ?>
 
@@ -311,6 +312,12 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 						</div>
 					</section>
 				<?php endif; ?>
+
+				<?php
+				if ( ! $ltist_reviews ) {
+					LTIST_Reviews::form( $ltist_tour->get_id() );
+				}
+				?>
 			</div>
 
 			<aside class="ltist-booking__aside" aria-label="<?php esc_attr_e( 'Price and booking', 'localtour' ); ?>">

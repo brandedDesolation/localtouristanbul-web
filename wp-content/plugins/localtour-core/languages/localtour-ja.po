@@ -872,3 +872,66 @@ msgstr "絨毯の上で笑うガイドとお客様"
 
 msgid "A guide talking to guests in front of ancient ruins"
 msgstr "古代遺跡の前でお客様に話すガイド"
+
+msgid "Thank you. We check your booking and then publish your review."
+msgstr "ありがとうございます。ご予約を確認のうえ、掲載いたします。"
+
+msgid "Leave a review"
+msgstr "感想を書く"
+
+msgid "For guests who booked with us. We check the booking and then publish your words as you wrote them."
+msgstr "ご予約いただいたお客様がご記入いただけます。ご予約を確認したあと、お書きになった文章をそのまま掲載します。"
+
+msgid "Your review"
+msgstr "ご感想"
+
+msgid "Tour"
+msgstr "ツアー"
+
+msgid "Choose your tour"
+msgstr "ツアーを選択"
+
+msgid "Booking number"
+msgstr "予約番号"
+
+msgid "It is in your confirmation email, also if you booked on another site."
+msgstr "予約確認メールに記載されています。ほかのサイトで予約された場合も同様です。"
+
+msgid "Send review"
+msgstr "送信する"
+
+msgid "Your name and review appear on the site. We use the email and booking number only for the check."
+msgstr "お名前とご感想はサイトに掲載されます。メールアドレスと予約番号は確認にのみ使用します。"
+
+msgid "Please fill in every field."
+msgstr "すべての項目をご記入ください。"
+
+msgid "Please check the date. You can write a review once the tour has taken place."
+msgstr "日付をご確認ください。ご感想はツアー終了後にご記入いただけます。"
+
+msgid "This page was open for too long. Please send your review again."
+msgstr "ページを開いてから時間が経ちすぎました。もう一度送信してください。"
+
+msgid "Too many reviews from this connection. Please try again later."
+msgstr "この接続からの送信回数が多すぎます。しばらくしてからもう一度お試しください。"
+
+msgid "Your review could not be sent. Please try again or message us on WhatsApp."
+msgstr "送信できませんでした。もう一度お試しいただくか、WhatsAppでご連絡ください。"
+
+msgid "A cruise ship at Galataport, with the Asian shore across the Bosphorus"
+msgstr "ガラタポートに停泊するクルーズ船と、ボスポラス海峡対岸のアジア側"
+
+msgid "Six guests at a table on a boat on the Bosphorus"
+msgstr "ボスポラス海峡の船上でテーブルを囲む6名のお客様"
+
+msgid "Galata Tower above the Galata Bridge"
+msgstr "ガラタ橋の上にそびえるガラタ塔"
+
+msgid "Painted domes and stained glass windows inside the Blue Mosque"
+msgstr "ブルーモスク内部の彩色されたドームとステンドグラス"
+
+msgid "Rows of tan leather seats inside the van"
+msgstr "車内に並ぶ茶色のレザーシート"
+
+msgid "A guide and a guest in front of the New Mosque in Eminönü"
+msgstr "エミノニュのイェニ・ジャーミィ前に立つガイドとお客様"

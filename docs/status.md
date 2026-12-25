@@ -33,7 +33,8 @@ Last updated: 2026-12-25. Read this first when starting a new session, then `doc
 ## Next
 
 1. Look at the test site in a browser: home, about, contact, a tour page and a test order. The pages were only checked on the server, not on screen there. Enter the KEP address under Settings > Local Tour when we have it. Paste the lawyer's texts into the three drafts and publish them, each language on its own. We do not write legal texts.
-2. The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
+2. Deploy the review form (theme and plugin files only). After each tour the client can send guests the address of the tour page with `#leave-review` at the end, which opens the form.
+   The client looks at the test site; İpek sends him the address and the password. Apply what he wants changed.
 3. **Before launch:** sections 2 and 3 of the terms page still say a deposit of 25–50%, the rest 24 hours before the tour, and refunds from 7 days. The site now charges 25% and refunds until 7 days before. The lawyer's texts have to replace both sections in five languages.
 4. iyzico: sandbox keys into `wp-config.php` of the test site, then a real test payment, a failed payment, a refund, and the return to the site through the test site's password page.
 5. Test emails: cancelled, failed and refunded orders; Outlook, Yahoo and iCloud.
