@@ -2050,6 +2050,30 @@
 		"guide-ruins": {
 			"file": "guide-ruins.webp",
 			"alt": "A guide talking to guests in front of ancient ruins"
+		},
+		"cruise-ship-galataport": {
+			"file": "cruise-ship-galataport.webp",
+			"alt": "A cruise ship at Galataport, with the Asian shore across the Bosphorus"
+		},
+		"guests-bosphorus-boat": {
+			"file": "guests-bosphorus-boat.webp",
+			"alt": "Six guests at a table on a boat on the Bosphorus"
+		},
+		"galata-tower-bridge": {
+			"file": "galata-tower-bridge.webp",
+			"alt": "Galata Tower above the Galata Bridge"
+		},
+		"blue-mosque-dome": {
+			"file": "blue-mosque-dome.webp",
+			"alt": "Painted domes and stained glass windows inside the Blue Mosque"
+		},
+		"van-seats": {
+			"file": "van-seats.webp",
+			"alt": "Rows of tan leather seats inside the van"
+		},
+		"guide-guest-eminonu": {
+			"file": "guide-guest-eminonu.webp",
+			"alt": "A guide and a guest in front of the New Mosque in Eminönü"
 		}
 	},
 	"home": [
@@ -2122,26 +2146,26 @@
 				"text": "Most of our guests have a fixed window. We plan around the ship's all-aboard time or your connecting flight.",
 				"items": [
 					{
-						"image": "@cruise",
+						"image": "@cruise-ship-galataport",
 						"title": "Cruise shore excursions",
 						"text": "Your guide meets you at Galataport and has you back on board in time.",
 						"link_text": "See shore excursions",
 						"link": {
 							"url": "/tours/?type=shore"
 						},
-						"image2": "@ship-sunset",
-						"image3": "@bazaar-arches"
+						"image2": "@guests-bosphorus-boat",
+						"image3": "@galata-tower-bridge"
 					},
 					{
-						"image": "@eminonu",
+						"image": "@blue-mosque-dome",
 						"title": "Layover tours",
 						"text": "Pickup at Istanbul Airport, the old city by car and on foot, and back for your connection.",
 						"link_text": "See layover tours",
 						"link": {
 							"url": "/tours/?type=layover"
 						},
-						"image2": "@layover",
-						"image3": "@hagia-evening"
+						"image2": "@van-seats",
+						"image3": "@guide-guest-eminonu"
 					}
 				]
 			}

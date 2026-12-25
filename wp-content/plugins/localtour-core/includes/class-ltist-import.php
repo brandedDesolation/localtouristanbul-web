@@ -146,29 +146,22 @@ final class LTIST_Import {
 		$updates = json_decode( file_get_contents( LTIST_PATH . 'data/updates.json' ), true );
 		$photos  = json_decode( file_get_contents( LTIST_PATH . 'data/import.json' ), true )['photos'];
 		// phpcs:enable
-		$swap = array();
-		foreach ( $updates['photos'] as $old => $name ) {
-			$from = self::found( $old );
-			$to   = $from ? self::home_photo( $name, $photos[ $name ] ) : 0;
-			if ( $to ) {
-				$swap[ $from ] = array(
-					'id'  => $to,
-					'url' => (string) wp_get_attachment_url( $to ),
-				);
-			}
-		}
+		$swap       = self::swap( $updates['photos'], $photos );
+		$small_swap = self::swap( $updates['small_swap'], $photos );
 		$small = array();
 		foreach ( $updates['small_photos'] as $large => $names ) {
 			$id = self::found( $large );
 			foreach ( $id ? $names : array() as $i => $name ) {
-				$photo                              = self::home_photo( $name, $photos[ $name ] );
-				$small[ $id ][ 'image' . ( $i + 2 ) ] = array(
-					'id'  => $photo,
-					'url' => (string) wp_get_attachment_url( $photo ),
-				);
+				$photo = self::home_photo( $name, $photos[ $name ] );
+				if ( $photo ) {
+					$small[ $id ][ 'image' . ( $i + 2 ) ] = array(
+						'id'  => $photo,
+						'url' => (string) wp_get_attachment_url( $photo ),
+					);
+				}
 			}
 		}
-		$new = self::update_elements( $elements, $updates['texts'][ $lang ] ?? array(), $swap, get_post_meta( $page, '_ltist_small_photos', true ) ? array() : $small );
+		$new = self::update_elements( $elements, $updates['texts'][ $lang ] ?? array(), $swap, get_post_meta( $page, '_ltist_small_photos', true ) ? array() : $small, $small_swap );
 		update_post_meta( $page, '_ltist_small_photos', 1 ); // Once, so that photos the client takes out stay out.
 		if ( ! get_post_meta( $page, '_ltist_photo_row', true ) ) {
 			$row = array_filter( array_map( static fn( string $name ): int => self::home_photo( $name, $photos[ $name ] ), $updates['photo_row'] ) );
@@ -186,6 +179,27 @@ final class LTIST_Import {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 			WP_CLI::log( 'Texts or photos updated: ' . get_the_title( $page ) . " ($lang)" );
 		}
+	}
+
+	/**
+	 * Photos to replace: ID of the old one => the new one, as Elementor stores it.
+	 *
+	 * @param array $names  Source of the old photo => name of the new one.
+	 * @param array $photos Photos of data/import.json.
+	 */
+	private static function swap( array $names, array $photos ): array {
+		$swap = array();
+		foreach ( $names as $old => $name ) {
+			$from = self::found( $old );
+			$to   = $from ? self::home_photo( $name, $photos[ $name ] ) : 0;
+			if ( $to ) {
+				$swap[ $from ] = array(
+					'id'  => $to,
+					'url' => (string) wp_get_attachment_url( $to ),
+				);
+			}
+		}
+		return $swap;
 	}
 
 	/** The hero with its photo across the first screen. */
@@ -220,9 +234,9 @@ final class LTIST_Import {
 		return $elements;
 	}
 
-	private static function update_elements( array $elements, array $texts, array $swap, array $small ): array {
+	private static function update_elements( array $elements, array $texts, array $swap, array $small, array $small_swap ): array {
 		foreach ( $elements as $i => $element ) {
-			$elements[ $i ]['elements'] = self::update_elements( (array) ( $element['elements'] ?? array() ), $texts, $swap, $small );
+			$elements[ $i ]['elements'] = self::update_elements( (array) ( $element['elements'] ?? array() ), $texts, $swap, $small, $small_swap );
 			$type                       = $element['widgetType'] ?? '';
 			$text                       = $element['settings']['text'] ?? '';
 			if ( str_starts_with( $type, 'ltist-' ) && is_string( $text ) && isset( $texts[ $text ] ) ) {
@@ -241,6 +255,11 @@ final class LTIST_Import {
 				}
 				if ( isset( $swap[ $item['image']['id'] ?? 0 ] ) ) {
 					$elements[ $i ]['settings']['items'][ $n ]['image'] = $swap[ $item['image']['id'] ];
+				}
+				foreach ( 'ltist-band' === $type ? array( 'image2', 'image3' ) : array() as $key ) {
+					if ( isset( $small_swap[ $item[ $key ]['id'] ?? 0 ] ) ) {
+						$elements[ $i ]['settings']['items'][ $n ][ $key ] = $small_swap[ $item[ $key ]['id'] ];
+					}
 				}
 				if ( 'ltist-band' === $type && empty( $item['image2']['id'] ) && empty( $item['image3']['id'] ) ) {
 					$large = $elements[ $i ]['settings']['items'][ $n ]['image']['id'] ?? 0;

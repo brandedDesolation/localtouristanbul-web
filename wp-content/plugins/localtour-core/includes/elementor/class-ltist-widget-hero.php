@@ -70,6 +70,31 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 							?>
 						</picture>
 					</figure>
+					<?php if ( $cover ) : ?>
+						<?php // Hold the opening until the photo has arrived; the text waits a second at most. ?>
+						<script>
+							(function (hero) {
+								var img = hero && hero.querySelector('.ltist-hero-split__media img');
+								if (!img || !img.decode) {
+									return;
+								}
+								var go = function (name) {
+									return function () {
+										hero.removeAttribute(name);
+									};
+								};
+								hero.setAttribute('data-ltist-wait-photo', '');
+								hero.setAttribute('data-ltist-wait-text', '');
+								img.decode().catch(function () {}).then(function () {
+									requestAnimationFrame(function () {
+										go('data-ltist-wait-photo')();
+										go('data-ltist-wait-text')();
+									});
+								});
+								setTimeout(go('data-ltist-wait-text'), 1000);
+							})(document.currentScript && document.currentScript.closest('.ltist-hero-split'));
+						</script>
+					<?php endif; ?>
 				<?php endif; ?>
 				<div>
 					<h1 id="<?php echo esc_attr( $title ); ?>"><?php echo self::rich( $s['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>

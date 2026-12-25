@@ -1,11 +1,13 @@
 {
 	"_comment": "What changed after the first import, old => new: texts of pages, photos, descriptions; and old defaults of the settings. Used by \"wp ltist import\", \"wp ltist languages\" and \"wp ltist seo\"; whatever somebody has edited is left alone.",
 	"photos": {
-		"d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg": "cruise",
-		"912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg": "eminonu",
-		"31846105-dbf0-477d-ab75-0375a5407392.jpeg": "eminonu",
+		"d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg": "cruise-ship-galataport",
+		"912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg": "blue-mosque-dome",
+		"31846105-dbf0-477d-ab75-0375a5407392.jpeg": "blue-mosque-dome",
 		"7c42373c-b979-4594-b0fb-9960744165b4.jpeg": "guests-blue-mosque",
-		"8db5e37e-0006-47dc-b0ba-e903900b3529.jpg": "guide-carpets"
+		"8db5e37e-0006-47dc-b0ba-e903900b3529.jpg": "guide-carpets",
+		"81c3e037-13b9-4907-9526-17dafe5e2426.jpeg": "cruise-ship-galataport",
+		"ab2e8968-5c6c-4701-815c-99b7e3d2bacc.jpeg": "blue-mosque-dome"
 	},
 	"texts": {
 		"en": {
@@ -594,16 +596,22 @@
 		}
 	],
 	"small_photos": {
-		"81c3e037-13b9-4907-9526-17dafe5e2426.jpeg": [
-			"ship-sunset",
-			"bazaar-arches"
+		"photos/cruise-ship-galataport.webp": [
+			"guests-bosphorus-boat",
+			"galata-tower-bridge"
 		],
-		"ab2e8968-5c6c-4701-815c-99b7e3d2bacc.jpeg": [
-			"layover",
-			"hagia-evening"
+		"photos/blue-mosque-dome.webp": [
+			"van-seats",
+			"guide-guest-eminonu"
 		]
 	},
 	"photo_row": [
 		"guide-ruins"
-	]
+	],
+	"small_swap": {
+		"81bc219b-4321-4c9d-8b8f-b94c9501d752.jpg": "guests-bosphorus-boat",
+		"b35fb80e-a794-457c-9f6c-c59b98e8de13.jpg": "galata-tower-bridge",
+		"31846105-dbf0-477d-ab75-0375a5407392.jpeg": "van-seats",
+		"98bfdf5b-d319-4ade-9a2c-367775b0e5ca.jpeg": "guide-guest-eminonu"
+	}
 }
