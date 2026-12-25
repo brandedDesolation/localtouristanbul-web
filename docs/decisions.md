@@ -54,6 +54,8 @@
 - 2026-12-25 Reviews: word for word from the client's two Viator listings (texts from İpek), on the layover and the cruise tour page and together on the home page. Name, month and "Viator", no link, no stars, no count or average, because it is a selection made by the client. No Review schema: Google does not accept reviews copied from other sites.
 - 2026-12-25 Guest photos from the client's Drive are not committed, because this repository is public. They go into `wp-content/ltist-photos/` of the site before `wp ltist import`.
 - 2026-12-25 Home page hero: a cover photo across the first screen (İpek, after the client asked for a cover photo). The layout with the photo beside the text stays available under "Layout" in the hero widget.
+- 2026-12-25 The tour details stay as they are for the launch. The client edits the tours himself afterwards and starts selling step by step (client, by phone). Open questions about single tours do not hold up the launch.
+- 2026-12-25 The cover photo is approved, and Nihal may be named in the reviews (client).
 
 ## Open
 

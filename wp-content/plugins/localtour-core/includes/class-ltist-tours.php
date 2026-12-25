@@ -304,7 +304,7 @@ final class LTIST_Tours {
 
 	/** Print reviews: the guest's words, then name, month and where it was written. */
 	public static function review_list( array $reviews ): void {
-		echo '<ul class="ltist-quotes">';
+		echo '<ul class="ltist-quotes" tabindex="0" aria-label="' . esc_attr__( 'Reviews', 'localtour' ) . '">';
 		foreach ( $reviews as $review ) {
 			$month = empty( $review['date'] ) ? '' : wp_date( _x( 'F Y', 'month of a review', 'localtour' ), strtotime( $review['date'] . '-15' ) );
 			printf(

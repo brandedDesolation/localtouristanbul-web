@@ -305,6 +305,16 @@
 		}).observe(finder);
 	}
 
+	/* ---------- Booking bar on phones: hidden while the calendar is on screen ---------- */
+
+	var bar = document.querySelector('.ltist-bookbar');
+	var calendar = document.querySelector('.ltist-availability');
+	if (bar && calendar && 'IntersectionObserver' in window) {
+		new IntersectionObserver(function (entries) {
+			bar.toggleAttribute('data-ltist-bar-hidden', entries[0].isIntersecting);
+		}, { rootMargin: '-25% 0px -25% 0px' }).observe(calendar);
+	}
+
 	/* ---------- Footer stage: wordmark rises from behind the skyline ---------- */
 
 	var stage = document.querySelector('[data-ltist-stage]');
