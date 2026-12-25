@@ -2058,7 +2058,8 @@
 			"settings": {
 				"title": "Private tours of Istanbul, <em>with our own guides</em>",
 				"text": "A guide and a car for your cruise day, your layover or your week in the city. Tell us how much time you have and we plan the rest.",
-				"image": "@hero"
+				"image": "@hero",
+				"layout": "cover"
 			}
 		},
 		{

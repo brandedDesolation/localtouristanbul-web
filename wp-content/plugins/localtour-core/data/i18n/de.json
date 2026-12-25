@@ -133,7 +133,8 @@
 					"settings": {
 						"title": "Private Touren in Istanbul, <em>mit unseren eigenen Reiseleitern</em>",
 						"text": "Reiseleitung und Fahrzeug für Ihren Kreuzfahrttag, Ihren Zwischenstopp oder Ihre Woche in der Stadt. Sagen Sie uns, wie viel Zeit Sie haben, den Rest planen wir.",
-						"image": "@hero"
+						"image": "@hero",
+						"layout": "cover"
 					}
 				},
 				{

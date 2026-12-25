@@ -133,7 +133,8 @@
 					"settings": {
 						"title": "Passeios privativos em Istambul, <em>com nossos próprios guias</em>",
 						"text": "Um guia e um carro para o seu dia de cruzeiro, sua escala ou sua semana na cidade. Diga quanto tempo você tem e nós planejamos o resto.",
-						"image": "@hero"
+						"image": "@hero",
+						"layout": "cover"
 					}
 				},
 				{

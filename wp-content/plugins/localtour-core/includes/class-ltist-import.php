@@ -177,11 +177,26 @@ final class LTIST_Import {
 				update_post_meta( $page, '_ltist_photo_row', 1 );
 			}
 		}
+		if ( ! get_post_meta( $page, '_ltist_cover', true ) ) {
+			$new = self::cover( $new );
+			update_post_meta( $page, '_ltist_cover', 1 ); // Once, so that the other layout can be chosen again.
+		}
 		if ( $new !== $elements ) {
 			update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( $new ) ) );
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 			WP_CLI::log( 'Texts or photos updated: ' . get_the_title( $page ) . " ($lang)" );
 		}
+	}
+
+	/** The hero with its photo across the first screen. */
+	private static function cover( array $elements ): array {
+		foreach ( $elements as $i => $element ) {
+			$elements[ $i ]['elements'] = self::cover( (array) ( $element['elements'] ?? array() ) );
+			if ( 'ltist-hero' === ( $element['widgetType'] ?? '' ) ) {
+				$elements[ $i ]['settings']['layout'] = 'cover';
+			}
+		}
+		return $elements;
 	}
 
 	/** More photos at the end of the photo row, except those it already has. */

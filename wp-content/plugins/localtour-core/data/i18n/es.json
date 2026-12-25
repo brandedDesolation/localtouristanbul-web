@@ -133,7 +133,8 @@
 					"settings": {
 						"title": "Tours privados por Estambul, <em>con nuestros propios guías</em>",
 						"text": "Un guía y un coche para tu día de crucero, tu escala o tu semana en la ciudad. Dinos cuánto tiempo tienes y nosotros planificamos el resto.",
-						"image": "@hero"
+						"image": "@hero",
+						"layout": "cover"
 					}
 				},
 				{

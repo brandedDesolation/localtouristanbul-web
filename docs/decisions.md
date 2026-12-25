@@ -53,8 +53,8 @@
 - 2026-12-25 Phone and WhatsApp: main number +90 532 325 15 57, second number +90 534 556 28 07 (client). +90 536 450 30 19 is no longer on the site.
 - 2026-12-25 Reviews: word for word from the client's two Viator listings (texts from İpek), on the layover and the cruise tour page and together on the home page. Name, month and "Viator", no link, no stars, no count or average, because it is a selection made by the client. No Review schema: Google does not accept reviews copied from other sites.
 - 2026-12-25 Guest photos from the client's Drive are not committed, because this repository is public. They go into `wp-content/ltist-photos/` of the site before `wp ltist import`.
+- 2026-12-25 Home page hero: a cover photo across the first screen (İpek, after the client asked for a cover photo). The layout with the photo beside the text stays available under "Layout" in the hero widget.
 
 ## Open
 
 1. Multi-day Türkiye tours (11 and 13 days): bookable online or inquiry-only, and how many days ahead? Today the calendar takes them from tomorrow on, with a 25% deposit.
-2. Home page hero: photo beside the text (today) or a cover photo across the first screen. Both are built; the switch is "Layout" in the hero widget in Elementor.
