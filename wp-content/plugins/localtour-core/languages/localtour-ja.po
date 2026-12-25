@@ -879,9 +879,6 @@ msgstr "ありがとうございます。ご予約を確認のうえ、掲載い
 msgid "Leave a review"
 msgstr "感想を書く"
 
-msgid "For guests who booked with us. We check the booking and then publish your words as you wrote them."
-msgstr "ご予約いただいたお客様がご記入いただけます。ご予約を確認したあと、お書きになった文章をそのまま掲載します。"
-
 msgid "Your review"
 msgstr "ご感想"
 
@@ -891,17 +888,8 @@ msgstr "ツアー"
 msgid "Choose your tour"
 msgstr "ツアーを選択"
 
-msgid "Booking number"
-msgstr "予約番号"
-
-msgid "It is in your confirmation email, also if you booked on another site."
-msgstr "予約確認メールに記載されています。ほかのサイトで予約された場合も同様です。"
-
 msgid "Send review"
 msgstr "送信する"
-
-msgid "Your name and review appear on the site. We use the email and booking number only for the check."
-msgstr "お名前とご感想はサイトに掲載されます。メールアドレスと予約番号は確認にのみ使用します。"
 
 msgid "Please fill in every field."
 msgstr "すべての項目をご記入ください。"
@@ -935,3 +923,12 @@ msgstr "車内に並ぶ茶色のレザーシート"
 
 msgid "A guide and a guest in front of the New Mosque in Eminönü"
 msgstr "エミノニュのイェニ・ジャーミィ前に立つガイドとお客様"
+
+msgid "Would you like to leave a review?"
+msgstr "感想を書いてみませんか？"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "For guests who booked with us. Your name and review appear on the site, your email address does not."
+msgstr "ご予約いただいたお客様がご記入いただけます。お名前とご感想はサイトに掲載されますが、メールアドレスは公開されません。"

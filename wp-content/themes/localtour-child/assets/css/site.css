@@ -1993,52 +1993,90 @@ a:hover {
 	}
 }
 
-/* Leave a review: a link that opens the form, written like the custom tour form. */
+/* Leave a review: a button that opens the form in a window of its own. */
 .ltist-leave {
 	margin-top: var(--ltist-space-lg);
-	scroll-margin-top: 6rem;
 }
 
-.ltist-leave summary {
-	list-style: none;
-	cursor: pointer;
+.ltist-review {
+	width: min(40rem, 100% - 2 * var(--ltist-space-md));
+	max-width: none;
+	max-height: calc(100dvh - 2 * var(--ltist-space-md));
+	margin: auto;
+	padding: 0 var(--ltist-space-xl) var(--ltist-space-xl);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	border-radius: var(--ltist-radius-card);
+	background: var(--ltist-color-stone);
+	color: var(--ltist-color-ink);
 }
 
-.ltist-leave summary::-webkit-details-marker {
-	display: none;
+.ltist-review:focus-visible {
+	outline: none; /* the window itself; its fields keep theirs */
 }
 
-.ltist-leave summary .ltist-icon {
-	transition: transform var(--ltist-duration) var(--ltist-ease-out);
+.ltist-review::backdrop {
+	background: rgb(31 29 26 / 0.55);
 }
 
-.ltist-leave details[open] summary .ltist-icon {
-	transform: rotate(90deg);
+/* Without JavaScript. */
+.ltist-review:not([data-ltist-ready]):target {
+	display: block;
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	box-shadow: 0 0 0 100vmax rgb(31 29 26 / 0.55);
 }
 
-.ltist-leave .ltist-custom__form {
-	max-width: 46rem;
-	margin-top: var(--ltist-space-md);
+.ltist-review__top {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--ltist-space-md);
+	padding-block: var(--ltist-space-lg) var(--ltist-space-sm);
+	background: inherit;
 }
 
-.ltist-leave .ltist-field {
+.ltist-review__close {
+	display: inline-grid;
+	place-items: center;
+	width: var(--ltist-tap);
+	height: var(--ltist-tap);
+	margin-inline-end: calc(var(--ltist-space-sm) * -1);
+	color: inherit;
+}
+
+.ltist-review__top h2 {
+	font-size: var(--ltist-text-2xl);
+}
+
+.ltist-review .ltist-field {
 	align-content: start;
 }
 
-.ltist-leave__note {
+.ltist-review .ltist-custom__form .ltist-field--wide {
 	grid-column: 1 / -1;
-	max-width: 52ch;
-	color: var(--ltist-color-ink-soft);
 }
 
-.ltist-leave__hint {
-	margin-top: var(--ltist-space-xs);
-	color: var(--ltist-color-ink-soft);
-	font-size: var(--ltist-text-sm);
+@media (prefers-reduced-motion: no-preference) {
+	.ltist-review[open] {
+		animation: ltist-rise 320ms var(--ltist-ease-out);
+	}
+}
+
+@media (max-width: 39.99rem) {
+	.ltist-review {
+		padding-inline: var(--ltist-space-lg);
+	}
 }
 
 @media print {
-	.ltist-leave {
+	.ltist-leave,
+	.ltist-review {
 		display: none;
 	}
 }

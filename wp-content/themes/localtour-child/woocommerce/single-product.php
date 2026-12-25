@@ -227,7 +227,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 					<section id="reviews" aria-labelledby="reviews-title">
 						<h2 id="reviews-title"><?php echo esc_html( $ltist_sections['reviews'] ); ?></h2>
 						<?php LTIST_Tours::review_list( $ltist_reviews ); ?>
-						<?php LTIST_Reviews::form( $ltist_tour->get_id() ); ?>
+						<?php LTIST_Reviews::button( $ltist_tour->get_id() ); ?>
 					</section>
 				<?php endif; ?>
 
@@ -315,7 +315,7 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 
 				<?php
 				if ( ! $ltist_reviews ) {
-					LTIST_Reviews::form( $ltist_tour->get_id() );
+					LTIST_Reviews::button( $ltist_tour->get_id() );
 				}
 				?>
 			</div>

@@ -209,7 +209,7 @@
 					showError(answer.state);
 					return;
 				}
-				(form.closest('details') || form).hidden = true;
+				form.hidden = true;
 				done.hidden = false;
 				done.focus();
 			})
@@ -237,19 +237,43 @@
 	/* ---------- Leave a review ---------- */
 
 	var review = document.querySelector('[data-ltist-review-form]');
-	if (review) {
-		var reviewBox = review.closest('details');
+	if (review && typeof HTMLDialogElement === 'function') {
+		var reviewBox = document.getElementById('leave-review');
 		var reviewError = review.querySelector('[data-ltist-review-error]');
 		var showReviewError = errorIn(reviewError);
 		var openReview = function () {
-			if (location.hash === '#leave-review') {
-				reviewBox.open = true;
+			if (!reviewBox.open) {
+				reviewBox.showModal();
 			}
 		};
+		var openByAddress = function () {
+			if (location.hash === '#leave-review') {
+				openReview();
+			}
+		};
+		reviewBox.setAttribute('data-ltist-ready', '');
 		review.noValidate = true;
 		grow(review.elements.text);
-		openReview();
-		window.addEventListener('hashchange', openReview);
+		openByAddress();
+		window.addEventListener('hashchange', openByAddress);
+		document.querySelectorAll('[data-ltist-review-open]').forEach(function (btn) {
+			btn.addEventListener('click', function (e) {
+				e.preventDefault();
+				openReview();
+			});
+		});
+		// What the guest has written stays when the window is closed. A click beside the window closes it too.
+		reviewBox.addEventListener('click', function (e) {
+			if (e.target === reviewBox || e.target.closest('[data-ltist-review-close]')) {
+				e.preventDefault();
+				reviewBox.close();
+			}
+		});
+		reviewBox.addEventListener('close', function () {
+			if (location.hash === '#leave-review') {
+				history.replaceState(null, '', location.pathname + location.search);
+			}
+		});
 
 		review.addEventListener('submit', function (e) {
 			e.preventDefault();

@@ -1,6 +1,6 @@
 <?php
 /**
- * Reviews written on this site: the form below the reviews, the list in the admin and the email to the agency.
+ * Reviews written on this site: the button below the reviews with its form, the list in the admin and the email to the agency.
  *
  * Only guests who booked may review a tour, and a booking has to be checked before the review is published
  * (Turkish regulation on commercial advertising, article 28/B). So every review waits until the agency publishes it.
@@ -32,7 +32,7 @@ final class LTIST_Reviews {
 		add_action( 'transition_post_status', array( __CLASS__, 'refresh' ), 10, 3 );
 	}
 
-	/** Not public: the email address and the booking number are only for the agency. */
+	/** Not public: the email address is only for the agency. */
 	public static function register(): void {
 		$cap = 'edit_others_posts';
 		register_post_type(
@@ -105,72 +105,71 @@ final class LTIST_Reviews {
 	}
 
 	/**
-	 * "Leave a review", which opens the form. The address with #leave-review opens it at once, to send to guests after a tour.
+	 * Button that opens the form. The address with #leave-review opens it at once, to send to guests after a tour.
 	 *
-	 * @param int $tour Tour that is chosen already, 0 to let the guest choose.
+	 * @param int $tour Tour that is chosen already, 0 for none.
 	 */
-	public static function form( int $tour = 0 ): void {
+	public static function button( int $tour = 0 ): void {
+		add_action( 'wp_footer', static fn() => self::dialog( $tour ) );
+		printf( '<p class="ltist-leave"><a class="ltist-btn ltist-btn--secondary" href="#leave-review" aria-haspopup="dialog" data-ltist-review-open>%s</a></p>', esc_html__( 'Would you like to leave a review?', 'localtour' ) );
+	}
+
+	/** The form in a window of its own. Without JavaScript it opens through its address, see site.css. */
+	private static function dialog( int $tour ): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only chooses a message.
 		$state  = isset( $_GET['review'] ) ? sanitize_key( $_GET['review'] ) : '';
 		$errors = self::errors();
 		$policy = LTIST_Legal::url( 'privacy' );
+		$chosen = $tour ? LTIST_Languages::source( $tour ) : 0;
 		?>
-		<div class="ltist-leave" id="leave-review">
+		<dialog class="ltist-review" id="leave-review" aria-labelledby="leave-review-title">
+			<div class="ltist-review__top">
+				<h2 id="leave-review-title"><?php esc_html_e( 'Leave a review', 'localtour' ); ?></h2>
+				<a class="ltist-review__close" href="#reviews" role="button" data-ltist-review-close><svg class="ltist-icon" aria-hidden="true"><use href="#i-close"/></svg><span class="ltist-visually-hidden"><?php esc_html_e( 'Close', 'localtour' ); ?></span></a>
+			</div>
 			<p class="ltist-custom__done" role="status" tabindex="-1" data-ltist-review-done<?php echo 'sent' === $state ? '' : ' hidden'; ?>><?php esc_html_e( 'Thank you. We check your booking and then publish your review.', 'localtour' ); ?></p>
-			<details<?php echo isset( $errors[ $state ] ) ? ' open' : ''; ?><?php echo 'sent' === $state ? ' hidden' : ''; ?>>
-				<summary class="ltist-link-arrow"><span><?php esc_html_e( 'Leave a review', 'localtour' ); ?></span><svg class="ltist-icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
-				<form class="ltist-custom__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-ltist-review-form data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
-					<p class="ltist-leave__note"><?php esc_html_e( 'For guests who booked with us. We check the booking and then publish your words as you wrote them.', 'localtour' ); ?></p>
-					<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>">
-					<input type="hidden" name="ltist_nonce" value="<?php echo esc_attr( wp_create_nonce( LTIST_Requests::ACTION ) ); ?>">
-					<p class="ltist-visually-hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-					<div class="ltist-field ltist-field--wide">
-						<label for="rv-text"><?php esc_html_e( 'Your review', 'localtour' ); ?></label>
-						<textarea id="rv-text" name="text" rows="1" maxlength="3000" required></textarea>
-					</div>
-					<?php if ( $tour ) : ?>
-						<input type="hidden" name="tour" value="<?php echo esc_attr( LTIST_Languages::source( $tour ) ); ?>">
-					<?php else : ?>
-						<div class="ltist-field ltist-field--wide">
-							<label for="rv-tour"><?php esc_html_e( 'Tour', 'localtour' ); ?></label>
-							<select id="rv-tour" name="tour" required>
-								<option value=""><?php esc_html_e( 'Choose your tour', 'localtour' ); ?></option>
-								<?php foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish', 'orderby' => 'title', 'order' => 'ASC' ) ) as $item ) : // phpcs:ignore WordPress.Arrays ?>
-									<option value="<?php echo esc_attr( LTIST_Languages::source( $item->get_id() ) ); ?>"><?php echo esc_html( $item->get_name() ); ?></option>
-								<?php endforeach; ?>
-							</select>
-						</div>
+			<form class="ltist-custom__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-ltist-review-form data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"<?php echo 'sent' === $state ? ' hidden' : ''; ?>>
+				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>">
+				<input type="hidden" name="ltist_nonce" value="<?php echo esc_attr( wp_create_nonce( LTIST_Requests::ACTION ) ); ?>">
+				<p class="ltist-visually-hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+				<div class="ltist-field ltist-field--wide">
+					<label for="rv-tour"><?php esc_html_e( 'Tour', 'localtour' ); ?></label>
+					<select id="rv-tour" name="tour" required>
+						<option value=""><?php esc_html_e( 'Choose your tour', 'localtour' ); ?></option>
+						<?php foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish', 'orderby' => 'title', 'order' => 'ASC' ) ) as $item ) : // phpcs:ignore WordPress.Arrays ?>
+							<?php $id = LTIST_Languages::source( $item->get_id() ); ?>
+							<option value="<?php echo esc_attr( $id ); ?>"<?php selected( $id, $chosen ); ?>><?php echo esc_html( $item->get_name() ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="ltist-field ltist-field--wide">
+					<label for="rv-text"><?php esc_html_e( 'Your review', 'localtour' ); ?></label>
+					<textarea id="rv-text" name="text" rows="1" maxlength="3000" required></textarea>
+				</div>
+				<div class="ltist-field ltist-field--wide">
+					<label for="rv-date"><?php esc_html_e( 'Tour date', 'localtour' ); ?></label>
+					<input id="rv-date" name="date" type="date" max="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" required>
+				</div>
+				<div class="ltist-field ltist-field--full-sm">
+					<label for="rv-name"><?php esc_html_e( 'Name', 'localtour' ); ?></label>
+					<input id="rv-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+				</div>
+				<div class="ltist-field ltist-field--full-sm">
+					<label for="rv-email"><?php esc_html_e( 'Email', 'localtour' ); ?></label>
+					<input id="rv-email" name="email" type="email" maxlength="150" autocomplete="email" required>
+				</div>
+				<p class="ltist-custom__error" role="alert" data-ltist-review-error data-messages="<?php echo esc_attr( wp_json_encode( $errors ) ); ?>"<?php echo isset( $errors[ $state ] ) ? '' : ' hidden'; ?>><?php echo esc_html( $errors[ $state ] ?? '' ); ?></p>
+				<div class="ltist-custom__actions">
+					<button class="ltist-btn ltist-btn--primary ltist-btn--lg" type="submit"><?php esc_html_e( 'Send review', 'localtour' ); ?></button>
+				</div>
+				<p class="ltist-custom__privacy">
+					<?php esc_html_e( 'For guests who booked with us. Your name and review appear on the site, your email address does not.', 'localtour' ); ?>
+					<?php if ( $policy ) : ?>
+						<a href="<?php echo esc_url( $policy ); ?>"><?php esc_html_e( 'Privacy policy', 'localtour' ); ?></a>
 					<?php endif; ?>
-					<div class="ltist-field ltist-field--full-sm">
-						<label for="rv-date"><?php esc_html_e( 'Tour date', 'localtour' ); ?></label>
-						<input id="rv-date" name="date" type="date" max="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" required>
-					</div>
-					<div class="ltist-field ltist-field--full-sm">
-						<label for="rv-booking"><?php esc_html_e( 'Booking number', 'localtour' ); ?></label>
-						<input id="rv-booking" name="booking" type="text" maxlength="60" autocomplete="off" aria-describedby="rv-hint" required>
-						<p class="ltist-leave__hint" id="rv-hint"><?php esc_html_e( 'It is in your confirmation email, also if you booked on another site.', 'localtour' ); ?></p>
-					</div>
-					<div class="ltist-field ltist-field--full-sm">
-						<label for="rv-name"><?php esc_html_e( 'Name', 'localtour' ); ?></label>
-						<input id="rv-name" name="name" type="text" maxlength="100" autocomplete="name" required>
-					</div>
-					<div class="ltist-field ltist-field--full-sm">
-						<label for="rv-email"><?php esc_html_e( 'Email', 'localtour' ); ?></label>
-						<input id="rv-email" name="email" type="email" maxlength="150" autocomplete="email" required>
-					</div>
-					<p class="ltist-custom__error" role="alert" data-ltist-review-error data-messages="<?php echo esc_attr( wp_json_encode( $errors ) ); ?>"<?php echo isset( $errors[ $state ] ) ? '' : ' hidden'; ?>><?php echo esc_html( $errors[ $state ] ?? '' ); ?></p>
-					<div class="ltist-custom__actions">
-						<button class="ltist-btn ltist-btn--primary ltist-btn--lg" type="submit"><?php esc_html_e( 'Send review', 'localtour' ); ?></button>
-					</div>
-					<p class="ltist-custom__privacy">
-						<?php esc_html_e( 'Your name and review appear on the site. We use the email and booking number only for the check.', 'localtour' ); ?>
-						<?php if ( $policy ) : ?>
-							<a href="<?php echo esc_url( $policy ); ?>"><?php esc_html_e( 'Privacy policy', 'localtour' ); ?></a>
-						<?php endif; ?>
-					</p>
-				</form>
-			</details>
-		</div>
+				</p>
+			</form>
+		</dialog>
 		<?php
 	}
 
@@ -200,13 +199,12 @@ final class LTIST_Reviews {
 		$raw  = static fn( string $key, int $length ): string => isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? mb_substr( trim( wp_unslash( $_POST[ $key ] ) ), 0, $length ) : ''; // phpcs:ignore WordPress.Security
 		$tour = LTIST_Languages::source( absint( $raw( 'tour', 20 ) ) );
 		$data = array(
-			'text'    => sanitize_textarea_field( $raw( 'text', 3000 ) ),
-			'name'    => sanitize_text_field( $raw( 'name', 100 ) ),
-			'email'   => sanitize_email( $raw( 'email', 150 ) ),
-			'booking' => sanitize_text_field( $raw( 'booking', 60 ) ),
-			'date'    => $raw( 'date', 10 ),
+			'text'  => sanitize_textarea_field( $raw( 'text', 3000 ) ),
+			'name'  => sanitize_text_field( $raw( 'name', 100 ) ),
+			'email' => sanitize_email( $raw( 'email', 150 ) ),
+			'date'  => $raw( 'date', 10 ),
 		);
-		if ( '' === $data['text'] || '' === $data['name'] || '' === $data['booking'] || '' === $data['date'] || '' === $raw( 'email', 150 ) || 'product' !== get_post_type( $tour ) || 'publish' !== get_post_status( $tour ) ) {
+		if ( '' === $data['text'] || '' === $data['name'] || '' === $data['date'] || '' === $raw( 'email', 150 ) || 'product' !== get_post_type( $tour ) || 'publish' !== get_post_status( $tour ) ) {
 			self::answer( 'fields' );
 		}
 		if ( ! is_email( $raw( 'email', 150 ) ) ) {
@@ -253,7 +251,6 @@ final class LTIST_Reviews {
 			'',
 			$data['name'] . ' · ' . $data['email'],
 			html_entity_decode( get_the_title( $tour ), ENT_QUOTES, 'UTF-8' ) . ' · ' . $data['date'],
-			__( 'Booking number', 'localtour' ) . ': ' . $data['booking'],
 			self::booking( $data, $tour )[1],
 			'',
 			__( 'Check the booking, then publish the review here:', 'localtour' ),
@@ -265,26 +262,34 @@ final class LTIST_Reviews {
 	}
 
 	/**
-	 * Look the booking up among the orders of this site.
+	 * Look for a booking of the guest among the orders of this site.
 	 *
-	 * @return array{0: bool, 1: string} Whether number, email and tour match a paid order, and a sentence for the agency.
+	 * @return array{0: bool, 1: string} Whether a paid order with this email address and tour exists, and a sentence for the agency.
 	 */
 	private static function booking( array $data, int $tour ): array {
-		$order = wc_get_order( absint( preg_replace( '/\D/', '', $data['booking'] ) ) );
-		if ( $order instanceof WC_Order && $order->is_paid() && 0 === strcasecmp( $order->get_billing_email(), $data['email'] ) ) {
+		$orders = wc_get_orders(
+			array(
+				'billing_email' => $data['email'],
+				'status'        => wc_get_is_paid_statuses(),
+				'limit'         => 20,
+			)
+		);
+		$later  = '';
+		foreach ( $orders as $order ) {
 			foreach ( $order->get_items() as $item ) {
-				if ( $item instanceof WC_Order_Item_Product && LTIST_Languages::source( $item->get_product_id() ) === $tour ) {
-					$day = (string) $item->get_meta( 'ltist_date' );
-					if ( $day > wp_date( 'Y-m-d' ) ) {
-						/* translators: 1: order number, 2: date of the tour. */
-						return array( false, sprintf( __( 'Order %1$s on this site is for this tour, but only on %2$s. Do not publish the review before the tour.', 'localtour' ), $order->get_order_number(), $day ) );
-					}
+				if ( ! $item instanceof WC_Order_Item_Product || LTIST_Languages::source( $item->get_product_id() ) !== $tour ) {
+					continue;
+				}
+				$day = (string) $item->get_meta( 'ltist_date' );
+				if ( $day <= wp_date( 'Y-m-d' ) ) {
 					/* translators: 1: order number, 2: date of the tour. */
 					return array( true, sprintf( __( 'Found on this site: order %1$s for this tour on %2$s, same email address.', 'localtour' ), $order->get_order_number(), $day ) );
 				}
+				/* translators: 1: order number, 2: date of the tour. */
+				$later = sprintf( __( 'Order %1$s on this site is for this tour, but only on %2$s. Do not publish the review before the tour.', 'localtour' ), $order->get_order_number(), $day );
 			}
 		}
-		return array( false, __( 'Not found among the bookings of this site. Look it up on Viator, GetYourGuide or in your own records. Publish the review only if you find the booking.', 'localtour' ) );
+		return array( false, $later ? $later : __( 'No booking of this tour with this email address on this site. Look for the name and the date on Viator, GetYourGuide or in your own records. Publish the review only if you find the booking.', 'localtour' ) );
 	}
 
 	/**
@@ -331,12 +336,11 @@ final class LTIST_Reviews {
 		printf( '<blockquote style="margin:1em 0;font-size:15px;line-height:1.6">%s</blockquote>', wp_kses_post( wpautop( esc_html( $data['text'] ) ) ) );
 		echo '<table class="form-table"><tbody>';
 		foreach ( array(
-			__( 'Name', 'localtour' )           => $data['name'],
-			__( 'Email', 'localtour' )          => $data['email'],
-			__( 'Tour', 'localtour' )           => html_entity_decode( get_the_title( $tour ), ENT_QUOTES, 'UTF-8' ),
-			__( 'Tour date', 'localtour' )      => $data['date'],
-			__( 'Booking number', 'localtour' ) => $data['booking'],
-			__( 'Received', 'localtour' )       => get_the_date( 'Y-m-d H:i', $post ),
+			__( 'Name', 'localtour' )      => $data['name'],
+			__( 'Email', 'localtour' )     => $data['email'],
+			__( 'Tour', 'localtour' )      => html_entity_decode( get_the_title( $tour ), ENT_QUOTES, 'UTF-8' ),
+			__( 'Tour date', 'localtour' ) => $data['date'],
+			__( 'Received', 'localtour' )  => get_the_date( 'Y-m-d H:i', $post ),
 		) as $label => $value ) {
 			printf( '<tr><th scope="row">%s</th><td>%s</td></tr>', esc_html( $label ), wp_kses_post( make_clickable( esc_html( $value ) ) ) );
 		}

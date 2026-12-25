@@ -44,7 +44,7 @@ final class LTIST_Widget_Reviews extends LTIST_Widget {
 					<h2 id="<?php echo esc_attr( $title ); ?>"><?php echo esc_html( $s['title'] ); ?></h2>
 				</div>
 				<?php LTIST_Tours::review_list( $reviews ); ?>
-				<?php LTIST_Reviews::form(); ?>
+				<?php LTIST_Reviews::button(); ?>
 			</div>
 		</section>
 		<?php

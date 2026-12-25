@@ -885,9 +885,6 @@ msgstr "Gracias. Comprobamos tu reserva y luego publicamos tu opinión."
 msgid "Leave a review"
 msgstr "Escribe una opinión"
 
-msgid "For guests who booked with us. We check the booking and then publish your words as you wrote them."
-msgstr "Para quienes han reservado con nosotros. Comprobamos la reserva y publicamos tus palabras tal como las escribiste."
-
 msgid "Your review"
 msgstr "Tu opinión"
 
@@ -897,17 +894,8 @@ msgstr "Tour"
 msgid "Choose your tour"
 msgstr "Elige tu tour"
 
-msgid "Booking number"
-msgstr "Número de reserva"
-
-msgid "It is in your confirmation email, also if you booked on another site."
-msgstr "Está en tu correo de confirmación, también si reservaste en otra página."
-
 msgid "Send review"
 msgstr "Enviar opinión"
-
-msgid "Your name and review appear on the site. We use the email and booking number only for the check."
-msgstr "Tu nombre y tu opinión aparecen en la web. Usamos el correo y el número de reserva solo para la comprobación."
 
 msgid "Please fill in every field."
 msgstr "Rellena todos los campos."
@@ -941,3 +929,12 @@ msgstr "Filas de asientos de cuero marrón claro en la furgoneta"
 
 msgid "A guide and a guest in front of the New Mosque in Eminönü"
 msgstr "Un guía y una clienta delante de la Mezquita Nueva en Eminönü"
+
+msgid "Would you like to leave a review?"
+msgstr "¿Quieres dejar una opinión?"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "For guests who booked with us. Your name and review appear on the site, your email address does not."
+msgstr "Para quienes han reservado con nosotros. Tu nombre y tu opinión aparecen en la web, tu correo no."
