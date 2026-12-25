@@ -12,7 +12,7 @@ final class LTIST_Import {
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
 	/** Number of rounds under "tours" in data/updates.json. A tour remembers how many it has had. */
-	const ROUNDS = 6;
+	const ROUNDS = 7;
 
 	/** Sections that came to the home page later => in which round. */
 	const ADDED = array(
