@@ -84,11 +84,12 @@ final class LTIST_Tours {
 		);
 	}
 
-	/** Lists with a title and a text per row, as meta key => array( label, title label, text label, with photo ). */
+	/** Lists with a title and a text per row, as meta key => array( label, title label, text label, extra fields: "photo" (with minutes), "review" (date and source) or none ). */
 	private static function row_fields(): array {
 		return array(
-			'_ltist_stops' => array( __( 'Itinerary', 'localtour' ), __( 'Stop', 'localtour' ), __( 'Text', 'localtour' ), true ),
-			'_ltist_faq'   => array( __( 'FAQ', 'localtour' ), __( 'Question', 'localtour' ), __( 'Answer', 'localtour' ), false ),
+			'_ltist_stops'   => array( __( 'Itinerary', 'localtour' ), __( 'Stop', 'localtour' ), __( 'Text', 'localtour' ), 'photo' ),
+			'_ltist_reviews' => array( __( 'Reviews (word for word, also shown on the home page)', 'localtour' ), __( 'Name of the guest', 'localtour' ), __( 'Review', 'localtour' ), 'review' ),
+			'_ltist_faq'     => array( __( 'FAQ', 'localtour' ), __( 'Question', 'localtour' ), __( 'Answer', 'localtour' ), '' ),
 		);
 	}
 
@@ -137,7 +138,7 @@ final class LTIST_Tours {
 		?>
 		<div class="ltist-row" data-ltist-row style="display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:10px 12px;border-top:1px solid #eee">
 			<div>
-				<?php if ( $field[3] ) : ?>
+				<?php if ( 'photo' === $field[3] ) : ?>
 					<input type="hidden" name="<?php echo esc_attr( $name ); ?>[photo]" value="<?php echo esc_attr( $photo ? $photo : '' ); ?>" data-ltist-photo>
 					<span data-ltist-preview><?php echo wp_get_attachment_image( $photo, 'ltist-thumb', false, array( 'style' => 'width:90px;height:auto' ) ); ?></span>
 					<button type="button" class="button-link" data-ltist-pick><?php esc_html_e( 'Choose photo', 'localtour' ); ?></button>
@@ -146,8 +147,11 @@ final class LTIST_Tours {
 			<div>
 				<input type="text" style="width:100%;float:none" name="<?php echo esc_attr( $name ); ?>[title]" value="<?php echo esc_attr( $row['title'] ?? '' ); ?>" placeholder="<?php echo esc_attr( $field[1] ); ?>" aria-label="<?php echo esc_attr( $field[1] ); ?>">
 				<textarea style="width:100%;float:none;height:auto;margin-top:6px" rows="2" name="<?php echo esc_attr( $name ); ?>[text]" placeholder="<?php echo esc_attr( $field[2] ); ?>" aria-label="<?php echo esc_attr( $field[2] ); ?>"><?php echo esc_textarea( $row['text'] ?? '' ); ?></textarea>
-				<?php if ( $field[3] ) : ?>
+				<?php if ( 'photo' === $field[3] ) : ?>
 					<label style="float:none;width:auto;margin:6px 0 0"><?php esc_html_e( 'Minutes at this stop', 'localtour' ); ?> <input type="number" min="0" step="5" style="width:80px;float:none" name="<?php echo esc_attr( $name ); ?>[minutes]" value="<?php echo esc_attr( $row['minutes'] ?? '' ); ?>"></label>
+				<?php elseif ( 'review' === $field[3] ) : ?>
+					<label style="float:none;width:auto;margin:6px 12px 0 0"><?php esc_html_e( 'Month', 'localtour' ); ?> <input type="month" style="width:auto;float:none" name="<?php echo esc_attr( $name ); ?>[date]" value="<?php echo esc_attr( $row['date'] ?? '' ); ?>"></label>
+					<label style="float:none;width:auto;margin:6px 0 0"><?php esc_html_e( 'Where it was written, e.g. Viator', 'localtour' ); ?> <input type="text" style="width:160px;float:none" name="<?php echo esc_attr( $name ); ?>[source]" value="<?php echo esc_attr( $row['source'] ?? '' ); ?>"></label>
 				<?php endif; ?>
 			</div>
 			<div>
@@ -261,7 +265,13 @@ final class LTIST_Tours {
 					'title' => $title,
 					'text'  => sanitize_textarea_field( $row['text'] ?? '' ),
 					'photo' => absint( $row['photo'] ?? 0 ),
-				) + array_filter( array( 'minutes' => absint( $row['minutes'] ?? 0 ) ) );
+				) + array_filter(
+					array(
+						'minutes' => absint( $row['minutes'] ?? 0 ),
+						'date'    => preg_match( '/^\d{4}-\d{2}$/', $row['date'] ?? '' ) ? $row['date'] : '',
+						'source'  => sanitize_text_field( $row['source'] ?? '' ),
+					)
+				);
 			}
 		}
 		return $clean;
@@ -271,6 +281,40 @@ final class LTIST_Tours {
 	public static function rows( WC_Product $tour, string $key ): array {
 		$rows = $tour->get_meta( $key );
 		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Reviews of all tours, newest first, for the home page.
+	 *
+	 * @param int $number Most reviews to return.
+	 * @param int $length Longer reviews are only on the tour page.
+	 */
+	public static function reviews( int $number, int $length ): array {
+		$all = array();
+		foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish' ) ) as $tour ) { // phpcs:ignore WordPress.Arrays
+			foreach ( self::rows( $tour, '_ltist_reviews' ) as $review ) {
+				if ( mb_strlen( $review['text'] ) <= $length ) {
+					$all[ md5( $review['title'] . $review['text'] ) ] = $review;
+				}
+			}
+		}
+		usort( $all, static fn( array $a, array $b ): int => strcmp( $b['date'] ?? '', $a['date'] ?? '' ) );
+		return array_slice( $all, 0, $number );
+	}
+
+	/** Print reviews: the guest's words, then name, month and where it was written. */
+	public static function review_list( array $reviews ): void {
+		echo '<ul class="ltist-quotes">';
+		foreach ( $reviews as $review ) {
+			$month = empty( $review['date'] ) ? '' : wp_date( _x( 'F Y', 'month of a review', 'localtour' ), strtotime( $review['date'] . '-15' ) );
+			printf(
+				'<li><blockquote>%s</blockquote><p class="ltist-quotes__by"><strong>%s</strong> %s</p></li>',
+				wp_kses_post( wpautop( esc_html( $review['text'] ) ) ),
+				esc_html( $review['title'] ),
+				esc_html( implode( ' · ', array_filter( array( $month, $review['source'] ?? '' ) ) ) )
+			);
+		}
+		echo '</ul>';
 	}
 
 	/** Items of a one-per-line field. */

@@ -862,3 +862,19 @@ msgstr "Stornierung"
 #, php-format
 msgid "Up to %d guests"
 msgstr "Bis zu %d Gäste"
+
+msgid "Reviews"
+msgstr "Bewertungen"
+
+msgctxt "month of a review"
+msgid "F Y"
+msgstr "F Y"
+
+msgid "Seven guests in headscarves inside the Blue Mosque"
+msgstr "Sieben Gäste mit Kopftuch in der Blauen Moschee"
+
+msgid "A guide and a guest laughing on a pile of carpets"
+msgstr "Ein Reiseleiter und eine Kundin lachen auf einem Stapel Teppiche"
+
+msgid "A guide talking to guests in front of ancient ruins"
+msgstr "Ein Reiseleiter spricht vor antiken Ruinen mit Gästen"

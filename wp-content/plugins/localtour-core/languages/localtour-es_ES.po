@@ -862,3 +862,19 @@ msgstr "Cancelación"
 #, php-format
 msgid "Up to %d guests"
 msgstr "Hasta %d personas"
+
+msgid "Reviews"
+msgstr "Opiniones"
+
+msgctxt "month of a review"
+msgid "F Y"
+msgstr "F \\d\\e Y"
+
+msgid "Seven guests in headscarves inside the Blue Mosque"
+msgstr "Siete clientas con pañuelo en el interior de la Mezquita Azul"
+
+msgid "A guide and a guest laughing on a pile of carpets"
+msgstr "Un guía y una clienta ríen sentados sobre alfombras"
+
+msgid "A guide talking to guests in front of ancient ruins"
+msgstr "Un guía habla con los clientes ante unas ruinas antiguas"

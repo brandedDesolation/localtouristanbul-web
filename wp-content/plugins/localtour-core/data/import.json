@@ -225,6 +225,20 @@
 					"chandeliers",
 					"grand-bazaar",
 					"van-lounge"
+				],
+				"reviews": [
+					{
+						"title": "Arjan O.",
+						"text": "Very correctly we were received by guide and private driver who showed us all the beauty of Istanbul. The tour we could adapt to need. Super fine guide Celal who very skilfully told everything with great enthusiasm",
+						"date": "2026-08",
+						"source": "Viator, translated"
+					},
+					{
+						"title": "Suzanne H.",
+						"text": "There are many options for the private tour. We wanted to see the Asia side and so our tour guide arranged for us to do a ferry over to that side. We went for an authentic Turkish lunch and then stopped by and had some amazing desserts. We did stop by a carpet place and spent some time looking at the rugs, and also had some drinks. It was nice and some of our group bought rugs. They do try to be very accommodating to tourists and want you to spend time there, so we did have to let them know when we wanted to move to the next location.\n\nSome of our group wanted to go back to the ship prior to the end of the tour, and we wanted to walk the market... our tour guide sent the car with our group back and then independently walked us through the market and walked us back to our ship.\n\nDave was a great tour house and he had alot of knowledge about the area and its culture. I would recommend!",
+						"date": "2025-08",
+						"source": "Viator"
+					}
 				]
 			},
 			"extra": 0,
@@ -286,6 +300,32 @@
 					"eminonu",
 					"bridge",
 					"sweets"
+				],
+				"reviews": [
+					{
+						"title": "Viki N.",
+						"text": "Hakan was such a great guide who listened to our needs and made sure we met and saw all we wanted to see plus extras! Ferry boat ride to Asian side, Taksim Area, Haggia Sofia, Blue Mosque, Grand Bazaar and the Spice Bazaar and others! Lots of breaks out of the sun and tea and coffee to hydrate❣️ Thank you so much Hakan!",
+						"date": "2022-08",
+						"source": "Viator"
+					},
+					{
+						"title": "Alex T.",
+						"text": "With only four hours in Istanbul, this was absolutely the BEST way to spend the time. The driver was ready to roll with clear instructions for pick up, and the tour guide was OUTSTANDING and personable. […]",
+						"date": "2022-07",
+						"source": "Viator"
+					},
+					{
+						"title": "Ravi B.",
+						"text": "Guide David was very good and very professional. He was very pleasant. He was very knowledgeable. I had a very good experience with the tour package.",
+						"date": "2022-02",
+						"source": "Viator"
+					},
+					{
+						"title": "DiveShark",
+						"text": "This tour was exactly what we wanted for our 7+ hour layover at IST airport. Hakan was able to customize the tour so we could see the Hagia Sophia, Great Bazaar, Spice Bazaar, Basilica Cistern, & Süleymaniye Mosque all within a couple of hours. This gave us a nice taste of what the city offers, and a desire to come back to tour with him again to get even more details! Communication was easy through WhatsApp, and the meeting place was perfect. The van was clean and modern and the driver was very good at avoiding as much traffic as possible. If you have the time I definitely recommend this tour!",
+						"date": "2020-02",
+						"source": "Viator"
+					}
 				]
 			},
 			"extra": 50,
@@ -1923,10 +1963,6 @@
 			"photo": "31846105-dbf0-477d-ab75-0375a5407392.jpeg",
 			"alt": "Facing leather seats and a table inside the van"
 		},
-		"ferry": {
-			"photo": "7c42373c-b979-4594-b0fb-9960744165b4.jpeg",
-			"alt": "A guide and two guests on a ferry, with a mosque on the shore behind"
-		},
 		"terrace": {
 			"photo": "65d3b951-5c36-493a-9322-e54948ca298d.jpg",
 			"alt": "Guests on a terrace with the Blue Mosque behind"
@@ -1938,10 +1974,6 @@
 		"bench": {
 			"photo": "96b95ae9-a1d4-4043-b2a7-4ace9b6335c2.jpg",
 			"alt": "Two guests on a ferry bench, looking at the water"
-		},
-		"van-toast": {
-			"photo": "8db5e37e-0006-47dc-b0ba-e903900b3529.jpg",
-			"alt": "Two guests with champagne in the van"
 		},
 		"courtyard": {
 			"photo": "2dce42ca-cf4f-4e14-9159-c09eabcf51a0.jpg",
@@ -1994,6 +2026,18 @@
 		"hagia-evening": {
 			"photo": "98bfdf5b-d319-4ade-9a2c-367775b0e5ca.jpeg",
 			"alt": "Hagia Sophia in evening light"
+		},
+		"guests-blue-mosque": {
+			"file": "guests-blue-mosque.webp",
+			"alt": "Seven guests in headscarves inside the Blue Mosque"
+		},
+		"guide-carpets": {
+			"file": "guide-carpets.webp",
+			"alt": "A guide and a guest laughing on a pile of carpets"
+		},
+		"guide-ruins": {
+			"file": "guide-ruins.webp",
+			"alt": "A guide talking to guests in front of ancient ruins"
 		}
 	},
 	"home": [
@@ -2101,7 +2145,7 @@
 				"title": "Photos from our tours",
 				"items": [
 					{
-						"image": "@ferry"
+						"image": "@guests-blue-mosque"
 					},
 					{
 						"image": "@terrace"
@@ -2113,7 +2157,7 @@
 						"image": "@bench"
 					},
 					{
-						"image": "@van-toast"
+						"image": "@guide-carpets"
 					},
 					{
 						"image": "@courtyard"
@@ -2129,8 +2173,17 @@
 					},
 					{
 						"image": "@gate"
+					},
+					{
+						"image": "@guide-ruins"
 					}
 				]
+			}
+		},
+		{
+			"widget": "ltist-reviews",
+			"settings": {
+				"title": "Reviews"
 			}
 		},
 		{

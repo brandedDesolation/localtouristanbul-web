@@ -12,13 +12,14 @@ final class LTIST_Import {
 	const PHOTO_URL = 'https://imgcdn.bokun.tools/%s?w=2000';
 
 	/** Number of rounds under "tours" in data/updates.json. A tour remembers how many it has had. */
-	const ROUNDS = 5;
+	const ROUNDS = 6;
 
 	/** Sections that came to the home page later => in which round. */
 	const ADDED = array(
-		'ltist-steps'  => 1,
-		'ltist-photos' => 1,
-		'ltist-videos' => 2,
+		'ltist-steps'   => 1,
+		'ltist-photos'  => 1,
+		'ltist-videos'  => 2,
+		'ltist-reviews' => 3,
 	);
 
 	/** Photos of the tour pages as name => photo and alt text. */
@@ -148,7 +149,7 @@ final class LTIST_Import {
 		$swap = array();
 		foreach ( $updates['photos'] as $old => $name ) {
 			$from = self::found( $old );
-			$to   = $from ? self::photo( $photos[ $name ]['photo'], $photos[ $name ]['alt'], 'home-' . $name ) : 0;
+			$to   = $from ? self::home_photo( $name, $photos[ $name ] ) : 0;
 			if ( $to ) {
 				$swap[ $from ] = array(
 					'id'  => $to,
@@ -160,7 +161,7 @@ final class LTIST_Import {
 		foreach ( $updates['small_photos'] as $large => $names ) {
 			$id = self::found( $large );
 			foreach ( $id ? $names : array() as $i => $name ) {
-				$photo                              = self::photo( $photos[ $name ]['photo'], $photos[ $name ]['alt'], 'home-' . $name );
+				$photo                              = self::home_photo( $name, $photos[ $name ] );
 				$small[ $id ][ 'image' . ( $i + 2 ) ] = array(
 					'id'  => $photo,
 					'url' => (string) wp_get_attachment_url( $photo ),
@@ -169,11 +170,39 @@ final class LTIST_Import {
 		}
 		$new = self::update_elements( $elements, $updates['texts'][ $lang ] ?? array(), $swap, get_post_meta( $page, '_ltist_small_photos', true ) ? array() : $small );
 		update_post_meta( $page, '_ltist_small_photos', 1 ); // Once, so that photos the client takes out stay out.
+		if ( ! get_post_meta( $page, '_ltist_photo_row', true ) ) {
+			$row = array_filter( array_map( static fn( string $name ): int => self::home_photo( $name, $photos[ $name ] ), $updates['photo_row'] ) );
+			if ( count( $row ) === count( $updates['photo_row'] ) ) {
+				$new = self::add_to_photo_row( $new, $row );
+				update_post_meta( $page, '_ltist_photo_row', 1 );
+			}
+		}
 		if ( $new !== $elements ) {
 			update_post_meta( $page, '_elementor_data', wp_slash( wp_json_encode( $new ) ) );
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 			WP_CLI::log( 'Texts or photos updated: ' . get_the_title( $page ) . " ($lang)" );
 		}
+	}
+
+	/** More photos at the end of the photo row, except those it already has. */
+	private static function add_to_photo_row( array $elements, array $photos ): array {
+		foreach ( $elements as $i => $element ) {
+			$elements[ $i ]['elements'] = self::add_to_photo_row( (array) ( $element['elements'] ?? array() ), $photos );
+			if ( 'ltist-photos' !== ( $element['widgetType'] ?? '' ) ) {
+				continue;
+			}
+			$have = array_map( static fn( array $item ): int => (int) ( $item['image']['id'] ?? 0 ), (array) ( $element['settings']['items'] ?? array() ) );
+			foreach ( array_diff( $photos, $have ) as $id ) {
+				$elements[ $i ]['settings']['items'][] = array(
+					'_id'   => self::id(),
+					'image' => array(
+						'id'  => $id,
+						'url' => (string) wp_get_attachment_url( $id ),
+					),
+				);
+			}
+		}
+		return $elements;
 	}
 
 	private static function update_elements( array $elements, array $texts, array $swap, array $small ): array {
@@ -189,7 +218,7 @@ final class LTIST_Import {
 					$elements[ $i ]['settings']['points'][ $n ]['text'] = $texts[ $point['text'] ];
 				}
 			}
-			foreach ( in_array( $type, array( 'ltist-faq', 'ltist-band', 'ltist-steps' ), true ) ? (array) ( $element['settings']['items'] ?? array() ) : array() as $n => $item ) {
+			foreach ( in_array( $type, array( 'ltist-faq', 'ltist-band', 'ltist-steps', 'ltist-photos' ), true ) ? (array) ( $element['settings']['items'] ?? array() ) : array() as $n => $item ) {
 				foreach ( array( 'answer', 'title', 'text' ) as $key ) {
 					if ( is_string( $item[ $key ] ?? null ) && isset( $texts[ $item[ $key ] ] ) ) {
 						$elements[ $i ]['settings']['items'][ $n ][ $key ] = $texts[ $item[ $key ] ];
@@ -231,8 +260,8 @@ final class LTIST_Import {
 		if ( 'text' === $key ) {
 			return self::description( $tour ) === $old;
 		}
-		return 'stops' === $key
-			? array_map( $text, LTIST_Tours::rows( $tour, '_ltist_stops' ) ) === array_map( $text, $old )
+		return in_array( $key, array( 'stops', 'reviews' ), true )
+			? array_map( $text, LTIST_Tours::rows( $tour, "_ltist_$key" ) ) === array_map( $text, $old )
 			: LTIST_Tours::lines( $tour, "_ltist_$key" ) === $old;
 	}
 
@@ -270,7 +299,7 @@ final class LTIST_Import {
 						$new[ $i ]['photo'] = empty( $stop['photo'] ) ? 0 : self::tour_photo( $stop['photo'] );
 					}
 				}
-				$tour->update_meta_data( "_ltist_$key", 'stops' === $key ? LTIST_Tours::clean_rows( $new ) : implode( "\n", $new ) );
+				$tour->update_meta_data( "_ltist_$key", in_array( $key, array( 'stops', 'reviews' ), true ) ? LTIST_Tours::clean_rows( $new ) : implode( "\n", $new ) );
 			}
 			if ( '' === (string) $tour->get_meta( '_ltist_price_basis' ) && $row['basis'] ) { // Private Shopping: the group size was unknown.
 				$tour->update_meta_data( '_ltist_price_basis', $row['basis'] );
@@ -324,18 +353,33 @@ final class LTIST_Import {
 		}
 	}
 
+	/** Photo of the home page: from Bókun or a file, see file_photo(). */
+	private static function home_photo( string $name, array $photo ): int {
+		return empty( $photo['file'] ) ? self::photo( $photo['photo'], $photo['alt'], 'home-' . $name ) : self::file_photo( $photo );
+	}
+
 	/** Photo from data/photos/ or from Bókun. */
 	private static function named_photo( string $name, array $photo ): int {
 		if ( empty( $photo['file'] ) ) {
 			return self::photo( $photo['photo'], $photo['alt'], 'istanbul-' . $name );
 		}
+		return self::file_photo( $photo );
+	}
+
+	/** Photo from data/photos/, or from wp-content/ltist-photos/ for guest photos, which are not in the repository. */
+	private static function file_photo( array $photo ): int {
 		$source = 'photos/' . $photo['file'];
 		$found  = self::found( $source );
 		if ( $found ) {
 			return $found;
 		}
+		$path = is_file( LTIST_PATH . 'data/' . $source ) ? LTIST_PATH . 'data/' . $source : WP_CONTENT_DIR . '/ltist-photos/' . $photo['file'];
+		if ( ! is_file( $path ) ) {
+			WP_CLI::warning( "Photo {$photo['file']} is missing. Put it into wp-content/ltist-photos/." );
+			return 0;
+		}
 		$file = wp_tempnam( $photo['file'] );
-		copy( LTIST_PATH . 'data/' . $source, $file );
+		copy( $path, $file );
 		return self::sideload( $file, 'istanbul-' . $photo['file'], $photo['alt'], $source );
 	}
 
@@ -407,6 +451,7 @@ final class LTIST_Import {
 			$product->update_meta_data( '_ltist_' . $key, $details[ $key ] );
 		}
 		$product->update_meta_data( '_ltist_guests', $details['guests'] ? $details['guests'] : '' );
+		$product->update_meta_data( '_ltist_reviews', LTIST_Tours::clean_rows( $details['reviews'] ?? array() ) );
 		foreach ( array( 'stops', 'faq' ) as $key ) {
 			foreach ( $details[ $key ] as $i => $row ) {
 				$details[ $key ][ $i ]['photo'] = empty( $row['photo'] ) ? 0 : self::tour_photo( $row['photo'] );
@@ -560,7 +605,7 @@ final class LTIST_Import {
 			if ( ! str_contains( $used, '"@' . $name . '"' ) ) {
 				continue;
 			}
-			$id                   = self::photo( $photo['photo'], $photo['alt'], 'home-' . $name );
+			$id                   = self::home_photo( $name, $photo );
 			$media[ '@' . $name ] = array(
 				'id'  => $id,
 				'url' => (string) wp_get_attachment_url( $id ),

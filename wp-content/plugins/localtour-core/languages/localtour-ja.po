@@ -856,3 +856,19 @@ msgstr "キャンセル"
 #, php-format
 msgid "Up to %d guests"
 msgstr "%d名様まで"
+
+msgid "Reviews"
+msgstr "お客様の声"
+
+msgctxt "month of a review"
+msgid "F Y"
+msgstr "Y年n月"
+
+msgid "Seven guests in headscarves inside the Blue Mosque"
+msgstr "ブルーモスクの内部でスカーフを巻いた7人のお客様"
+
+msgid "A guide and a guest laughing on a pile of carpets"
+msgstr "絨毯の上で笑うガイドとお客様"
+
+msgid "A guide talking to guests in front of ancient ruins"
+msgstr "古代遺跡の前でお客様に話すガイド"

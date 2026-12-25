@@ -51,6 +51,8 @@
 - 2026-12-24 Private Shopping: US$245 up to 4 guests, US$285 up to 8 (Mercedes Sprinter), US$335 up to 15 (minibus), from the client's own Tripadvisor listing. All three can be booked online; larger groups send a message. Replaces the entry above that drops US$285 and US$335.
 - 2026-12-24 A tour can name its own languages on the product screen. Cultural Highlights is in English only, as in the client's listings; all others show the languages of our guides.
 - 2026-12-25 Phone and WhatsApp: main number +90 532 325 15 57, second number +90 534 556 28 07 (client). +90 536 450 30 19 is no longer on the site.
+- 2026-12-25 Reviews: word for word from the client's two Viator listings (texts from İpek), on the layover and the cruise tour page and together on the home page. Name, month and "Viator", no link, no stars, no count or average, because it is a selection: the client does not want the ones that name one former guide, and one is about the port and not our tour. No Review schema: Google does not accept reviews copied from other sites.
+- 2026-12-25 Guest photos from the client's Drive are not committed, because this repository is public. They go into `wp-content/ltist-photos/` of the site before `wp ltist import`.
 
 ## Open
 

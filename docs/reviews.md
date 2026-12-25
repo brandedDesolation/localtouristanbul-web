@@ -1,6 +1,12 @@
 # Guest reviews
 
-Real reviews received from the client, word for word. Not on the site yet. Never change the wording, and never add a review, a count or a rating that is not backed by a source here.
+Real reviews received from the client, word for word. Never change the wording, and never add a review, a count or a rating that is not backed by a source here.
+
+On the site since 2026-12-25: six from Viator, in `data/import.json` of the plugin and on the product screens of the two tours. Sources: https://www.viator.com/tours/Istanbul/Istanbul-layover-tour/d585-153806P2 and https://www.viator.com/tours/Istanbul/Istanbul-city-tour-from-Cruise-ship-terminal-Galataport/d585-154242P6. Alex T. is cut at Viator's "Read more"; Arjan O. is a translation shown by Viator.
+
+Still missing: the full texts of Victoria S. (March 2024), Greg F. (March 2023) and Alex T., the name and month of the review that starts "I have tried many different tour guides", and the six reviews on the Tripadvisor page of the guide Davut.
+
+Not on the site yet:
 
 ## Hin Hin, 5 stars
 

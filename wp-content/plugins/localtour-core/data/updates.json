@@ -3,7 +3,9 @@
 	"photos": {
 		"d757eaac-fd74-4b8d-9a5b-d5af14e6b018.jpeg": "cruise",
 		"912686b1-08b3-488c-8777-7a7e7a8cb93d.jpeg": "eminonu",
-		"31846105-dbf0-477d-ab75-0375a5407392.jpeg": "eminonu"
+		"31846105-dbf0-477d-ab75-0375a5407392.jpeg": "eminonu",
+		"7c42373c-b979-4594-b0fb-9960744165b4.jpeg": "guests-blue-mosque",
+		"8db5e37e-0006-47dc-b0ba-e903900b3529.jpg": "guide-carpets"
 	},
 	"texts": {
 		"en": {
@@ -559,6 +561,14 @@
 					"You choose the start time, from 8:00."
 				]
 			}
+		},
+		{
+			"private-layover-tour-from-istanbul-airport": {
+				"reviews": []
+			},
+			"istanbul-in-a-day-private-exclusive-shore-tour-for-cruise-guests": {
+				"reviews": []
+			}
 		}
 	],
 	"small_photos": {
@@ -570,5 +580,8 @@
 			"layover",
 			"hagia-evening"
 		]
-	}
+	},
+	"photo_row": [
+		"guide-ruins"
+	]
 }

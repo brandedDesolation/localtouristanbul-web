@@ -1600,23 +1600,43 @@ a:hover {
 	gap: var(--ltist-space-sm);
 }
 
-/* ---------- Reviews placeholder ---------- */
+/* ---------- Reviews ---------- */
 
-.ltist-reviews {
-	display: grid;
-	gap: var(--ltist-space-lg);
-	align-items: center;
+.ltist-quotes {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	columns: 3 20rem;
+	column-gap: var(--ltist-space-xl);
 }
 
-.ltist-reviews h2 {
-	font-size: var(--ltist-text-2xl);
+.ltist-quotes li {
+	break-inside: avoid;
+	padding-block: var(--ltist-space-md) var(--ltist-space-lg);
+	border-top: 1px solid var(--ltist-color-line);
 }
 
-@media (min-width: 48rem) {
-	.ltist-reviews {
-		grid-template-columns: 1fr 1.4fr;
-		gap: var(--ltist-space-2xl);
-	}
+.ltist-quotes blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: 400 var(--ltist-text-md) / 1.6 var(--ltist-font-sans);
+}
+
+.ltist-quotes blockquote p + p {
+	margin-top: var(--ltist-space-sm);
+}
+
+.ltist-quotes__by {
+	margin-top: var(--ltist-space-sm);
+	color: var(--ltist-color-ink-soft);
+	font-size: var(--ltist-text-sm);
+}
+
+.ltist-quotes__by strong {
+	margin-inline-end: var(--ltist-space-2xs);
+	color: var(--ltist-color-ink);
+	font-weight: 600;
 }
 
 /* ---------- FAQ ---------- */

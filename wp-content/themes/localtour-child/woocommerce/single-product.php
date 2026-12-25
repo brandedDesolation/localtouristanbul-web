@@ -31,6 +31,7 @@ $ltist_only     = $ltist_spoken ? (string) $ltist_tour->get_meta( '_ltist_spoken
 $ltist_vehicle  = 'yes' === $ltist_tour->get_meta( '_ltist_vehicle' );
 $ltist_stops    = LTIST_Tours::rows( $ltist_tour, '_ltist_stops' );
 $ltist_faq      = LTIST_Tours::rows( $ltist_tour, '_ltist_faq' );
+$ltist_reviews  = LTIST_Tours::rows( $ltist_tour, '_ltist_reviews' );
 $ltist_included = LTIST_Tours::lines( $ltist_tour, '_ltist_included' );
 $ltist_excluded = LTIST_Tours::lines( $ltist_tour, '_ltist_excluded' );
 $ltist_meeting  = LTIST_Tours::lines( $ltist_tour, '_ltist_meeting' );
@@ -59,6 +60,7 @@ $ltist_sections = array_filter(
 		'overview'     => $ltist_tour->get_description() ? __( 'Overview', 'localtour' ) : '',
 		'itinerary'    => $ltist_stops ? __( 'Itinerary', 'localtour' ) : '',
 		'video'        => LTIST_Video::id( (string) $ltist_tour->get_meta( '_ltist_video' ) ) ? __( 'Video', 'localtour' ) : '',
+		'reviews'      => $ltist_reviews ? __( 'Reviews', 'localtour' ) : '',
 		'included'     => $ltist_included || $ltist_excluded ? __( 'What’s included', 'localtour' ) : '',
 		'pickup'       => $ltist_meeting ? __( 'Meeting and pickup', 'localtour' ) : '',
 		'bring'        => $ltist_bring ? __( 'What to bring', 'localtour' ) : '',
@@ -218,6 +220,13 @@ WC()->structured_data->generate_product_data( $ltist_tour );
 					<section id="video" class="ltist-tour__video" aria-labelledby="video-title">
 						<h2 id="video-title"><?php echo esc_html( $ltist_sections['video'] ); ?></h2>
 						<?php LTIST_Video::show( (string) $ltist_tour->get_meta( '_ltist_video' ), $ltist_name, (int) $ltist_tour->get_image_id() ); ?>
+					</section>
+				<?php endif; ?>
+
+				<?php if ( $ltist_reviews ) : ?>
+					<section id="reviews" aria-labelledby="reviews-title">
+						<h2 id="reviews-title"><?php echo esc_html( $ltist_sections['reviews'] ); ?></h2>
+						<?php LTIST_Tours::review_list( $ltist_reviews ); ?>
 					</section>
 				<?php endif; ?>
 

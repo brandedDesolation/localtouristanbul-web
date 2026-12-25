@@ -232,7 +232,7 @@
 						"title": "Fotos de nuestros tours",
 						"items": [
 							{
-								"image": "@ferry"
+								"image": "@guests-blue-mosque"
 							},
 							{
 								"image": "@terrace"
@@ -244,7 +244,7 @@
 								"image": "@bench"
 							},
 							{
-								"image": "@van-toast"
+								"image": "@guide-carpets"
 							},
 							{
 								"image": "@courtyard"
@@ -260,8 +260,17 @@
 							},
 							{
 								"image": "@gate"
+							},
+							{
+								"image": "@guide-ruins"
 							}
 						]
+					}
+				},
+				{
+					"widget": "ltist-reviews",
+					"settings": {
+						"title": "Opiniones"
 					}
 				},
 				{
