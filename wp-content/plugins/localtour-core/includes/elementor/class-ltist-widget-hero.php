@@ -52,7 +52,7 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 					<figure class="ltist-hero-split__media">
 						<picture>
 							<?php if ( $cover ) : ?>
-								<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'full' ) ); ?>" sizes="100vw">
+								<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'full' ) ); ?>" sizes="124vw">
 								<source srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'ltist-tall' ) ); ?>" sizes="100vw" width="1000" height="1200">
 							<?php else : ?>
 								<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'ltist-tall' ) ); ?>" sizes="46vw" width="1000" height="1200">
