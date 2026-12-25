@@ -205,6 +205,12 @@
 			f.date.value = date;
 		}
 		form.noValidate = true;
+
+		// The message starts as one line and grows with the text.
+		f.message.addEventListener('input', function () {
+			f.message.style.height = 'auto';
+			f.message.style.height = f.message.scrollHeight + 1 + 'px';
+		});
 		whatsappBtn.hidden = false;
 
 		var showError = function (state) {

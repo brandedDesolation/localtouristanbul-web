@@ -57,3 +57,4 @@
 ## Open
 
 1. Multi-day Türkiye tours (11 and 13 days): bookable online or inquiry-only, and how many days ahead? Today the calendar takes them from tomorrow on, with a 25% deposit.
+2. Home page hero: photo beside the text (today) or a cover photo across the first screen. Both are built; the switch is "Layout" in the hero widget in Elementor.

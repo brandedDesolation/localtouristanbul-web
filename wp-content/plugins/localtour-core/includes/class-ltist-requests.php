@@ -144,11 +144,9 @@ final class LTIST_Requests {
 						<input type="hidden" name="ltist_nonce" value="<?php echo esc_attr( wp_create_nonce( self::ACTION ) ); ?>">
 						<input type="hidden" name="page" value="<?php echo esc_attr( is_singular() ? get_queried_object_id() : 0 ); ?>">
 						<p class="ltist-visually-hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-						<?php
-						?>
 						<div class="ltist-field ltist-field--wide">
 							<label for="ct-message"><?php echo esc_html( $labels['message'] ); ?></label>
-							<textarea id="ct-message" name="message" rows="2" maxlength="3000"></textarea>
+							<textarea id="ct-message" name="message" rows="1" maxlength="3000"></textarea>
 						</div>
 						<?php
 						self::choice( 'type', $labels['type'], 'ltist-field--wide' );
@@ -156,9 +154,9 @@ final class LTIST_Requests {
 						self::input( 'date', $labels['date'], 'date', 'off', 'ltist-field--full-sm', 'min="' . esc_attr( wp_date( 'Y-m-d' ) ) . '"' );
 						self::select( 'guide', $labels['guide'], $guide, 'ltist-field--full-sm' );
 						self::select( 'language', $labels['language'], self::language(), 'ltist-field--full-sm' );
-						self::input( 'name', $labels['name'], 'text', 'name', 'ltist-field--wide', 'required maxlength="100"' );
-						self::input( 'email', $labels['email'], 'email', 'email', 'ltist-field--full-sm', 'maxlength="150"' );
-						self::input( 'phone', $labels['phone'], 'tel', 'tel', 'ltist-field--full-sm', 'maxlength="40"' );
+						self::input( 'name', $labels['name'], 'text', 'name', 'ltist-field--wide ltist-field--third', 'required maxlength="100"' );
+						self::input( 'email', $labels['email'], 'email', 'email', 'ltist-field--full-sm ltist-field--third', 'maxlength="150"' );
+						self::input( 'phone', $labels['phone'], 'tel', 'tel', 'ltist-field--full-sm ltist-field--third', 'maxlength="40"' );
 						?>
 						<p class="ltist-custom__error" role="alert" data-ltist-custom-error data-messages="<?php echo esc_attr( wp_json_encode( $errors ) ); ?>"<?php echo isset( $errors[ $state ] ) ? '' : ' hidden'; ?>><?php echo esc_html( $errors[ $state ] ?? '' ); ?></p>
 						<div class="ltist-custom__actions">

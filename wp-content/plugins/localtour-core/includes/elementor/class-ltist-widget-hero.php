@@ -22,6 +22,18 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 		$this->control( 'title', __( 'Title (<em> makes a phrase italic)', 'localtour' ), 'textarea' );
 		$this->control( 'text', __( 'Text', 'localtour' ), 'textarea' );
 		$this->control( 'image', __( 'Photo', 'localtour' ), 'media' );
+		$this->add_control(
+			'layout',
+			array(
+				'label'   => __( 'Layout', 'localtour' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'split',
+				'options' => array(
+					'split' => __( 'Photo beside the text', 'localtour' ),
+					'cover' => __( 'Cover: photo across the page', 'localtour' ),
+				),
+			)
+		);
 		$this->end_controls_section();
 	}
 
@@ -31,14 +43,20 @@ final class LTIST_Widget_Hero extends LTIST_Widget {
 		$phone = ltist_company( 'phone' );
 		$tours = LTIST_Languages::page( 'tours' );
 		$media = (int) ( $s['image']['id'] ?? 0 );
+		$cover = $media && 'cover' === ( $s['layout'] ?? '' );
 		?>
-		<section class="ltist-hero-split" aria-labelledby="<?php echo esc_attr( $title ); ?>">
+		<section class="ltist-hero-split<?php echo $cover ? ' ltist-hero-split--cover' : ''; ?>" aria-labelledby="<?php echo esc_attr( $title ); ?>">
 			<div class="ltist-container ltist-hero-split__grid">
 				<?php // Photo first, as on phones, so the text does not jump down when the photo arrives. ?>
 				<?php if ( $media ) : ?>
 					<figure class="ltist-hero-split__media">
 						<picture>
-							<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'ltist-tall' ) ); ?>" sizes="46vw" width="1000" height="1200">
+							<?php if ( $cover ) : ?>
+								<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'full' ) ); ?>" sizes="100vw">
+								<source srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'ltist-tall' ) ); ?>" sizes="100vw" width="1000" height="1200">
+							<?php else : ?>
+								<source media="(min-width: 64rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $media, 'ltist-tall' ) ); ?>" sizes="46vw" width="1000" height="1200">
+							<?php endif; ?>
 							<?php
 							echo self::image( // phpcs:ignore WordPress.Security.EscapeOutput
 								$s['image'],

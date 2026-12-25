@@ -671,6 +671,102 @@ a:hover {
 	}
 }
 
+/* Cover: the photo lies across the whole first screen, title and trip finder on it. */
+.ltist-hero-split--cover {
+	position: relative;
+	display: grid;
+	align-items: end;
+	min-height: calc(100svh - 4.5rem);
+	padding-block: var(--ltist-space-2xl) var(--ltist-space-lg);
+	background: var(--ltist-color-ink);
+	color: var(--ltist-color-paper);
+	isolation: isolate;
+}
+
+.ltist-hero-split--cover .ltist-hero-split__media,
+.elementor .ltist-hero-split--cover .ltist-hero-split__media {
+	position: absolute;
+	inset: 0;
+	grid-area: auto;
+	z-index: -1;
+	margin: 0 !important;
+}
+
+.ltist-hero-split--cover .ltist-hero-split__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgb(31 29 26 / 0.92), rgb(31 29 26 / 0.74) 55%, rgb(31 29 26 / 0.56) 74%, rgb(31 29 26 / 0) 96%);
+}
+
+.ltist-hero-split--cover .ltist-hero-split__media img {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	max-height: none;
+	aspect-ratio: auto;
+	border-radius: 0;
+	object-position: 50% 0;
+}
+
+.ltist-hero-split--cover .ltist-hero-split__grid {
+	display: block;
+	width: 100%;
+}
+
+.ltist-hero-split--cover :is(.ltist-hero-split__lede, .ltist-hero-split__contact, .ltist-licence .ltist-icon) {
+	color: var(--ltist-color-stone);
+}
+
+.ltist-hero-split--cover .ltist-hero-split__contact a {
+	color: var(--ltist-color-paper);
+}
+
+.ltist-hero-split--cover .ltist-finder__form {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	color: var(--ltist-color-ink);
+	box-shadow: none;
+}
+
+@media (min-width: 64rem) {
+	.ltist-hero-split--cover {
+		min-height: min(calc(100svh - 5rem), 52rem);
+		padding-block: var(--ltist-space-3xl) var(--ltist-space-xl);
+	}
+
+	.ltist-hero-split--cover .ltist-hero-split__media::after {
+		background: linear-gradient(75deg, rgb(31 29 26 / 0.84), rgb(31 29 26 / 0.62) 34%, rgb(31 29 26 / 0) 68%), linear-gradient(to top, rgb(31 29 26 / 0.5), rgb(31 29 26 / 0) 40%);
+	}
+
+	.ltist-hero-split--cover .ltist-hero-split__media img {
+		object-position: 50% 42%;
+	}
+
+	.ltist-hero-split--cover h1 {
+		max-width: 18ch;
+	}
+
+	.ltist-hero-split--cover .ltist-hero-split__lede {
+		max-width: 52ch;
+	}
+
+	.ltist-hero-split--cover .ltist-finder__form {
+		grid-template-columns: 1fr 1fr auto;
+		max-width: 46rem;
+		margin-top: var(--ltist-space-lg);
+		padding: var(--ltist-space-md);
+	}
+
+	.ltist-hero-split--cover .ltist-finder__form .ltist-btn {
+		grid-column: auto;
+	}
+}
+
+.ltist-hero-split--cover + .ltist-section,
+.elementor-element:has(.ltist-hero-split--cover) + .elementor-element .ltist-section {
+	padding-top: var(--ltist-section-md);
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.ltist-hero-split h1,
 	.ltist-hero-split__lede,
@@ -1430,14 +1526,14 @@ a:hover {
 .ltist-custom__form {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--ltist-space-xl) var(--ltist-space-lg);
+	gap: var(--ltist-space-lg);
 }
 
 .ltist-custom__form .ltist-field > label,
 .ltist-custom__form legend {
 	padding: 0;
 	color: var(--ltist-color-ink);
-	font: 400 var(--ltist-text-lg) / 1.3 var(--ltist-font-serif);
+	font: 400 1.125rem / 1.3 var(--ltist-font-serif);
 }
 
 .ltist-custom__form .ltist-field :is(input, select, textarea) {
@@ -1459,7 +1555,9 @@ a:hover {
 }
 
 .ltist-custom__form .ltist-field textarea {
-	resize: vertical;
+	display: block;
+	overflow: hidden; /* one line that grows with the text, see site.js */
+	resize: none;
 }
 
 .ltist-custom__form .ltist-field :is(input, select, textarea):hover {
@@ -1539,7 +1637,7 @@ a:hover {
 
 .ltist-custom__privacy {
 	grid-column: 1 / -1;
-	margin-top: calc(var(--ltist-space-md) * -1);
+	margin-top: calc(var(--ltist-space-xs) * -1);
 	color: var(--ltist-color-ink-soft);
 	font-size: var(--ltist-text-sm);
 }
@@ -1572,9 +1670,39 @@ a:hover {
 
 @media (min-width: 64rem) {
 	.ltist-custom__grid {
-		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-		gap: var(--ltist-space-3xl);
-		align-items: start;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: var(--ltist-space-2xl) calc(var(--ltist-space-2xl) * 1.25);
+	}
+
+	/* The photo fills what is left of the height of the form, so both end on one line. */
+	.ltist-custom__intro {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.ltist-custom__photo {
+		position: relative;
+		flex: 1;
+		min-height: 16rem;
+	}
+
+	.ltist-custom__photo img {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		aspect-ratio: auto;
+	}
+
+	.ltist-custom__form {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.ltist-custom__form .ltist-field--full-sm {
+		grid-column: span 3;
+	}
+
+	.ltist-custom__form .ltist-field--third {
+		grid-column: span 2;
 	}
 }
 
@@ -1611,6 +1739,9 @@ a:hover {
 }
 
 .ltist-quotes li {
+	position: relative;
+	border-radius: 2px;
+	transition: transform 360ms var(--ltist-ease-out), background-color 360ms var(--ltist-ease-out), box-shadow 360ms var(--ltist-ease-out), opacity 360ms var(--ltist-ease-out);
 	break-inside: avoid;
 	padding-block: var(--ltist-space-md) var(--ltist-space-lg);
 	border-top: 1px solid var(--ltist-color-line);
@@ -1637,6 +1768,44 @@ a:hover {
 	margin-inline-end: var(--ltist-space-2xs);
 	color: var(--ltist-color-ink);
 	font-weight: 600;
+}
+
+/* The review under the mouse comes closer, the others step back. */
+@media (hover: hover) {
+	.ltist-quotes li:hover {
+		z-index: 1;
+		border-color: transparent;
+		background: var(--ltist-color-paper);
+		box-shadow: 0 0 0 var(--ltist-space-md) var(--ltist-color-paper), 0 18px 40px 4px rgb(31 29 26 / 0.16);
+	}
+
+	.ltist-quotes:has(li:hover) li:not(:hover) {
+		opacity: 0.5;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ltist-quotes li:hover {
+		transform: scale(1.04);
+	}
+}
+
+/* Phones have no mouse: each review comes closer as it scrolls into view. */
+@supports (animation-timeline: view()) {
+	@media (hover: none) and (prefers-reduced-motion: no-preference) {
+		.ltist-quotes li {
+			animation: ltist-closer linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 80%;
+		}
+	}
+}
+
+@keyframes ltist-closer {
+	from {
+		opacity: 0.35;
+		transform: scale(0.94);
+	}
 }
 
 /* ---------- FAQ ---------- */
