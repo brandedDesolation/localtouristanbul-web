@@ -10,7 +10,7 @@ Last updated: 2026-12-25. Read this first when starting a new session, then `doc
 |---|---|
 | Code | Latest work: branch `claude/inspiring-bohr-6uf912`, which continues `claude/eager-edison-cre9f0` (pull request 1 into `main`). `main` only holds the first scaffold. |
 | Local site | LocalWP on İpek's Mac, `http://localtouristanbul.local`. Its checkout is at `522551d` and needs the later commits. They only matter for the test site and emails. |
-| Test site | GoDaddy, temporary address, password-protected. Runs the code of `285692a` since 2026-12-25. Backups from before each update are in `backup-20261224/` in the home folder of the SSH user (database and our code). |
+| Test site | GoDaddy, temporary address, password-protected. Runs the code of `53fafb8` since 2026-12-25. Backups from before each update are in `backup-20261224/` in the home folder of the SSH user (database and our code). |
 | Live domain | Untouched. Still shows the old GoDaddy page. Mail runs on Google Workspace. |
 | Old site | localtouristanbul1.com (Duda + Bókun), still selling. |
 

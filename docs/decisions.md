@@ -56,6 +56,7 @@
 - 2026-12-25 Home page hero: a cover photo across the first screen (İpek, after the client asked for a cover photo). The layout with the photo beside the text stays available under "Layout" in the hero widget.
 - 2026-12-25 The tour details stay as they are for the launch. The client edits the tours himself afterwards and starts selling step by step (client, by phone). Open questions about single tours do not hold up the launch.
 - 2026-12-25 The cover photo is approved, and Nihal may be named in the reviews (client).
+- 2026-12-25 The cover opens with the photo, then the text arrives by itself, not on scroll, so that visitors see at once what is sold. No further animations on the site.
 
 ## Open
 
